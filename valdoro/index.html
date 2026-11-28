@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Regno di Valdoro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#3a2a1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+/* Layout: full-screen map canvas, parchment bar on top, build tray at the bottom, sheets slide over the tray */
+:root{
+  --sea:#24557f;
+  --parch:#f2e4c4; --parch2:#e2cc9c; --ink:#2c1e10; --muted:#6e5a3c;
+  --accent:#8e3b1f; --accentInk:#fff7ea; --ok:#2e6a2e; --bad:#a3271a; --line:#c9b07c;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+  --display:"Cinzel",Georgia,"Times New Roman",serif;
+  --body:"Alegreya Sans","Trebuchet MS",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --parch:#2d241a; --parch2:#3d3122; --ink:#f1e3c3; --muted:#bba882; --accent:#e0874a; --accentInk:#1f150b; --ok:#86c986; --bad:#ff8c72; --line:#5c4a32; color-scheme:dark}}
+:root[data-theme="dark"]{--parch:#2d241a; --parch2:#3d3122; --ink:#f1e3c3; --muted:#bba882; --accent:#e0874a; --accentInk:#1f150b; --ok:#86c986; --bad:#ff8c72; --line:#5c4a32; color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--ink);font-family:var(--body);font-size:15px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--parch);box-shadow:var(--shadow);border-bottom:2px solid var(--line);
+  padding:calc(env(safe-area-inset-top,0px) + 6px) max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px));display:flex;gap:8px;align-items:center}
+#res{display:flex;gap:12px;overflow-x:auto;flex:1;white-space:nowrap;scrollbar-width:none;font-variant-numeric:tabular-nums;font-size:14px}
+#res::-webkit-scrollbar{display:none}
+.r{display:flex;align-items:center;gap:3px}
+.r b{font-weight:700}
+.r.low b{color:var(--bad)}
+.r small{color:var(--muted);font-size:11px}
+.iconBtn{border:1px solid var(--line);background:var(--parch2);border-radius:8px;width:38px;height:34px;flex:0 0 auto;font-size:17px}
+#goal{position:fixed;z-index:4;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));
+  background:color-mix(in srgb,var(--parch) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+#goal .lab{font-family:var(--display);font-size:11px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;flex:0 0 auto}
+#bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--parch);border-top:2px solid var(--line);box-shadow:var(--shadow);
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 6px) max(8px,env(safe-area-inset-left,0px))}
+#tabs{display:flex;gap:4px;margin-bottom:6px}
+.tab{flex:1;padding:6px 2px;border:1px solid var(--line);border-radius:7px;background:var(--parch2);font-size:13px;font-family:var(--display);letter-spacing:.03em}
+.tab.on{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+#blist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#blist::-webkit-scrollbar{display:none}
+.bb{flex:0 0 auto;width:78px;padding:4px 3px;border:2px solid var(--line);border-radius:9px;background:var(--parch2);font-size:11px;text-align:center;line-height:1.15}
+.bb .i{font-size:24px;display:block;line-height:1.2}
+.bb .c{color:var(--muted);font-size:10px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.bb.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--parch2))}
+.bb.lock{opacity:.45}
+.sheet{position:fixed;z-index:8;left:0;right:0;bottom:0;max-height:70%;overflow-y:auto;background:var(--parch);border-top:2px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.4);
+  padding:14px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.sheet h2{font-family:var(--display);font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px;text-wrap:balance}
+.sheet h2 .x{margin-left:auto}
+.sheet p{margin:6px 0;line-height:1.4}
+.sheet .muted{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--parch2);border-radius:9px;padding:9px 14px;font-size:14px}
+.btn.pri{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.45}
+.bar{height:7px;background:var(--parch2);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--ok)}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.trade{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;align-items:center;font-variant-numeric:tabular-nums}
+.trade .btn{padding:6px 9px;font-size:13px}
+#toast{position:fixed;z-index:20;left:50%;top:38%;transform:translateX(-50%);background:var(--ink);color:var(--parch);padding:9px 14px;border-radius:10px;font-size:14px;max-width:80%;text-align:center;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.on{opacity:.95}
+#cancel{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--parch);box-shadow:var(--shadow);font-size:13px}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Cinzel:wght@600&display=swap">
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="top">
+  <div id="res"></div>
+  <button class="iconBtn" id="speedBtn" aria-label="Velocità">▶</button>
+  <button class="iconBtn" id="menuBtn" aria-label="Menu">☰</button>
+</div>
+<div id="goal"><span class="lab">Obiettivo</span><span id="goalTxt"></span></div>
+<button id="cancel" hidden>✖ Annulla costruzione</button>
+<div id="bottom">
+  <div id="tabs"></div>
+  <div id="blist"></div>
+</div>
+<div class="sheet" id="sheet" hidden></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+// ---------- Dati di gioco ----------
+const W=48,H=48,TS=32;
+const WATER=0,SAND=1,GRASS=2,FOREST=3,MOUNT=4;
+// nome, icona, prezzo di vendita, prezzo di acquisto
+const GOODS={
+  legno:['Legno','🪵',4,9], pietra:['Pietra','🪨',8,18], pesce:['Pesce','🐟',3,8],
+  lana:['Lana','🐑',4,9], stoffa:['Stoffa','🧵',10,22], grano:['Grano','🌾',3,8],
+  farina:['Farina','🥣',6,13], pane:['Pane','🍞',10,22], luppolo:['Luppolo','🌿',4,9], birra:['Birra','🍺',12,26]
+};
+const TIERS=[
+  {name:'Contadini',max:4,tax:1,needs:{pesce:.004},col:'#a8642e'},
+  {name:'Cittadini',max:8,tax:2,needs:{pesce:.004,stoffa:.003},req:'chapel',cost:{gold:60,legno:3,pietra:2},col:'#7a3f7a'},
+  {name:'Borghesi',max:12,tax:3.5,needs:{pane:.004,birra:.003,stoffa:.002},req:'tavern',cost:{gold:150,legno:4,pietra:6},col:'#2c5a94'}
+];
+const CATS=['Case','Risorse','Botteghe','Servizi'];
+const B={
+  house:{n:'Casa',i:'🏠',cat:0,cost:{gold:30,legno:2},up:0,d:'Ospita fino a 4 contadini, che pagano le tasse. Toccala per farla crescere di rango.'},
+  wood:{n:'Taglialegna',i:'🪓',cat:1,cost:{gold:60},up:4,w:3,out:'legno',t:10,on:'forest',d:'Va costruito vicino al bosco: più alberi intorno, più lavora in fretta.'},
+  fish:{n:'Pescatore',i:'🎣',cat:1,cost:{gold:80,legno:3},up:4,w:2,out:'pesce',t:12,on:'water',d:'Va costruito sulla costa, accanto all\'acqua. Il pesce sfama i contadini.'},
+  stone:{n:'Cava',i:'⛏️',cat:1,cost:{gold:120,legno:5},up:6,w:4,out:'pietra',t:16,on:'mountain',unlock:{pop:15},d:'Va costruita accanto a una montagna.'},
+  sheep:{n:'Ovile',i:'🐑',cat:1,cost:{gold:90,legno:3},up:4,w:2,out:'lana',t:14,unlock:{pop:15},d:'Alleva pecore per la lana.'},
+  wheat:{n:'Campo di grano',i:'🌾',cat:1,cost:{gold:90,legno:3},up:4,w:2,out:'grano',t:12,unlock:{cit:20},d:'Coltiva grano per il mulino e il birrificio.'},
+  hops:{n:'Luppoleto',i:'🌿',cat:1,cost:{gold:90,legno:3},up:4,w:2,out:'luppolo',t:14,unlock:{cit:20},d:'Coltiva il luppolo per la birra.'},
+  weaver:{n:'Tessitore',i:'🧵',cat:2,cost:{gold:150,legno:4,pietra:2},up:8,w:4,in:{lana:1},out:'stoffa',t:15,unlock:{pop:15},d:'Trasforma la lana in stoffa. I cittadini la vogliono.'},
+  mill:{n:'Mulino',i:'🌀',cat:2,cost:{gold:200,legno:6,pietra:4},up:8,w:3,in:{grano:2},out:'farina',t:14,unlock:{cit:20},d:'Macina il grano in farina.'},
+  bakery:{n:'Panetteria',i:'🥖',cat:2,cost:{gold:200,legno:4,pietra:5},up:8,w:3,in:{farina:1},out:'pane',t:14,unlock:{cit:20},d:'Cuoce il pane per i borghesi.'},
+  brewery:{n:'Birrificio',i:'🍺',cat:2,cost:{gold:250,legno:6,pietra:6},up:10,w:4,in:{luppolo:1,grano:1},out:'birra',t:16,unlock:{cit:20},d:'Produce birra con luppolo e grano.'},
+  chapel:{n:'Cappella',i:'⛪',cat:3,cost:{gold:250,legno:6,pietra:4},up:6,d:'Con una cappella i contadini possono diventare cittadini.'},
+  tavern:{n:'Taverna',i:'🍻',cat:3,cost:{gold:400,legno:8,pietra:8},up:10,unlock:{cit:20},d:'Con una taverna i cittadini possono diventare borghesi.'},
+  market:{n:'Mercato',i:'⚖️',cat:3,cost:{gold:150,legno:5},up:3,d:'Permette di comprare e vendere merci con i mercanti di passaggio.'},
+  store:{n:'Magazzino',i:'📦',cat:3,cost:{gold:100,legno:6},up:2,d:'Aumenta di 40 lo spazio per ogni merce.'}
+};
+const GOALS=[
+  {t:'Costruisci un Taglialegna vicino al bosco',ok:s=>cnt('wood')>=1,r:100},
+  {t:'Costruisci 4 Case',ok:s=>cnt('house')>=4,r:100},
+  {t:'Costruisci un Pescatore sulla costa',ok:s=>cnt('fish')>=1,r:150},
+  {t:'Raggiungi 15 abitanti',ok:s=>s.pop>=15,r:200},
+  {t:'Costruisci una Cava e un Ovile',ok:s=>cnt('stone')>=1&&cnt('sheep')>=1,r:200},
+  {t:'Costruisci un Tessitore',ok:s=>cnt('weaver')>=1,r:200},
+  {t:'Costruisci una Cappella e promuovi una casa a Cittadini',ok:s=>s.cit>0,r:300},
+  {t:'Raggiungi 20 cittadini',ok:s=>s.cit>=20,r:400},
+  {t:'Costruisci una Taverna e ottieni i primi Borghesi',ok:s=>s.bur>0,r:600},
+  {t:'Fai crescere il regno fino a 250 abitanti',ok:s=>s.pop>=250,r:1500},
+  {t:'Raggiungi 100 borghesi: Valdoro è una città!',ok:s=>s.bur>=100,r:3000}
+];
+
+// ---------- Stato ----------
+let S, occ, stats={pop:0,cit:0,bur:0,work:0,wr:1,inc:0,exp:0}, terr, validCache=null;
+const cam={x:0,y:0,z:1.4};
+let buildSel=null, selected=null, curTab=0, floats=[];
+
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function noise(r,cells){const g=[];for(let i=0;i<=cells;i++){g[i]=[];for(let j=0;j<=cells;j++)g[i][j]=r()}
+  return(x,y)=>{const fx=x*cells,fy=y*cells,ix=Math.min(cells-1,Math.floor(fx)),iy=Math.min(cells-1,Math.floor(fy)),tx=fx-ix,ty=fy-iy,s=t=>t*t*(3-2*t),u=s(tx),v=s(ty);
+    return(g[ix][iy]*(1-u)+g[ix+1][iy]*u)*(1-v)+(g[ix][iy+1]*(1-u)+g[ix+1][iy+1]*u)*v}}
+function genMap(seed){
+  const r=rng(seed),n1=noise(r,6),n2=noise(r,13),nf=noise(r,9),nm=noise(r,5),m=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const dx=(x+.5)/W-.5,dy=(y+.5)/H-.5,d=Math.sqrt(dx*dx+dy*dy)*2;
+    const h=n1(x/W,y/H)*.55+n2(x/W,y/H)*.25+(1-d)*.9-.48;
+    let t;
+    if(h<.12)t=WATER;else if(h<.17)t=SAND;
+    else if(h>.5&&nm(x/W,y/H)>.58)t=MOUNT;
+    else if(nf(x/W,y/H)>.6)t=FOREST;else t=GRASS;
+    m.push(t);
+  }
+  // garantisce qualche montagna e bosco vicino al centro
+  const ensure=(type,cx,cy)=>{if(m.some((t,i)=>t===type&&Math.hypot(i%W-W/2,(i/W|0)-H/2)<14))return;
+    for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++)m[y*W+x]=type};
+  ensure(MOUNT,W/2+7,H/2-5);ensure(FOREST,W/2-6,H/2+3);
+  return m;
+}
+function newGame(){
+  const seed=(Math.random()*1e9)|0;
+  S={v:1,seed,map:genMap(seed),bld:[],res:{gold:1000,legno:25,pietra:10,pesce:10},time:0,speed:1,goal:0,unl:{}};
+  for(const g in GOODS)if(S.res[g]==null)S.res[g]=0;
+  afterLoad();cam.x=W*TS/2-innerWidth/2/cam.z;cam.y=H*TS/2-innerHeight/2/cam.z;
+  toast('Benvenuto, signore di Valdoro! Segui gli obiettivi in alto.',3500);
+}
+function afterLoad(){rebuildOcc();drawTerrain();computeStats();validCache=null;renderTabs();renderRes();renderGoal()}
+function rebuildOcc(){occ=new Int32Array(W*H).fill(-1);S.bld.forEach((b,i)=>occ[b.y*W+b.x]=i)}
+function save(){try{localStorage.setItem('valdoro-save',JSON.stringify(S))}catch(e){}}
+function load(){try{const t=localStorage.getItem('valdoro-save');if(!t)return false;const s=JSON.parse(t);if(!s||s.v!==1)return false;S=s;afterLoad();return true}catch(e){return false}}
+
+// ---------- Regole ----------
+const cnt=k=>S.bld.reduce((a,b)=>a+(b.type===k),0);
+const tileAt=(x,y)=>x<0||y<0||x>=W||y>=H?WATER:S.map[y*W+x];
+function near(x,y,r,type){let c=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(!i&&!j)continue;if(tileAt(x+i,y+j)===type)c++}return c}
+function cap(){return 50+40*cnt('store')}
+function isUnlocked(k){const u=B[k].unlock;if(!u||S.unl[k])return true;
+  if((u.pop&&stats.pop>=u.pop)||(u.cit&&stats.cit>=u.cit)){S.unl[k]=1;return true}return false}
+function unlockText(k){const u=B[k].unlock;return u.pop?`Serve: ${u.pop} abitanti`:`Serve: ${u.cit} cittadini`}
+function canPlace(k,x,y){
+  if(x<0||y<0||x>=W||y>=H)return'Fuori dalla mappa';
+  if(occ[y*W+x]>=0)return'Qui c\'è già un edificio';
+  const t=S.map[y*W+x];
+  if(t!==GRASS&&t!==SAND)return t===WATER?'Non si costruisce sull\'acqua':t===FOREST?'Qui c\'è il bosco: costruisci sul prato':'Terreno roccioso: costruisci sul prato';
+  const on=B[k].on;
+  if(on==='forest'&&!near(x,y,2,FOREST))return'Serve un bosco entro 2 caselle';
+  if(on==='water'&&!near(x,y,1,WATER))return'Deve toccare l\'acqua';
+  if(on==='mountain'&&!near(x,y,1,MOUNT))return'Deve toccare una montagna';
+  return'';
+}
+function effOf(k,x,y){if(B[k].on==='forest')return Math.min(1,.3+near(x,y,2,FOREST)/10);return 1}
+function hasCost(c){for(const g in c)if((S.res[g]||0)<c[g])return false;return true}
+function pay(c){for(const g in c)S.res[g]-=c[g]}
+function costTxt(c){return Object.entries(c).map(([g,v])=>(g==='gold'?'💰':GOODS[g][1])+v).join(' ')}
+function missingTxt(c){return Object.entries(c).filter(([g,v])=>(S.res[g]||0)<v).map(([g])=>g==='gold'?'oro':GOODS[g][0].toLowerCase()).join(', ')}
+
+function place(k,x,y){
+  if(!isUnlocked(k))return toast(unlockText(k));
+  const why=canPlace(k,x,y);if(why)return toast(why);
+  const c=B[k].cost;if(!hasCost(c))return toast('Non hai abbastanza '+missingTxt(c));
+  pay(c);
+  const b={type:k,x,y,prog:0,st:''};
+  if(k==='house'){b.tier=0;b.pop=1;b.sat=.7}
+  else if(B[k].out){b.eff=effOf(k,x,y);b.hasIn=false}
+  S.bld.push(b);occ[y*W+x]=S.bld.length-1;validCache=null;
+  floatTxt(x,y,'-💰'+c.gold);computeStats();renderRes();renderTabs();
+  if(B[k].on==='forest')toast(`Taglialegna costruito. Efficienza ${Math.round(b.eff*100)}%`);
+}
+function demolish(b){
+  const i=S.bld.indexOf(b);if(i<0)return;S.bld.splice(i,1);
+  S.res.gold+=Math.floor(B[b.type].cost.gold/2);rebuildOcc();validCache=null;closeSheet();computeStats();renderRes();
+  toast('Edificio demolito. Recuperi metà dell\'oro.');
+}
+function upgrade(b){
+  const nt=TIERS[b.tier+1];if(!nt)return;
+  if(!cnt(nt.req))return toast(`Serve prima una ${B[nt.req].n}`);
+  if(b.pop<TIERS[b.tier].max-.01)return toast('La casa deve essere piena');
+  if(b.sat<.75)return toast('Gli abitanti devono essere soddisfatti (almeno 75%)');
+  if(!hasCost(nt.cost))return toast('Non hai abbastanza '+missingTxt(nt.cost));
+  pay(nt.cost);b.tier++;b.sat=Math.max(b.sat,.7);computeStats();renderRes();showInfo(b);
+  toast(`La casa ora ospita ${nt.name.toLowerCase()}!`);
+}
+
+function computeStats(){
+  let pop=0,cit=0,bur=0,work=0,inc=0,exp=0;
+  for(const b of S.bld){const d=B[b.type];exp+=d.up;
+    if(b.type==='house'){pop+=b.pop;if(b.tier>=1)cit+=b.pop;if(b.tier===2)bur+=b.pop;inc+=b.pop*TIERS[b.tier].tax*(.3+.7*b.sat)}
+    else work+=d.w||0}
+  Object.assign(stats,{pop,cit,bur,work,wr:work?Math.min(1,pop/work):1,inc,exp});
+}
+function step(dt){
+  S.time+=dt;computeStats();
+  const C=cap(),dem={},sat={};
+  for(const b of S.bld)if(b.type==='house'){const nd=TIERS[b.tier].needs;for(const g in nd)dem[g]=(dem[g]||0)+nd[g]*b.pop*dt}
+  for(const g in dem){const take=Math.min(S.res[g],dem[g]);S.res[g]-=take;sat[g]=dem[g]>0?take/dem[g]:1}
+  for(const b of S.bld){
+    const d=B[b.type];
+    if(b.type==='house'){
+      const t=TIERS[b.tier];let s=0,n=0;for(const g in t.needs){s+=sat[g];n++}s=n?s/n:1;
+      b.sat+=(s-b.sat)*Math.min(1,dt*.15);
+      if(b.sat>.55&&b.pop<t.max)b.pop=Math.min(t.max,b.pop+dt*.12);
+      else if(b.sat<.3&&b.pop>1)b.pop=Math.max(1,b.pop-dt*.04);
+      continue;
+    }
+    if(!d.out)continue;
+    if(S.res.gold<0){b.st='Niente oro per pagare i lavoratori';continue}
+    if(S.res[d.out]>=C){b.st='Magazzino pieno';continue}
+    if(d.in&&!b.hasIn){
+      const miss=Object.keys(d.in).filter(g=>S.res[g]<d.in[g]);
+      if(miss.length){b.st='Manca '+miss.map(g=>GOODS[g][0].toLowerCase()).join(' e ');continue}
+      for(const g in d.in)S.res[g]-=d.in[g];b.hasIn=true;
+    }
+    b.st=stats.wr<1?'Pochi lavoratori':'Al lavoro';
+    b.prog+=dt*stats.wr*b.eff/d.t;
+    if(b.prog>=1){b.prog=0;b.hasIn=false;S.res[d.out]=Math.min(C,S.res[d.out]+1);floatTxt(b.x,b.y,'+1'+GOODS[d.out][1])}
+  }
+  S.res.gold+=(stats.inc-stats.exp)/60*dt;
+  // obiettivi
+  const G=GOALS[S.goal];
+  if(G&&G.ok(stats)){S.res.gold+=G.r;S.goal++;toast(`Obiettivo completato! +${G.r} 💰`,3000);renderGoal()}
+}
+
+// ---------- Disegno ----------
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+let dpr=1;
+function resize(){dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;layout();clampCam()}
+function drawTerrain(){
+  terr=document.createElement('canvas');terr.width=W*TS;terr.height=H*TS;const g=terr.getContext('2d'),r=rng(S.seed+7);
+  const base={[WATER]:['#2b6596','#2f6c9e'],[SAND]:['#e2cd92','#dcc489'],[GRASS]:['#7eae49','#76a743'],[FOREST]:['#5e9638','#59903a'],[MOUNT]:['#8f8676','#888070']};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const t=S.map[y*W+x],c=base[t];g.fillStyle=c[(x+y)%2];g.fillRect(x*TS,y*TS,TS,TS);
+    if(t===WATER&&near(x,y,1,WATER)<8){g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x*TS,y*TS,TS,TS)}
+    if(t===GRASS&&r()<.25){g.fillStyle='rgba(40,80,20,.25)';g.fillRect(x*TS+r()*26,y*TS+r()*26,3,3)}
+    if(t===FOREST){for(let k=0;k<3;k++){const px=x*TS+6+r()*20,py=y*TS+8+r()*18;
+      g.fillStyle='#5b3a1e';g.fillRect(px-1.5,py+3,3,6);g.fillStyle=k%2?'#2c6a2a':'#347a2f';g.beginPath();g.arc(px,py,7,0,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(px-2,py-2,3,0,7);g.fill()}}
+    if(t===MOUNT){const px=x*TS,py=y*TS;g.fillStyle='#6f675a';g.beginPath();g.moveTo(px+2,py+29);g.lineTo(px+16,py+4);g.lineTo(px+30,py+29);g.fill();
+      g.fillStyle='#a59c8b';g.beginPath();g.moveTo(px+16,py+4);g.lineTo(px+30,py+29);g.lineTo(px+20,py+29);g.fill();
+      g.fillStyle='#f4f1ea';g.beginPath();g.moveTo(px+16,py+4);g.lineTo(px+11,py+13);g.lineTo(px+21,py+13);g.fill()}
+  }
+}
+function drawBuilding(b,sel){
+  const x=b.x*TS,y=b.y*TS,d=B[b.type];
+  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x+5,y+26,24,4);
+  const roof=b.type==='house'?TIERS[b.tier].col:'#7d3a20';
+  ctx.fillStyle='#e6d2a8';ctx.fillRect(x+5,y+13,22,15);
+  ctx.strokeStyle='#5a4128';ctx.lineWidth=1;ctx.strokeRect(x+5.5,y+13.5,21,14);
+  ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x+2,y+14);ctx.lineTo(x+16,y+3);ctx.lineTo(x+30,y+14);ctx.closePath();ctx.fill();
+  ctx.font='12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(d.i,x+16,y+21);
+  if(d.out){
+    ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+4,y+30,24,2);ctx.fillStyle='#ffd65a';ctx.fillRect(x+4,y+30,24*b.prog,2);
+    if(b.st&&b.st!=='Al lavoro'){ctx.fillStyle='#c62f1d';ctx.beginPath();ctx.arc(x+27,y+5,4.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 7px sans-serif';ctx.fillText('!',x+27,y+5.5)}
+  }
+  if(b.type==='house'&&b.sat<.4){ctx.fillStyle='#c62f1d';ctx.beginPath();ctx.arc(x+27,y+5,4.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 7px sans-serif';ctx.fillText('!',x+27,y+5.5)}
+  if(sel){ctx.strokeStyle='#ffe07a';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,TS-2,TS-2)}
+}
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#24557f';ctx.fillRect(0,0,cv.width,cv.height);
+  const z=cam.z*dpr;ctx.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);
+  ctx.drawImage(terr,0,0);
+  if(buildSel){
+    if(!validCache){validCache=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!canPlace(buildSel,x,y))validCache.push(x,y)}
+    ctx.fillStyle='rgba(255,240,160,.28)';for(let i=0;i<validCache.length;i+=2)ctx.fillRect(validCache[i]*TS+1,validCache[i+1]*TS+1,TS-2,TS-2);
+  }
+  for(const b of S.bld)drawBuilding(b,b===selected);
+  if(hover&&buildSel){const ok=!canPlace(buildSel,hover.x,hover.y);ctx.globalAlpha=.6;drawBuilding({type:buildSel,x:hover.x,y:hover.y,tier:0,prog:0,sat:1},false);ctx.globalAlpha=1;
+    ctx.strokeStyle=ok?'#7dff7d':'#ff6a5a';ctx.lineWidth=2;ctx.strokeRect(hover.x*TS+1,hover.y*TS+1,TS-2,TS-2)}
+  const now=performance.now();floats=floats.filter(f=>now-f.t<1400);
+  ctx.textAlign='center';ctx.font='bold 10px sans-serif';
+  for(const f of floats){const a=(now-f.t)/1400;ctx.globalAlpha=1-a;ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=3;
+    ctx.strokeText(f.s,f.x*TS+16,f.y*TS-2-a*14);ctx.fillText(f.s,f.x*TS+16,f.y*TS-2-a*14)}
+  ctx.globalAlpha=1;
+}
+function floatTxt(x,y,s){if(floats.length<40)floats.push({x,y,s,t:performance.now()})}
+
+// ---------- Camera e tocco ----------
+function clampCam(){const vw=innerWidth/cam.z,vh=innerHeight/cam.z,m=TS*3;
+  cam.x=Math.max(-m,Math.min(W*TS-vw+m,cam.x));cam.y=Math.max(-m-60/cam.z,Math.min(H*TS-vh+m+140/cam.z,cam.y))}
+function zoomAt(nz,sx,sy){nz=Math.max(.6,Math.min(3.2,nz));const wx=cam.x+sx/cam.z,wy=cam.y+sy/cam.z;cam.z=nz;cam.x=wx-sx/nz;cam.y=wy-sy/nz;clampCam()}
+const ptrs=new Map();let downAt=null,moved=false,pinch=null,hover=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){downAt={x:e.clientX,y:e.clientY};moved=false}
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z};moved=true}});
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'){const t=toTile(e.clientX,e.clientY);hover=t}
+  const p=ptrs.get(e.pointerId);if(!p)return;
+  if(ptrs.size===2&&pinch){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...ptrs.values()];zoomAt(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>9)moved=true;
+  if(moved){cam.x-=dx/cam.z;cam.y-=dy/cam.z;clampCam()}});
+const up=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
+  if(ptrs.size===0){if(!moved&&e.type==='pointerup')tap(e.clientX,e.clientY);pinch=null}
+  else if(ptrs.size===1){pinch=null;const p=[...ptrs.values()][0];downAt={x:p.x,y:p.y}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>hover=null);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(cam.z*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY)},{passive:false});
+function toTile(sx,sy){return{x:Math.floor((cam.x+sx/cam.z)/TS),y:Math.floor((cam.y+sy/cam.z)/TS)}}
+function tap(sx,sy){
+  const{x,y}=toTile(sx,sy);
+  const i=x>=0&&y>=0&&x<W&&y<H?occ[y*W+x]:-1;
+  if(i>=0){selected=S.bld[i];showInfo(selected);return}
+  if(buildSel){place(buildSel,x,y);return}
+  selected=null;closeSheet();
+  const t=tileAt(x,y);toast(['Mare','Spiaggia','Prato','Bosco','Montagna'][t]);
+}
+
+// ---------- Interfaccia ----------
+const $=id=>document.getElementById(id);
+function layout(){const tb=$('top').offsetHeight;$('goal').style.top=(tb+6)+'px';$('cancel').style.bottom=($('bottom').offsetHeight+10)+'px'}
+function renderRes(){
+  const C=cap();let h=`<span class="r"><span>💰</span><b>${Math.floor(S.res.gold)}</b><small>${stats.inc-stats.exp>=0?'+':''}${Math.round(stats.inc-stats.exp)}/min</small></span>`;
+  h+=`<span class="r" title="Abitanti"><span>👥</span><b>${Math.floor(stats.pop)}</b></span>`;
+  for(const g in GOODS){const v=S.res[g];if(v<=0&&!S.bld.some(b=>B[b.type].out===g||(TIERS[b.tier||0].needs[g]&&b.type==='house')))continue;
+    h+=`<span class="r ${v<3?'low':''}"><span>${GOODS[g][1]}</span><b>${Math.floor(v)}</b><small>/${C}</small></span>`}
+  $('res').innerHTML=h;$('speedBtn').textContent=S.speed===0?'⏸':S.speed===1?'▶':S.speed===2?'⏩':'⏭';
+}
+function renderGoal(){const G=GOALS[S.goal];$('goalTxt').textContent=G?`${G.t} (premio ${G.r} 💰)`:'Hai completato tutti gli obiettivi. Il regno è tuo!'}
+function renderTabs(){
+  $('tabs').innerHTML=CATS.map((c,i)=>`<button class="tab ${i===curTab?'on':''}" data-t="${i}">${c}</button>`).join('');
+  $('blist').innerHTML=Object.entries(B).filter(([k,d])=>d.cat===curTab).map(([k,d])=>{const u=isUnlocked(k);
+    return`<button class="bb ${buildSel===k?'sel':''} ${u?'':'lock'}" data-k="${k}"><span class="i">${u?d.i:'🔒'}</span>${d.n}<span class="c">${u?costTxt(d.cost):unlockText(k).replace('Serve: ','')}</span></button>`}).join('');
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;curTab=+t.dataset.t;renderTabs()});
+$('blist').addEventListener('click',e=>{const t=e.target.closest('.bb');if(!t)return;const k=t.dataset.k;
+  if(!isUnlocked(k))return toast(unlockText(k));
+  if(buildSel===k){setBuild(null);return}
+  setBuild(k);const d=B[k];toast(`${d.n}: ${d.d}`,3200);
+  if(d.on==='mountain'||d.on==='water'||d.on==='forest'){}});
+function setBuild(k){buildSel=k;validCache=null;$('cancel').hidden=!k;selected=null;closeSheet();renderTabs();layout()}
+$('cancel').onclick=()=>setBuild(null);
+$('speedBtn').onclick=()=>{S.speed=S.speed===0?1:S.speed===1?2:S.speed===2?4:0;renderRes();toast(S.speed?`Velocità ${S.speed}×`:'Pausa',900)};
+$('menuBtn').onclick=showMenu;
+
+function openSheet(h){const s=$('sheet');s.innerHTML=h;s.hidden=false}
+function closeSheet(){$('sheet').hidden=true;sheetFor=null}
+let sheetFor=null;
+$('sheet').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
+  if(act==='close'){selected=null;closeSheet()}
+  else if(act==='demo'){if(a.dataset.sure){demolish(selected);selected=null}else{a.dataset.sure=1;a.textContent='Tocca di nuovo per confermare'}}
+  else if(act==='up')upgrade(selected);
+  else if(act==='market')showMarket();
+  else if(act==='buy'||act==='sell')trade(a.dataset.g,act);
+  else if(act==='save'){save();toast('Partita salvata')}
+  else if(act==='new'){if(a.dataset.sure){newGame();closeSheet()}else{a.dataset.sure=1;a.textContent='Tocca di nuovo: perderai la partita attuale'}}
+  else if(act==='help')showHelp();
+  else if(act==='theme'){const r=document.documentElement,c=r.dataset.theme;r.dataset.theme=c==='dark'?'light':'dark';try{localStorage.setItem('valdoro-theme',r.dataset.theme)}catch(e){}}
+});
+const X='<button class="iconBtn x" data-a="close" aria-label="Chiudi">✖</button>';
+function showInfo(b){
+  sheetFor='info';const d=B[b.type];let h=`<h2><span>${d.i}</span>${d.n}${X}</h2>`;
+  if(b.type==='house'){
+    const t=TIERS[b.tier],nt=TIERS[b.tier+1];
+    h+=`<p class="muted">${t.name}</p>
+    <div class="row"><span>Abitanti</span><b>${Math.floor(b.pop)} / ${t.max}</b></div>
+    <div class="row"><span>Soddisfazione</span><b class="${b.sat<.4?'bad':b.sat>.75?'ok':''}">${Math.round(b.sat*100)}%</b></div>
+    <div class="row"><span>Tasse</span><b>${(b.pop*t.tax*(.3+.7*b.sat)).toFixed(1)} 💰/min</b></div>
+    <div class="row"><span>Bisogni</span><b>${Object.keys(t.needs).map(g=>`<span class="${S.res[g]>=1?'ok':'bad'}">${GOODS[g][1]} ${GOODS[g][0]}</span>`).join(' · ')}</b></div>`;
+    if(nt){const okReq=cnt(nt.req)>0,full=b.pop>=t.max-.01,happy=b.sat>=.75;
+      h+=`<p><b>Promuovi a ${nt.name}</b> (${costTxt(nt.cost)})</p>
+      <p class="muted"><span class="${okReq?'ok':'bad'}">${okReq?'✔':'✘'} ${B[nt.req].n}</span> · <span class="${full?'ok':'bad'}">${full?'✔':'✘'} casa piena</span> · <span class="${happy?'ok':'bad'}">${happy?'✔':'✘'} soddisfazione 75%</span></p>
+      <p class="muted">${nt.name}: fino a ${nt.max} abitanti, vogliono ${Object.keys(nt.needs).map(g=>GOODS[g][0].toLowerCase()).join(', ')}.</p>`}
+    h+=`<div class="btns">${nt?`<button class="btn pri" data-a="up">Promuovi</button>`:''}<button class="btn danger" data-a="demo">Demolisci</button></div>`;
+  }else if(d.out){
+    h+=`<p class="muted">${d.d}</p>
+    <div class="row"><span>Stato</span><b class="${b.st==='Al lavoro'?'ok':'bad'}">${b.st||'In attesa'}</b></div>
+    <div class="row"><span>Produce</span><b>${d.in?Object.entries(d.in).map(([g,v])=>v+GOODS[g][1]).join(' + ')+' → ':''}1${GOODS[d.out][1]} ogni ${d.t}s</b></div>
+    <div class="row"><span>Efficienza</span><b>${Math.round(b.eff*stats.wr*100)}%</b></div>
+    <div class="row"><span>Lavoratori</span><b>${d.w}</b></div>
+    <div class="row"><span>Manutenzione</span><b>${d.up} 💰/min</b></div>
+    <p><div class="bar"><i style="width:${Math.round(b.prog*100)}%"></i></div></p>
+    <div class="btns"><button class="btn danger" data-a="demo">Demolisci</button></div>`;
+  }else{
+    h+=`<p class="muted">${d.d}</p><div class="row"><span>Manutenzione</span><b>${d.up} 💰/min</b></div>
+    <div class="btns">${b.type==='market'?'<button class="btn pri" data-a="market">Commercia</button>':''}<button class="btn danger" data-a="demo">Demolisci</button></div>`;
+  }
+  openSheet(h);
+}
+function showMarket(){
+  sheetFor='market';let h=`<h2><span>⚖️</span>Mercato${X}</h2><p class="muted">Compra e vendi 5 unità alla volta.</p><div class="trade">`;
+  for(const g in GOODS){const[n,i,sp,bp]=GOODS[g];
+    h+=`<span>${i} ${n} <b>${Math.floor(S.res[g])}</b></span><button class="btn" data-a="sell" data-g="${g}">Vendi +${sp*5}💰</button><button class="btn" data-a="buy" data-g="${g}">Compra −${bp*5}💰</button>`}
+  openSheet(h+'</div>');
+}
+function trade(g,act){const[n,,sp,bp]=GOODS[g];
+  if(act==='sell'){if(S.res[g]<5)return toast(`Hai meno di 5 unità di ${n.toLowerCase()}`);S.res[g]-=5;S.res.gold+=sp*5}
+  else{if(S.res.gold<bp*5)return toast('Non hai abbastanza oro');if(S.res[g]+5>cap())return toast('Il magazzino è pieno');S.res[g]+=5;S.res.gold-=bp*5}
+  renderRes();showMarket()}
+function showMenu(){sheetFor='menu';selected=null;
+  openSheet(`<h2>Regno di Valdoro${X}</h2>
+  <div class="row"><span>Giorno</span><b>${Math.floor(S.time/60)+1}</b></div>
+  <div class="row"><span>Abitanti</span><b>${Math.floor(stats.pop)} (cittadini ${Math.floor(stats.cit-stats.bur)}, borghesi ${Math.floor(stats.bur)})</b></div>
+  <div class="row"><span>Lavoratori richiesti</span><b class="${stats.wr<1?'bad':''}">${stats.work} / ${Math.floor(stats.pop)} disponibili</b></div>
+  <div class="row"><span>Entrate / Spese</span><b>+${Math.round(stats.inc)} / −${stats.exp} 💰/min</b></div>
+  <div class="btns"><button class="btn pri" data-a="help">Come si gioca</button><button class="btn" data-a="save">Salva</button><button class="btn" data-a="theme">Tema chiaro/scuro</button><button class="btn danger" data-a="new">Nuova partita</button></div>
+  <p class="muted">La partita si salva da sola ogni 20 secondi su questo dispositivo.</p>`)}
+function showHelp(){sheetFor='help';openSheet(`<h2>Come si gioca${X}</h2>
+  <p>• <b>Muovi</b> la mappa trascinando con un dito, <b>zooma</b> con due dita.</p>
+  <p>• Scegli un edificio dalla barra in basso, poi tocca una casella illuminata per costruirlo.</p>
+  <p>• Le <b>case</b> pagano le tasse. Gli abitanti crescono se ricevono ciò che chiedono.</p>
+  <p>• <b>Catene</b>: pecore → lana → tessitore → stoffa · grano → mulino → farina → panetteria → pane · luppolo + grano → birrificio → birra.</p>
+  <p>• Ogni bottega richiede <b>lavoratori</b>: se hai meno abitanti che posti di lavoro, tutto rallenta.</p>
+  <p>• Tocca una casa piena e soddisfatta per <b>promuoverla</b>: cittadini e borghesi pagano più tasse ma chiedono merci migliori.</p>
+  <p>• Il <b>mercato</b> serve a vendere le eccedenze e comprare ciò che manca. I magazzini aumentano lo spazio.</p>
+  <p>• Un punto rosso <b>!</b> segnala un edificio con un problema: toccalo per vedere quale.</p>`)}
+let toastT;function toast(s,ms=1800){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+
+// ---------- Ciclo principale ----------
+let last=performance.now(),acc=0,uiAcc=0,saveAcc=0;
+function frame(now){
+  let dt=Math.min(.25,(now-last)/1000);last=now;
+  acc+=dt*S.speed;while(acc>=.25){step(.25);acc-=.25}
+  uiAcc+=dt;if(uiAcc>.4){uiAcc=0;renderRes();if(selected&&sheetFor==='info'&&!$('sheet').querySelector('[data-sure]'))showInfo(selected);
+    const lockedVisible=$('blist').querySelector('.lock');if(lockedVisible&&[...$('blist').querySelectorAll('.lock')].some(el=>isUnlocked(el.dataset.k))){renderTabs();toast('Nuovi edifici disponibili!')}}
+  saveAcc+=dt;if(saveAcc>20){saveAcc=0;save()}
+  draw();requestAnimationFrame(frame);
+}
+try{const th=localStorage.getItem('valdoro-theme');if(th)document.documentElement.dataset.theme=th}catch(e){}
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+if(!load())newGame();else{cam.x=W*TS/2-innerWidth/2/cam.z;cam.y=H*TS/2-innerHeight/2/cam.z;toast('Bentornato a Valdoro!')}
+resize();requestAnimationFrame(frame);
+try{if('serviceWorker'in navigator&&window.top===window&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>

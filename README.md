@@ -10,3 +10,7 @@ App web che trasforma un libro in un percorso di lezioni quotidiane per applicar
 
 Il file `index.html` è pubblicato come Artifact su claude.ai (usa le capacità `sample`, `db` e `user`).
 Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salvati nell'account.
+
+## Regno di Valdoro (gioco)
+
+Gioco gestionale medievale originale, nella cartella `valdoro/`. È una web app installabile (PWA): aprila dal browser del telefono Android e scegli «Aggiungi a schermata Home».
