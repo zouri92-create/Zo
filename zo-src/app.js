@@ -69,7 +69,7 @@ const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 
 /* ---------- storage: everything stays in this browser, works without internet ---------- */
 const KEY = "zo-offline-v1";
-let S = { order: "essenziale", seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, journal: [], nome: "" };
+let S = { order: "essenziale", seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "" };
 function load() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
@@ -83,7 +83,7 @@ function load() {
 }
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -164,11 +164,12 @@ function route() {
   if (h === "ripasso") { view.name = h; setTab("piano"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("piano"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
-  const name = ["piano", "settimana", "biblioteca", "impostazioni"].includes(h) ? h : "piano";
+  const name = ["piano", "settimana", "flashcard", "biblioteca", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
   if (name === "piano") return renderPlan();
   if (name === "settimana") { const m = currentModel(); return m ? renderModel(m) : renderPlan(); }
   if (name === "biblioteca") return renderLibrary();
+  if (name === "flashcard") return renderFlash();
   return renderSettings();
 }
 
@@ -388,7 +389,7 @@ function renderModel(m) {
 function entryHTML(e) {
   const m = BY[e.slug];
   return `<div class="entry">
-    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}</span>
+    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}${e.tipo === "riflessione" ? " · Modello del giorno" : ""}</span>
       <button class="ghost small" data-del="${esc(e.id)}" aria-label="Elimina questa nota">Elimina</button></div>
     <p>${esc(e.testo)}</p>
     ${(e.risposte || []).map(([d, r]) => `<div class="fb"><strong>${esc(d)}</strong><br>${esc(r)}</div>`).join("")}
@@ -543,6 +544,111 @@ function renderDecision() {
   app.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => { decision.id = b.dataset.dec; renderDecision(); $("#decOut").scrollIntoView({ behavior: "smooth" }); }));
 }
 
+/* ---------- Flashcard: un modello del giorno e 6 carte di ripasso veloce, a rotazione ---------- */
+const FC_PER_DAY = 6;
+const rnd = () => Math.floor(Math.random() * 1e9) + 1;
+/* Prepara la giornata: il modello del giorno scorre un giro mescolato di tutti i modelli;
+   le carte scorrono un altro giro mescolato, 6 al giorno, e chi era «Non lo sapevo» torna il giorno dopo. */
+function fcToday() {
+  const f = S.fc;
+  if (f.day === today() && BY[f.dm] && Array.isArray(f.deck)) return f;
+  const all = MODELS.map((m) => m.slug);
+  const valid = (a) => (Array.isArray(a) ? a.filter((x) => BY[x]) : []);
+  f.dmOrder = valid(f.dmOrder); f.order = valid(f.order); f.again = valid(f.again);
+  f.dmPos = f.dmPos | 0; f.pos = f.pos | 0;
+  if (f.dmPos >= f.dmOrder.length) { f.dmOrder = shuffled(all, rnd()); f.dmPos = 0; f.dmRound = (f.dmRound | 0) + 1; }
+  f.dm = f.dmOrder[f.dmPos++];
+  const deck = [];
+  for (const x of f.again) if (deck.length < FC_PER_DAY && x !== f.dm && !deck.includes(x)) deck.push(x);
+  let guard = 0;
+  while (deck.length < FC_PER_DAY && guard++ < all.length * 2) {
+    if (f.pos >= f.order.length) { f.order = shuffled(all, rnd()); f.pos = 0; f.round = (f.round | 0) + 1; }
+    const x = f.order[f.pos++];
+    if (x !== f.dm && !deck.includes(x)) deck.push(x);
+  }
+  f.deck = deck; f.again = []; f.res = {}; f.idx = 0; f.flip = false; f.day = today();
+  f.seen = (f.seen | 0) + deck.length;
+  save();
+  return f;
+}
+function renderFlash() {
+  setTop();
+  const f = fcToday(); const m = BY[f.dm];
+  const note = S.journal.find((e) => e.slug === m.slug && e.data === today() && e.tipo === "riflessione");
+  const cycleLeft = Math.max(0, (f.order || []).length - f.pos);
+  app.innerHTML = `<div class="stack">
+    <span class="eyebrow">${esc(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}</span>
+    <h1>Flashcard</h1>
+    <p class="muted">Un modello su cui riflettere tutto il giorno e ${FC_PER_DAY} carte per un ripasso veloce. Domani cambiano.</p>
+  </div>
+  <section class="block" style="margin-top:14px">
+    <div class="hero">
+      <span class="eyebrow">Modello del giorno · ${esc(SHORT[m.cat])}</span>
+      <h1>${esc(m.title)}</h1>
+      <p style="font-size:1.1rem">${esc(m.tag)}</p>
+      <p><strong style="color:#fff">Da tenere in mente oggi:</strong> ${esc(m.q[0])}</p>
+      <p class="small">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>
+      <div class="row"><a class="btn" href="#m-${m.slug}" style="background:#fff;color:#0f4c4a;border-color:#fff">Leggi la scheda completa</a></div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="row" style="justify-content:space-between"><h2>Ripasso veloce</h2><span class="muted small" id="fcCount"></span></div>
+    <div id="fcCard"></div>
+    <p class="small muted">Le carte girano tra tutti i ${MODELS.length} modelli in ordine casuale${cycleLeft ? `: in questo giro ne mancano ${cycleLeft}` : ""}. Quelle segnate «Non lo sapevo» tornano domani.</p>
+  </section>
+  <section class="block">
+    <div class="sheet" id="fcEvening">
+      <span class="eyebrow">Riflessione di stasera</span>
+      ${note ? `<p>${esc(note.testo)}</p><p class="small muted">Salvata nel diario.</p>`
+        : `<label class="field" for="fcNote">Dove hai visto questo modello oggi? Cosa ti ha fatto notare?<textarea id="fcNote" placeholder="Oggi ho notato che…"></textarea></label>
+           <div><button class="primary" id="fcSave">Salva nel diario</button></div>`}
+    </div>
+  </section>`;
+  $("#fcSave")?.addEventListener("click", () => {
+    const t = $("#fcNote").value.trim().slice(0, 3000); if (!t) return $("#fcNote").focus();
+    S.journal.push({ id: Date.now().toString(36), slug: m.slug, data: today(), tipo: "riflessione", testo: t }); save();
+    toast("Riflessione salvata nel diario"); renderFlash();
+  });
+  drawCard();
+}
+function drawCard() {
+  const f = S.fc; const box = $("#fcCard"); if (!box) return;
+  const total = f.deck.length; const rated = Object.keys(f.res || {}).length;
+  $("#fcCount").textContent = `${Math.min(rated, total)} di ${total}`;
+  if (f.idx >= total) {
+    const v = Object.values(f.res); const n = (k) => v.filter((x) => x === k).length;
+    box.innerHTML = `<div class="sheet"><span class="eyebrow">Ripasso di oggi finito</span>
+      <p style="font-size:1.1rem">Lo sapevi: <strong>${n("si")}</strong> · Più o meno: <strong>${n("quasi")}</strong> · Non lo sapevi: <strong>${n("no")}</strong></p>
+      <p class="muted">${n("no") ? "Le carte che non sapevi torneranno domani." : "Domani arrivano 6 carte nuove."}</p>
+      <div class="row"><button id="fcAgain">Rivedi le carte di oggi</button></div></div>
+      <div class="links">${f.deck.map((s) => `<a class="btn small" href="#m-${s}">${esc(BY[s].title)}</a>`).join("")}</div>`;
+    $("#fcAgain").addEventListener("click", () => { f.idx = 0; f.flip = false; save(); drawCard(); });
+    return;
+  }
+  const m = BY[f.deck[f.idx]]; const prev = f.res[m.slug];
+  box.innerHTML = `<div class="fc-dots" aria-hidden="true">${f.deck.map((s, i) => `<i class="${f.res[s] ? "r-" + f.res[s] : ""}${i === f.idx ? " cur" : ""}"></i>`).join("")}</div>
+    <div class="fc-card${f.flip ? " back" : ""}" id="fcFace">
+      <span class="eyebrow">Carta ${f.idx + 1} di ${total} · ${esc(SHORT[m.cat])}</span>
+      <h2 style="font-size:1.8rem">${esc(m.title)}</h2>
+      ${f.flip ? `<p style="font-size:1.1rem">${esc(m.tag)}</p>
+        <p><strong>Domanda chiave:</strong> ${esc(m.q[0])}</p>
+        <p class="small muted">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>`
+        : `<p class="muted">Cosa dice questo modello? Prova a dirlo a voce o a mente, con un esempio tuo. Poi gira la carta.</p>`}
+    </div>
+    ${f.flip ? `<div class="fc-rate">
+        <button data-r="no" class="${prev === "no" ? "sel" : ""}">Non lo sapevo</button>
+        <button data-r="quasi" class="${prev === "quasi" ? "sel" : ""}">Più o meno</button>
+        <button data-r="si" class="primary${prev === "si" ? " sel" : ""}">Lo sapevo</button>
+      </div><div><a class="small" href="#m-${m.slug}">Apri la scheda completa</a></div>`
+      : `<div><button class="primary" id="fcFlip" style="width:100%;justify-content:center">Gira la carta</button></div>`}`;
+  $("#fcFlip")?.addEventListener("click", () => { f.flip = true; save(); drawCard(); });
+  box.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => {
+    const r = b.dataset.r; f.res[m.slug] = r;
+    f.again = (f.again || []).filter((x) => x !== m.slug); if (r === "no") f.again.push(m.slug);
+    f.idx++; f.flip = false; save(); drawCard();
+  }));
+}
+
 /* Diario completo */
 function renderJournal() {
   setTop(backBtn()); bindBack();
@@ -617,7 +723,7 @@ function renderSettings() {
   $("#reset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
-    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.current = null; S.startedAt = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
+    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
 }
 

@@ -76,10 +76,10 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600;
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)) }
-nav.tabs .in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr) }
+nav.tabs .in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr) }
 nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 10px; color: var(--muted);
-  text-decoration: none; font-size: .8rem; font-weight: 600 }
-nav.tabs a svg { width: 26px; height: 26px; padding: 3px; border-radius: 999px; box-sizing: content-box; padding-inline: 14px }
+  text-decoration: none; font-size: .72rem; font-weight: 600; white-space: nowrap }
+nav.tabs a svg { width: 24px; height: 24px; padding: 3px; border-radius: 999px; box-sizing: content-box; padding-inline: 10px }
 nav.tabs a[aria-current="page"] { color: var(--ink) }
 nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--paper) }
 
@@ -170,6 +170,17 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 .today article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px }
 .links-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .links-row a { justify-content: center }
+.fc-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 12px; justify-content: center }
+.fc-card.back { border-color: var(--teal); animation: fcflip .25s ease-out }
+@keyframes fcflip { from { transform: rotateY(70deg); opacity: .3 } to { transform: none; opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .fc-card.back { animation: none } }
+.fc-rate { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px }
+.fc-rate button { justify-content: center; padding-inline: .4rem; font-size: .85rem; text-align: center }
+.fc-rate button.sel { outline: 2px solid var(--orange); outline-offset: 1px }
+.fc-dots { display: flex; gap: 6px; justify-content: center }
+.fc-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line) }
+.fc-dots i.cur { outline: 2px solid var(--ink); outline-offset: 1px }
+.fc-dots i.r-si { background: var(--ok) } .fc-dots i.r-quasi { background: var(--orange) } .fc-dots i.r-no { background: var(--bad) }
 </style>
 
 <div class="wrap">
@@ -185,6 +196,7 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
   <div class="in">
     <a href="#piano" data-tab="piano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Il tuo piano</a>
     <a href="#settimana" data-tab="settimana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Settimana</a>
+    <a href="#flashcard" data-tab="flashcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>Flashcard</a>
     <a href="#biblioteca" data-tab="biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Biblioteca</a>
     <a href="#impostazioni" data-tab="impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Impostazioni</a>
   </div>
