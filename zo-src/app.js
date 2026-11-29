@@ -556,6 +556,8 @@ function fcToday() {
   const valid = (a) => (Array.isArray(a) ? a.filter((x) => BY[x]) : []);
   f.dmOrder = valid(f.dmOrder); f.order = valid(f.order); f.again = valid(f.again);
   f.dmPos = f.dmPos | 0; f.pos = f.pos | 0;
+  /* Modelli aggiunti dopo l'inizio del giro: entrano in coda al giro in corso. */
+  for (const k of ["dmOrder", "order"]) if (f[k].length) { const have = new Set(f[k]); const extra = all.filter((x) => !have.has(x)); if (extra.length) f[k] = [...f[k], ...shuffled(extra, rnd())]; }
   if (f.dmPos >= f.dmOrder.length) { f.dmOrder = shuffled(all, rnd()); f.dmPos = 0; f.dmRound = (f.dmRound | 0) + 1; }
   f.dm = f.dmOrder[f.dmPos++];
   const deck = [];

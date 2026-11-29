@@ -1,7 +1,9 @@
 # Farnam Street · categoria «Decision Making»
 
 Fonte: https://fs.blog/category/decision-making/ (5 pagine, letta il 29 novembre 2026).
-**101 articoli** in tutto. Classificazione fatta dai titoli: alcuni casi sono di confine.
+**101 articoli** in tutto. Classificazione fatta dai titoli, poi verificata leggendo gli articoli dei casi dubbi.
+
+**Stato: i 35 insegnamenti nuovi sono stati aggiunti a ZO** (`zo-src/data/11-farnam-a.js` e `11-farnam-b.js`), con testi originali. Due titoli sono stati corretti dopo la lettura: «I due tipi di ignoranza» (non sapere di non sapere / sapere di non sapere) e «Promozioni e piccoli campioni» (articolo 94, non il principio di Peter).
 
 ## Riepilogo
 
@@ -46,9 +48,9 @@ Fonte: https://fs.blog/category/decision-making/ (5 pagine, letta il 29 novembre
 | 28 | Abilità e fortuna (Mauboussin) | 82 |
 | 29 | Le 8 chiavi per decidere bene (PrOACT) | 84 |
 | 30 | Aspettare per decidere meglio | 88 |
-| 31 | Decidere riconoscendo gli schemi (Gary Klein) | 91 |
+| 31 | Intuizione esperta e procedure (Gary Klein) | 91 |
 | 32 | La fatica decisionale | 93 |
-| 33 | Il principio di Peter | 94 |
+| 33 | Promozioni e piccoli campioni (March & March) | 94 |
 | 34 | I punti ciechi etici | 97, 98 |
 | 35 | Togliere l'ego dalle decisioni | 100 |
 
