@@ -2,9 +2,9 @@
 
 Fonte: https://fs.blog/category/creativity/ (2 pagine, letta il 29 novembre 2026). **36 articoli** in tutto.
 
-**Stato: i 24 modelli nuovi sono stati aggiunti a ZO** (`zo-src/data/13-farnam-creativita-a.js` e `-b.js`), con testi originali.
+**Stato: i 24 modelli erano stati aggiunti a ZO e poi rimossi su richiesta.** Le schede sono recuperabili dalla cronologia git (commit «aggiungi 24 modelli dalla categoria Creativity»).
 
-## 24 modelli nuovi
+## 24 modelli individuati (non presenti in ZO)
 
 | Modello | Articolo |
 |---|---|
