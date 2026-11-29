@@ -15,7 +15,7 @@ Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salva
 
 # ZO – Modelli Mentali
 
-`zo.html`: biblioteca **offline** di modelli mentali (263: 87 iniziali, 141 dal PDF dei 169 — vedi `zo-src/elenco-169.md` — e 35 da Farnam Street — vedi `zo-src/fs-decision-making.md`), per impararli uno a settimana e usarli nella vita di tutti i giorni. Non serve internet né un account: tutto il contenuto è dentro il file e i progressi restano nel browser.
+`zo.html`: biblioteca **offline** di modelli mentali (272: 87 iniziali, 141 dal PDF dei 169 — vedi `zo-src/elenco-169.md` — e 44 da Farnam Street — vedi `zo-src/fs-decision-making.md` e `zo-src/fs-business.md`), per impararli uno a settimana e usarli nella vita di tutti i giorni. Non serve internet né un account: tutto il contenuto è dentro il file e i progressi restano nel browser.
 
 - **Il tuo piano**: modello della settimana (giorno X di 7), esercizio e domanda del giorno, progresso per area, prossime settimane.
 - **Flashcard**: ogni giorno un modello del giorno su cui riflettere (con riflessione serale nel diario) e 6 carte di ripasso veloce. Entrambi girano in ordine casuale tra tutti i modelli senza ripetizioni nel giro; le carte «Non lo sapevo» tornano il giorno dopo.
