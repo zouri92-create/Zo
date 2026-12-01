@@ -174,78 +174,82 @@ function route() {
   const h = (location.hash || "#piano").slice(1);
   window.scrollTo(0, 0);
   if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "settimana" : "biblioteca"); return renderModel(BY[view.slug]); }
-  if (h === "ripasso") { view.name = h; setTab("piano"); return renderReview(); }
-  if (h === "diario") { view.name = h; setTab("piano"); return renderJournal(); }
+  if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
+  if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
-  const name = ["piano", "settimana", "flashcard", "biblioteca", "impostazioni"].includes(h) ? h : "piano";
+  const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
   if (name === "piano") return renderPlan();
   if (name === "settimana") { const m = currentModel(); return m ? renderModel(m) : renderPlan(); }
   if (name === "biblioteca") return renderLibrary();
+  if (name === "progressi") return renderProgress();
   if (name === "flashcard") return renderFlash();
   return renderSettings();
 }
 
-/* Il tuo piano */
+/* Oggi: solo il modello in corso, cosa fare oggi e due scorciatoie. */
 function renderPlan() {
   setTop();
-  const m = currentModel(); const done = doneCount(); const pct = Math.round(done / MODELS.length * 100);
+  const m = currentModel(); const done = doneCount();
   if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
   const sp = span(); const day = m ? Math.min(sp, daysSince(S.startedAt[m.slug]) + 1) : 0;
-  const order = planOrder(); const next = order.filter((x) => !S.done[x.slug] && x !== m).slice(0, 4);
-  const hello = S.nome ? `Ciao ${esc(S.nome)}.` : S.ritmo === 1 ? "Un modello mentale a settimana." : `${S.ritmo} modelli mentali a settimana.`;
   const exI = (day - 1) % 3; const exChecked = m && (S.ex[m.slug] || [])[exI];
-  const due = dueList(); const nd = nextDue();
+  const due = dueList();
   app.innerHTML = `<div class="stack">
-    <p class="muted">${hello} ${done ? `Hai completato ${done} modelli su ${MODELS.length}.` : `La biblioteca contiene ${MODELS.length} modelli in ${Object.keys(CATS).length} aree.`}</p>
+    ${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : ""}
     ${m ? `<div class="hero">
-      <span class="eyebrow">${weekLabel(done)} · ${esc(SHORT[m.cat])}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : ` · ${LV1[m.lv].toLowerCase()}`}</span>
+      <span class="eyebrow">${weekLabel(done)}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1}/${ESSENTIAL.length}` : ""}</span>
       <h1>${esc(m.title)}</h1>
       <p>${esc(m.tag)}</p>
       <div class="days" aria-label="Giorno ${day} di ${sp}">${Array.from({ length: sp }, (_, k) => `<i class="${k < day ? "on" : ""}"></i>`).join("")}</div>
-      <p class="small">Giorno ${day} di ${sp} · esercizi fatti ${exDone(m.slug)} di 3${day >= sp ? " · i giorni per questo modello sono finiti: se ti senti pronto, segnalo come completato" : ""}</p>
-      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= sp ? `<button class="alt" id="finishWeek">Segna come completato</button>` : ""}</div>
-    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli frequenti e meno frequenti</h1><p>Continua con il ripasso e le flashcard. I ${lvCount("r")} modelli rari li trovi nella Biblioteca: puoi studiarne uno quando vuoi.</p></div>`}
+      <p class="small">Giorno ${day} di ${sp}</p>
+      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= sp ? `<button class="alt" id="finishWeek">Ho finito, avanti</button>` : ""}</div>
+    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1><p>Continua con il ripasso e le flashcard. I modelli rari li trovi nella Biblioteca.</p></div>`}
   </div>
   ${m ? `<section class="block" style="margin-top:18px">
     <h2>Oggi</h2>
-    <div class="today">
-      <article><span class="eyebrow">Esercizio del giorno</span><p>${esc(m.ex[exI])}</p>
-        <div class="row"><button id="exToday" class="${exChecked ? "" : "primary"}">${exChecked ? "Fatto ✓" : "Segna come fatto"}</button></div></article>
-      <article><span class="eyebrow">Domanda da farti oggi</span><p style="font-family:var(--f-display);font-size:1.3rem;line-height:1.3">${esc(m.q[exI])}</p></article>
-    </div>
+    <article class="sheet"><span class="eyebrow">Esercizio</span><p>${esc(m.ex[exI])}</p>
+      <p class="muted small" style="margin-top:4px">Chiediti: ${esc(m.q[exI])}</p>
+      <div class="row"><button id="exToday" class="${exChecked ? "" : "primary"}">${exChecked ? "Fatto ✓" : "Segna come fatto"}</button></div></article>
   </section>` : ""}
   <section class="block" ${m ? "" : 'style="margin-top:18px"'}>
-    <div class="today">
-      <article><span class="eyebrow">Ripasso di oggi</span>
-        <p>${due.length ? `${due.length} ${due.length === 1 ? "modello da ripassare" : "modelli da ripassare"}: ti faccio una domanda su ciascuno.`
-          : nd ? `Niente da ripassare oggi. Il prossimo ripasso è il ${esc(fmtDate(nd))}.`
-          : "Quando completi un modello o fai il suo quiz, torna qui per il ripasso: dopo 1 giorno, poi 3, 7, 14, 30 e 60."}</p>
-        <div class="row"><a class="btn${due.length ? " primary" : ""}" href="#ripasso">${due.length ? "Inizia il ripasso" : "Allenamento libero"}</a></div></article>
-      <article><span class="eyebrow">Ho una decisione da prendere</span>
-        <p>Scegli il tipo di problema: ZO ti suggerisce i modelli adatti e le domande da farti.</p>
-        <div class="row"><a class="btn" href="#decisione">Trova i modelli</a></div></article>
-    </div>
-    <a class="btn" href="#diario" style="justify-content:center">Il mio diario · ${S.journal.length}</a>
-  </section>
-  <section class="block">
-    <div class="row" style="justify-content:space-between"><h2>Il tuo progresso</h2><span class="muted" style="font-variant-numeric:tabular-nums">${pct}%</span></div>
-    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MODELS.length}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div>
-    <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
-      ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
-      ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
-      ["Visti nelle flashcard", MODELS.length, Object.keys(S.fc.visti || {}).filter((k) => BY[k]).length]].map(([l, tot, d]) =>
-      `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`).join("")}</div>
-    <p class="small muted">Studiati a fondo nel piano: essenziali, poi frequenti, poi meno frequenti. I ${lvCount("r")} rari li incontri nelle flashcard.</p>
-    <h3 style="margin-top:6px">Per area</h3>
-    <div class="cats">${Object.keys(CATS).map((c) => { const tot = MODELS.filter((x) => x.cat === c).length; const d = MODELS.filter((x) => x.cat === c && S.done[x.slug]).length;
-      return `<span>${esc(CATS[c])}</span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`; }).join("")}</div>
-  </section>
-  ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `${weekLabel(done + 1 + i)} · ${SHORT[x.cat]}`)).join("")}</div>
-    <p class="small muted">L'ordine si cambia in Impostazioni. Puoi anche scegliere un modello dalla Biblioteca.</p></section>` : ""}`;
+    ${due.length ? `<a class="btn primary" href="#ripasso" style="justify-content:center">Ripasso di oggi · ${due.length}</a>` : ""}
+    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
+  </section>`;
   $("#openWeek")?.addEventListener("click", () => { location.hash = "m-" + m.slug; });
   $("#finishWeek")?.addEventListener("click", () => complete(m));
   $("#exToday")?.addEventListener("click", () => { const a = S.ex[m.slug] || [false, false, false]; a[exI] = !a[exI]; S.ex[m.slug] = a; save(); renderPlan(); });
+}
+
+/* Progressi: quanto hai studiato, cosa viene dopo, ripasso e diario. */
+function renderProgress() {
+  setTop();
+  const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue();
+  const next = planOrder().filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
+  const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
+  app.innerHTML = `<div class="stack">
+    <h1>Progressi</h1>
+    <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>
+  </div>
+  <section class="block" style="margin-top:14px">
+    <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
+      ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
+      ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
+      ["Visti nelle flashcard", MODELS.length, Object.keys(S.fc.visti || {}).filter((k) => BY[k]).length]].map(bar).join("")}</div>
+    <p class="small muted">Nel piano studi a fondo gli essenziali, poi i frequenti, poi i meno frequenti. I ${lvCount("r")} rari li incontri nelle flashcard.</p>
+  </section>
+  <section class="block">
+    <h2>Ripasso</h2>
+    <p class="muted">${due.length ? `${due.length} ${due.length === 1 ? "modello da ripassare" : "modelli da ripassare"} oggi.`
+      : nd ? `Niente da ripassare oggi. Il prossimo ripasso è il ${esc(fmtDate(nd))}.`
+      : "I modelli completati tornano a ripasso dopo 1 giorno, poi 3, 7, 14, 30 e 60."}</p>
+    <div class="row"><a class="btn${due.length ? " primary" : ""}" href="#ripasso">${due.length ? "Inizia il ripasso" : "Allenamento libero"}</a>
+      <a class="btn" href="#diario">Il mio diario · ${S.journal.length}</a></div>
+  </section>
+  ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `${weekLabel(done + 1 + i)} · ${SHORT[x.cat]}`)).join("")}</div></section>` : ""}
+  <section class="block"><h2>Per area</h2>
+    <div class="cats">${Object.keys(CATS).map((c) => bar([esc(CATS[c]), MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length])).join("")}</div>
+  </section>`;
 }
 
 function itemHTML(m, eyebrow) {
@@ -703,7 +707,7 @@ function undoComplete(m) { delete S.done[m.slug]; save(); toast("Rimesso tra i m
 function renderSettings() {
   setTop();
   app.innerHTML = `<div class="stack">
-    <h1>Impostazioni</h1>
+    <h1>Opzioni</h1>
     <p class="muted">ZO funziona senza internet e senza account. Progressi, esercizi e diario restano salvati in questo browser, su questo dispositivo.</p>
   </div>
   <section class="block" style="margin-top:14px">
