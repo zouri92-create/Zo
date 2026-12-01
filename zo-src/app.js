@@ -19,6 +19,13 @@ const ESSENTIAL = pick([
   "Regressione verso la media", "Teoria dei giochi", "Inquadratura",
 ]);
 const ESSENTIAL_SET = new Set(ESSENTIAL.map((m) => m.slug));
+/* Frequenza d'uso nella vita di tutti i giorni: f = frequenti, m = meno frequenti, r = rari (solo flashcard). */
+const FREQ_SET = new Set([...pick(LIVELLI.frequenti), ...ESSENTIAL].map((m) => m.slug));
+const RARE_SET = new Set(pick(LIVELLI.rari).map((m) => m.slug));
+for (const m of MODELS) m.lv = FREQ_SET.has(m.slug) ? "f" : RARE_SET.has(m.slug) ? "r" : "m";
+const LV = { f: "Frequenti", m: "Meno frequenti", r: "Rari" };
+const LV1 = { f: "Uso frequente", m: "Uso meno frequente", r: "Uso raro" };
+const lvCount = (lv) => MODELS.filter((m) => m.lv === lv).length;
 
 /* «Ho una decisione da prendere»: tipi di problema, parole che li fanno riconoscere, modelli adatti. */
 const DECISIONS = [
@@ -69,7 +76,7 @@ const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 
 /* ---------- storage: everything stays in this browser, works without internet ---------- */
 const KEY = "zo-offline-v1";
-let S = { order: "essenziale", seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "" };
+let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "" };
 function load() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
@@ -83,6 +90,7 @@ function load() {
 }
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
+  if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
   for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
@@ -93,15 +101,16 @@ function save() {
 }
 
 /* ---------- the plan ---------- */
+/* Il percorso contiene i modelli frequenti e meno frequenti; i rari restano nelle flashcard e nella Biblioteca. */
 function planOrder() {
-  const list = MODELS.slice();
+  const list = MODELS.filter((m) => m.lv !== "r");
   if (S.order === "categorie") {
     const groups = Object.keys(CATS).map((c) => list.filter((m) => m.cat === c)); const out = [];
     for (let i = 0; out.length < list.length; i++) for (const g of groups) if (g[i]) out.push(g[i]);
     return out;
   }
   if (S.order === "casuale") return shuffled(list, S.seed || 1);
-  if (S.order === "essenziale") return [...ESSENTIAL, ...list.filter((m) => !ESSENTIAL_SET.has(m.slug))];
+  if (S.order === "essenziale") return [...ESSENTIAL, ...list.filter((m) => m.lv === "f" && !ESSENTIAL_SET.has(m.slug)), ...list.filter((m) => m.lv === "m")];
   return list;
 }
 function currentModel() {
@@ -110,6 +119,10 @@ function currentModel() {
 }
 const doneCount = () => Object.keys(S.done).filter((k) => BY[k]).length;
 const exDone = (slug) => (S.ex[slug] || []).filter(Boolean).length;
+/* Ritmo: quanti modelli a settimana. Ogni modello ha un numero di giorni di studio. */
+const SPAN = { 1: 7, 2: 4, 3: 2 };
+const span = () => SPAN[S.ritmo] || 2;
+const weekLabel = (i) => S.ritmo > 1 ? `Settimana ${Math.floor(i / S.ritmo) + 1} · modello ${i % S.ritmo + 1} di ${S.ritmo}` : `Settimana ${i + 1}`;
 
 /* ---------- ripasso automatico a intervalli crescenti ---------- */
 const INTERVALS = [1, 3, 7, 14, 30, 60]; // giorni prima del ripasso successivo, per livello
@@ -178,21 +191,21 @@ function renderPlan() {
   setTop();
   const m = currentModel(); const done = doneCount(); const pct = Math.round(done / MODELS.length * 100);
   if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
-  const day = m ? Math.min(7, daysSince(S.startedAt[m.slug]) + 1) : 0;
+  const sp = span(); const day = m ? Math.min(sp, daysSince(S.startedAt[m.slug]) + 1) : 0;
   const order = planOrder(); const next = order.filter((x) => !S.done[x.slug] && x !== m).slice(0, 4);
-  const hello = S.nome ? `Ciao ${esc(S.nome)}.` : "Un modello mentale a settimana.";
+  const hello = S.nome ? `Ciao ${esc(S.nome)}.` : S.ritmo === 1 ? "Un modello mentale a settimana." : `${S.ritmo} modelli mentali a settimana.`;
   const exI = (day - 1) % 3; const exChecked = m && (S.ex[m.slug] || [])[exI];
   const due = dueList(); const nd = nextDue();
   app.innerHTML = `<div class="stack">
     <p class="muted">${hello} ${done ? `Hai completato ${done} modelli su ${MODELS.length}.` : `La biblioteca contiene ${MODELS.length} modelli in ${Object.keys(CATS).length} aree.`}</p>
     ${m ? `<div class="hero">
-      <span class="eyebrow">Settimana ${done + 1} · ${esc(SHORT[m.cat])}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : ""}</span>
+      <span class="eyebrow">${weekLabel(done)} · ${esc(SHORT[m.cat])}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : ` · ${LV1[m.lv].toLowerCase()}`}</span>
       <h1>${esc(m.title)}</h1>
       <p>${esc(m.tag)}</p>
-      <div class="days" aria-label="Giorno ${day} di 7">${[1,2,3,4,5,6,7].map((i) => `<i class="${i <= day ? "on" : ""}"></i>`).join("")}</div>
-      <p class="small">Giorno ${day} di 7 · esercizi fatti ${exDone(m.slug)} di 3${day >= 7 ? " · la settimana è finita: se ti senti pronto, segnalo come completato" : ""}</p>
-      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= 7 ? `<button class="alt" id="finishWeek">Segna come completato</button>` : ""}</div>
-    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i ${MODELS.length} modelli</h1><p>Ripassali con i quiz o rileggi le schede nella Biblioteca.</p></div>`}
+      <div class="days" aria-label="Giorno ${day} di ${sp}">${Array.from({ length: sp }, (_, k) => `<i class="${k < day ? "on" : ""}"></i>`).join("")}</div>
+      <p class="small">Giorno ${day} di ${sp} · esercizi fatti ${exDone(m.slug)} di 3${day >= sp ? " · i giorni per questo modello sono finiti: se ti senti pronto, segnalo come completato" : ""}</p>
+      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= sp ? `<button class="alt" id="finishWeek">Segna come completato</button>` : ""}</div>
+    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli frequenti e meno frequenti</h1><p>Continua con il ripasso e le flashcard. I ${lvCount("r")} modelli rari li trovi nella Biblioteca: puoi studiarne uno quando vuoi.</p></div>`}
   </div>
   ${m ? `<section class="block" style="margin-top:18px">
     <h2>Oggi</h2>
@@ -218,10 +231,17 @@ function renderPlan() {
   <section class="block">
     <div class="row" style="justify-content:space-between"><h2>Il tuo progresso</h2><span class="muted" style="font-variant-numeric:tabular-nums">${pct}%</span></div>
     <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${MODELS.length}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div>
+    <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
+      ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
+      ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
+      ["Visti nelle flashcard", MODELS.length, Object.keys(S.fc.visti || {}).filter((k) => BY[k]).length]].map(([l, tot, d]) =>
+      `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`).join("")}</div>
+    <p class="small muted">Studiati a fondo nel piano: essenziali, poi frequenti, poi meno frequenti. I ${lvCount("r")} rari li incontri nelle flashcard.</p>
+    <h3 style="margin-top:6px">Per area</h3>
     <div class="cats">${Object.keys(CATS).map((c) => { const tot = MODELS.filter((x) => x.cat === c).length; const d = MODELS.filter((x) => x.cat === c && S.done[x.slug]).length;
       return `<span>${esc(CATS[c])}</span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`; }).join("")}</div>
   </section>
-  ${next.length ? `<section class="block"><h2>Prossime settimane</h2><div class="list">${next.map((x, i) => itemHTML(x, `Settimana ${done + 2 + i} · ${SHORT[x.cat]}`)).join("")}</div>
+  ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `${weekLabel(done + 1 + i)} · ${SHORT[x.cat]}`)).join("")}</div>
     <p class="small muted">L'ordine si cambia in Impostazioni. Puoi anche scegliere un modello dalla Biblioteca.</p></section>` : ""}`;
   $("#openWeek")?.addEventListener("click", () => { location.hash = "m-" + m.slug; });
   $("#finishWeek")?.addEventListener("click", () => complete(m));
@@ -232,8 +252,8 @@ function itemHTML(m, eyebrow) {
   const q = S.quiz[m.slug]; const cur = currentModel()?.slug === m.slug; const e = exDone(m.slug);
   const pills = [
     S.done[m.slug] ? `<span class="pill ok">Completato</span>` : "",
-    ESSENTIAL_SET.has(m.slug) ? `<span class="pill">Essenziale</span>` : "",
-    cur ? `<span class="pill orange">Questa settimana</span>` : "",
+    ESSENTIAL_SET.has(m.slug) ? `<span class="pill">Essenziale</span>` : `<span class="pill">${LV1[m.lv]}</span>`,
+    cur ? `<span class="pill orange">In corso</span>` : "",
     e ? `<span class="pill">Esercizi ${e}/3</span>` : "",
     q ? `<span class="pill">Quiz ${q.score}/${q.total}</span>` : "",
   ].join("");
@@ -246,7 +266,7 @@ function itemHTML(m, eyebrow) {
 }
 
 /* Biblioteca */
-let filter = { cat: "", q: "", stato: "" };
+let filter = { cat: "", q: "", stato: "", lv: "" };
 function renderLibrary() {
   setTop();
   app.innerHTML = `<div class="stack">
@@ -257,6 +277,9 @@ function renderLibrary() {
       <button data-cat="" aria-pressed="${!filter.cat}">Tutte · ${MODELS.length}</button>
       ${Object.keys(CATS).map((c) => `<button data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
     </div>
+    <div class="chips" role="group" aria-label="Filtra per frequenza d'uso">
+      ${[["", "Ogni frequenza"], ...Object.entries(LV).map(([k, l]) => [k, `${l} · ${lvCount(k)}`])].map(([v, l]) => `<button data-lv="${v}" aria-pressed="${filter.lv === v}">${l}</button>`).join("")}
+    </div>
     <div class="chips" role="group" aria-label="Filtra per stato">
       ${[["", "Tutti"], ["ess", `Essenziali · ${ESSENTIAL.length}`], ["da", "Da studiare"], ["fatti", "Completati"]].map(([v, l]) => `<button data-st="${v}" aria-pressed="${filter.stato === v}">${l}</button>`).join("")}
     </div>
@@ -264,7 +287,7 @@ function renderLibrary() {
   </div>`;
   const draw = () => {
     const q = slugify(filter.q);
-    const list = MODELS.filter((m) => (!filter.cat || m.cat === filter.cat)
+    const list = MODELS.filter((m) => (!filter.cat || m.cat === filter.cat) && (!filter.lv || m.lv === filter.lv)
       && (!filter.stato || (filter.stato === "ess" ? ESSENTIAL_SET.has(m.slug) : (filter.stato === "fatti") === !!S.done[m.slug]))
       && (!q || slugify([m.title, m.tag, m.sp].join(" ")).includes(q)));
     $("#results").innerHTML = list.length ? list.map((m) => itemHTML(m)).join("") : `<p class="muted" style="padding:18px 4px">Nessun modello corrisponde alla ricerca.</p>`;
@@ -273,6 +296,8 @@ function renderLibrary() {
   $("#search").addEventListener("input", (e) => { filter.q = e.target.value; draw(); });
   app.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
     filter.cat = b.dataset.cat; app.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+  app.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => {
+    filter.lv = b.dataset.lv; app.querySelectorAll("[data-lv]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
   app.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => {
     filter.stato = b.dataset.st; app.querySelectorAll("[data-st]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 }
@@ -308,7 +333,7 @@ function renderModel(m) {
     `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--teal);color:var(--paper);border-color:var(--teal)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
   bindBack();
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
-  const eyebrow = isCur ? `Settimana ${doneCount() + 1} · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]}`;
+  const eyebrow = isCur ? `${weekLabel(doneCount())} · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
   const ex = S.ex[m.slug] || [false, false, false];
   const siblings = MODELS.filter((x) => x.cat === m.cat && x !== m);
   const pos = siblings.findIndex((x) => x.n > m.n); const related = [...siblings.slice(pos < 0 ? 0 : pos), ...siblings].slice(0, 3);
@@ -326,7 +351,7 @@ function renderModel(m) {
   </div>
   <section class="block" style="margin-top:18px"><h2>Come riconoscerlo</h2><div>${m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div></section>
   <section class="block"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
-  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi della settimana</span><p class="small">Fanne uno ogni due giorni. Spunta quelli che hai fatto.</p>
+  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Fanne uno ogni due giorni." : "Fanne uno al giorno; se non li finisci, continua anche dopo aver completato il modello."} Spunta quelli che hai fatto.</p>
     <div class="ex-list">${m.ex.map((t, i) => `<label for="ex${i}" class="${ex[i] ? "done" : ""}"><input type="checkbox" id="ex${i}" data-ex="${i}" ${ex[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div></section>
   <section class="block"><h2>Domande da farti quando decidi</h2><div class="prose"><ul>${m.q.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
     <h3 style="margin-top:8px">L'errore da evitare</h3><p class="muted">${esc(m.er)}</p></section>
@@ -345,7 +370,7 @@ function renderModel(m) {
   <section class="block"><h2>Altri modelli di quest'area</h2><div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div></section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
-    ${!done && !isCur ? `<button id="pick">Studialo questa settimana</button>` : ""}
+    ${!done && !isCur ? `<button id="pick">Studialo adesso</button>` : ""}
   </div></section>`;
 
   const drawReading = () => {
@@ -383,7 +408,7 @@ function renderModel(m) {
   });
   $("#complete")?.addEventListener("click", () => complete(m));
   $("#undo")?.addEventListener("click", () => undoComplete(m));
-  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello di questa settimana`); location.hash = "settimana"; });
+  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "settimana"; });
 }
 
 function entryHTML(e) {
@@ -570,6 +595,8 @@ function fcToday() {
   }
   f.deck = deck; f.again = []; f.res = {}; f.idx = 0; f.flip = false; f.day = today();
   f.seen = (f.seen | 0) + deck.length;
+  f.visti = f.visti && typeof f.visti === "object" ? f.visti : {};
+  for (const x of [f.dm, ...deck]) f.visti[x] = 1;
   save();
   return f;
 }
@@ -686,13 +713,22 @@ function renderSettings() {
   <section class="block">
     <h2>Ordine del percorso</h2>
     <div class="radios">
-      ${[["essenziale", "Prima i 30 essenziali", "I modelli più utili nella vita di tutti i giorni, poi tutti gli altri."],
+      ${[["essenziale", "Per frequenza d'uso", "Prima i 30 essenziali, poi gli altri modelli frequenti, poi quelli meno frequenti."],
          ["lista", "Nell'ordine dell'elenco", "Dal ragionamento alla narrazione, un'area dopo l'altra."],
          ["categorie", "Alternando le aree", "Ogni settimana un'area diversa, per collegare idee lontane."],
          ["casuale", "In ordine casuale", "Un ordine mescolato una volta e poi fisso."]].map(([v, t, d]) =>
         `<label for="ord-${v}"><input type="radio" name="ord" id="ord-${v}" value="${v}" ${S.order === v ? "checked" : ""}><span><strong>${t}</strong><span class="muted small">${d}</span></span></label>`).join("")}
     </div>
-    <p class="small muted">Cambiare ordine non tocca i modelli completati né quello della settimana in corso.</p>
+    <p class="small muted">Cambiare ordine non tocca i modelli completati né quello in corso. I ${lvCount("r")} modelli rari non entrano nel percorso: li incontri nelle flashcard e puoi studiarli quando vuoi dalla Biblioteca.</p>
+  </section>
+  <section class="block">
+    <h2>Ritmo</h2>
+    <div class="radios">
+      ${[[1, "1 modello a settimana", "7 giorni per ogni modello. Il più tranquillo."],
+         [2, "2 modelli a settimana", "Circa 4 giorni per ogni modello."],
+         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 15–20 minuti al giorno. Gli essenziali in circa 10 settimane."]].map(([v, t, d]) =>
+        `<label for="rit-${v}"><input type="radio" name="rit" id="rit-${v}" value="${v}" ${S.ritmo === v ? "checked" : ""}><span><strong>${t}</strong><span class="muted small">${d}</span></span></label>`).join("")}
+    </div>
   </section>
   <section class="block">
     <h2>Copia di sicurezza</h2>
@@ -711,6 +747,7 @@ function renderSettings() {
     const cur = currentModel(); S.order = r.value; if (r.value === "casuale" && !S.seed) S.seed = Math.floor(Math.random() * 1e9) + 1;
     if (cur) S.current = cur.slug; save(); toast("Ordine aggiornato");
   }));
+  app.querySelectorAll("input[name=rit]").forEach((r) => r.addEventListener("change", () => { S.ritmo = +r.value; save(); toast("Ritmo aggiornato"); }));
   $("#exportBtn").addEventListener("click", () => {
     const code = JSON.stringify(S); const ta = $("#backup"); ta.value = code;
     navigator.clipboard?.writeText(code).then(() => toast("Dati copiati"), () => { ta.select(); toast("Seleziona il testo e copialo"); }) ?? (ta.select(), toast("Seleziona il testo e copialo"));

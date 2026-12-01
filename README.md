@@ -20,7 +20,8 @@ Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salva
 - **Il tuo piano**: modello della settimana (giorno X di 7), esercizio e domanda del giorno, progresso per area, prossime settimane.
 - **Flashcard**: ogni giorno un modello del giorno su cui riflettere (con riflessione serale nel diario) e 6 carte di ripasso veloce. Entrambi girano in ordine casuale tra tutti i modelli senza ripetizioni nel giro; le carte «Non lo sapevo» tornano il giorno dopo.
 - **Domande «Quale modello?»**: create dagli esempi e dai segnali delle schede, mescolate nel ripasso e nell'allenamento libero. Nel ripasso si scrive prima con parole proprie cosa si ricorda.
-- **Percorso essenziale**: prima i 30 modelli più utili nella vita quotidiana, poi tutti gli altri (scelta in Impostazioni).
+- **Tre livelli per frequenza d'uso** (`zo-src/data/15-livelli.js`): 119 frequenti (compresi i 30 essenziali), 193 meno frequenti, 153 rari. Il piano studia a fondo prima gli essenziali, poi i frequenti, poi i meno frequenti; i rari restano nelle flashcard e si possono studiare dalla Biblioteca.
+- **Ritmo**: 1, 2 o 3 modelli a settimana (predefinito 3, cioè 2 giorni per modello), da Impostazioni.
 - **Ripasso automatico**: i modelli completati o con il quiz fatto tornano a intervalli crescenti (1, 3, 7, 14, 30, 60 giorni); prima si prova a ricordare, poi una domanda.
 - **Ho una decisione da prendere**: descrivi la situazione o scegli il tipo di problema, ZO suggerisce 5 modelli con le loro domande e salva la decisione nel diario.
 - **Biblioteca**: 465 schede complete, con ricerca e filtri per area e per stato. Ogni scheda ha lettura Rapida o Approfondita, segnali per riconoscere il modello, esempi quotidiani, 3 esercizi da spuntare, domande da farsi, l'errore da evitare, un quiz e i modelli della stessa area.
