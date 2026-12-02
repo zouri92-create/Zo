@@ -240,6 +240,34 @@ input[type=radio]{accent-color:var(--red);width:16px;height:16px}
 .done h3{font-family:var(--display);font-size:34px;color:var(--yellow);line-height:1.1}
 .done p{color:var(--muted);margin-top:10px}
 
+
+.slogan{color:var(--red);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.open{font-weight:700;font-size:13px}.open.yes{color:var(--green)}.open.no{color:var(--red)}
+.item h3 .nr{display:inline-block;min-width:26px;color:var(--yellow);font-size:12px;font-weight:700;margin-right:4px;font-variant-numeric:tabular-nums}
+.item .tag{left:auto;right:12px;top:-9px}
+.sheet .im.noimg{height:150px;display:grid;place-items:center;background:#000}
+.sheet .im img.lg{width:220px;height:auto;object-fit:contain}
+.sheet .nrl{font-size:12px;color:var(--yellow);font-weight:700;letter-spacing:.04em}
+.info2{margin-top:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.info2 summary{cursor:pointer;color:var(--text);font-weight:600}
+.info2 p{margin-top:6px}
+.grp{margin-top:16px}
+.gl{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:16px 0 8px}
+.grp .gl{margin-top:0}
+.gl span{font-size:11px;font-weight:600;color:var(--muted);background:var(--panel2);border-radius:6px;padding:2px 8px}
+.sheet label.opt,.opt{display:flex;margin-top:0;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer;font-size:14px}
+.opt:has(input:checked){border-color:var(--yellow);background:rgba(255,207,3,.06)}
+.opt span{flex:1}
+.exrow{display:flex;align-items:center;gap:12px}
+.exrow .qty{grid-column:auto}
+.hint2{font-size:12px;color:var(--dim)}
+.sel{user-select:all;color:var(--text)}
+.hours td{padding:1px 12px 1px 0}
+.legend{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+.legend summary{cursor:pointer;color:var(--text);font-weight:600}
+.legend p{margin-top:8px;max-width:110ch}
+footer .wrap{grid-template-columns:auto 1fr 1fr 1fr!important}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr!important}}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -304,12 +332,12 @@ input[type=radio]{accent-color:var(--red);width:16px;height:16px}
     <div class="resto">
       <div class="badgeLogo"><img src="img/logo.png" alt=""></div>
       <div>
-        <h1>Pizza Mia Steinofen</h1>
+        <h1>Pizza Mia Steinofen</h1><div class="slogan">Steinofen im Herzen</div>
         <div class="meta">
           <span><span class="stars">★ 4,7</span> (780+ Bewertungen)</span>
           <span class="chip">🛵 Lieferung <b>15–30 min</b></span>
           <span class="chip">🛍 Abholung <b>15 min</b></span>
-          <span>Marler Straße 222, 45701 Herten</span>
+          <span id="openState" class="open"></span><span>Marler Straße 222, 45701 Herten · Tel. 0209 36694501</span>
         </div>
       </div>
       <a href="#ueber-uns" class="chip aboutLink">ⓘ Über uns</a>
@@ -433,13 +461,22 @@ input[type=radio]{accent-color:var(--red);width:16px;height:16px}
     <img src="img/logo.png" alt="Pizza Mia Steinofen">
     <div>
       <h4>Kontakt &amp; Adresse</h4>
-      Pizza Mia Steinofen<br>Marler Straße 222<br>45701 Herten<br>Fax: 0800 202 07 702
+      Pizza Mia Steinofen<br>Marler Straße 222<br>45701 Herten<br>Telefon: <span class="sel">0209 36694501</span><br>Fax: 0800 202 07 702
+    </div>
+    <div>
+      <h4>Öffnungszeiten</h4>
+      <table class="hours"><tr><td>Mo – Do</td><td>16:00 – 23:00</td></tr><tr><td>Freitag</td><td>16:00 – 00:30</td></tr><tr><td>Samstag</td><td>14:00 – 00:30</td></tr><tr><td>Sonntag</td><td>14:00 – 23:00</td></tr></table>
     </div>
     <div>
       <h4>Impressum</h4>
-      Vertretungsberechtigt: Zohri Lahrach<br>USt-IdNr.: DE366623122<br>
-      <span style="color:var(--dim)">Abbildungen sind Serviervorschläge. Abweichungen zum gelieferten Produkt möglich.</span>
+      Vertretungsberechtigt: Zohri Lahrach<br>USt-IdNr.: DE366623122<br>Alle Preise in Euro inkl. MwSt. · Getränke inkl. Pfand.
     </div>
+    <details class="legend">
+      <summary>Allergene &amp; Zusatzstoffe</summary>
+      <p><b>Allergene:</b> A Glutenhaltiges Getreide (Weizen) · B Krebstiere · C Eier · D Fisch · E Erdnüsse · F Soja · G Milch (einschl. Laktose) · H Schalenfrüchte · I Sellerie · J Senf · K Sesam · L Sulfite (&gt;10 mg/kg oder l) · M Lupinen · N Weichtiere</p>
+      <p><b>Zusatzstoffe:</b> 1 Farbstoff · 2 Formfleisch · 3 Konservierungsstoff · 4 Antioxidationsmittel · 5 Phosphat · 6 Geschwärzt · 7 Geschmacksverstärker · 8 Süßungsmittel</p>
+      <p>Abbildungen sind Serviervorschläge. Abweichungen zum gelieferten Produkt möglich.</p>
+    </details>
   </div>
 </footer>
 
@@ -454,163 +491,271 @@ input[type=radio]{accent-color:var(--red);width:16px;height:16px}
 
 <script>
 /* =====================================================================
-   SPEISEKARTE — Daten
-   Preise in Euro. price:null = Preis noch nicht hinterlegt.
-   from:true zeigt "ab" vor dem Preis (Pizza in mehreren Größen).
+   SPEISEKARTE PIZZA MIA — aus der gedruckten Speisekarte übernommen.
+   n = Produktnummer, a = Allergene/Zusatzstoffe, p = Preis,
+   s = Größen [[Bezeichnung, Preis], …], opt = Auswahl (Pasta-Sorte usw.)
    ===================================================================== */
-const CATEGORIES = [
-  {id:'panino', name:'Panino',
-   info:'Gebacken bis zur perfekten Knusprigkeit, gefüllt mit zart schmelzendem Käse und verfeinert mit einer rustikalen Note aus Knoblauch und feinem Oregano. Außen herrlich kross, innen wunderbar weich – unwiderstehlich ab dem ersten Bissen.',
-   items:[
-    {id:'schnitzel-panino', name:'Schnitzel-Panino', price:10.90, desc:'Crunchy Chicken Panino: Zartes Hähnchenschnitzel im extra-krossen Mais- & Getreide-Mantel, verfeinert mit cremiger Remoulade und frischem, knackigem Rucola. Herzhaft, kross und herrlich frisch.'},
-    {id:'tuna-panino', name:'Tuna Panino', price:10.90, desc:'Herzhafter Thunfisch, verfeinert mit cremiger Remoulade und frischem, knackigem Rucola. Saftig, cremig und wunderbar kross.'},
-   ]},
-  {id:'steinofenpizza', name:'Steinofenpizza',
-   info:'Alle Pizzen werden mit Tomatensauce, Käse und Oregano zubereitet. „Serviervorschlag. Abweichungen zum gelieferten Produkt möglich.“',
-   items:[
-    {id:'p-bolognese', name:'Pizza Bolognese', price:null, desc:'Mit Bolognese-Sauce', img:'img/p-capricciosa.jpg'},
-    {id:'p-margherita', name:'Pizza Margherita', price:null, desc:'Der Klassiker mit Tomatensauce, Käse und Oregano', img:'img/p-margherita.jpg'},
-    {id:'p-capricciosa', name:'Pizza Capricciosa', price:null, desc:''},
-    {id:'p-hollandaise', name:'Pizza Hollandeise', price:8.40, from:true, popular:true, desc:'Mit Sauce Hollandaise'},
-    {id:'p-caprese', name:'Pizza Caprese', price:null, desc:'Mit Tomaten und Mozzarella', img:'img/p-mamma.jpg'},
-    {id:'p-prosciutto', name:'Pizza Prosciutto', price:9.90, from:true, popular:true, desc:'Mit Schinken'},
-    {id:'p-salami', name:'Pizza Salami', price:9.90, from:true, popular:true, desc:'Mit Salami', img:'img/p-diavola.jpg'},
-    {id:'p-sucuk', name:'Pizza Sucuk', price:null, desc:'Mit Sucuk'},
-    {id:'p-diavolo', name:'Pizza Diavolo (scharf)', price:null, desc:'Scharf', img:'img/pizza.jpg'},
-    {id:'p-gamberetti', name:'Pizza Gamberetti', price:null, desc:'Mit Garnelen'},
-    {id:'p-tonno', name:'Pizza Tonno', price:9.90, from:true, popular:true, desc:'Mit Thunfisch'},
-    {id:'p-napoli', name:'Pizza Napoli', price:null, desc:'', img:'img/p-marinara.jpg'},
-    {id:'p-funghi', name:'Pizza Funghi', price:null, desc:'Mit Champignons', img:'img/p-boscaiola.jpg'},
-    {id:'p-spinaci', name:'Pizza Spinaci', price:null, desc:'Mit Spinat', img:'img/p-parma.jpg'},
-    {id:'p-hawaii', name:'Pizza Hawaii', price:null, desc:'Mit Schinken und Ananas'},
-    {id:'p-fantastica', name:'Pizza Fantastica', price:null, desc:''},
-    {id:'p-toscani', name:'Pizza Toscani', price:null, desc:''},
-    {id:'p-4formaggi', name:'Pizza 4 Formaggi', price:null, desc:'Mit vier Käsesorten', img:'img/p-quattro.jpg'},
-    {id:'p-4stagioni', name:'Pizza 4 Stagioni', price:null, desc:'Vier Jahreszeiten'},
-    {id:'p-vegetaria', name:'Pizza Vegetaria', price:null, desc:'Mit Gemüse', img:'img/p-ortolana.jpg'},
-    {id:'p-bismarck', name:'Pizza Bismarck', price:null, desc:''},
-    {id:'p-rustica', name:'Pizza Rustica', price:null, desc:'', img:'img/p-rustica.jpg'},
-    {id:'p-frutti', name:'Pizza Frutti di Mare', price:null, desc:'Mit Meeresfrüchten'},
-    {id:'p-polli', name:'Pizza Polli Hollandaise', price:10.90, from:true, popular:true, desc:'Mit Hähnchen und Sauce Hollandaise', img:'img/p-pollo.jpg'},
-    {id:'p-pommes', name:'Pizza Pommes', price:null, desc:'Mit Pommes frites'},
-    {id:'p-americana', name:'Pizza Americana – Wurstel e Patatine', price:null, desc:'Mit Würstchen und Pommes frites'},
-   ]},
-  {id:'menues', name:'Menüs', items:[]},
-  {id:'burger', name:'Burger', info:'Die Abbildungen dienen nur zur Veranschaulichung. Da es sich um Lebensmittel handelt, können das tatsächliche Aussehen oder die Verpackung abweichen. Die beschriebene Qualität und die Eigenschaften bleiben jedoch stets garantiert.', items:[]},
-  {id:'pizza-blech', name:'Pizza-Blech, 60 cm x 40 cm', items:[]},
-  {id:'pasta', name:'Pasta', info:'Die Abbildungen dienen nur zur Veranschaulichung. Da es sich um Lebensmittel handelt, können das tatsächliche Aussehen oder die Verpackung abweichen. Die beschriebene Qualität und die Eigenschaften bleiben jedoch stets garantiert.', items:[]},
-  {id:'bruschetta', name:'Bruschetta', items:[]},
-  {id:'pizzabroetchen', name:'Pizzabrötchen', info:'Die Abbildungen dienen nur zur Veranschaulichung. Da es sich um Lebensmittel handelt, können das tatsächliche Aussehen oder die Verpackung abweichen. Die beschriebene Qualität und die Eigenschaften bleiben jedoch stets garantiert.', items:[]},
-  {id:'schnitzel', name:'Schnitzel', info:'Alle Schnitzel werden mit Pommes frites serviert.', items:[]},
-  {id:'snacks', name:'Snacks', items:[]},
-  {id:'insalata', name:'Insalata Groß', info:'Alle Salate werden mit einem Dressing nach Wahl zubereitet.', items:[]},
-  {id:'kartoffelauflauf', name:'Kartoffelauflauf', items:[]},
-  {id:'baguettes', name:'Baguettes', items:[]},
-  {id:'desserts', name:'Desserts', items:[]},
-  {id:'getraenke', name:'Alkoholfreie Getränke', items:[]},
-  {id:'dips', name:'Dips und Saucen', items:[]},
+const PIZZA=[['Ø 30 cm',0],['Ø 40 cm',1]];
+const pz=(n,name,a,desc,p30,p40,img)=>({n,name,a,desc,s:p40==null?[['Ø 30 cm',p30]]:[['Ø 30 cm',p30],['Ø 40 cm',p40]],extra:true,img});
+const it=(n,name,a,desc,p,more={})=>Object.assign({n,name,a,desc,p},more);
+const PASTA={label:'Nudelsorte',values:['Spaghetti','Rigatoni','Tortellini']};
+const CATEGORIES=[
+ {id:'panino',name:'Panino',info:'Gebacken bis zur perfekten Knusprigkeit, gefüllt mit zart schmelzendem Käse und verfeinert mit einer rustikalen Note aus Knoblauch und feinem Oregano. Außen herrlich kross, innen wunderbar weich – unwiderstehlich ab dem ersten Bissen.',items:[
+  it(34,'Tuna Panino','D','Herzhafter Thunfisch mit cremiger Remoulade und frischem Rucola',10.90),
+  it(35,'Schnitzel-Panino','','Krosses Hähnchenschnitzel im Mais-Getreide-Mantel mit Remoulade und Rucola',10.90),
+ ]},
+ {id:'steinofenpizza',name:'Steinofenpizza',info:'Alle Pizzen mit Tomatensauce, Käse und Oregano. Jede Extra-Zutat: Ø 30 cm 2,00 € · Ø 40 cm 3,00 €. „Serviervorschlag. Abweichungen zum gelieferten Produkt möglich.“',items:[
+  pz(1,'Margherita','A,G','Der Klassiker',8.00,14.40,'img/p-margherita.jpg'),
+  pz(2,'Hollandaise','A,C,G','Mit Sauce Hollandaise',8.40,14.40),
+  pz(3,'Funghi','A,G','Mit Champignons',9.90,16.40,'img/p-boscaiola.jpg'),
+  pz(4,'Spinaci','A,G','Mit Spinat',9.90,16.40,'img/p-parma.jpg'),
+  pz(5,'Prosciutto','A,G,2','Mit Schinken',9.90,16.40),
+  pz(6,'Salami','A,G,2','Mit Salami',9.90,16.40,'img/p-diavola.jpg'),
+  pz(7,'Tonno','A,D,G','Mit Thunfisch',9.90,17.40),
+  pz(8,'Vegetariana','A,G','Mit verschiedenem Gemüse',9.90,17.40,'img/p-ortolana.jpg'),
+  pz(9,'Sucuk','A,G,2','Mit türkischer Knoblauchwurst',9.90,17.40),
+  pz(10,'Napoli','A,D,G','Mit Sardellen, Kapern und Oliven',9.90,17.90),
+  pz(11,'Rustica','A,G','Mit Mozzarella, Zwiebeln und Peperoni',9.90,18.40,'img/p-rustica.jpg'),
+  pz(12,'Bismarck','A,C,G,2','Mit Schinken und Ei',10.90,17.90),
+  pz(13,'Capricciosa','A,G,2','Mit Schinken, Champignons und Artischocken',10.90,17.90),
+  pz(14,'Diavolo','A,G,2','Mit Salami, Paprika und Jalapeños · scharf',10.90,17.90,'img/pizza.jpg'),
+  pz(15,'Hawaii','A,G,2','Mit Schinken und Ananas',10.90,17.90),
+  pz(16,'Caprese','A,G','Mit frischen Tomaten, Mozzarella und Basilikum',10.90,17.40,'img/p-mamma.jpg'),
+  pz(17,'Bolognese','A,G','Mit Rinderhackfleisch',10.90,17.40,'img/p-capricciosa.jpg'),
+  pz(18,'Döner','A,G','',10.90,17.00),
+  pz(19,'Fantastica','A,G','Mit frischen Tomaten, Rucola und Parmesan',10.90,18.40),
+  pz(20,'Polli Hollandaise','A,C,G','Mit Hähnchenbrustfilet, Champignons und Sauce Hollandaise',10.90,18.90,'img/p-pollo.jpg'),
+  pz(21,'Toscana','A,G,2','Mit Spinat, Salami und Hirtenkäse',10.90,18.90),
+  pz(22,'Quattro Stagioni','A,D,G,2,4','Mit Salami, Schinken, Champignons und Thunfisch',10.90,18.90),
+  pz(23,'Quattro Formaggi','A,G,4','Mit vier verschiedenen Käsesorten · nur Ø 30 cm',10.90,null,'img/p-quattro.jpg'),
+  pz(24,'Americana','A,G,2','Würstel e Patatine · mit Pommes frites und Hot-Dog-Wurst',10.90,18.90),
+  pz(25,'Frutti di Mare','A,B,D,G','Mit Meeresfrüchten',10.90,19.40),
+  pz(26,'Gamberetti','A,B,G','Mit Shrimps',10.90,20.40),
+  pz(27,'Della Casa','A,D,G','Mit Lachs, Rucola und Mozzarella',11.90,19.90),
+  Object.assign(pz(28,'Pizza Mia','A,G','Mit Büffelmilch-Burrata, Rucola und frischen Tomaten',16.00,25.00,'img/p-marinara.jpg'),{tag:'Spezialität'}),
+ ]},
+ {id:'aus-dem-steinofen',name:'Aus dem Steinofen',items:[
+  it(29,'Calzone','A,D,G,2','Gefüllt mit Schinken, Salami, Thunfisch, Champignons und Oliven',10.90),
+  it(30,'Bratkartoffel-Pizza','A,C,G','Mit Sauce Hollandaise',10.00),
+  it(31,'Pizza mit Fünf-Korn-Teig','A,G','Knuspriger Klassiker auf unserem Fünf-Korn-Teig, mit Tomatensauce und Käse',10.50),
+ ]},
+ {id:'menues',name:'Menüs',info:'Pizza, Burger, Dessert und Getränk nach Wahl – bitte Ihre Auswahl in der Anmerkung angeben.',items:[
+  it(40,'Menü 1 · für 1 Person','','1 Pizza Ø 30 cm nach Wahl · 1 Dessert nach Wahl · 1 kleines Getränk (0,3 l)',18.00,{note:true}),
+  it(41,'Menü Burger · für 1 Person','','Burger · 1 Dessert nach Wahl · 1 kleines Getränk (0,3 l)',18.00,{note:true}),
+  it(42,'Menü 2 · für 2 Personen','','2 Pizzen Ø 30 cm nach Wahl · 2 Desserts nach Wahl · 1 Getränk (1 l)',34.00,{note:true}),
+  it(43,'Menü 3 · für 4 Personen','','4 Pizzen Ø 30 cm nach Wahl · 4 Desserts nach Wahl · 2 Getränke nach Wahl',67.00,{note:true}),
+  it(44,'Party-Menü · für 8–10 Personen','','2 Pizza-Bleche 60 × 40 cm mit je max. 2 Extras · 1 Nudelblech mit Tomaten- oder Sahne-Pilz-Sauce · 1 Pizza Ø 40 cm · 1 gemischter Salat (Blech) · 2 Getränke à 1 l',127.00,{note:true,tag:'Party'}),
+ ]},
+ {id:'burger',name:'Burger',info:'Die Abbildungen dienen nur zur Veranschaulichung. Da es sich um Lebensmittel handelt, können das tatsächliche Aussehen oder die Verpackung abweichen. Die beschriebene Qualität und die Eigenschaften bleiben jedoch stets garantiert.',items:[
+  it(36,'Crispy Chicken Burger','A,C','135 g · mit Zwiebeln, Tomaten, Salat und American-Sauce',9.00),
+  it(37,'Classic Burger XL','A,C,J,2','180 g Rind · mit Salat, frischen Tomaten, Salzgurken, roten Zwiebeln und American-Sauce',9.90),
+  it(38,'Cheeseburger XL','A,C,G,J,2','180 g Rind · mit Käse, Salat, frischen Tomaten, Salzgurken, roten Zwiebeln und American-Sauce',11.90),
+  it(39,'Italian Burger XL','A,C,G,J,2','180 g Rind · mit Rucola-Parmesan-Salat, frischen Tomaten, Salzgurken, roten Zwiebeln und Remoulade',12.50),
+ ]},
+ {id:'pizza-blech',name:'Pizza-Blech, 60 cm x 40 cm',info:'Das Familien-Blech für die ganze Runde.',items:[
+  it(32,'Pizza-Blech Margherita','A,G','60 × 40 cm · Tomatensauce, Käse, Oregano · jede Extra-Zutat 5,00 €',25.00,{extraPrice:5}),
+  it(33,'Nudel-Blech','','Jede Extra-Zutat 3,00 €',25.00,{extraPrice:3}),
+ ]},
+ {id:'pasta',name:'Pasta',info:'Deine Pasta nach Wahl: Spaghetti, Rigatoni oder Tortellini.',items:[
+  it(58,'Napoli','A','Mit Tomatensauce',10.00,{opt:PASTA,img:'img/pasta.jpg'}),
+  it(59,'all’Arrabbiata','A','Mit Tomatensauce, Zwiebeln, Knoblauch und scharfen Peperoni',9.00,{opt:PASTA}),
+  it(60,'Broccoli','A','Mit Broccoli, Zwiebeln und frischen Tomaten in Tomatensauce',9.50,{opt:PASTA}),
+  it(61,'Vegetariana','A','Mit verschiedenem Gemüse in leichter Tomatensauce',9.50,{opt:PASTA}),
+  it(62,'al Tonno','A,D','Mit Thunfisch, Zwiebeln und Oliven in Tomatensauce',10.00,{opt:PASTA}),
+  it(63,'Bolognese','A','Mit Rinderhackfleischsauce',10.00,{opt:PASTA}),
+  it(64,'Carbonara','A,C,G,2','Mit Schinken und Eigelb in Sahnesauce',10.00,{opt:PASTA}),
+  it(65,'alla Panna','A,G','Mit frischen Champignons in Sahnesauce',10.00,{opt:PASTA}),
+  it(66,'Hähnchen Curry','A,G','Mit Hähnchenbruststreifen in Curry-Sahnesauce',10.50,{opt:PASTA}),
+  it(67,'alla Gorgonzola','A,G','Mit Spinat, Gorgonzola und Knoblauch in Sahnesauce',10.50,{opt:PASTA}),
+  it(68,'Quattro Formaggi','A,G,4','Mit verschiedenen Käsesorten in Sahnesauce',10.50,{opt:PASTA}),
+  it(69,'al Salmone','A,D,G','Mit Lachsfilet und Zwiebeln in Sahnesauce',10.50,{opt:PASTA}),
+  it(70,'Frutti di Mare','A,B,D','Mit Meeresfrüchten, frischen Tomaten und Petersilie in leichter Tomatensauce',10.50,{opt:PASTA}),
+  it(71,'Genovese','A,B','Mit Shrimps, Knoblauch und Petersilie in leichter Tomatensauce',10.50,{opt:PASTA}),
+  it(72,'mit Riesenscampi','A,B','Mit Riesenscampi, Knoblauch, Olivenöl, frischen Tomaten und Basilikum',11.50,{opt:PASTA}),
+ ]},
+ {id:'bruschetta',name:'Bruschetta',items:[
+  it(79,'Bruschetta Pomodoro','A','Mit frischen Tomaten, Zwiebeln, Basilikum und Olivenöl',6.50),
+  it(80,'Bruschetta Rustica','A,G','Mit frischen Tomaten, Hirtenkäse, Rucola und Olivenöl',6.50),
+  it(81,'Bruschetta Mia','A,G','Mit frischen Tomaten, Hähnchenbrustfilet, Zwiebeln, Knoblauch und Parmesan',8.50),
+ ]},
+ {id:'pizzabroetchen',name:'Pizzabrötchen',info:'Die Abbildungen dienen nur zur Veranschaulichung. Da es sich um Lebensmittel handelt, können das tatsächliche Aussehen oder die Verpackung abweichen. Die beschriebene Qualität und die Eigenschaften bleiben jedoch stets garantiert.',items:[
+  it(45,'Pizzabrötchen mit Kräuterbutter','A,G','8 Stück',4.50),
+  it(46,'Pizzabrötchen mit Aioli','A,C','8 Stück',4.50),
+  it(47,'Pizzabrötchen mit Thunfisch-Dip','A,D','8 Stück',4.50),
+  it(48,'Gefüllt: Käse','A,G','6 Stück',7.00),
+  it(49,'Gefüllt: Käse und Schinken','A,G,2','6 Stück',7.90),
+  it(50,'Gefüllt: Käse und Salami','A,G,2','6 Stück',7.90),
+  it(51,'Gefüllt: Käse und Thunfisch','A,D,G','6 Stück',7.90),
+  it(52,'Gefüllt: Käse, Spinat und Hirtenkäse','A,G','6 Stück',7.90),
+ ]},
+ {id:'schnitzel',name:'Schnitzel',info:'Alle Schnitzel werden mit Pommes frites serviert.',items:[
+  it(82,'Schnitzel Wiener Art','A,C','Mit Pommes frites',10.00),
+  it(83,'Jägerschnitzel','A,C','Mit Pommes frites',11.00),
+  it(84,'Rahmschnitzel','A,C,G','Mit Pommes frites',11.00),
+  it(85,'Paprikaschnitzel','A,C','Mit Pommes frites',11.00),
+  it(86,'Überbackenes Schnitzel','A,C,G','Mit Bolognesesauce und Käse, dazu Pommes frites',13.00),
+ ]},
+ {id:'snacks',name:'Snacks',items:[
+  it(93,'Pommes frites','','Groß',3.50),
+  it(94,'Chicken Nuggets (6 Stück)','A,C','Mit Dip nach Wahl',5.00,{note:true}),
+  it(95,'Chicken Nuggets (9 Stück)','A,C','Mit 2 Dips nach Wahl',6.00,{note:true}),
+  it(96,'Currywurst mit Pommes','A,2','',7.00),
+  it(97,'Mozzarella Sticks','A,G','8 Stück · mit Ketchup',7.50),
+  it(98,'Calzone Fritto','A,D,G,2','Mit Käse, Thunfisch, Salami und Schinken',9.50),
+ ]},
+ {id:'insalata',name:'Insalata Groß',info:'Alle Salate werden mit einem Dressing nach Wahl zubereitet.',items:[
+  it(73,'Insalata Verde','','Grüner Salat mit Zwiebeln, Tomaten, Gurken und Möhren',6.50,{note:true}),
+  it(74,'Insalata Mista','C,D','Gemischter Salat mit Tomaten, Gurken, Mais, Paprika, Thunfisch und Ei',7.50,{note:true}),
+  it(75,'Insalata Caprese','G','Mit Tomaten, Mozzarella, Basilikum, Olivenöl, Grana und Balsamico',8.00,{note:true}),
+  it(76,'Insalata Greca','G','Gemischter Salat mit Tomaten, Hirtenkäse, Peperoni und Zwiebeln',8.00,{note:true}),
+  it(77,'Insalata Capricciosa','C,D,G,2','Gemischter Salat mit Tomaten, Gurken, Mais, Schinken, Thunfisch, Käse und Ei',8.50,{note:true}),
+  it(78,'Insalata Pollo','','Gemischter Salat mit Tomaten, Gurken, Champignons, Rucola und gebratenem Hähnchenbrustfilet',9.50,{note:true}),
+ ]},
+ {id:'kartoffelauflauf',name:'Überbacken & Kartoffelauflauf',items:[
+  it(87,'Rigatoni überbacken','A,G,2','Mit Schinken und frischen Champignons in Rindfleischsauce',10.00),
+  it(88,'Lasagne Classica','A,G','Mit Rindfleisch-Bolognese',11.00),
+  it(89,'Chicken-Auflauf','A,G,2','Mit Hähnchenbruststreifen und Tomaten-Sahnesauce',11.50),
+  it(90,'Kartoffelauflauf mit Gemüse','G','Mit frischen Tomaten, Zwiebeln, Knoblauch und Sahnesauce',9.50),
+  it(91,'Kartoffelauflauf Hähnchen','G','Mit Hähnchenbrust, Broccoli, Knoblauch und Sahnesauce',10.50),
+  it(92,'Kartoffelauflauf mit Lachs','D,G','Mit Lachs, Spinat, Knoblauch und Sahnesauce',10.50),
+ ]},
+ {id:'baguettes',name:'Baguettes',items:[
+  it(53,'Baguette Salami','A,2','',6.50),
+  it(54,'Baguette Prosciutto','A,2','Mit Schinken',6.50),
+  it(55,'Baguette Tonno','A,D','Mit Thunfisch',6.50),
+  it(56,'Baguette Sucuk','A,2','Mit türkischer Knoblauchwurst',6.50),
+  it(57,'Baguette Pollo','A','Mit Hähnchenfleisch',6.50),
+ ]},
+ {id:'desserts',name:'Desserts',items:[
+  it(99,'Spaghetti-Eis','G','',3.50),
+  it(100,'Hausgemachter Crêpe','F,G,H','Mit Nutella, Banane und Nüssen',6.00),
+  it(101,'Hausgemachtes Tiramisù','A,C,G','',6.50,{img:'img/p-tiramisu.jpg'}),
+  it(102,'Pizza Nutella','A,F,G,H','Mit Banane und Haselnuss',7.00),
+ ]},
+ {id:'getraenke',name:'Alkoholfreie Getränke',info:'Alle Preise inkl. MwSt. Getränke inkl. Pfand.',items:[
+  it(103,'Coca-Cola','','',null,{s:[['0,33 l',2.00],['1,0 l',3.50]]}),
+  it(104,'Coca-Cola Zero','','',null,{s:[['0,33 l',2.00],['1,0 l',3.50]]}),
+  it(105,'Fanta Orange','','',null,{s:[['0,33 l',2.00],['1,0 l',3.50]]}),
+  it(106,'Sprite','','',null,{s:[['0,33 l',2.00],['1,0 l',3.50]]}),
+ ]},
+ {id:'dips',name:'Dips und Saucen',items:[
+  it(107,'Ketchup','','',0.60),
+  it(108,'Mayonnaise','C','',0.60),
+  it(109,'Süß-Sauer-Sauce','','',1.00),
+  it(110,'Kräuterbutter','G','',1.50),
+  it(111,'Aioli','C','',1.50),
+  it(112,'Thunfisch-Dip','D','',1.50),
+ ]},
 ];
+const POPULAR_N=[7,6,2,20,5];
+const ALLERGENS={A:'Glutenhaltiges Getreide (Weizen)',B:'Krebstiere',C:'Eier',D:'Fisch',E:'Erdnüsse',F:'Soja',G:'Milch (einschl. Laktose)',H:'Schalenfrüchte',I:'Sellerie',J:'Senf',K:'Sesam',L:'Sulfite',M:'Lupinen',N:'Weichtiere',1:'mit Farbstoff',2:'Formfleisch',3:'mit Konservierungsstoff',4:'mit Antioxidationsmittel',5:'mit Phosphat',6:'geschwärzt',7:'mit Geschmacksverstärker',8:'mit Süßungsmittel'};
 
 /* ===================================================================== */
-const ITEMS = {}; CATEGORIES.forEach(c=>c.items.forEach(i=>{i.cat=c.name;ITEMS[i.id]=i}));
-const POPULAR = ['p-tonno','p-salami','p-hollandaise','p-polli','p-prosciutto'].map(id=>ITEMS[id]);
-const $ = s=>document.querySelector(s);
-const eur = n=>n.toFixed(2).replace('.',',')+' €';
-const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ITEMS={};CATEGORIES.forEach(c=>c.items.forEach(i=>{i.id=String(i.n);i.cat=c.name;i.catId=c.id;ITEMS[i.id]=i}));
+const POPULAR=POPULAR_N.map(n=>ITEMS[n]);
+const $=s=>document.querySelector(s);
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const minP=i=>i.s?i.s[0][1]:i.p;
+const extraPrice=(i,sizeIdx)=>i.extra?(sizeIdx===1?3:2):(i.extraPrice||0);
 
-let cart = store.get('pm_cart',[]).filter(l=>ITEMS[l.id]&&ITEMS[l.id].price!=null);
-let mode = store.get('pm_mode','delivery');
+let cart=store.get('pm_cart2',[]).filter(l=>ITEMS[l.id]);
+let mode=store.get('pm_mode','delivery');
 
-/* ---------- Menu rendering ---------- */
-function priceHTML(i){
-  if(i.price==null) return '<div class="price na">Preis folgt</div>';
-  return `<div class="price">${i.from?'<small>ab </small>':''}${eur(i.price)}</div>`;
-}
+/* ---------- Menu ---------- */
+function priceHTML(i){return `<div class="price">${i.s&&i.s.length>1?'<small>ab </small>':''}${eur(minP(i))}</div>`}
+function allergenText(a){return a?a.split(',').map(k=>ALLERGENS[k.trim()]).filter(Boolean).join(' · '):''}
 function itemHTML(i){
-  const dis=i.price==null;
-  return `<button type="button" class="item${i.img?' has-img':''}${dis?' disabled':''}" data-id="${i.id}" ${dis?'aria-disabled="true"':''}>
-    <div class="txt"><h3>${esc(i.name)}</h3><span class="pi">Produktinfo</span>${i.desc?`<p>${esc(i.desc)}</p>`:''}${priceHTML(i)}</div>
+  return `<button type="button" class="item${i.img?' has-img':''}" data-id="${i.id}">
+    ${i.tag?`<span class="tag">${esc(i.tag)}</span>`:''}
+    <div class="txt"><h3><span class="nr">${i.n}</span>${esc(i.name)}</h3><span class="pi">Produktinfo</span>${i.desc?`<p>${esc(i.desc)}</p>`:''}${priceHTML(i)}</div>
     ${i.img?`<div class="thumb"><img src="${i.img}" alt="" loading="lazy"></div>`:''}
     <span class="plus" aria-hidden="true">+</span></button>`;
 }
 function renderMenu(filter=''){
-  const f=filter.trim().toLowerCase();
-  let html='';
+  const f=filter.trim().toLowerCase();let html='';
   if(!f){
     html+=`<section class="cat" id="beliebt" data-cat><h2>Beliebt</h2><p class="info">Die meistbestellten Gerichte bei Pizza Mia Steinofen.</p>
       <div class="pop">${POPULAR.map(i=>`<button type="button" class="card" data-id="${i.id}">
-        <div class="im">${i.img?`<img src="${i.img}" alt="" loading="lazy">`:`<img src="img/pizza.jpg" alt="" loading="lazy">`}</div>
-        <div class="b"><small>Steinofenpizza</small><h3>${esc(i.name)}</h3>${priceHTML(i)}</div><span class="plus" aria-hidden="true">+</span></button>`).join('')}</div></section>`;
+        <div class="im"><img src="${i.img||'img/pizza.jpg'}" alt="" loading="lazy"></div>
+        <div class="b"><small>${esc(i.cat)}</small><h3>Pizza ${esc(i.name)}</h3>${priceHTML(i)}</div><span class="plus" aria-hidden="true">+</span></button>`).join('')}</div></section>`;
   }
   let hits=0;
   for(const c of CATEGORIES){
-    const list=f?c.items.filter(i=>(i.name+' '+i.desc).toLowerCase().includes(f)):c.items;
-    if(f&&!list.length) continue;
-    hits+=list.length;
-    html+=`<section class="cat" id="${c.id}" data-cat><h2>${esc(c.name)}${c.items.length?`<span class="n">${c.items.length}</span>`:''}</h2>${c.info&&!f?`<p class="info">${esc(c.info)}</p>`:''}
-      ${list.length?`<div class="items">${list.map(itemHTML).join('')}</div>`:`<div class="empty-cat">🍕 <span><b>Die Produkte dieser Kategorie werden gerade eingepflegt.</b><br>Bestellen Sie gerne telefonisch oder schauen Sie bald wieder vorbei.</span></div>`}</section>`;
+    const list=f?c.items.filter(i=>(i.n+' '+i.name+' '+i.desc+' '+c.name).toLowerCase().includes(f)):c.items;
+    if(f&&!list.length)continue;hits+=list.length;
+    html+=`<section class="cat" id="${c.id}" data-cat><h2>${esc(c.name)}<span class="n">${c.items.length}</span></h2>${c.info&&!f?`<p class="info">${esc(c.info)}</p>`:''}<div class="items">${list.map(itemHTML).join('')}</div></section>`;
   }
-  if(f&&!hits) html=`<div class="empty-cat">Keine Treffer für „${esc(filter)}“.</div>`;
-  $('#menu').innerHTML=html;
-  renderCats();
+  if(f&&!hits)html=`<div class="empty-cat">Keine Treffer für „${esc(filter)}“.</div>`;
+  $('#menu').innerHTML=html;renderCats();
 }
 function renderCats(){
   const secs=[...document.querySelectorAll('[data-cat]')];
-  $('#cats').innerHTML=secs.map(s=>`<a href="#${s.id}" data-for="${s.id}">${esc(s.querySelector('h2').firstChild.textContent)}</a>`).join('');
-  spy();
+  $('#cats').innerHTML=secs.map(s=>`<a href="#${s.id}" data-for="${s.id}">${esc(s.querySelector('h2').firstChild.textContent)}</a>`).join('');spy();
 }
 function spy(){
   const secs=[...document.querySelectorAll('[data-cat]')];if(!secs.length)return;
-  const y=window.scrollY+160;let cur=secs[0].id;
-  for(const s of secs){if(s.offsetTop<=y)cur=s.id}
-  document.querySelectorAll('#cats a').forEach(a=>{const on=a.dataset.for===cur;if(on&&!a.classList.contains('on')){a.scrollIntoView({inline:'center',block:'nearest'})}a.classList.toggle('on',on)});
+  const y=window.scrollY+170;let cur=secs[0].id;for(const s of secs){if(s.offsetTop<=y)cur=s.id}
+  document.querySelectorAll('#cats a').forEach(a=>{const on=a.dataset.for===cur;if(on&&!a.classList.contains('on')){const bar=$('#cats');bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.clientWidth/2})}a.classList.toggle('on',on)});
 }
 let spyT;window.addEventListener('scroll',()=>{cancelAnimationFrame(spyT);spyT=requestAnimationFrame(spy)},{passive:true});
-$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.classList.contains('disabled'))openItem(b.dataset.id)});
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openItem(b.dataset.id,e.target.classList.contains('pi'))});
 $('#q').addEventListener('input',e=>renderMenu(e.target.value));
 document.addEventListener('click',e=>{if(!e.target.closest('#searchBox')&&!$('#q').value)$('#searchBox').classList.remove('open')});
 
 /* ---------- Product modal ---------- */
-let mQty=1,mItem=null;
-function openItem(id){
-  mItem=ITEMS[id];mQty=1;
-  $('#sheet').innerHTML=`<div class="im">${mItem.img?`<img src="${mItem.img}" alt="">`:`<img src="img/frisch.jpg" alt="">`}<button class="x" type="button" onclick="closeAll()" aria-label="Schließen">×</button></div>
-    <div class="bd"><h3 id="mTitle">${esc(mItem.name)}</h3>${mItem.desc?`<p class="d">${esc(mItem.desc)}</p>`:''}<div class="p0">${mItem.from?'ab ':''}${eur(mItem.price)}</div>
-    <label for="mNote">Anmerkung</label><textarea id="mNote" placeholder="z. B. ohne Zwiebeln, extra scharf …"></textarea>
-    <div class="foot"><div class="qty"><button type="button" onclick="mStep(-1)" aria-label="Weniger">−</button><span id="mQty">1</span><button type="button" onclick="mStep(1)" aria-label="Mehr">+</button></div>
-    <button class="btn" type="button" id="mAdd" onclick="addFromModal()">Hinzufügen · ${eur(mItem.price)}</button></div>
-    <p class="note">${esc(mItem.cat==='Steinofenpizza'?'Serviervorschlag. Abweichungen zum gelieferten Produkt möglich.':'Die Abbildungen dienen nur zur Veranschaulichung.')}</p></div>`;
-  $('#modal').classList.add('show');$('#scrim').classList.add('show');
-  setTimeout(()=>$('#mAdd').focus(),50);
+let M=null;
+function openItem(id,showInfo){
+  const i=ITEMS[id];M={i,qty:1,size:0,opt:0,extras:0};
+  const sizes=i.s?i.s.map((s,k)=>`<label class="opt"><input type="radio" name="m-size" value="${k}" ${k?'':'checked'}><span>${esc(s[0])}</span><b class="price">${eur(s[1])}</b></label>`).join(''):'';
+  const opts=i.opt?i.opt.values.map((v,k)=>`<label class="opt"><input type="radio" name="m-opt" value="${k}" ${k?'':'checked'}><span>${esc(v)}</span></label>`).join(''):'';
+  const ex=extraPrice(i,0);
+  $('#sheet').innerHTML=`<div class="im${i.img?'':' noimg'}">${i.img?`<img src="${i.img}" alt="">`:`<img src="img/logo.png" alt="" class="lg">`}<button class="x" type="button" onclick="closeAll()" aria-label="Schließen">×</button></div>
+   <div class="bd"><div class="nrl">Nr. ${i.n} · ${esc(i.cat)}</div><h3 id="mTitle">${esc(i.name)}</h3>${i.desc?`<p class="d">${esc(i.desc)}</p>`:''}
+   <details class="info2" ${showInfo?'open':''}><summary>Produktinfo · Allergene &amp; Zusatzstoffe</summary><p>${i.a?`<b>${esc(i.a)}</b> – ${esc(allergenText(i.a))}`:'Keine kennzeichnungspflichtigen Allergene angegeben.'}</p></details>
+   ${sizes?`<div class="grp"><div class="gl">Größe <span>Pflicht</span></div>${sizes}</div>`:''}
+   ${opts?`<div class="grp"><div class="gl">${esc(i.opt.label)} <span>Pflicht</span></div>${opts}</div>`:''}
+   ${ex?`<div class="grp"><div class="gl">Extra-Zutaten <span id="exP">je ${eur(ex)}</span></div><div class="exrow"><div class="qty"><button type="button" onclick="exStep(-1)" aria-label="Weniger Extras">−</button><span id="exN">0</span><button type="button" onclick="exStep(1)" aria-label="Mehr Extras">+</button></div><span class="hint2">Welche Extras? Bitte unten angeben.</span></div></div>`:''}
+   <label class="gl" for="mNote">Anmerkung${i.note?' <span>Ihre Auswahl hier angeben</span>':''}</label>
+   <textarea id="mNote" placeholder="${i.note?'z. B. Pizza Salami, Tiramisù, Cola …':'z. B. ohne Zwiebeln, extra scharf …'}"></textarea>
+   <div class="foot"><div class="qty"><button type="button" onclick="mStep(-1)" aria-label="Weniger">−</button><span id="mQty">1</span><button type="button" onclick="mStep(1)" aria-label="Mehr">+</button></div>
+   <button class="btn" type="button" id="mAdd" onclick="addFromModal()"></button></div>
+   <p class="note">${i.catId==='steinofenpizza'?'Serviervorschlag. Abweichungen zum gelieferten Produkt möglich.':'Alle Preise in Euro inkl. MwSt.'}</p></div>`;
+  $('#sheet').querySelectorAll('input[name=m-size]').forEach(r=>r.addEventListener('change',()=>{M.size=+r.value;updM()}));
+  $('#sheet').querySelectorAll('input[name=m-opt]').forEach(r=>r.addEventListener('change',()=>{M.opt=+r.value}));
+  updM();$('#modal').classList.add('show');$('#scrim').classList.add('show');$('#sheet').scrollTop=0;
+  setTimeout(()=>$('#mAdd').focus({preventScroll:true}),60);
 }
-function mStep(d){mQty=Math.max(1,mQty+d);$('#mQty').textContent=mQty;$('#mAdd').textContent=`Hinzufügen · ${eur(mItem.price*mQty)}`}
+function unit(){const i=M.i;return (i.s?i.s[M.size][1]:i.p)+M.extras*extraPrice(i,M.size)}
+function updM(){$('#mAdd').textContent=`Hinzufügen · ${eur(unit()*M.qty)}`;const e=$('#exP');if(e)e.textContent='je '+eur(extraPrice(M.i,M.size))}
+function mStep(d){M.qty=Math.max(1,M.qty+d);$('#mQty').textContent=M.qty;updM()}
+function exStep(d){M.extras=Math.max(0,Math.min(8,M.extras+d));$('#exN').textContent=M.extras;updM()}
 function addFromModal(){
-  const note=$('#mNote').value.trim();const key=mItem.id+'|'+note;
+  const i=M.i,note=$('#mNote').value.trim();
+  const parts=[];if(i.s&&i.s.length>1||i.catId==='getraenke')parts.push(i.s[M.size][0]);if(i.opt)parts.push(i.opt.values[M.opt]);if(M.extras)parts.push(M.extras+'× Extra');
+  const label=parts.join(' · ');const key=[i.id,label,note].join('|');
   const ex=cart.find(l=>l.key===key);
-  if(ex)ex.qty+=mQty;else cart.push({key,id:mItem.id,note,qty:mQty});
-  save();closeAll();toast(`${mItem.name} wurde hinzugefügt`);
+  if(ex)ex.qty+=M.qty;else cart.push({key,id:i.id,label,note,unit:+unit().toFixed(2),qty:M.qty});
+  save();closeAll();toast(`${i.catId==='steinofenpizza'?'Pizza ':''}${i.name} wurde hinzugefügt`);
 }
 function closeAll(){$('#modal').classList.remove('show');$('#cart').classList.remove('open');$('#scrim').classList.remove('show')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+const dispName=i=>(i.catId==='steinofenpizza'?'Pizza ':'')+i.name;
 
 /* ---------- Cart ---------- */
-const sub=()=>cart.reduce((s,l)=>s+ITEMS[l.id].price*l.qty,0);
+const sub=()=>cart.reduce((s,l)=>s+l.unit*l.qty,0);
 const count=()=>cart.reduce((s,l)=>s+l.qty,0);
-function step(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);save()}
-function save(){store.set('pm_cart',cart);renderCart();if(document.body.classList.contains('co'))renderCheckout()}
+function step(k,d){cart[k].qty+=d;if(cart[k].qty<1)cart.splice(k,1);save()}
+function save(){store.set('pm_cart2',cart);renderCart();if(document.body.classList.contains('co'))renderCheckout()}
 function renderCart(){
   const n=count(),s=sub();
-  $('#badge').textContent=n;$('#mCount').textContent=n;$('#mSum').textContent=eur(s);
-  $('#mbar').classList.toggle('has',n>0);
-  if(!cart.length){
-    $('#lines').innerHTML=`<div class="cartEmpty"><div class="bag">🛍</div><b style="color:var(--text)">Fülle deinen Warenkorb</b><br>Füge leckere Gerichte aus der Speisekarte hinzu und bestelle dein Essen.</div>`;
-  } else {
-    $('#lines').innerHTML=cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="line">
-      <div class="nm">${esc(it.name)}</div><div class="pr price">${eur(it.price*l.qty)}</div>
-      ${l.note?`<div class="nt">${esc(l.note)}</div>`:''}
-      <div class="qty"><button type="button" onclick="step(${i},-1)" aria-label="Weniger">−</button><span>${l.qty}</span><button type="button" onclick="step(${i},1)" aria-label="Mehr">+</button></div></div>`}).join('');
-  }
+  $('#badge').textContent=n;$('#mCount').textContent=n;$('#mSum').textContent=eur(s);$('#mbar').classList.toggle('has',n>0);
+  $('#lines').innerHTML=cart.length?cart.map((l,k)=>{const i=ITEMS[l.id];return `<div class="line">
+      <div class="nm">${l.qty>1?l.qty+'× ':''}${esc(dispName(i))}</div><div class="pr price">${eur(l.unit*l.qty)}</div>
+      ${l.label||l.note?`<div class="nt">${esc([l.label,l.note].filter(Boolean).join(' · '))}</div>`:''}
+      <div class="qty"><button type="button" onclick="step(${k},-1)" aria-label="Weniger">−</button><span>${l.qty}</span><button type="button" onclick="step(${k},1)" aria-label="Mehr">+</button></div></div>`}).join('')
+    :`<div class="cartEmpty"><div class="bag">🛍</div><b style="color:var(--text)">Fülle deinen Warenkorb</b><br>Füge leckere Gerichte aus der Speisekarte hinzu und bestelle dein Essen.</div>`;
   $('#sum').innerHTML=`<div class="r"><span>Zwischensumme</span><span class="price">${eur(s)}</span></div>
     <div class="r t"><span>Gesamt</span><span class="price">${eur(s)}</span></div>
     <button class="btn" type="button" ${n?'':'disabled'} onclick="goCheckout()">Bestellen (${eur(s)})</button>`;
@@ -619,10 +764,18 @@ function openCart(){$('#cart').classList.add('open');$('#scrim').classList.add('
 function setMode(m){
   mode=m;store.set('pm_mode',m);
   document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
-  $('#addr').hidden=m!=='delivery';$('#pickup').hidden=m==='delivery';
-  fillTimes();
+  $('#addr').hidden=m!=='delivery';$('#pickup').hidden=m==='delivery';fillTimes();
   if(document.body.classList.contains('co'))renderCheckout();
 }
+
+/* ---------- Opening hours ---------- */
+const HOURS={1:[16*60,23*60],2:[16*60,23*60],3:[16*60,23*60],4:[16*60,23*60],5:[16*60,24*60+30],6:[14*60,24*60+30],0:[14*60,23*60]};
+function openNow(d=new Date()){
+  const m=d.getHours()*60+d.getMinutes(),day=d.getDay(),prev=(day+6)%7;
+  const [o,c]=HOURS[day];if(m>=o&&m<c)return true;
+  const [,pc]=HOURS[prev];return pc>1440&&m<pc-1440;
+}
+function renderOpen(){const el=$('#openState');if(!el)return;const o=openNow();el.textContent=o?'Jetzt geöffnet':'Derzeit geschlossen';el.className='open '+(o?'yes':'no')}
 
 /* ---------- Checkout ---------- */
 function goCheckout(){closeAll();document.body.classList.add('co');renderCheckout();window.scrollTo({top:0})}
@@ -630,17 +783,16 @@ function showMenu(){document.body.classList.remove('co')}
 function fillTimes(){
   const sel=$('#f-time');const now=new Date();const first=new Date(now.getTime()+(mode==='delivery'?30:15)*60000);
   first.setMinutes(Math.ceil(first.getMinutes()/15)*15,0,0);
-  let opts=['<option>So schnell wie möglich</option>'];
-  for(let k=0;k<12;k++){const t=new Date(first.getTime()+k*15*60000);opts.push(`<option>Heute, ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} Uhr</option>`)}
+  const opts=['<option>So schnell wie möglich</option>'];
+  for(let k=0;k<12;k++){const t=new Date(first.getTime()+k*15*60000);if(!openNow(t))continue;opts.push(`<option>Heute, ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} Uhr</option>`)}
   sel.innerHTML=opts.join('');
 }
 function renderCheckout(){
-  if(!cart.length){$('#coItems').innerHTML=`<div class="cartEmpty">Ihr Warenkorb ist leer.</div>`}
-  else $('#coItems').innerHTML=cart.map((l,i)=>{const it=ITEMS[l.id];return `<div class="coItem">
-    <div class="ci">${it.img?`<img src="${it.img}" alt="">`:`<img class="lg" src="img/logo.png" alt="">`}</div>
-    <div class="inf"><h4>${esc(it.name)}</h4><small>${esc(l.note||it.cat)}</small><b class="price">${eur(it.price*l.qty)}</b></div>
-    <div class="qty"><button type="button" onclick="step(${i},1)" aria-label="Mehr">+</button><span>${l.qty}</span><button type="button" onclick="step(${i},-1)" aria-label="Weniger">−</button></div>
-    <button class="rm" type="button" onclick="cart.splice(${i},1);save()" aria-label="Entfernen">×</button></div>`}).join('');
+  $('#coItems').innerHTML=cart.length?cart.map((l,k)=>{const i=ITEMS[l.id];return `<div class="coItem">
+    <div class="ci">${i.img?`<img src="${i.img}" alt="">`:`<img class="lg" src="img/logo.png" alt="">`}</div>
+    <div class="inf"><h4>${esc(dispName(i))}</h4><small>${esc([l.label,l.note].filter(Boolean).join(' · ')||i.cat)}</small><b class="price">${eur(l.unit*l.qty)}</b></div>
+    <div class="qty"><button type="button" onclick="step(${k},1)" aria-label="Mehr">+</button><span>${l.qty}</span><button type="button" onclick="step(${k},-1)" aria-label="Weniger">−</button></div>
+    <button class="rm" type="button" onclick="cart.splice(${k},1);save()" aria-label="Entfernen">×</button></div>`}).join(''):`<div class="cartEmpty">Ihr Warenkorb ist leer.</div>`;
   const s=sub();
   $('#coNote').textContent=s?(mode==='delivery'?'Voraussichtliche Lieferzeit: 15–30 Minuten':'Abholbereit in ca. 15 Minuten'):'';
   $('#coTot').innerHTML=`Zwischensumme: <b class="price">${eur(s)}</b><div class="pay">Zu zahlender Betrag: <span class="price">${eur(s)}</span></div>`;
@@ -652,16 +804,14 @@ $('#form').addEventListener('submit',e=>{
   let ok=true;
   e.target.querySelectorAll('input[required]').forEach(inp=>{const bad=!inp.closest('[hidden]')&&!inp.value.trim();inp.classList.toggle('err',bad);if(bad)ok=false});
   if(!ok){toast('Bitte füllen Sie alle Pflichtfelder aus');e.target.querySelector('.err').focus();return}
-  const name=$('#f-name').value.trim(),when=$('#f-time').value;
-  $('#doneText').textContent=`${name}, Ihre Bestellung über ${eur(sub())} ist eingegangen. ${mode==='delivery'?'Lieferung':'Abholung'}: ${when}. Guten Appetit!`;
+  $('#doneText').textContent=`${$('#f-name').value.trim()}, Ihre Bestellung über ${eur(sub())} ist eingegangen. ${mode==='delivery'?'Lieferung':'Abholung'}: ${$('#f-time').value}. Guten Appetit!`;
   $('#done').classList.add('show');
 });
 function finish(){$('#done').classList.remove('show');cart=[];save();showMenu();window.scrollTo({top:0})}
 document.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('err')));
-
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1900)}
 
-renderMenu();renderCart();setMode(mode);
+renderMenu();renderCart();setMode(mode);renderOpen();setInterval(renderOpen,60000);
 </script>
 </body>
 </html>
