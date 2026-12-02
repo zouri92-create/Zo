@@ -111,6 +111,10 @@ nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--pape
 .pill.ok { background: var(--teal); color: var(--paper) }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none }
 .chips button { white-space: nowrap; padding: .4rem .85rem; font-size: .85rem }
+.chips.wrap { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0 }
+.more summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding: 4px 0 }
+.more[open] summary { margin-bottom: 8px }
+.more .chips { margin-bottom: 8px }
 .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
 
 /* model page */

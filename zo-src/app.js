@@ -26,6 +26,13 @@ for (const m of MODELS) m.lv = FREQ_SET.has(m.slug) ? "f" : RARE_SET.has(m.slug)
 const LV = { f: "Frequenti", m: "Meno frequenti", r: "Rari" };
 const LV1 = { f: "Uso frequente", m: "Uso meno frequente", r: "Uso raro" };
 const lvCount = (lv) => MODELS.filter((m) => m.lv === lv).length;
+/* Per uso: produttività, problemi, lavoro… (un modello può avere più usi). */
+const USO = { p: "Produttività e tempo", r: "Risolvere problemi", d: "Decidere meglio", l: "Lavoro e carriera", b: "Attività e strategia",
+  s: "Soldi", e: "Persone e relazioni", c: "Comunicare e convincere", i: "Imparare e abitudini", v: "Benessere e vita",
+  k: "Pensiero critico", m: "Capire il mondo" };
+for (const m of MODELS) m.usi = [];
+for (const [k, titles] of Object.entries(USI)) for (const m of pick(titles)) m.usi.push(k);
+const usoCount = (k) => MODELS.filter((m) => m.usi.includes(k)).length;
 
 /* «Ho una decisione da prendere»: tipi di problema, parole che li fanno riconoscere, modelli adatti. */
 const DECISIONS = [
@@ -270,15 +277,21 @@ function itemHTML(m, eyebrow) {
 }
 
 /* Biblioteca */
-let filter = { cat: "", q: "", stato: "", lv: "" };
+let filter = { cat: "", q: "", stato: "", lv: "", uso: "" };
 function renderLibrary() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
+    <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
+    <div class="chips wrap" role="group" aria-label="Filtra per uso">
+      <button data-uso="" aria-pressed="${!filter.uso}">Tutti · ${MODELS.length}</button>
+      ${Object.keys(USO).map((k) => `<button data-uso="${k}" aria-pressed="${filter.uso === k}">${esc(USO[k])} · ${usoCount(k)}</button>`).join("")}
+    </div>
+    <details class="more"${filter.cat || filter.lv || filter.stato ? " open" : ""}><summary>Altri filtri</summary>
     <div class="chips" role="group" aria-label="Filtra per area">
-      <button data-cat="" aria-pressed="${!filter.cat}">Tutte · ${MODELS.length}</button>
+      <button data-cat="" aria-pressed="${!filter.cat}">Ogni area</button>
       ${Object.keys(CATS).map((c) => `<button data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
     </div>
     <div class="chips" role="group" aria-label="Filtra per frequenza d'uso">
@@ -287,17 +300,23 @@ function renderLibrary() {
     <div class="chips" role="group" aria-label="Filtra per stato">
       ${[["", "Tutti"], ["ess", `Essenziali · ${ESSENTIAL.length}`], ["da", "Da studiare"], ["fatti", "Completati"]].map(([v, l]) => `<button data-st="${v}" aria-pressed="${filter.stato === v}">${l}</button>`).join("")}
     </div>
+    </details>
+    <p class="small muted" id="count"></p>
     <div class="list" id="results"></div>
   </div>`;
   const draw = () => {
     const q = slugify(filter.q);
-    const list = MODELS.filter((m) => (!filter.cat || m.cat === filter.cat) && (!filter.lv || m.lv === filter.lv)
+    const list = MODELS.filter((m) => (!filter.uso || m.usi.includes(filter.uso)) && (!filter.cat || m.cat === filter.cat) && (!filter.lv || m.lv === filter.lv)
       && (!filter.stato || (filter.stato === "ess" ? ESSENTIAL_SET.has(m.slug) : (filter.stato === "fatti") === !!S.done[m.slug]))
       && (!q || slugify([m.title, m.tag, m.sp].join(" ")).includes(q)));
+    if (filter.uso && !filter.stato) list.sort((a, b) => (b.lv === "f") - (a.lv === "f") || (a.lv === "r") - (b.lv === "r") || a.n - b.n);
+    $("#count").textContent = `${list.length} modelli${filter.uso ? " · prima quelli di uso frequente" : ""}`;
     $("#results").innerHTML = list.length ? list.map((m) => itemHTML(m)).join("") : `<p class="muted" style="padding:18px 4px">Nessun modello corrisponde alla ricerca.</p>`;
   };
   draw();
   $("#search").addEventListener("input", (e) => { filter.q = e.target.value; draw(); });
+  app.querySelectorAll("[data-uso]").forEach((b) => b.addEventListener("click", () => {
+    filter.uso = b.dataset.uso; app.querySelectorAll("[data-uso]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
   app.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
     filter.cat = b.dataset.cat; app.querySelectorAll("[data-cat]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
   app.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => {
@@ -346,6 +365,7 @@ function renderModel(m) {
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(m.title)}</h1>
     <div class="row"><span class="eyebrow">Difficoltà</span> ${bolts(m.d)}</div>
+    <p class="small muted">Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(" · ")}</p>
     <div class="toggle" role="group" aria-label="Livello di lettura">
       <button data-mode="rapida" aria-pressed="${view.mode === "rapida"}">Rapida</button>
       <button data-mode="approfondita" aria-pressed="${view.mode === "approfondita"}">Approfondita</button>
@@ -413,6 +433,7 @@ function renderModel(m) {
   $("#complete")?.addEventListener("click", () => complete(m));
   $("#undo")?.addEventListener("click", () => undoComplete(m));
   $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "settimana"; });
+  app.querySelectorAll("[data-go-uso]").forEach((a) => a.addEventListener("click", () => { filter = { cat: "", q: "", stato: "", lv: "", uso: a.dataset.goUso }; }));
 }
 
 function entryHTML(e) {
