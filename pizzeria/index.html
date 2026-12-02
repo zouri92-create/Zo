@@ -48,7 +48,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .btn.ghost{background:transparent;border:1px solid var(--text);margin-left:10px}
 .hero-img{position:relative;display:grid;place-items:center;overflow:hidden}
 .hero-img::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(229,57,53,.35),transparent 65%)}
-.hero-img canvas{width:100%;max-width:560px;height:auto;position:relative}
+.hero-img img{width:88%;max-width:520px;margin:12px 0;aspect-ratio:1;object-fit:cover;border-radius:50%;position:relative;box-shadow:0 30px 60px -20px rgba(198,40,40,.6),0 0 0 10px #161616;animation:spin 90s linear infinite}
+@media (prefers-reduced-motion:reduce){.hero-img img{animation:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:60px}
@@ -69,7 +70,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .card{background:var(--panel);border:1px solid #3a1515;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;transition:.2s}
 .card:hover{border-color:var(--red);transform:translateY(-3px)}
-.card .pic{display:grid;place-items:center;height:200px;margin-bottom:6px}
+.card .pic{display:grid;place-items:center;height:210px;margin:-18px -18px 14px;overflow:hidden;border-radius:var(--radius) var(--radius) 0 0;background:#0e0e0e}
+.card .pic img.photo{width:100%;height:100%;object-fit:cover}
+.card:hover .pic img.photo{transform:scale(1.06)}
+img.photo[src$="capricciosa.jpg"]{object-position:50% 90%}
+img.photo[src$="mamma.jpg"]{object-position:20% 80%}
 .card .pic img{width:190px;height:190px;object-fit:contain;transition:transform .4s}
 .card:hover .pic img{transform:rotate(8deg) scale(1.04)}
 .card h3{font-family:Caveat;font-size:28px;font-weight:500}
@@ -116,7 +121,8 @@ body.co #checkout{display:block}
 .co-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:60px}
 .bonus-note{color:var(--green);font-size:12px;margin-bottom:12px}
 .item{display:flex;gap:14px;align-items:center;border:1px solid var(--red);border-radius:var(--radius);padding:10px 14px;margin-bottom:22px;position:relative}
-.item img{width:92px;height:92px;flex:none;object-fit:contain}
+.item img{width:84px;height:84px;flex:none;object-fit:contain}
+.item img.photo{object-fit:cover;border-radius:50%;box-shadow:0 6px 14px -4px rgba(0,0,0,.8)}
 .item .info{flex:1}
 .item h4{font-family:Caveat;font-size:24px;font-weight:500;line-height:1}
 .item small{color:var(--muted);display:block;margin:4px 0}
@@ -240,7 +246,7 @@ input[type=radio]{accent-color:var(--red)}
         <a href="#menu" class="btn">Ordina ora</a>
         <a href="#delivery" class="btn ghost">Zone di consegna</a>
       </div>
-      <div class="hero-img"><canvas id="heroCanvas" aria-label="Pizza diavola su tagliere di ardesia"></canvas></div>
+      <div class="hero-img"><img src="img/hero.jpg" alt="Pizza margherita con basilico su piano di ardesia infarinato"></div>
     </section>
     <div class="feat">
       <div><b>48 h</b><small>lievitazione</small></div>
@@ -354,7 +360,7 @@ input[type=radio]{accent-color:var(--red)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Forno Rosso · Pizza dal forno a pietra</span>
+    <span>© 2026 Forno Rosso · Pizza dal forno a pietra · Foto: Unsplash</span>
     <span>Menu · Promozioni · Consegna · Chi siamo</span>
   </div>
 </footer>
@@ -364,21 +370,22 @@ input[type=radio]{accent-color:var(--red)}
 
 <script>
 const MENU = [
-  {id:'margherita',cat:'Pizze',name:'Margherita',desc:'Pomodoro San Marzano, fior di latte, basilico, olio EVO',price:8,top:['mozz','basil','oil']},
-  {id:'marinara',cat:'Pizze',name:'Marinara',desc:'Pomodoro, aglio, origano, olio EVO',price:6.5,top:['garlic','oregano','oil']},
-  {id:'diavola',cat:'Pizze',name:'Diavola',desc:'Pomodoro, fior di latte, salame piccante, peperoncino',price:10,top:['mozz','salami','chili']},
-  {id:'mamma',cat:'Pizze',name:'Mamma Italia',desc:'Pomodoro, fior di latte, pomodorini, basilico, grana',price:11,top:['mozz','tomato','basil','parm']},
-  {id:'capricciosa',cat:'Pizze',name:'Capricciosa',desc:'Pomodoro, fior di latte, prosciutto cotto, funghi, carciofi, olive',price:12,top:['mozz','ham','mush','artichoke','olive']},
-  {id:'quattro',cat:'Pizze',name:'Quattro formaggi',desc:'Fior di latte, gorgonzola, fontina, grana',price:11.5,top:['mozz','gorgo','fontina','parm'],white:true},
-  {id:'parma',cat:'Pizze',name:'Crudo e rucola',desc:'Fior di latte, prosciutto crudo, rucola, scaglie di grana',price:13,top:['mozz','crudo','rocket','parm'],white:true},
-  {id:'vegetariana',cat:'Pizze',name:'Ortolana',desc:'Pomodoro, fior di latte, zucchine, melanzane, peperoni grigliati',price:11,top:['mozz','zucchini','eggplant','pepper','basil']},
-  {id:'calzone',cat:'Calzoni',name:'Calzone classico',desc:'Ricotta, fior di latte, prosciutto cotto, pepe',price:11,calzone:'classic'},
-  {id:'calzonefritto',cat:'Calzoni',name:'Calzone diavolo',desc:'Ricotta, fior di latte, salame piccante, pomodoro',price:12,calzone:'red'},
+  {id:'margherita',cat:'Pizze',name:'Margherita',desc:'Pomodoro San Marzano, fior di latte, basilico, olio EVO',price:8,photo:'img/margherita.jpg'},
+  {id:'marinara',cat:'Pizze',name:'Napoletana',desc:'Pomodoro, fior di latte, basilico, origano, olio EVO',price:8.5,photo:'img/marinara.jpg'},
+  {id:'diavola',cat:'Pizze',name:'Diavola',desc:'Pomodoro, fior di latte, salame piccante',price:10,photo:'img/diavola.jpg'},
+  {id:'mamma',cat:'Pizze',name:'Mamma Italia',desc:'Pomodoro, fior di latte, pomodorini, basilico, grana',price:11,photo:'img/mamma.jpg'},
+  {id:'capricciosa',cat:'Pizze',name:'Salsiccia',desc:'Pomodoro, fior di latte, salsiccia sbriciolata, origano',price:11,photo:'img/capricciosa.jpg'},
+  {id:'quattro',cat:'Pizze',name:'Quattro formaggi',desc:'Fior di latte, gorgonzola, fontina, grana',price:11.5,photo:'img/quattro.jpg'},
+  {id:'parma',cat:'Pizze',name:'Verde e burrata',desc:'Pomodoro, spinacini, burrata fresca, olio EVO',price:13,photo:'img/parma.jpg'},
+  {id:'vegetariana',cat:'Pizze',name:'Ortolana',desc:'Pomodoro, fior di latte, pomodorini, peperoni, olive nere',price:11,photo:'img/ortolana.jpg'},
+  {id:'boscaiola',cat:'Pizze',name:'Boscaiola bianca',desc:'Fior di latte, funghi champignon, olio al tartufo',price:12,photo:'img/boscaiola.jpg'},
+  {id:'rustica',cat:'Pizze',name:'Rustica',desc:'Pomodoro, fior di latte, funghi, pomodorini, aglio, erbe',price:11.5,photo:'img/rustica.jpg'},
+  {id:'pollo',cat:'Pizze',name:'Pollo e cipolla',desc:'Fior di latte, pollo grigliato, cipolla rossa, rucola',price:12.5,photo:'img/pollo.jpg'},
   {id:'ananas',cat:'Extra',name:'Ananas',desc:'Porzione extra di ananas',price:0.9,weight:'50g',extra:'pine'},
   {id:'mozz',cat:'Extra',name:'Mozzarella di bufala',desc:'Porzione extra di bufala campana',price:2.5,weight:'80g',extra:'bufala'},
-  {id:'tiramisu',cat:'Dolci',name:'Tiramisù',desc:'Fatto in casa con mascarpone e caffè',price:5,weight:'150g',extra:'tira'},
+  {id:'tiramisu',cat:'Dolci',name:'Tiramisù',desc:'Fatto in casa con mascarpone e caffè',price:5,weight:'150g',extra:'tira',photo:'img/tiramisu.jpg'},
   {id:'cola',cat:'Bevande',name:'Cola',desc:'Lattina 0,33 l',price:2.5,weight:'0,33 l',extra:'cola'},
-  {id:'acqua',cat:'Bevande',name:'Acqua minerale',desc:'Bottiglia 0,5 l',price:1.5,weight:'0,5 l',extra:'water'},
+  {id:'acqua',cat:'Bevande',name:'Acqua minerale',desc:'Bottiglia 0,5 l',price:1.5,weight:'0,5 l',extra:'water',photo:'img/acqua.jpg'},
 ];
 const SIZES = [{k:'30',l:'Ø 30 cm',g:'420g',m:1},{k:'40',l:'Ø 40 cm',g:'620g',m:1.4}];
 const CRUSTS = ['sottile','spessa'];
@@ -388,7 +395,7 @@ const fmt = n => n.toFixed(2).replace('.', ',') + '€';
 const $ = s => document.querySelector(s);
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-let cart = store.get('fr_cart', []);
+let cart = store.get('fr_cart', []).filter(c=>MENU.some(m=>m.id===c.id));
 let bonus = store.get('fr_bonus', 0);
 let mode = 'delivery', cat = 'Pizze';
 const sel = {};
@@ -684,7 +691,7 @@ function foodImg(item,size=420){
   if(item.calzone)drawCalzone(ctx,size,item.calzone,seed);else if(item.extra)drawExtra(ctx,size,item.extra,seed);else drawPizza(ctx,size,item,seed);
   return IMG[key]=cv.toDataURL('image/png');
 }
-function pizzaSVG(m){return `<img src="${foodImg(m)}" alt="${m.name}" loading="lazy">`}
+function pizzaSVG(m){return m.photo?`<img class="photo" src="${m.photo}" alt="${m.name}" loading="lazy">`:`<img src="${foodImg(m)}" alt="${m.name}" loading="lazy">`}
 
 function drawHero(){
   const cv=$('#heroCanvas');const W=900,H=760;cv.width=W;cv.height=H;const ctx=cv.getContext('2d');const R=rng(42);
@@ -804,7 +811,7 @@ function go(p){
 function navTo(id){go('home');setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth'}),10)}
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1800)}
 
-drawHero();
+
 renderTabs();renderGrid();updateBadge();
 </script>
 </body>
