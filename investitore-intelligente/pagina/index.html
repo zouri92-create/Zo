@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Investitore Intelligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sobria e precisa, come un listino di borsa stampato; nessuna promessa, solo regole e numeri.
+   IDEA: il "Stock Guide" di Standard & Poor's che Graham sfogliava nel cap. 15: un registro fitto di titoli con i segni ✓ ✗.
+   PICTURE: il registro stesso (la lista con le sette caselle di Graham) e, nella scheda, il "righello del margine di sicurezza".
+   COLOUR and TYPE: bianco carta, inchiostro #14110f, blu oltremare #1d2bd8 per ciò che supera, mattone per ciò che fallisce; Spectral + Inter.
+   LAYOUT: titolo con la scoperta della settimana, poi il registro a tutta larghezza; schede e piano come viste separate. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0e18);--paper:light-dark(#f6f6f9,#151729);--ink:light-dark(#14110f,#e8e8f0);
+  --muted:light-dark(#5d6170,#9a9db0);--line:light-dark(#dcdde4,#2a2d44);--blue:light-dark(#1d2bd8,#8f99ff);
+  --blue-soft:light-dark(#e8eafd,#1c2150);--red:light-dark(#b3261e,#ff8a80);--red-soft:light-dark(#fbeceb,#3a1a1a);
+  --f-t:"Spectral",Georgia,serif;--f-u:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-u);overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px);padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-t);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;min-height:44px}
+button:hover{border-color:var(--blue)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 11px;min-height:44px;font-size:16px}
+header.top{border-bottom:1px solid var(--line)}
+.kicker{font-size:14px;color:var(--muted);margin-bottom:10px}
+.lead{max-width:62ch;margin-top:12px;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font:600 clamp(26px,3.4vw,36px)/1.1 var(--f-t)}
+.fig1.blue{border-color:var(--blue)}.fig1.blue b{color:var(--blue)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+nav.tabs a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
+.filters input[type=search]{width:min(260px,100%)}
+.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
+.ledger th{text-align:left;font-weight:600;font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+.ledger td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:middle}
+.ledger tr.row{cursor:pointer}.ledger tr.row:hover td{background:var(--paper)}
+.ledger .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk{font-weight:600}.nm{color:var(--muted);font-size:13.5px;display:block;max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.marks{display:inline-flex;gap:3px}
+.mk{width:20px;height:20px;border-radius:4px;display:inline-grid;place-items:center;font-size:12px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+.mk.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.mk.ko{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.mk.na{border-style:dashed}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.supera{background:var(--blue);color:#fff}.pill.caro{background:var(--blue-soft);color:var(--blue)}
+.pill.escluso,.pill.debole{background:var(--red-soft);color:var(--red)}.pill.incompleto,.pill.verificare{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.more{margin-top:14px}
+.scroll{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+/* scheda */
+.back{margin-bottom:14px}
+.sh-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.sh-price b{font:600 clamp(26px,3.2vw,34px) var(--f-t)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:22px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.card h3{margin-bottom:6px}
+.fig{position:relative;min-height:150px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.ruler{min-height:132px}.fig.bars{min-height:190px}
+.ribbon{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:8px}
+.ribbon i{height:26px;border-radius:3px;background:var(--line)}.ribbon i.p{background:var(--blue)}
+.ribbon-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
+.crit{list-style:none;margin:0;padding:0}
+.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.crit li:last-child{border-bottom:0}
+.crit .lab{font-weight:600}.crit .val{font-variant-numeric:tabular-nums}
+.crit .rule{font-size:13.5px;color:var(--muted);margin-top:2px}
+.warn{border-left:3px solid var(--red);padding:8px 12px;margin-top:10px;background:var(--red-soft);border-radius:0 8px 8px 0;font-size:14.5px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14.5px}
+.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.kv dt{color:var(--muted)}
+.study{white-space:pre-wrap;line-height:1.6;margin-top:12px;font-size:15.5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* piano */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:14.5px}
+.field input[type=range]{min-height:auto;padding:0;accent-color:var(--blue)}
+.split{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:12px;font-size:13px;font-weight:600}
+.split div{display:grid;place-items:center;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+.split .s{background:var(--blue)}.split .b{background:var(--ink);color:var(--bg)}
+.big{font:600 28px var(--f-t)}
+.contract{font-family:var(--f-t);font-size:17px;line-height:1.6}
+.pf-list{list-style:none;padding:0;margin:8px 0 0}
+.pf-list li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.msg{padding:12px 14px;border-radius:10px;white-space:pre-wrap;line-height:1.6}
+.msg.u{background:var(--paper);align-self:flex-end;max-width:85%}.msg.a{border:1px solid var(--line)}
+.ask{display:flex;gap:8px;margin-top:12px;max-width:820px}.ask input{flex:1}
+.principles{columns:2 340px;column-gap:36px}
+.principles section{break-inside:avoid;margin-bottom:22px}
+.principles h3{margin-bottom:6px}.principles p{font-size:15.5px}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.loading{padding:40px 0;color:var(--muted)}
+@media(max-width:600px){.hide-s{display:none}.ledger{font-size:13.5px}.mk{width:16px;height:16px;font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.ribbon i.p{transition:transform .3s}.ribbon i.p:hover{transform:scaleY(1.15)}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <p class="kicker">L'investitore intelligente · lo screener di Benjamin Graham</p>
+  <h1 id="title">Quali azioni passerebbero l'esame di Graham?</h1>
+  <p class="lead" id="lead">Caricamento dei dati…</p>
+  <div class="figs" id="figs"></div>
+  <nav class="tabs" aria-label="Sezioni">
+    <a href="#trova">Trova</a><a href="#scheda" id="tab-scheda" hidden>Scheda</a><a href="#piano">Il mio piano</a><a href="#graham">Chiedi a Graham</a><a href="#principi">Principi</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" id="v-trova"><div class="wrap">
+  <div class="filters">
+    <label>Cerca<input type="search" id="q" placeholder="Nome o ticker" autocomplete="off"></label>
+    <label>Mercato<select id="fm"><option value="">Tutti</option><option>USA</option><option>Europa</option></select></label>
+    <label>Settore<select id="fs"><option value="">Tutti</option></select></label>
+    <label>Mostra<select id="fv">
+      <option value="supera">Superano tutti i criteri difensivi</option>
+      <option value="caro">Aziende solide ma care oggi</option>
+      <option value="cinque">Almeno 5 criteri su 7</option>
+      <option value="netnet">Titoli net-net (cap. 7)</option>
+      <option value="intra">Superano i criteri intraprendenti (cap. 15)</option>
+      <option value="">Tutti i titoli</option>
+    </select></label>
+    <label>Ordina<select id="fo">
+      <option value="ok">Criteri superati</option><option value="dgn">Sconto sul numero di Graham</option>
+      <option value="pe">P/E medio 3 anni</option><option value="dy">Rendimento dividendo</option><option value="n">Nome</option>
+    </select></label>
+  </div>
+  <p class="small muted" id="count"></p>
+  <div class="scroll"><table class="ledger" id="tbl">
+    <thead><tr><th>Titolo</th><th class="hide-s">Mercato</th><th title="I 7 criteri del cap. 14">Criteri difensivi</th><th class="num">P/E 3a</th><th class="num">P/B</th><th class="num" title="Prezzo rispetto al numero di Graham">Sconto</th><th class="hide-s">Giudizio</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="legend"><span><i class="mk ok">✓</i>superato</span><span><i class="mk ko">✗</i>non superato</span><span><i class="mk">?</i>dati insufficienti</span><span><i class="mk na">–</i>non applicabile</span>
+    <span>Ordine caselle: dimensione · solidità · utili 10 anni · dividendi 20 anni · crescita · P/E · P/B</span></div>
+  <button class="more" id="more" hidden>Mostra altri</button>
+</div></section>
+
+<section class="band" id="v-scheda" hidden><div class="wrap" id="sheet"></div></section>
+
+<section class="band" id="v-piano" hidden><div class="wrap">
+  <h2>Il mio piano da investitore difensivo</h2>
+  <p class="lead">Graham consiglia a quasi tutti la via difensiva: dividere il patrimonio tra azioni e obbligazioni, ribilanciare, investire la stessa somma ogni mese e scegliere poche aziende solide comprate con margine di sicurezza (cap. 4, 5 e 14).</p>
+  <p class="small muted" id="save-state" style="margin-top:8px"></p>
+  <div class="plan" style="margin-top:20px">
+    <div class="card">
+      <h3>1 · Azioni e obbligazioni</h3>
+      <p class="small muted">Mai meno del 25% né più del 75% in azioni; la scelta più semplice è 50/50 (cap. 4).</p>
+      <label class="field">Quota in azioni: <b id="tgt-l">50%</b><input type="range" id="tgt" min="25" max="75" step="5" value="50"></label>
+      <div class="split"><div class="s" id="sp-s">Azioni 50%</div><div class="b" id="sp-b">Obbligazioni 50%</div></div>
+      <label class="field">Valore attuale delle azioni (€)<input type="number" id="v-az" min="0" step="100" inputmode="decimal"></label>
+      <label class="field">Valore attuale di obbligazioni e liquidità (€)<input type="number" id="v-ob" min="0" step="100" inputmode="decimal"></label>
+      <p id="rebal" style="margin-top:12px"></p>
+    </div>
+    <div class="card">
+      <h3>2 · Ribilanciamento e accumulo</h3>
+      <p class="small muted">Ribilanciare a date fisse, ogni 6 mesi (commento di Zweig al cap. 4), e investire ogni mese la stessa somma, qualunque cosa faccia il mercato (cap. 5).</p>
+      <label class="field">Ultimo ribilanciamento<input type="date" id="last-reb"></label>
+      <p id="next-reb" style="margin-top:8px"></p>
+      <label class="field">Somma da investire ogni mese (€)<input type="number" id="monthly" min="0" step="10" inputmode="decimal"></label>
+      <p id="monthly-split" style="margin-top:8px"></p>
+      <label class="field">Rendimento delle obbligazioni di alta qualità (AA), per il margine di sicurezza<input type="number" id="bond" min="0" max="20" step="0.1" inputmode="decimal"></label>
+    </div>
+    <div class="card">
+      <h3>3 · I miei titoli</h3>
+      <p class="small muted">Da 10 a 30 titoli, senza concentrarsi in un solo settore (cap. 5). Aggiungili dalla scheda di ogni titolo.</p>
+      <ul class="pf-list" id="pf"></ul>
+      <p id="pf-note" style="margin-top:10px"></p>
+    </div>
+    <div class="card">
+      <h3>4 · Contratto con me stesso</h3>
+      <p class="contract" id="contract-text">Mi impegno a investire ogni mese la somma stabilita, a non comprare perché il mercato è salito e a non vendere perché è sceso. Tratterò Mr. Market come un servitore, non come un padrone. Ribilancerò solo nelle date fissate e terrò gli investimenti almeno 10 anni, salvo vere emergenze.</p>
+      <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="signed" style="min-height:auto;width:22px;height:22px"> Lo sottoscrivo</label>
+      <p class="small muted" id="signed-on"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="v-graham" hidden><div class="wrap">
+  <h2>Chiedi a Graham</h2>
+  <p class="lead">Claude risponde usando solo i principi de <i>L'investitore intelligente</i>, citando i capitoli. Niente previsioni sui prezzi.</p>
+  <div class="chat" id="chat" style="margin-top:18px"></div>
+  <form class="ask" id="ask"><input id="ask-q" placeholder="Es. Devo vendere se un titolo scende del 30%?" autocomplete="off"><button class="pri" type="submit">Chiedi</button></form>
+  <p class="small muted" id="ask-off" hidden>Qui Claude non è disponibile: apri la pagina su claude.ai per usare questa funzione.</p>
+</div></section>
+
+<section class="band" id="v-principi" hidden><div class="wrap">
+  <h2>Le regole che l'app applica</h2>
+  <div class="principles" id="principles" style="margin-top:18px"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p id="foot">Materiale di studio, non consulenza finanziaria.</p>
+</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (x, d = 1) => x == null || !isFinite(x) ? "—" : x.toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 0) => x == null || !isFinite(x) ? "—" : nf(x * 100, d) + "%";
+const money = x => x == null || !isFinite(x) ? "—" : x.toLocaleString("it-IT", {maximumFractionDigits: 0}) + " €";
+const DEF = ["dimensione","solidita","stabilita","dividendi","crescita","pe","pb"];
+const SYM = {ok:"✓", ko:"✗", nd:"?", na:"–"};
+const STATO = {ok:"superato", ko:"non superato", nd:"dati insufficienti", na:"non applicabile"};
+let D = null, rows = [], shown = 60, current = null;
+let plan = {tgt:50, az:null, ob:null, lastReb:"", monthly:null, bond:null, pf:[], signed:false, signedOn:""};
+
+const PRINCIPI = `PRINCIPI DE "L'INVESTITORE INTELLIGENTE" (Benjamin Graham, ed. 1973, commento di J. Zweig)
+- Cap. 1: Investire = analisi approfondita + sicurezza del capitale + rendimento adeguato. Tutto il resto è speculazione; la speculazione va tenuta separata e limitata (Zweig: max 10%).
+- Cap. 2-3: Il futuro dei prezzi non è prevedibile; più alto il prezzo pagato, più basso il rendimento futuro. Non proiettare il passato.
+- Cap. 4: Il difensivo divide tra obbligazioni di qualità e azioni: 25-75% in azioni, di norma 50/50, ribilanciando quando lo scarto supera ~5 punti.
+- Cap. 5: 10-30 titoli di aziende grandi, importanti, finanziate prudentemente, con lunga storia di dividendi; prezzo non oltre 25 volte gli utili medi di 7 anni e 20 volte quelli dell'ultimo anno. Piano di accumulo con somma fissa. Il rischio vero è pagare troppo o un deterioramento dell'azienda, non le oscillazioni.
+- Cap. 6: L'intraprendente evita obbligazioni scadenti, privilegiate, obbligazioni estere, nuove emissioni (IPO) e il trading.
+- Cap. 7: Opportunità: grandi aziende temporaneamente impopolari, titoli "affare" che valgono almeno il 50% in più del prezzo, titoli net-net sotto i 2/3 del capitale circolante netto, situazioni speciali.
+- Cap. 8: Mr. Market: il prezzo quotidiano è un'offerta, non un giudizio. Comprare quando è pessimista, vendere quando è euforico, ignorarlo il resto del tempo. Non comprare perché è salito, non vendere perché è sceso.
+- Cap. 11-12: Usare medie degli utili di più anni; diffidare di oneri "straordinari" ricorrenti, diluizione, utili di un solo anno. Valore indicativo di una crescita: utile × (8,5 + 2 × crescita attesa), con grande cautela verso le proiezioni.
+- Cap. 14 (difensivo): 1) dimensione adeguata; 2) attività correnti ≥ 2 volte le passività correnti e debito a lungo ≤ capitale circolante netto (utility: debito ≤ 2 volte il patrimonio); 3) utili positivi in ognuno degli ultimi 10 anni; 4) dividendi ininterrotti da almeno 20 anni; 5) utile per azione +33% in 10 anni (medie di 3 anni); 6) P/E ≤ 15 sugli utili medi di 3 anni; 7) P/B ≤ 1,5, oppure P/E × P/B ≤ 22,5. Rendimento degli utili del portafoglio almeno pari a quello delle obbligazioni di alta qualità.
+- Cap. 15 (intraprendente): attività correnti ≥ 1,5 volte le passività correnti; debito ≤ 110% del capitale circolante netto; nessuna perdita in 5 anni; qualche dividendo; utili in crescita; prezzo < 120% del patrimonio tangibile; P/E ≤ 9. Diversificare su molti titoli.
+- Cap. 19: Gli azionisti sono proprietari; il management deve distribuire gli utili che non sa reinvestire bene.
+- Cap. 20: Margine di sicurezza: comprare molto sotto il valore stimato; non esistono buone azioni, solo buoni prezzi. La diversificazione accompagna il margine di sicurezza. Il rendimento degli utili deve superare con ampiezza quello delle obbligazioni.`;
+
+/* ---------------- dati */
+async function load() {
+  try {
+    const r = await fetch("dati.json");
+    if (!r.ok) throw new Error(r.status);
+    const reader = r.body.getReader(); const chunks = []; let got = 0;
+    for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; $("#lead").textContent = `Caricamento dei dati… ${nf(got / 1e6, 1)} MB`; }
+    const blob = new Blob(chunks); D = JSON.parse(await blob.text());
+  } catch (e) { $("#lead").textContent = "Non è stato possibile caricare i dati (dati.json)."; return; }
+  rows = D.titoli;
+  const sect = [...new Set(rows.map(r => r.settore))].sort((a, b) => a.localeCompare(b, "it"));
+  $("#fs").innerHTML = '<option value="">Tutti</option>' + sect.map(s => `<option>${esc(s)}</option>`).join("");
+  header(); renderList(); renderPrinciples();
+  $("#foot").textContent = `Dati aggiornati al ${D.aggiornato}. Bilanci USA: SEC EDGAR; prezzi, dividendi e bilanci europei: Yahoo Finance. ${D.titoli.length} titoli analizzati${D.errori.length ? `, ${D.errori.length} senza dati sufficienti` : ""}. Per l'Europa le fonti gratuite hanno circa 5 anni di bilanci: i criteri decennali risultano spesso "dati insufficienti". Materiale di studio, non consulenza finanziaria.`;
+  route();
+}
+function header() {
+  const n7 = rows.filter(r => r.ver[0] === "supera").length;
+  const caro = rows.filter(r => r.ver[0] === "caro").length;
+  const nn = rows.filter(r => r.nn[0] === "ok").length;
+  const intra = rows.filter(r => entOk(r)).length;
+  $("#title").textContent = n7 === 1 ? "Solo 1 azione supera oggi tutti i criteri di Graham" : `${n7} azioni superano oggi tutti i criteri di Graham`;
+  $("#lead").textContent = `Su ${rows.length} grandi aziende di Stati Uniti ed Europa, analizzate con i 7 criteri dell'investitore difensivo (cap. 14). Altre ${caro} sono solide ma oggi costano troppo: secondo Graham si aspetta che Mr. Market le offra a un prezzo migliore.`;
+  const f = [[n7, "superano tutti i 7 criteri difensivi", "blue"], [caro, "solide ma care oggi", ""], [intra, "superano i criteri intraprendenti", ""], [nn, "titoli net-net (cap. 7)", ""]];
+  $("#figs").innerHTML = f.map(([v, l, c]) => `<div class="fig1 ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`).join("");
+}
+const entOk = r => r.ent.every(x => x[1] === "ok" || x[1] === "na") && r.ent.some(x => x[1] === "ok");
+
+/* ---------------- lista */
+function filtered() {
+  const q = $("#q").value.trim().toLowerCase(), m = $("#fm").value, s = $("#fs").value, v = $("#fv").value, o = $("#fo").value;
+  let out = rows.filter(r => (!m || r.m === m) && (!s || r.settore === s) && (!q || r.t.toLowerCase().includes(q) || r.n.toLowerCase().includes(q)));
+  if (v === "supera" || v === "caro") out = out.filter(r => r.ver[0] === v);
+  if (v === "cinque") out = out.filter(r => r.ok + r.na >= 5);
+  if (v === "netnet") out = out.filter(r => r.nn[0] === "ok");
+  if (v === "intra") out = out.filter(entOk);
+  const num = (x, bad) => x == null || !isFinite(x) ? bad : x;
+  const by = {ok: (a, b) => (b.ok + b.na) - (a.ok + a.na) || num(b.val.dgn, -99) - num(a.val.dgn, -99),
+    dgn: (a, b) => num(b.val.dgn, -99) - num(a.val.dgn, -99), pe: (a, b) => num(a.pe3, 1e9) - num(b.pe3, 1e9),
+    dy: (a, b) => num(b.dy, -1) - num(a.dy, -1), n: (a, b) => a.n.localeCompare(b.n, "it")};
+  return out.sort(by[o]);
+}
+function marks(arr) {
+  return `<span class="marks">${arr.map(([id, st, val]) => `<i class="mk ${st}" title="${esc((D.regole[id]?.label || id) + ": " + STATO[st] + " — " + val)}">${SYM[st]}</i>`).join("")}</span>`;
+}
+function renderList() {
+  if (!D) return;
+  const list = filtered();
+  $("#count").textContent = list.length ? `${list.length} titoli` : "";
+  const tb = $("#tbl tbody");
+  if (!list.length) {
+    const msg = $("#fv").value === "supera" ? "Nessun titolo supera oggi tutti i criteri con questi filtri. È normale: Graham avvertiva che a mercati cari le occasioni sono poche. Prova «Aziende solide ma care oggi» per avere una lista da tenere d'occhio." : "Nessun titolo con questi filtri.";
+    tb.innerHTML = `<tr><td colspan="7" class="muted" style="padding:20px 6px">${esc(msg)}</td></tr>`;
+    $("#more").hidden = true; return;
+  }
+  tb.innerHTML = list.slice(0, shown).map(r => `<tr class="row" data-t="${esc(r.t)}" tabindex="0">
+    <td><span class="tk">${esc(r.t)}</span><span class="nm">${esc(r.n)}</span></td>
+    <td class="hide-s">${esc(r.m)}<span class="nm">${esc(r.settore)}</span></td>
+    <td>${marks(r.def)}</td>
+    <td class="num">${r.pe3 == null ? "—" : r.pe3 > 999 ? ">999" : nf(r.pe3)}</td>
+    <td class="num">${nf(r.pb, 2)}</td>
+    <td class="num" style="color:${r.val.dgn > 0 ? "var(--blue)" : "var(--muted)"}">${r.val.dgn == null ? "—" : (r.val.dgn > 0 ? "−" : "+") + pct(Math.abs(r.val.dgn))}</td>
+    <td class="hide-s"><span class="pill ${esc(r.ver[0])}">${esc(short(r.ver[0]))}</span></td></tr>`).join("");
+  $("#more").hidden = list.length <= shown;
+}
+const short = c => ({supera:"Supera tutto", caro:"Solida, cara", verificare:"Da verificare", incompleto:"Dati incompleti", debole:"Prezzo basso, qualità scarsa", escluso:"Esclusa"}[c] || c);
+for (const id of ["#q", "#fm", "#fs", "#fv", "#fo"]) $(id).addEventListener("input", () => { shown = 60; renderList(); });
+$("#more").addEventListener("click", () => { shown += 60; renderList(); });
+$("#tbl tbody").addEventListener("click", e => { const tr = e.target.closest("tr.row"); if (tr) openSheet(tr.dataset.t); });
+$("#tbl tbody").addEventListener("keydown", e => { const tr = e.target.closest("tr.row"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet(tr.dataset.t); } });
+
+/* ---------------- scheda */
+function openSheet(t) {
+  current = rows.find(r => r.t === t); if (!current) return;
+  try { localStorage.setItem("ii-sel", t); } catch {}
+  if (location.hash === "#scheda") route(); else location.hash = "scheda";
+}
+function bondYield() { return plan.bond != null && plan.bond !== "" ? plan.bond / 100 : D.rendimento_aa; }
+function renderSheet() {
+  const r = current, el = $("#sheet");
+  if (!r) { el.innerHTML = `<p class="muted">Scegli un titolo dall'elenco.</p>`; return; }
+  const ey = r.val.ey, by = bondYield();
+  const inPf = plan.pf.includes(r.t);
+  const crit = (arr, cat) => `<ul class="crit">${arr.map(([id, st, val]) => { const g = D.regole[id] || {}; return `<li><i class="mk ${st}" aria-label="${STATO[st]}">${SYM[st]}</i><div><div class="lab">${esc(g.label || id)} <span class="small muted">· ${esc(g.cap || cat)}</span></div><div class="val">${esc(val)}</div><div class="rule">${esc(g.rule || "")}${g.why ? " — " + esc(g.why) : ""}</div></div></li>`; }).join("")}</ul>`;
+  el.innerHTML = `
+  <button class="back" id="back">← Torna all'elenco</button>
+  <div class="sh-head">
+    <div><p class="kicker">${esc(r.t)} · ${esc(r.m)}${r.paese ? " · " + esc(r.paese) : ""} · ${esc(r.settore)}</p><h2>${esc(r.n)}</h2>
+      <p style="margin-top:10px"><span class="pill ${esc(r.ver[0])}">${esc(r.ver[1])}</span></p></div>
+    <div class="sh-price"><span class="small muted">Prezzo di Mr. Market al ${esc(r.pxd)}</span><br><b>${nf(r.px, 2)} ${esc(r.pccy)}</b>
+      <br><span class="small muted">Capitalizzazione ${r.mcap ? nf(r.mcap / 1000, 1) + " mld $" : "—"} · dividendo ${pct(r.dy, 1)}</span></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Il righello del margine di sicurezza</h3>
+        <p class="small muted">Prezzo di oggi confrontato con i valori calcolati dai bilanci, in ${esc(r.ccy)} per azione. Graham compra solo con il prezzo ben sotto il valore (cap. 20).</p>
+        <div class="fig ruler" id="ruler"><svg></svg></div></div>
+      <div class="card" style="margin-top:16px"><h3>Utile per azione, anno per anno</h3>
+        <p class="small muted">In ${esc(r.ccy)}, rettificato per i frazionamenti. Graham guarda la media di più anni, mai un anno solo (cap. 12).</p>
+        <div class="fig bars" id="bars"><svg></svg></div></div>
+      <div class="card" style="margin-top:16px"><h3>Dividendi negli ultimi 20 anni</h3>
+        <div class="ribbon" id="ribbon"></div><div class="ribbon-l"><span>${D.anno_dividendi - 19}</span><span>${D.anno_dividendi}</span></div></div>
+    </div>
+    <div>
+      <div class="card"><h3>I 7 criteri dell'investitore difensivo</h3>${crit(r.def, "cap. 14")}</div>
+      <div class="card" style="margin-top:16px"><h3>Margine di sicurezza</h3>
+        <dl class="kv">
+          <dt>Rendimento degli utili (utile medio 3 anni ÷ prezzo)</dt><dd>${pct(ey, 1)}</dd>
+          <dt>Obbligazioni di alta qualità (AA)</dt><dd>${pct(by, 1)}</dd>
+          <dt>Vantaggio sulle obbligazioni in 10 anni (cap. 20)</dt><dd>${ey == null ? "—" : pct((ey - by) * 10)}</dd>
+          <dt>Numero di Graham √(22,5 × utile × valore contabile)</dt><dd>${nf(r.val.gn, 2)} ${esc(r.ccy)}</dd>
+          <dt>Valore contabile per azione</dt><dd>${nf(r.bv, 2)} ${esc(r.ccy)}</dd>
+          <dt>Capitale circolante netto per azione</dt><dd>${nf(r.ncav, 2)} ${esc(r.ccy)}</dd>
+          <dt>Calo peggiore degli utili in 10 anni (cap. 13)</dt><dd>${r.val.wd == null ? "—" : pct(r.val.wd)}</dd>
+        </dl>
+        <p class="small muted" style="margin-top:10px">${ey == null ? "" : ey >= by ? "Il rendimento degli utili supera quello delle obbligazioni: c'è un margine a favore del compratore." : "Il rendimento degli utili è sotto quello delle obbligazioni: secondo Graham manca il margine di sicurezza (cap. 20)."}</p>
+        ${r.warn.map(([, w]) => `<p class="warn">${esc(w)}</p>`).join("")}
+      </div>
+      <div class="actions">
+        <button class="pri" id="study">Studia questo titolo con Claude</button>
+        <button id="add">${inPf ? "Togli dal mio piano" : "Aggiungi al mio piano"}</button>
+      </div>
+      <div id="study-out" class="card" style="margin-top:14px" hidden><h3>Lo studio di Claude</h3><div class="study" id="study-text"></div></div>
+      <details><summary>Investitore intraprendente e net-net (cap. 15 e 7)</summary>${crit(r.ent, "cap. 15")}${crit([["netnet", r.nn[0], r.nn[1]]], "cap. 7")}
+        ${r.val.fv ? `<p class="small muted" style="margin-top:8px">Formula del cap. 11 (utile × (8,5 + 2 × crescita), con la crescita passata del ${nf(r.val.fg, 1)}% all'anno come ipotesi): ${nf(r.val.fv, 2)} ${esc(r.ccy)}. Graham stesso avverte che le proiezioni di crescita sono la parte più incerta della valutazione.</p>` : ""}</details>
+      <details><summary>Dati di bilancio usati</summary><dl class="kv">
+        <dt>Esercizio</dt><dd>${esc(r.bal.anno ?? "—")}</dd>
+        <dt>Attività correnti</dt><dd>${big(r.bal.ca, r.ccy)}</dd><dt>Passività correnti</dt><dd>${big(r.bal.cl, r.ccy)}</dd>
+        <dt>Passività totali</dt><dd>${big(r.bal.li, r.ccy)}</dd><dt>Debito a lungo termine</dt><dd>${big(r.bal.ltd, r.ccy)}</dd>
+        <dt>Patrimonio netto</dt><dd>${big(r.bal.eq, r.ccy)}</dd><dt>Avviamento</dt><dd>${big(r.bal.gw, r.ccy)}</dd>
+        <dt>Utile medio 3 anni per azione</dt><dd>${nf(r.e3, 2)} ${esc(r.ccy)}</dd></dl>
+        <p class="small muted" style="margin-top:8px">Fonte: ${esc(r.src)}.</p></details>
+    </div>
+  </div>`;
+  $("#back").addEventListener("click", () => { location.hash = "trova"; });
+  $("#add").addEventListener("click", () => { togglePf(r.t); renderSheet(); });
+  $("#study").addEventListener("click", study);
+  $("#ribbon").innerHTML = Array.from({length: 20}, (_, i) => { const y = D.anno_dividendi - 19 + i; const d = r.div.find(x => x[0] === y); const p = d && d[1] > 0; return `<i class="${p ? "p" : ""}" title="${y}: ${p ? "dividendo " + nf(d[1], 2) + " " + esc(r.pccy) : "nessun dividendo"}"></i>`; }).join("");
+  drawRuler(); drawBars();
+}
+const big = (x, c) => x == null ? "—" : nf(x / 1e9, 2) + " mld " + esc(c);
+
+let roR = null, roB = null;
+function drawRuler() {
+  const box = $("#ruler"); if (!box) return; const s = box.querySelector("svg"); const r = current;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+    const pts = [["Prezzo", r.pxf, "price"], ["Numero di Graham", r.val.gn], ["Valore contabile", r.bv], ["Patrimonio tangibile", r.tbv], ["Capitale circolante netto", r.ncav]].filter(p => p[1] != null && p[1] > 0);
+    if (!pts.length) { s.innerHTML = ""; return; }
+    const max = Math.max(...pts.map(p => p[1])) * 1.08, x = v => 12 + (W - 24) * v / max, y0 = 64;
+    let out = `<line x1="12" x2="${W - 12}" y1="${y0}" y2="${y0}" stroke="currentColor" stroke-opacity=".35"/>`;
+    const gn = r.val.gn;
+    if (gn && r.pxf) out += `<rect x="${Math.min(x(gn), x(r.pxf))}" y="${y0 - 10}" width="${Math.abs(x(gn) - x(r.pxf))}" height="20" fill="${r.pxf < gn ? "var(--blue)" : "var(--red)"}" opacity=".16"/>`;
+    const others = pts.filter(p => !p[2]).sort((a, b) => a[1] - b[1]);
+    others.forEach((p, i) => { const X = x(p[1]); const up = i % 2 === 0; out += `<line x1="${X}" x2="${X}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="currentColor"/><text x="${X}" y="${up ? y0 - 16 : y0 + 26}" font-size="11.5" text-anchor="${X > W * .78 ? "end" : X < W * .22 ? "start" : "middle"}" fill="currentColor">${esc(W < 520 ? p[0].split(" ")[0] : p[0])} ${nf(p[1], 1)}</text>`; });
+    const P = x(r.pxf); out += `<circle cx="${P}" cy="${y0}" r="7" fill="var(--ink)"/><text x="${P}" y="${H - 12}" font-size="12.5" font-weight="600" text-anchor="${P > W * .78 ? "end" : P < W * .22 ? "start" : "middle"}" fill="currentColor">Prezzo ${nf(r.pxf, 1)}</text>`;
+    s.innerHTML = out; s.style.color = "var(--ink)";
+  };
+  if (roR) roR.disconnect(); roR = new ResizeObserver(draw); roR.observe(box);
+}
+function drawBars() {
+  const box = $("#bars"); if (!box) return; const s = box.querySelector("svg"); const e = current.eps;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+    if (!e.length) { s.innerHTML = `<text x="8" y="24" fill="currentColor">Utili non disponibili</text>`; return; }
+    const hi = Math.max(0, ...e.map(d => d[1])), lo = Math.min(0, ...e.map(d => d[1])), top = 18, bot = H - 22;
+    const yv = v => top + (bot - top) * (hi - v) / ((hi - lo) || 1), bw = (W - 8) / e.length;
+    let out = `<line x1="0" x2="${W}" y1="${yv(0)}" y2="${yv(0)}" stroke="currentColor" stroke-opacity=".4"/>`;
+    e.forEach(([yr, v], i) => { const X = 4 + i * bw + bw * .15, w = bw * .7, y1 = yv(Math.max(v, 0)), h = Math.abs(yv(v) - yv(0));
+      out += `<rect x="${X}" y="${y1}" width="${w}" height="${Math.max(h, 1)}" fill="${v < 0 ? "var(--red)" : "var(--blue)"}"><title>${yr}: ${nf(v, 2)}</title></rect>`;
+      if (W >= 520 || i % 2 === 0 || i === e.length - 1) out += `<text x="${X + w / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity=".7">${W < 520 ? "'" + String(yr).slice(2) : yr}</text>`;
+      if (W >= 520 && e.length <= 16) out += `<text x="${X + w / 2}" y="${v < 0 ? yv(v) + 13 : y1 - 4}" font-size="10.5" text-anchor="middle" fill="currentColor">${nf(v, v >= 10 || v <= -10 ? 0 : 1)}</text>`; });
+    s.innerHTML = out; s.style.color = "var(--ink)";
+  };
+  if (roB) roB.disconnect(); roB = new ResizeObserver(draw); roB.observe(box);
+}
+
+/* ---------------- Claude */
+let samplePromise = null;
+const getSample = () => samplePromise || (samplePromise = (window.claude?.use ? window.claude.use("sample") : Promise.resolve(null)).catch(() => null));
+function stockBrief(r) {
+  return JSON.stringify({ticker: r.t, nome: r.n, mercato: r.m, paese: r.paese, settore: r.settore, tipo: r.tipo, valuta_bilancio: r.ccy,
+    prezzo: r.px, valuta_prezzo: r.pccy, prezzo_in_valuta_bilancio: r.pxf, data_prezzo: r.pxd, capitalizzazione_mln_usd: r.mcap,
+    utile_per_azione_annuale: r.eps, dividendi_per_anno: r.div, rendimento_dividendo: r.dy, utile_medio_3_anni: r.e3,
+    valore_contabile_per_azione: r.bv, patrimonio_tangibile_per_azione: r.tbv, capitale_circolante_netto_per_azione: r.ncav,
+    pe_medio_3_anni: r.pe3, prezzo_su_valore_contabile: r.pb, bilancio_ultimo: r.bal,
+    criteri_difensivi_cap14: r.def.map(([id, st, v]) => ({criterio: D.regole[id]?.label, esito: STATO[st], misura: v})),
+    criteri_intraprendenti_cap15: r.ent.map(([id, st, v]) => ({criterio: D.regole[id]?.label, esito: STATO[st], misura: v})),
+    net_net_cap7: {esito: STATO[r.nn[0]], misura: r.nn[1]}, valutazioni: r.val, rendimento_obbligazioni_AA: bondYield(),
+    segnali_allarme: r.warn.map(w => w[1]), giudizio_automatico: r.ver[1]});
+}
+async function study() {
+  const r = current, out = $("#study-out"), txt = $("#study-text"), btn = $("#study");
+  out.hidden = false; txt.textContent = "Claude sta studiando i numeri…"; btn.disabled = true;
+  const sample = await getSample();
+  if (!sample) { txt.textContent = "Claude non è disponibile in questa vista. Apri la pagina su claude.ai."; btn.disabled = false; return; }
+  const prompt = `Sei un analista che ragiona ESCLUSIVAMENTE con i principi di Benjamin Graham ne "L'investitore intelligente". Non usare altre teorie, non fare previsioni sul prezzo futuro, non inventare numeri: usa solo i dati forniti e dichiara quando mancano.
+
+${PRINCIPI}
+
+DATI DEL TITOLO (calcolati dai bilanci; "dati insufficienti" significa che la fonte gratuita non copre abbastanza anni):
+${stockBrief(r)}
+
+Scrivi in italiano semplice, per un risparmiatore che sta imparando, in testo semplice (niente markdown, niente asterischi), con questi paragrafi titolati:
+1. Che azienda raccontano i numeri (dimensione, stabilità degli utili, dividendi, crescita).
+2. Solidità finanziaria secondo Graham.
+3. Prezzo e margine di sicurezza (P/E medio, P/B, rendimento degli utili contro obbligazioni, numero di Graham).
+4. Come la vedrebbe l'investitore difensivo e come l'intraprendente.
+5. Cosa non fare con questo titolo (Mr. Market, speculazione) e cosa verificare di persona nei bilanci.
+Cita tra parentesi il capitolo per ogni regola usata. Massimo 450 parole. Chiudi con: "Materiale di studio, non consulenza."`;
+  try {
+    const ctl = new AbortController();
+    await sample(prompt, {signal: ctl.signal, onText: ({text}) => { txt.textContent = text; }});
+  } catch (e) {
+    txt.textContent = e?.code === "rate_limited" ? "Troppe richieste in poco tempo: riprova tra un minuto." : e?.code === "not_granted" ? "Per usare lo studio devi autorizzare la pagina a chiedere a Claude." : "Lo studio non è riuscito. Riprova.";
+  }
+  btn.disabled = false;
+}
+const chat = [];
+$("#ask").addEventListener("submit", async e => {
+  e.preventDefault(); const q = $("#ask-q").value.trim(); if (!q) return;
+  const sample = await getSample(); if (!sample) { $("#ask-off").hidden = false; return; }
+  $("#ask-q").value = ""; chat.push({role: "user", content: q});
+  const box = $("#chat"); const u = document.createElement("div"); u.className = "msg u"; u.textContent = q; box.append(u);
+  const a = document.createElement("div"); a.className = "msg a"; a.textContent = "…"; box.append(a);
+  const sys = `Rispondi come un tutor che insegna SOLO i principi di Benjamin Graham ne "L'investitore intelligente" (con il commento di Zweig). Cita i capitoli. Niente previsioni di prezzo, niente consigli su titoli specifici che non derivino dalle regole del libro; se la domanda esce dal libro, dillo. Italiano semplice, testo semplice senza markdown, massimo 250 parole.\n\n${PRINCIPI}`;
+  const msgs = chat.map((m, i) => i === 0 ? {role: "user", content: sys + "\n\nDomanda: " + m.content} : m);
+  try {
+    const res = await sample(msgs, {cache: false, onText: ({text}) => { a.textContent = text; }});
+    a.textContent = res.text; chat.push({role: "assistant", content: res.text});
+  } catch (err) { a.textContent = err?.code === "rate_limited" ? "Troppe richieste: riprova tra poco." : "Non sono riuscito a rispondere. Riprova."; chat.pop(); }
+});
+
+/* ---------------- piano (salvato nell'account con db, oppure solo in questo browser) */
+let dbRef = null, saveTimer = null, saving = Promise.resolve();
+function persist() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const copy = JSON.parse(JSON.stringify(plan));
+    if (dbRef) { saving = saving.then(() => dbRef.set(copy)).then(() => { $("#save-state").textContent = "Piano salvato nel tuo account."; }).catch(() => { $("#save-state").textContent = "Salvataggio nell'account non riuscito; il piano resta in questo browser."; }); }
+    try { localStorage.setItem("ii-plan", JSON.stringify(copy)); } catch {}
+  }, 600);
+}
+function togglePf(t) { plan.pf = plan.pf.includes(t) ? plan.pf.filter(x => x !== t) : [...plan.pf, t]; persist(); renderPlan(); }
+function renderPlan() {
+  const tgt = +plan.tgt || 50;
+  $("#tgt").value = tgt; $("#tgt-l").textContent = tgt + "%";
+  $("#sp-s").style.width = tgt + "%"; $("#sp-b").style.width = (100 - tgt) + "%";
+  $("#sp-s").textContent = `Azioni ${tgt}%`; $("#sp-b").textContent = `Obbligazioni ${100 - tgt}%`;
+  for (const [id, k] of [["#v-az", "az"], ["#v-ob", "ob"], ["#monthly", "monthly"], ["#bond", "bond"], ["#last-reb", "lastReb"]]) if (document.activeElement !== $(id)) $(id).value = plan[k] ?? "";
+  if (document.activeElement !== $("#bond") && (plan.bond == null || plan.bond === "") && D) $("#bond").placeholder = nf(D.rendimento_aa * 100, 1);
+  const az = +plan.az || 0, ob = +plan.ob || 0, tot = az + ob;
+  if (tot > 0) {
+    const cur = az / tot, diff = cur - tgt / 100, move = Math.abs(diff) * tot;
+    $("#rebal").innerHTML = `Oggi sei al <b>${pct(cur)}</b> in azioni. ` + (Math.abs(diff) >= 0.05
+      ? `Lo scarto supera i 5 punti: per tornare al ${tgt}% ${diff > 0 ? "sposta" : "investi"} circa <b>${money(move)}</b> ${diff > 0 ? "dalle azioni alle obbligazioni" : "dalle obbligazioni alle azioni"}. È proprio vendere quando sale e comprare quando scende (cap. 4).`
+      : `Sei vicino all'obiettivo: nessun ribilanciamento necessario.`);
+  } else $("#rebal").textContent = "Inserisci i valori per sapere se serve ribilanciare.";
+  if (plan.lastReb) { const d = new Date(plan.lastReb + "T12:00:00"); d.setMonth(d.getMonth() + 6); const late = d < new Date();
+    $("#next-reb").innerHTML = `Prossimo ribilanciamento: <b>${d.toLocaleDateString("it-IT", {day: "numeric", month: "long", year: "numeric"})}</b>${late ? " — è già il momento." : "."}`;
+  } else $("#next-reb").textContent = "";
+  const m = +plan.monthly || 0;
+  $("#monthly-split").innerHTML = m > 0 ? `Ogni mese: <b>${money(m * tgt / 100)}</b> in azioni (per esempio un fondo indicizzato o i tuoi titoli) e <b>${money(m * (100 - tgt) / 100)}</b> in obbligazioni.` : "";
+  const pf = plan.pf.map(t => rows.find(r => r.t === t)).filter(Boolean);
+  $("#pf").innerHTML = pf.length ? pf.map(r => `<li><span><b>${esc(r.t)}</b> <span class="small muted">${esc(r.n)} · ${esc(r.settore)}</span></span><button data-rm="${esc(r.t)}" aria-label="Togli ${esc(r.t)}">Togli</button></li>`).join("") : `<li class="muted">Nessun titolo ancora.</li>`;
+  const bySect = {}; pf.forEach(r => bySect[r.settore] = (bySect[r.settore] || 0) + 1);
+  const topS = Object.entries(bySect).sort((a, b) => b[1] - a[1])[0];
+  const notes = [];
+  if (pf.length && pf.length < 10) notes.push(`Hai ${pf.length} titoli: Graham ne suggerisce almeno 10.`);
+  if (pf.length > 30) notes.push(`Hai ${pf.length} titoli: oltre 30 la diversificazione non aggiunge molto (cap. 5).`);
+  if (topS && pf.length >= 4 && topS[1] / pf.length > 0.3) notes.push(`Il ${pct(topS[1] / pf.length)} dei titoli è nel settore ${topS[0]}: troppo concentrato.`);
+  const weak = pf.filter(r => r.ver[0] !== "supera"); if (weak.length) notes.push(`${weak.length} titoli oggi non superano tutti i criteri difensivi.`);
+  $("#pf-note").textContent = notes.join(" ");
+  $("#signed").checked = !!plan.signed;
+  $("#signed-on").textContent = plan.signed && plan.signedOn ? `Sottoscritto il ${new Date(plan.signedOn + "T12:00:00").toLocaleDateString("it-IT")}. Rileggilo quando ti viene voglia di vendere o comprare d'impulso.` : "";
+}
+$("#pf").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) togglePf(b.dataset.rm); });
+$("#tgt").addEventListener("input", e => { plan.tgt = +e.target.value; persist(); renderPlan(); });
+for (const [id, k, num] of [["#v-az", "az", 1], ["#v-ob", "ob", 1], ["#monthly", "monthly", 1], ["#bond", "bond", 1], ["#last-reb", "lastReb", 0]])
+  $(id).addEventListener("input", e => { const v = e.target.value; plan[k] = v === "" ? null : num ? +v : v; persist(); renderPlan(); });
+$("#signed").addEventListener("change", e => { const d = new Date(); plan.signed = e.target.checked; plan.signedOn = e.target.checked ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : ""; persist(); renderPlan(); });
+
+async function initPlan() {
+  try { const l = JSON.parse(localStorage.getItem("ii-plan") || "null"); if (l) plan = {...plan, ...l}; } catch {}
+  renderPlan();
+  if (!window.claude?.use) { $("#save-state").textContent = "Il piano è salvato solo in questo browser."; return; }
+  try {
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const id = db && user ? await user.id() : null;
+    if (!id) { $("#save-state").textContent = "Il piano è salvato solo in questo browser."; return; }
+    dbRef = db.doc(`data/users/${id}/piano`);
+    const timer = setTimeout(() => { $("#save-state").textContent = "Il piano nell'account non è ancora raggiungibile; uso la copia di questo browser."; }, 10000);
+    const snap = await dbRef.get(); clearTimeout(timer);
+    if (snap.exists) { plan = {...plan, ...snap.data()}; renderPlan(); }
+    $("#save-state").textContent = "Il piano è salvato nel tuo account ed è visibile solo a te.";
+  } catch { dbRef = null; $("#save-state").textContent = "Il piano è salvato solo in questo browser."; }
+}
+
+/* ---------------- principi */
+function renderPrinciples() {
+  const S = [
+    ["Investire, non speculare (cap. 1)", "Si investe solo dopo un'analisi approfondita, con sicurezza del capitale e un rendimento adeguato. Ciò che non rispetta queste tre condizioni è speculazione: va tenuta separata e piccola."],
+    ["Mr. Market (cap. 8)", "Il prezzo di ogni giorno è un'offerta, non un giudizio. Si compra quando Mr. Market è pessimista, si vende quando è euforico, e il resto del tempo lo si ignora. Per questo i dati qui si aggiornano ogni settimana, non ogni minuto."],
+    ["L'investitore difensivo (cap. 4, 5, 14)", `Azioni tra il 25% e il 75%, di norma 50/50, ribilanciando. 10-30 aziende grandi e solide. I 7 criteri: dimensione (vendite ≥ ${nf(D.soglie.vendite_min_usd / 1e6, 0)} mln $ e capitalizzazione ≥ ${nf(D.soglie.cap_min_usd / 1e9, 0)} mld $), indice corrente ≥ 2 e debito ≤ capitale circolante, utili positivi per 10 anni, dividendi per 20 anni, utile +33% in 10 anni, P/E ≤ 15 sulla media di 3 anni, P/B ≤ 1,5 o P/E × P/B ≤ 22,5.`],
+    ["L'investitore intraprendente (cap. 6, 7, 15)", "Chi dedica molto tempo può cercare aziende impopolari e titoli affare: indice corrente ≥ 1,5, debito ≤ 110% del capitale circolante, nessuna perdita in 5 anni, un dividendo, utili in crescita, prezzo sotto il 120% del patrimonio tangibile e P/E ≤ 9. Deve evitare IPO, obbligazioni scadenti e trading."],
+    ["Titoli net-net (cap. 7)", "Azioni quotate a meno di due terzi del capitale circolante netto: attività correnti meno tutte le passività. Si paga zero per fabbriche e marchi. Vanno comprate in gruppo, molte insieme."],
+    ["Margine di sicurezza (cap. 20)", "Il concetto centrale: comprare molto sotto il valore. Il rendimento degli utili (utile ÷ prezzo) deve superare con ampiezza quello delle obbligazioni di qualità. Non esistono buone azioni, solo buoni prezzi."],
+    ["Leggere gli utili (cap. 11, 12)", "Usare medie di più anni, diffidare degli oneri «straordinari» che ritornano, della diluizione e delle proiezioni troppo lunghe."],
+    ["Cosa non fa questa app", "Non prevede i prezzi, non usa indicatori tecnici e non stima i dati mancanti: quando un dato manca, il criterio risulta «dati insufficienti»."]];
+  $("#principles").innerHTML = S.map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join("");
+}
+
+/* ---------------- viste */
+const VIEWS = ["trova", "scheda", "piano", "graham", "principi"];
+function route() {
+  let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = "trova";
+  if (v === "scheda" && !current && D) { let t = null; try { t = localStorage.getItem("ii-sel"); } catch {} current = rows.find(r => r.t === t) || null; if (!current) v = "trova"; }
+  for (const x of VIEWS) $("#v-" + x).hidden = x !== v;
+  $("#tab-scheda").hidden = !current;
+  if (current) $("#tab-scheda").textContent = "Scheda " + current.t;
+  document.querySelectorAll("nav.tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
+  if (v === "scheda" && D) { renderSheet(); window.scrollTo({top: $("#v-scheda").offsetTop - 10}); }
+  if (v === "piano") renderPlan();
+}
+addEventListener("hashchange", route);
+route(); load(); initPlan();
+}
+</script>
+</body>
+</html>

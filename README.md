@@ -10,3 +10,12 @@ App web che trasforma un libro in un percorso di lezioni quotidiane per applicar
 
 Il file `index.html` è pubblicato come Artifact su claude.ai (usa le capacità `sample`, `db` e `user`).
 Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salvati nell'account.
+
+---
+
+# L'Investitore Intelligente (cartella `investitore-intelligente/`)
+
+Screener che applica **solo i criteri di Benjamin Graham** a circa 800 grandi aziende di USA ed Europa,
+con scheda di studio per titolo, analisi di Claude e piano personale da investitore difensivo.
+Pubblicato come Artifact su claude.ai (capacità `sample`, `db` e `user`); i dati vengono rigenerati con
+`python -m graham esporta`. Dettagli in `investitore-intelligente/README.md`.
