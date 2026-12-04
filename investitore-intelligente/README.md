@@ -1,7 +1,22 @@
-# L'Investitore Intelligente — lo screener di Benjamin Graham
+# L'Investitore Intelligente — azioni halal scelte con il metodo di Benjamin Graham
 
-Pagina su claude.ai che **cerca, trova e studia** azioni di Stati Uniti ed Europa usando **solo i criteri** de
-*L'investitore intelligente* (Graham, ed. 1973, con il commento di Jason Zweig).
+Pagina su claude.ai che **cerca, trova e studia** azioni di Stati Uniti ed Europa **conformi alla Shari'a** usando
+**solo i criteri** de *L'investitore intelligente* (Graham, ed. 1973, con il commento di Jason Zweig).
+
+## Filtro halal (`graham/halal.py`)
+
+Ogni titolo passa prima il filtro halal, secondo lo standard **AAOIFI n. 21**:
+
+- **Attività**: escluse banche, assicurazioni e credito convenzionali (riba), alcolici, maiale, tabacco, gioco
+  d'azzardo, e i rami finanziari che prestano a interesse oltre il 5% dei ricavi. Armi, intrattenimento, alberghi,
+  ristoranti e supermercati sono segnalati come **dubbi**, perché studiosi e indici islamici divergono.
+- **Bilancio**, sulla capitalizzazione media di 24 mesi: debito con interessi < 30%, liquidità e titoli
+  fruttiferi < 30%, interessi attivi < 5% dei ricavi. Per gli USA il debito e la liquidità sono confrontati tra SEC e
+  Yahoo e si tiene il valore più alto (scelta prudente).
+- **Purificazione**: la quota di dividendo pari alla quota di ricavi da interessi va data in beneficenza.
+
+Nel piano difensivo la parte "obbligazioni" di Graham diventa **sukuk e liquidità senza interessi**.
+Il filtro è automatico su dati pubblici e non sostituisce il parere di uno studioso qualificato.
 
 Seguendo il libro, l'app mette al centro l'**investitore difensivo**:
 

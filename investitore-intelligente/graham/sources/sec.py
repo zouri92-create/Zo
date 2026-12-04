@@ -19,14 +19,25 @@ FLOW_TAGS = {
     "eps": ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic"],
     "net_income": ["NetIncomeLoss", "NetIncomeLossAvailableToCommonStockholdersBasic", "ProfitLoss"],
     "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"],
+    # interessi attivi (reddito non ammesso secondo la Shari'a)
+    "interest_income": ["InvestmentIncomeInterest", "InvestmentIncomeInterestAndDividend", "InterestIncomeOther"],
 }
 INSTANT_TAGS = {
     "assets": ["Assets"],
     "current_assets": ["AssetsCurrent"],
     "current_liabilities": ["LiabilitiesCurrent"],
     "liabilities": ["Liabilities"],
-    "long_term_debt": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations",
-                       "LongTermDebt", "LongTermDebtAndFinanceLeaseObligationsNoncurrent"],
+    "ltd_nc": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations",
+               "LongTermDebtAndFinanceLeaseObligationsNoncurrent"],
+    "ltd_all": ["LongTermDebt"],                        # include la parte in scadenza entro l'anno
+    "debt_current": ["DebtCurrent"],                    # debito a breve totale
+    "ltd_current": ["LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent"],
+    "st_borrowings": ["ShortTermBorrowings", "CommercialPaper", "OtherShortTermBorrowings"],
+    "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents", "Cash"],
+    "st_investments": ["ShortTermInvestments", "MarketableSecuritiesCurrent",
+                       "AvailableForSaleSecuritiesDebtSecuritiesCurrent", "OtherShortTermInvestments"],
+    "lt_investments": ["MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent"],
+    "receivables": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"],
     "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
     "goodwill": ["Goodwill"],
     "intangibles": ["IntangibleAssetsNetExcludingGoodwill", "FiniteLivedIntangibleAssetsNet"],
@@ -162,6 +173,22 @@ def build_annual(slim, splits):
         fill(f, tags, slim["flow"])
     for f, tags in INSTANT_TAGS.items():
         fill(f, tags, slim["instant"])
+    # Debito: per Graham conta quello a lungo termine; per il filtro halal tutto il debito con interessi.
+    for row in annual.values():
+        nc, alld = row.pop("ltd_nc", None), row.pop("ltd_all", None)
+        cur_all, cur_ltd, stb = row.pop("debt_current", None), row.pop("ltd_current", None), row.pop("st_borrowings", None)
+        row["long_term_debt"] = nc if nc is not None else alld
+        if nc is not None:
+            current = cur_all if cur_all is not None else (cur_ltd or 0) + (stb or 0)
+            row["total_debt"] = nc + current
+        elif alld is not None:
+            row["total_debt"] = alld + (stb or 0)
+        elif cur_all is not None or cur_ltd is not None or stb is not None:
+            row["total_debt"] = cur_all if cur_all is not None else (cur_ltd or 0) + (stb or 0)
+        cash, sti, lti = row.pop("cash", None), row.pop("st_investments", None), row.pop("lt_investments", None)
+        if cash is not None or sti is not None:
+            # AAOIFI: liquidità e investimenti fruttiferi, anche quelli a lungo termine
+            row["cash_sti"] = (cash or 0) + (sti or 0) + (lti or 0)
     # Passività totali mancanti: totale passivo meno patrimonio.
     for row in annual.values():
         if row.get("liabilities") is None and row.get("liab_and_equity") is not None:

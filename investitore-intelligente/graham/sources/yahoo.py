@@ -41,6 +41,7 @@ def market(ticker, max_age_s=DAY):
         return hit
 
     def load():
+        import pandas as pd
         t = _yf().Ticker(ticker)
         h = t.history(period="max", auto_adjust=False, actions=True)
         if h is None or h.empty:
@@ -49,8 +50,11 @@ def market(ticker, max_age_s=DAY):
         close = h["Close"].dropna()
         divs = h["Dividends"] if "Dividends" in h else None
         spl = h["Stock Splits"] if "Stock Splits" in h else None
+        last = close.index[-1]
+        recent = close[close.index >= last - pd.Timedelta(days=730)]
         return {
             "price": float(close.iloc[-1]),
+            "avg24": float(recent.mean()),   # prezzo medio degli ultimi 24 mesi (per i rapporti halal)
             "date": close.index[-1].strftime("%Y-%m-%d"),
             "currency": meta.get("currency", ""),
             "dividends": [[d.strftime("%Y-%m-%d"), float(v)] for d, v in divs.items() if v and v > 0] if divs is not None else [],
@@ -81,6 +85,7 @@ INCOME_ROWS = {
     "net_income": ["Net Income Common Stockholders", "Net Income"],
     "eps": ["Diluted EPS", "Basic EPS"],
     "shares": ["Diluted Average Shares", "Basic Average Shares"],
+    "interest_income": ["Interest Income", "Interest Income Non Operating"],
 }
 BALANCE_ROWS = {
     "assets": ["Total Assets"],
@@ -93,6 +98,11 @@ BALANCE_ROWS = {
     "intangibles": ["Other Intangible Assets"],
     "preferred": ["Preferred Stock"],
     "shares_end": ["Ordinary Shares Number", "Share Issued"],
+    "cash_sti": ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"],
+    "receivables": ["Accounts Receivable", "Receivables"],
+    "current_debt": ["Current Debt"],
+    "ltd_for_total": ["Long Term Debt"],
+    "total_debt_row": ["Total Debt"],
 }
 
 
@@ -126,6 +136,13 @@ def statements(ticker, max_age_s=7 * DAY):
             if row.get("eps") is None and row.get("net_income") is not None and row.get("shares"):
                 row["eps"] = row["net_income"] / row["shares"]
             row.pop("shares_end", None)
+            if row.get("current_debt") is not None or row.get("ltd_for_total") is not None:
+                row["total_debt"] = (row.get("current_debt") or 0) + (row.get("ltd_for_total") or 0)
+            elif row.get("total_debt_row") is not None:
+                row["total_debt"] = row["total_debt_row"]  # include anche i leasing: stima prudente
+            row.pop("current_debt", None)
+            row.pop("ltd_for_total", None)
+            row.pop("total_debt_row", None)
         # Yahoo a volte aggiunge una colonna quasi vuota per un anno vecchio: la togliamo.
         return {y: r for y, r in out.items() if len(r) >= 3}
 

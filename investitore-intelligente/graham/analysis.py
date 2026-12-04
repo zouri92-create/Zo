@@ -4,6 +4,7 @@ from dataclasses import asdict
 from datetime import date, datetime, timedelta
 
 from . import criteria as K
+from . import halal as H
 from .model import Company
 from .sources import sec, yahoo
 
@@ -73,7 +74,8 @@ def build_company(row, today=None):
     tk = row["ticker"]
     usa = bool(row.get("cik"))
     c = Company(ticker=tk, name=row.get("nome", tk), market="USA" if usa else "Europa",
-                sector=row.get("settore", ""), indices=row.get("indici", ""))
+                sector=row.get("settore", ""), indices=row.get("indici", ""),
+                sub_industry=row.get("sottosettore", "") or "")
     mk = yahoo.market(tk)
     if not mk:
         raise LookupError("prezzo non trovato su Yahoo")
@@ -105,6 +107,7 @@ def build_company(row, today=None):
         c.name = inf.get("longName") or c.name
         c.sector = inf.get("sector") or (c.sector if c.sector != "nan" else "")
         c.industry = inf.get("industry") or ""
+        c.sub_industry = c.sub_industry or c.industry
         c.country = c.country or inf.get("country") or ""
         c.currency = inf.get("financialCurrency") or mk["currency"]
         if c.currency in ("GBp", "GBX"):
@@ -133,6 +136,25 @@ def build_company(row, today=None):
         if ys and c.annual[ys[-1]].get("current_liabilities"):
             c.kind = "industriale"
     c.price = c.price_local * yahoo.fx_rate(c.price_currency, c.currency)
+    if mk.get("avg24"):
+        c.price_avg24 = mk["avg24"] * yahoo.fx_rate(c.price_currency, c.currency)
+    # Filtro halal: alcune società (es. immobiliari) registrano alla SEC il debito in voci che non leggiamo.
+    # Per prudenza confrontiamo debito, liquidità e interessi attivi con l'ultimo bilancio Yahoo e teniamo il
+    # valore più alto: meglio escludere un titolo per eccesso che approvarlo per difetto.
+    if usa and c.annual:
+        last = max(c.annual)
+        row_l = c.annual[last]
+        try:
+            ys = yahoo.statements(tk)
+        except Exception:
+            ys = {}
+        near = [y for y in ys if last - 1 <= y <= last + 1]
+        if near:
+            yy = max(near)
+            for f in ("total_debt", "cash_sti", "interest_income"):
+                v = ys[yy].get(f)
+                if v is not None and (row_l.get(f) is None or v > row_l[f]):
+                    row_l[f] = v
     c.usd_rate = yahoo.fx_rate(c.currency, "USD")
     return c
 
@@ -145,7 +167,7 @@ def analyze(c: Company, bond_yield=None, today=None):
     warn = K.warnings(c)
     vcode, vtext = K.verdict(defn)
     return {"company": c, "defensive": defn, "enterprising": ent, "netnet": nn,
-            "valuation": val, "warnings": warn, "verdict": (vcode, vtext)}
+            "valuation": val, "warnings": warn, "verdict": (vcode, vtext), "halal": H.check(c)}
 
 
 def _r(x, d=4):
@@ -193,6 +215,10 @@ def to_record(res):
                 "fv": _r(v.formula_value), "fg": _r(v.formula_g, 1), "wd": _r(v.worst_drop)},
         "warn": [[a, b] for a, b in res["warnings"]],
         "ver": list(res["verdict"]),
+        "halal": {"st": res["halal"].status, "att": list(res["halal"].activity),
+                  "r": [[x.id, x.status, x.value] for x in res["halal"].checks],
+                  "pur": _r(res["halal"].purification)},
+        "sub": c.sub_industry,
         "src": c.source,
     }
 
@@ -202,4 +228,6 @@ def rules_catalog(res):
     out = {}
     for x in res["defensive"] + res["enterprising"] + [res["netnet"]]:
         out[x.id] = {"label": x.label, "rule": x.rule, "cap": x.chapter, "why": x.why}
+    for x in res["halal"].checks:
+        out["h_" + x.id] = {"label": x.label, "rule": x.rule, "cap": "AAOIFI, standard 21", "why": ""}
     return out

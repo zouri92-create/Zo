@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 ANNUAL_FIELDS = (
     "revenue", "eps", "net_income", "assets", "current_assets", "current_liabilities",
     "liabilities", "long_term_debt", "equity", "goodwill", "intangibles", "preferred", "shares",
+    "total_debt", "cash_sti", "receivables", "interest_income",
 )
 
 
@@ -24,6 +25,8 @@ class Company:
     price_local: float | None = None
     price_currency: str = ""    # valuta di quotazione (es. GBp)
     price_date: str = ""
+    price_avg24: float | None = None  # prezzo medio 24 mesi, valuta di bilancio
+    sub_industry: str = ""            # sottosettore GICS (USA) o industria Yahoo (Europa)
     shares: float | None = None # azioni in circolazione più recenti
     usd_rate: float = 1.0       # 1 unità di valuta di bilancio = usd_rate dollari
     annual: dict = field(default_factory=dict)        # anno -> {campo: valore}

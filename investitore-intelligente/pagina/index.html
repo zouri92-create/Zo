@@ -10,12 +10,13 @@
 /* VOICE: sobria e precisa, come un listino di borsa stampato; nessuna promessa, solo regole e numeri.
    IDEA: il "Stock Guide" di Standard & Poor's che Graham sfogliava nel cap. 15: un registro fitto di titoli con i segni ✓ ✗.
    PICTURE: il registro stesso (la lista con le sette caselle di Graham) e, nella scheda, il "righello del margine di sicurezza".
-   COLOUR and TYPE: bianco carta, inchiostro #14110f, blu oltremare #1d2bd8 per ciò che supera, mattone per ciò che fallisce; Spectral + Inter.
+   COLOUR and TYPE: bianco carta, inchiostro #14110f, blu oltremare #1d2bd8 per Graham, verde solo per il giudizio halal, mattone per ciò che fallisce; Spectral + Inter.
    LAYOUT: titolo con la scoperta della settimana, poi il registro a tutta larghezza; schede e piano come viste separate. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0d0e18);--paper:light-dark(#f6f6f9,#151729);--ink:light-dark(#14110f,#e8e8f0);
   --muted:light-dark(#5d6170,#9a9db0);--line:light-dark(#dcdde4,#2a2d44);--blue:light-dark(#1d2bd8,#8f99ff);
-  --blue-soft:light-dark(#e8eafd,#1c2150);--red:light-dark(#b3261e,#ff8a80);--red-soft:light-dark(#fbeceb,#3a1a1a);
+  --blue-soft:light-dark(#e8eafd,#1c2150);--green:light-dark(#1d6b45,#7fd6a6);--green-soft:light-dark(#e7f4ec,#16301f);
+  --amber:light-dark(#8a5a00,#f2c46d);--amber-soft:light-dark(#fbf3e2,#33280f);--red:light-dark(#b3261e,#ff8a80);--red-soft:light-dark(#fbeceb,#3a1a1a);
   --f-t:"Spectral",Georgia,serif;--f-u:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -61,6 +62,12 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color
 .pill.supera{background:var(--blue);color:#fff}.pill.caro{background:var(--blue-soft);color:var(--blue)}
 .pill.escluso,.pill.debole{background:var(--red-soft);color:var(--red)}.pill.incompleto,.pill.verificare{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 .more{margin-top:14px}
+.hb{display:inline-block;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line)}
+.hb.halal{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.hb.dubbio{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.hb.no{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.hb.verificare{color:var(--muted)}
+.hcard{border-color:var(--green)}
 .scroll{overflow-x:auto}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin:10px 0 0}
 .legend span{display:inline-flex;gap:6px;align-items:center}
@@ -73,7 +80,7 @@ nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color
 .card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
 .card h3{margin-bottom:6px}
 .fig{position:relative;min-height:150px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig.ruler{min-height:132px}.fig.bars{min-height:190px}
+.fig.ruler{min-height:160px}.fig.bars{min-height:190px}
 .ribbon{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:8px}
 .ribbon i{height:26px;border-radius:3px;background:var(--line)}.ribbon i.p{background:var(--blue)}
 .ribbon-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
@@ -115,8 +122,8 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 </head>
 <body>
 <header class="top band"><div class="wrap">
-  <p class="kicker">L'investitore intelligente · lo screener di Benjamin Graham</p>
-  <h1 id="title">Quali azioni passerebbero l'esame di Graham?</h1>
+  <p class="kicker">L'investitore intelligente · azioni halal scelte con il metodo di Benjamin Graham</p>
+  <h1 id="title">Quali azioni halal passerebbero l'esame di Graham?</h1>
   <p class="lead" id="lead">Caricamento dei dati…</p>
   <div class="figs" id="figs"></div>
   <nav class="tabs" aria-label="Sezioni">
@@ -127,6 +134,9 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 <main>
 <section class="band" id="v-trova"><div class="wrap">
   <div class="filters">
+    <label>Conformità<select id="fh">
+      <option value="halal">Solo halal (AAOIFI)</option><option value="dubbio">Halal e dubbie</option><option value="">Tutte, anche non halal</option>
+    </select></label>
     <label>Cerca<input type="search" id="q" placeholder="Nome o ticker" autocomplete="off"></label>
     <label>Mercato<select id="fm"><option value="">Tutti</option><option>USA</option><option>Europa</option></select></label>
     <label>Settore<select id="fs"><option value="">Tutti</option></select></label>
@@ -145,7 +155,7 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
   </div>
   <p class="small muted" id="count"></p>
   <div class="scroll"><table class="ledger" id="tbl">
-    <thead><tr><th>Titolo</th><th class="hide-s">Mercato</th><th title="I 7 criteri del cap. 14">Criteri difensivi</th><th class="num">P/E 3a</th><th class="num">P/B</th><th class="num" title="Prezzo rispetto al numero di Graham">Sconto</th><th class="hide-s">Giudizio</th></tr></thead>
+    <thead><tr><th>Titolo</th><th class="hide-s">Mercato</th><th>Halal</th><th title="I 7 criteri del cap. 14">Criteri difensivi</th><th class="num">P/E 3a</th><th class="num">P/B</th><th class="num" title="Prezzo rispetto al numero di Graham: negativo = sotto il valore, positivo = sopra">vs Graham</th><th class="hide-s">Giudizio</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <div class="legend"><span><i class="mk ok">✓</i>superato</span><span><i class="mk ko">✗</i>non superato</span><span><i class="mk">?</i>dati insufficienti</span><span><i class="mk na">–</i>non applicabile</span>
@@ -157,16 +167,16 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
 <section class="band" id="v-piano" hidden><div class="wrap">
   <h2>Il mio piano da investitore difensivo</h2>
-  <p class="lead">Graham consiglia a quasi tutti la via difensiva: dividere il patrimonio tra azioni e obbligazioni, ribilanciare, investire la stessa somma ogni mese e scegliere poche aziende solide comprate con margine di sicurezza (cap. 4, 5 e 14).</p>
+  <p class="lead">Graham consiglia a quasi tutti la via difensiva: dividere il patrimonio tra azioni e obbligazioni, ribilanciare, investire la stessa somma ogni mese e scegliere poche aziende solide comprate con margine di sicurezza (cap. 4, 5 e 14). Le obbligazioni convenzionali pagano interessi (riba): qui la parte "obbligazioni" diventa sukuk e liquidità senza interessi, e la parte azionaria solo titoli halal o un ETF islamico.</p>
   <p class="small muted" id="save-state" style="margin-top:8px"></p>
   <div class="plan" style="margin-top:20px">
     <div class="card">
-      <h3>1 · Azioni e obbligazioni</h3>
-      <p class="small muted">Mai meno del 25% né più del 75% in azioni; la scelta più semplice è 50/50 (cap. 4).</p>
+      <h3>1 · Azioni halal e sukuk</h3>
+      <p class="small muted">Mai meno del 25% né più del 75% in azioni; la scelta più semplice è 50/50 (cap. 4). Il resto in sukuk o liquidità senza interessi.</p>
       <label class="field">Quota in azioni: <b id="tgt-l">50%</b><input type="range" id="tgt" min="25" max="75" step="5" value="50"></label>
-      <div class="split"><div class="s" id="sp-s">Azioni 50%</div><div class="b" id="sp-b">Obbligazioni 50%</div></div>
+      <div class="split"><div class="s" id="sp-s">Azioni 50%</div><div class="b" id="sp-b">Sukuk e liquidità 50%</div></div>
       <label class="field">Valore attuale delle azioni (€)<input type="number" id="v-az" min="0" step="100" inputmode="decimal"></label>
-      <label class="field">Valore attuale di obbligazioni e liquidità (€)<input type="number" id="v-ob" min="0" step="100" inputmode="decimal"></label>
+      <label class="field">Valore attuale di sukuk e liquidità senza interessi (€)<input type="number" id="v-ob" min="0" step="100" inputmode="decimal"></label>
       <p id="rebal" style="margin-top:12px"></p>
     </div>
     <div class="card">
@@ -176,7 +186,7 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
       <p id="next-reb" style="margin-top:8px"></p>
       <label class="field">Somma da investire ogni mese (€)<input type="number" id="monthly" min="0" step="10" inputmode="decimal"></label>
       <p id="monthly-split" style="margin-top:8px"></p>
-      <label class="field">Rendimento delle obbligazioni di alta qualità (AA), per il margine di sicurezza<input type="number" id="bond" min="0" max="20" step="0.1" inputmode="decimal"></label>
+      <label class="field">Rendimento di riferimento, in % (sukuk o obbligazioni di qualità), per il margine di sicurezza<input type="number" id="bond" min="0" max="20" step="0.1" inputmode="decimal"></label>
     </div>
     <div class="card">
       <h3>3 · I miei titoli</h3>
@@ -186,7 +196,7 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
     </div>
     <div class="card">
       <h3>4 · Contratto con me stesso</h3>
-      <p class="contract" id="contract-text">Mi impegno a investire ogni mese la somma stabilita, a non comprare perché il mercato è salito e a non vendere perché è sceso. Tratterò Mr. Market come un servitore, non come un padrone. Ribilancerò solo nelle date fissate e terrò gli investimenti almeno 10 anni, salvo vere emergenze.</p>
+      <p class="contract" id="contract-text">Mi impegno a investire ogni mese la somma stabilita, solo in modo halal, a non comprare perché il mercato è salito e a non vendere perché è sceso. Purificherò i dividendi della quota dovuta. Tratterò Mr. Market come un servitore, non come un padrone. Ribilancerò solo nelle date fissate e terrò gli investimenti almeno 10 anni, salvo vere emergenze.</p>
       <label class="field" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="signed" style="min-height:auto;width:22px;height:22px"> Lo sottoscrivo</label>
       <p class="small muted" id="signed-on"></p>
     </div>
@@ -195,9 +205,9 @@ footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 
 <section class="band" id="v-graham" hidden><div class="wrap">
   <h2>Chiedi a Graham</h2>
-  <p class="lead">Claude risponde usando solo i principi de <i>L'investitore intelligente</i>, citando i capitoli. Niente previsioni sui prezzi.</p>
+  <p class="lead">Claude risponde usando solo i principi de <i>L'investitore intelligente</i>, citando i capitoli, nel rispetto dei criteri halal. Niente previsioni sui prezzi.</p>
   <div class="chat" id="chat" style="margin-top:18px"></div>
-  <form class="ask" id="ask"><input id="ask-q" placeholder="Es. Devo vendere se un titolo scende del 30%?" autocomplete="off"><button class="pri" type="submit">Chiedi</button></form>
+  <form class="ask" id="ask"><input id="ask-q" placeholder="Es. Con cosa sostituisco le obbligazioni del piano 50/50?" autocomplete="off"><button class="pri" type="submit">Chiedi</button></form>
   <p class="small muted" id="ask-off" hidden>Qui Claude non è disponibile: apri la pagina su claude.ai per usare questa funzione.</p>
 </div></section>
 
@@ -224,6 +234,7 @@ const STATO = {ok:"superato", ko:"non superato", nd:"dati insufficienti", na:"no
 let D = null, rows = [], shown = 60, current = null;
 let plan = {tgt:50, az:null, ob:null, lastReb:"", monthly:null, bond:null, pf:[], signed:false, signedOn:""};
 
+const HALAL = `VINCOLO HALAL: l'utente è musulmano e investe solo in azioni conformi alla Shari'a. Filtro usato (AAOIFI, Shari'a Standard 21): attività principale non vietata (niente banche, assicurazioni e credito convenzionali basati sugli interessi/riba, alcolici, maiale, tabacco, gioco d'azzardo, intrattenimento per adulti; armi, intrattenimento, alberghi, ristoranti e supermercati sono casi su cui studiosi e indici islamici divergono); debito con interessi < 30% e liquidità/titoli fruttiferi < 30% della capitalizzazione media di 24 mesi; redditi non ammessi (interessi) < 5% dei ricavi; la quota di dividendo corrispondente ai redditi non ammessi va purificata (data in beneficenza). Le obbligazioni convenzionali pagano interessi (riba): nella parte "obbligazioni" del piano di Graham il musulmano usa sukuk o liquidità senza interessi. Vietati anche margine (prestiti a interesse) e vendite allo scoperto. Per la decisione finale rimanda sempre a uno studioso qualificato.`;
 const PRINCIPI = `PRINCIPI DE "L'INVESTITORE INTELLIGENTE" (Benjamin Graham, ed. 1973, commento di J. Zweig)
 - Cap. 1: Investire = analisi approfondita + sicurezza del capitale + rendimento adeguato. Tutto il resto è speculazione; la speculazione va tenuta separata e limitata (Zweig: max 10%).
 - Cap. 2-3: Il futuro dei prezzi non è prevedibile; più alto il prezzo pagato, più basso il rendimento futuro. Non proiettare il passato.
@@ -250,26 +261,31 @@ async function load() {
   rows = D.titoli;
   const sect = [...new Set(rows.map(r => r.settore))].sort((a, b) => a.localeCompare(b, "it"));
   $("#fs").innerHTML = '<option value="">Tutti</option>' + sect.map(s => `<option>${esc(s)}</option>`).join("");
-  header(); renderList(); renderPrinciples();
-  $("#foot").textContent = `Dati aggiornati al ${D.aggiornato}. Bilanci USA: SEC EDGAR; prezzi, dividendi e bilanci europei: Yahoo Finance. ${D.titoli.length} titoli analizzati${D.errori.length ? `, ${D.errori.length} senza dati sufficienti` : ""}. Per l'Europa le fonti gratuite hanno circa 5 anni di bilanci: i criteri decennali risultano spesso "dati insufficienti". Materiale di studio, non consulenza finanziaria.`;
+  header();
+  const H = rows.filter(r => r.halal.st === "halal");
+  $("#fv").value = H.some(r => r.ver[0] === "supera") ? "supera" : H.some(r => r.ver[0] === "caro") ? "caro" : "cinque";
+  renderList(); renderPrinciples();
+  $("#foot").textContent = `Dati aggiornati al ${D.aggiornato}. Bilanci USA: SEC EDGAR; prezzi, dividendi e bilanci europei: Yahoo Finance. ${D.titoli.length} titoli analizzati${D.errori.length ? `, ${D.errori.length} senza dati sufficienti` : ""}. Per l'Europa le fonti gratuite hanno circa 5 anni di bilanci: i criteri decennali risultano spesso "dati insufficienti". Il filtro halal è automatico (AAOIFI, standard 21) e non sostituisce il parere di uno studioso qualificato. Materiale di studio, non consulenza finanziaria.`;
   route();
 }
 function header() {
-  const n7 = rows.filter(r => r.ver[0] === "supera").length;
-  const caro = rows.filter(r => r.ver[0] === "caro").length;
-  const nn = rows.filter(r => r.nn[0] === "ok").length;
-  const intra = rows.filter(r => entOk(r)).length;
-  $("#title").textContent = n7 === 1 ? "Solo 1 azione supera oggi tutti i criteri di Graham" : `${n7} azioni superano oggi tutti i criteri di Graham`;
-  $("#lead").textContent = `Su ${rows.length} grandi aziende di Stati Uniti ed Europa, analizzate con i 7 criteri dell'investitore difensivo (cap. 14). Altre ${caro} sono solide ma oggi costano troppo: secondo Graham si aspetta che Mr. Market le offra a un prezzo migliore.`;
-  const f = [[n7, "superano tutti i 7 criteri difensivi", "blue"], [caro, "solide ma care oggi", ""], [intra, "superano i criteri intraprendenti", ""], [nn, "titoli net-net (cap. 7)", ""]];
+  const H = rows.filter(r => r.halal.st === "halal");
+  const n7 = H.filter(r => r.ver[0] === "supera").length;
+  const caro = H.filter(r => r.ver[0] === "caro").length;
+  const five = H.filter(r => r.ok + r.na >= 5).length;
+  const dub = rows.filter(r => r.halal.st === "dubbio").length;
+  $("#title").textContent = n7 === 0 ? "Oggi nessuna azione halal supera tutti i criteri di Graham" : n7 === 1 ? "Oggi 1 sola azione halal supera tutti i criteri di Graham" : `Oggi ${n7} azioni halal superano tutti i criteri di Graham`;
+  $("#lead").textContent = `Su ${rows.length} grandi aziende di Stati Uniti ed Europa, ${H.length} superano il filtro halal (AAOIFI). Tra queste, ${caro} sono solide secondo Graham ma oggi costano troppo: il libro insegna ad aspettare che Mr. Market le offra a un prezzo migliore. ${five} superano almeno 5 dei 7 criteri difensivi.`;
+  const f = [[H.length, "halal secondo i filtri AAOIFI", "blue"], [n7, "halal che superano i 7 criteri di Graham", ""], [caro, "halal solide ma care oggi", ""], [dub, "dubbie: decide il tuo studioso", ""]];
   $("#figs").innerHTML = f.map(([v, l, c]) => `<div class="fig1 ${c}"><b>${v}</b><span class="small muted">${l}</span></div>`).join("");
 }
 const entOk = r => r.ent.every(x => x[1] === "ok" || x[1] === "na") && r.ent.some(x => x[1] === "ok");
 
 /* ---------------- lista */
 function filtered() {
+  const h = $("#fh").value;
   const q = $("#q").value.trim().toLowerCase(), m = $("#fm").value, s = $("#fs").value, v = $("#fv").value, o = $("#fo").value;
-  let out = rows.filter(r => (!m || r.m === m) && (!s || r.settore === s) && (!q || r.t.toLowerCase().includes(q) || r.n.toLowerCase().includes(q)));
+  let out = rows.filter(r => (!h || r.halal.st === "halal" || (h === "dubbio" && r.halal.st === "dubbio")) && (!m || r.m === m) && (!s || r.settore === s) && (!q || r.t.toLowerCase().includes(q) || r.n.toLowerCase().includes(q)));
   if (v === "supera" || v === "caro") out = out.filter(r => r.ver[0] === v);
   if (v === "cinque") out = out.filter(r => r.ok + r.na >= 5);
   if (v === "netnet") out = out.filter(r => r.nn[0] === "ok");
@@ -289,13 +305,14 @@ function renderList() {
   $("#count").textContent = list.length ? `${list.length} titoli` : "";
   const tb = $("#tbl tbody");
   if (!list.length) {
-    const msg = $("#fv").value === "supera" ? "Nessun titolo supera oggi tutti i criteri con questi filtri. È normale: Graham avvertiva che a mercati cari le occasioni sono poche. Prova «Aziende solide ma care oggi» per avere una lista da tenere d'occhio." : "Nessun titolo con questi filtri.";
-    tb.innerHTML = `<tr><td colspan="7" class="muted" style="padding:20px 6px">${esc(msg)}</td></tr>`;
+    const msg = $("#fv").value === "supera" ? "Nessun titolo supera oggi tutti i criteri con questi filtri. È normale: Graham avvertiva che a mercati cari le occasioni sono poche. Prova «Aziende solide ma care oggi» o «Almeno 5 criteri su 7» per avere una lista da tenere d'occhio." : "Nessun titolo con questi filtri.";
+    tb.innerHTML = `<tr><td colspan="8" class="muted" style="padding:20px 6px">${esc(msg)}</td></tr>`;
     $("#more").hidden = true; return;
   }
   tb.innerHTML = list.slice(0, shown).map(r => `<tr class="row" data-t="${esc(r.t)}" tabindex="0">
     <td><span class="tk">${esc(r.t)}</span><span class="nm">${esc(r.n)}</span></td>
     <td class="hide-s">${esc(r.m)}<span class="nm">${esc(r.settore)}</span></td>
+    <td><span class="hb ${esc(r.halal.st)}" title="${esc(HLAB[r.halal.st] + " — " + r.halal.att[1])}">${esc(HSHORT[r.halal.st])}</span></td>
     <td>${marks(r.def)}</td>
     <td class="num">${r.pe3 == null ? "—" : r.pe3 > 999 ? ">999" : nf(r.pe3)}</td>
     <td class="num">${nf(r.pb, 2)}</td>
@@ -303,8 +320,10 @@ function renderList() {
     <td class="hide-s"><span class="pill ${esc(r.ver[0])}">${esc(short(r.ver[0]))}</span></td></tr>`).join("");
   $("#more").hidden = list.length <= shown;
 }
+const HLAB = {halal: "Halal secondo i filtri AAOIFI", dubbio: "Dubbio: attività su cui gli studiosi divergono", verificare: "Da verificare: mancano alcuni dati", no: "Non halal"};
+const HSHORT = {halal: "Halal", dubbio: "Dubbio", verificare: "Da verificare", no: "No"};
 const short = c => ({supera:"Supera tutto", caro:"Solida, cara", verificare:"Da verificare", incompleto:"Dati incompleti", debole:"Prezzo basso, qualità scarsa", escluso:"Esclusa"}[c] || c);
-for (const id of ["#q", "#fm", "#fs", "#fv", "#fo"]) $(id).addEventListener("input", () => { shown = 60; renderList(); });
+for (const id of ["#fh", "#q", "#fm", "#fs", "#fv", "#fo"]) $(id).addEventListener("input", () => { shown = 60; renderList(); });
 $("#more").addEventListener("click", () => { shown += 60; renderList(); });
 $("#tbl tbody").addEventListener("click", e => { const tr = e.target.closest("tr.row"); if (tr) openSheet(tr.dataset.t); });
 $("#tbl tbody").addEventListener("keydown", e => { const tr = e.target.closest("tr.row"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openSheet(tr.dataset.t); } });
@@ -342,18 +361,24 @@ function renderSheet() {
         <div class="ribbon" id="ribbon"></div><div class="ribbon-l"><span>${D.anno_dividendi - 19}</span><span>${D.anno_dividendi}</span></div></div>
     </div>
     <div>
-      <div class="card"><h3>I 7 criteri dell'investitore difensivo</h3>${crit(r.def, "cap. 14")}</div>
+      <div class="card hcard"><h3>Conformità halal</h3>
+        <p style="margin:6px 0 4px"><span class="hb ${esc(r.halal.st)}">${esc(HLAB[r.halal.st])}</span></p>
+        <ul class="crit"><li><i class="mk ${r.halal.att[0] === "ok" ? "ok" : r.halal.att[0] === "vietato" ? "ko" : ""}">${r.halal.att[0] === "ok" ? "✓" : r.halal.att[0] === "vietato" ? "✗" : "?"}</i><div><div class="lab">Attività dell'azienda</div><div class="val">${esc(r.halal.att[1])}</div><div class="rule">${esc(r.sub || r.settore)} — escluse banche e assicurazioni convenzionali, alcolici, maiale, tabacco, gioco d'azzardo</div></div></li>
+        ${r.halal.r.map(([id, st, val]) => `<li><i class="mk ${st}">${SYM[st]}</i><div><div class="lab">${esc(D.regole["h_" + id]?.label || id)}</div><div class="val">${esc(val)}</div><div class="rule">${esc(D.regole["h_" + id]?.rule || "")}</div></div></li>`).join("")}</ul>
+        ${r.halal.pur != null && r.halal.st !== "no" ? `<p class="small" style="margin-top:6px"><b>Purificazione:</b> circa il ${nf(r.halal.pur * 100, 2)}% dei dividendi ricevuti va dato in beneficenza (quota dei ricavi da interessi${r.halal.r.find(x => x[0] === "redditi")?.[2].startsWith("interessi attivi non") ? ", stimata per eccesso" : ""}).</p>` : ""}
+        <p class="small muted" style="margin-top:6px">Filtro automatico su dati pubblici (AAOIFI, standard 21). Per la decisione finale chiedi a uno studioso qualificato.</p></div>
+      <div class="card" style="margin-top:16px"><h3>I 7 criteri dell'investitore difensivo</h3>${crit(r.def, "cap. 14")}</div>
       <div class="card" style="margin-top:16px"><h3>Margine di sicurezza</h3>
         <dl class="kv">
           <dt>Rendimento degli utili (utile medio 3 anni ÷ prezzo)</dt><dd>${pct(ey, 1)}</dd>
-          <dt>Obbligazioni di alta qualità (AA)</dt><dd>${pct(by, 1)}</dd>
-          <dt>Vantaggio sulle obbligazioni in 10 anni (cap. 20)</dt><dd>${ey == null ? "—" : pct((ey - by) * 10)}</dd>
+          <dt>Rendimento di riferimento (sukuk o obbligazioni di qualità)</dt><dd>${pct(by, 1)}</dd>
+          <dt>Vantaggio sul riferimento in 10 anni (cap. 20)</dt><dd>${ey == null ? "—" : pct((ey - by) * 10)}</dd>
           <dt>Numero di Graham √(22,5 × utile × valore contabile)</dt><dd>${nf(r.val.gn, 2)} ${esc(r.ccy)}</dd>
           <dt>Valore contabile per azione</dt><dd>${nf(r.bv, 2)} ${esc(r.ccy)}</dd>
           <dt>Capitale circolante netto per azione</dt><dd>${nf(r.ncav, 2)} ${esc(r.ccy)}</dd>
           <dt>Calo peggiore degli utili in 10 anni (cap. 13)</dt><dd>${r.val.wd == null ? "—" : pct(r.val.wd)}</dd>
         </dl>
-        <p class="small muted" style="margin-top:10px">${ey == null ? "" : ey >= by ? "Il rendimento degli utili supera quello delle obbligazioni: c'è un margine a favore del compratore." : "Il rendimento degli utili è sotto quello delle obbligazioni: secondo Graham manca il margine di sicurezza (cap. 20)."}</p>
+        <p class="small muted" style="margin-top:10px">${ey == null ? "" : ey >= by ? "Il rendimento degli utili supera quello di riferimento: c'è un margine a favore del compratore." : "Il rendimento degli utili è sotto quello di riferimento: secondo Graham manca il margine di sicurezza (cap. 20)."}</p>
         ${r.warn.map(([, w]) => `<p class="warn">${esc(w)}</p>`).join("")}
       </div>
       <div class="actions">
@@ -387,13 +412,21 @@ function drawRuler() {
     const W = box.clientWidth, H = box.clientHeight; if (!W) return;
     const pts = [["Prezzo", r.pxf, "price"], ["Numero di Graham", r.val.gn], ["Valore contabile", r.bv], ["Patrimonio tangibile", r.tbv], ["Capitale circolante netto", r.ncav]].filter(p => p[1] != null && p[1] > 0);
     if (!pts.length) { s.innerHTML = ""; return; }
-    const max = Math.max(...pts.map(p => p[1])) * 1.08, x = v => 12 + (W - 24) * v / max, y0 = 64;
+    const max = Math.max(...pts.map(p => p[1])) * 1.08, x = v => 12 + (W - 24) * v / max, y0 = 74;
     let out = `<line x1="12" x2="${W - 12}" y1="${y0}" y2="${y0}" stroke="currentColor" stroke-opacity=".35"/>`;
     const gn = r.val.gn;
     if (gn && r.pxf) out += `<rect x="${Math.min(x(gn), x(r.pxf))}" y="${y0 - 10}" width="${Math.abs(x(gn) - x(r.pxf))}" height="20" fill="${r.pxf < gn ? "var(--blue)" : "var(--red)"}" opacity=".16"/>`;
+    const rowsY = [y0 - 18, y0 - 36, y0 + 28, y0 + 46], ends = rowsY.map(() => -1e9);
     const others = pts.filter(p => !p[2]).sort((a, b) => a[1] - b[1]);
-    others.forEach((p, i) => { const X = x(p[1]); const up = i % 2 === 0; out += `<line x1="${X}" x2="${X}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="currentColor"/><text x="${X}" y="${up ? y0 - 16 : y0 + 26}" font-size="11.5" text-anchor="${X > W * .78 ? "end" : X < W * .22 ? "start" : "middle"}" fill="currentColor">${esc(W < 520 ? p[0].split(" ")[0] : p[0])} ${nf(p[1], 1)}</text>`; });
-    const P = x(r.pxf); out += `<circle cx="${P}" cy="${y0}" r="7" fill="var(--ink)"/><text x="${P}" y="${H - 12}" font-size="12.5" font-weight="600" text-anchor="${P > W * .78 ? "end" : P < W * .22 ? "start" : "middle"}" fill="currentColor">Prezzo ${nf(r.pxf, 1)}</text>`;
+    for (const p of others) {
+      const X = x(p[1]), txt = `${W < 520 ? p[0].split(" ")[0] : p[0]} ${nf(p[1], 1)}`, w = txt.length * 6.3;
+      const anchor = X > W - w / 2 - 4 ? "end" : X < w / 2 + 4 ? "start" : "middle";
+      const x1 = anchor === "end" ? X - w : anchor === "start" ? X : X - w / 2;
+      let i = ends.findIndex(e => x1 > e + 8); if (i < 0) i = 0;
+      ends[i] = x1 + w;
+      out += `<line x1="${X}" x2="${X}" y1="${y0 - 8}" y2="${y0 + 8}" stroke="currentColor"/><text x="${X}" y="${rowsY[i]}" font-size="11.5" text-anchor="${anchor}" fill="currentColor">${esc(txt)}</text>`;
+    }
+    const P = x(r.pxf); out += `<circle cx="${P}" cy="${y0}" r="7" fill="var(--ink)"/><text x="${P}" y="${H - 6}" font-size="12.5" font-weight="600" text-anchor="${P > W * .8 ? "end" : P < W * .2 ? "start" : "middle"}" fill="currentColor">Prezzo ${nf(r.pxf, 1)}</text>`;
     s.innerHTML = out; s.style.color = "var(--ink)";
   };
   if (roR) roR.disconnect(); roR = new ResizeObserver(draw); roR.observe(box);
@@ -427,27 +460,33 @@ function stockBrief(r) {
     criteri_difensivi_cap14: r.def.map(([id, st, v]) => ({criterio: D.regole[id]?.label, esito: STATO[st], misura: v})),
     criteri_intraprendenti_cap15: r.ent.map(([id, st, v]) => ({criterio: D.regole[id]?.label, esito: STATO[st], misura: v})),
     net_net_cap7: {esito: STATO[r.nn[0]], misura: r.nn[1]}, valutazioni: r.val, rendimento_obbligazioni_AA: bondYield(),
-    segnali_allarme: r.warn.map(w => w[1]), giudizio_automatico: r.ver[1]});
+    segnali_allarme: r.warn.map(w => w[1]), giudizio_automatico: r.ver[1],
+    conformita_halal_AAOIFI: {giudizio: HLAB[r.halal.st], attivita: r.halal.att[1], sottosettore: r.sub,
+      rapporti: r.halal.r.map(([id, st, v]) => ({rapporto: D.regole["h_" + id]?.label, esito: STATO[st], misura: v})),
+      quota_dividendo_da_purificare: r.halal.pur}});
 }
 async function study() {
   const r = current, out = $("#study-out"), txt = $("#study-text"), btn = $("#study");
   out.hidden = false; txt.textContent = "Claude sta studiando i numeri…"; btn.disabled = true;
   const sample = await getSample();
   if (!sample) { txt.textContent = "Claude non è disponibile in questa vista. Apri la pagina su claude.ai."; btn.disabled = false; return; }
-  const prompt = `Sei un analista che ragiona ESCLUSIVAMENTE con i principi di Benjamin Graham ne "L'investitore intelligente". Non usare altre teorie, non fare previsioni sul prezzo futuro, non inventare numeri: usa solo i dati forniti e dichiara quando mancano.
+  const prompt = `Sei un analista che ragiona ESCLUSIVAMENTE con i principi di Benjamin Graham ne "L'investitore intelligente", per un risparmiatore musulmano. Non usare altre teorie, non fare previsioni sul prezzo futuro, non inventare numeri: usa solo i dati forniti e dichiara quando mancano.
 
 ${PRINCIPI}
+
+${HALAL}
 
 DATI DEL TITOLO (calcolati dai bilanci; "dati insufficienti" significa che la fonte gratuita non copre abbastanza anni):
 ${stockBrief(r)}
 
 Scrivi in italiano semplice, per un risparmiatore che sta imparando, in testo semplice (niente markdown, niente asterischi), con questi paragrafi titolati:
+0. È halal? (spiega il giudizio sul filtro halal; se non è halal dillo subito e chiarisci che il resto è solo a scopo di studio; indica la purificazione dei dividendi).
 1. Che azienda raccontano i numeri (dimensione, stabilità degli utili, dividendi, crescita).
 2. Solidità finanziaria secondo Graham.
 3. Prezzo e margine di sicurezza (P/E medio, P/B, rendimento degli utili contro obbligazioni, numero di Graham).
 4. Come la vedrebbe l'investitore difensivo e come l'intraprendente.
 5. Cosa non fare con questo titolo (Mr. Market, speculazione) e cosa verificare di persona nei bilanci.
-Cita tra parentesi il capitolo per ogni regola usata. Massimo 450 parole. Chiudi con: "Materiale di studio, non consulenza."`;
+Cita tra parentesi il capitolo per ogni regola usata. Massimo 500 parole. Chiudi con: "Materiale di studio, non consulenza."`;
   try {
     const ctl = new AbortController();
     await sample(prompt, {signal: ctl.signal, onText: ({text}) => { txt.textContent = text; }});
@@ -463,7 +502,7 @@ $("#ask").addEventListener("submit", async e => {
   $("#ask-q").value = ""; chat.push({role: "user", content: q});
   const box = $("#chat"); const u = document.createElement("div"); u.className = "msg u"; u.textContent = q; box.append(u);
   const a = document.createElement("div"); a.className = "msg a"; a.textContent = "…"; box.append(a);
-  const sys = `Rispondi come un tutor che insegna SOLO i principi di Benjamin Graham ne "L'investitore intelligente" (con il commento di Zweig). Cita i capitoli. Niente previsioni di prezzo, niente consigli su titoli specifici che non derivino dalle regole del libro; se la domanda esce dal libro, dillo. Italiano semplice, testo semplice senza markdown, massimo 250 parole.\n\n${PRINCIPI}`;
+  const sys = `Rispondi come un tutor che insegna SOLO i principi di Benjamin Graham ne "L'investitore intelligente" (con il commento di Zweig), applicati da un risparmiatore musulmano che investe solo in modo halal. Cita i capitoli. Quando un consiglio di Graham non è compatibile con la Shari'a (obbligazioni con interessi, margine, vendite allo scoperto), dillo e indica l'alternativa halal (sukuk, liquidità senza interessi, ETF islamici). Niente previsioni di prezzo, niente consigli su titoli specifici che non derivino dalle regole; se la domanda esce dal libro, dillo. Per le questioni religiose rimanda a uno studioso qualificato. Italiano semplice, testo semplice senza markdown, massimo 250 parole.\n\n${PRINCIPI}\n\n${HALAL}`;
   const msgs = chat.map((m, i) => i === 0 ? {role: "user", content: sys + "\n\nDomanda: " + m.content} : m);
   try {
     const res = await sample(msgs, {cache: false, onText: ({text}) => { a.textContent = text; }});
@@ -486,21 +525,21 @@ function renderPlan() {
   const tgt = +plan.tgt || 50;
   $("#tgt").value = tgt; $("#tgt-l").textContent = tgt + "%";
   $("#sp-s").style.width = tgt + "%"; $("#sp-b").style.width = (100 - tgt) + "%";
-  $("#sp-s").textContent = `Azioni ${tgt}%`; $("#sp-b").textContent = `Obbligazioni ${100 - tgt}%`;
+  $("#sp-s").textContent = `Azioni ${tgt}%`; $("#sp-b").textContent = `Sukuk e liquidità ${100 - tgt}%`;
   for (const [id, k] of [["#v-az", "az"], ["#v-ob", "ob"], ["#monthly", "monthly"], ["#bond", "bond"], ["#last-reb", "lastReb"]]) if (document.activeElement !== $(id)) $(id).value = plan[k] ?? "";
   if (document.activeElement !== $("#bond") && (plan.bond == null || plan.bond === "") && D) $("#bond").placeholder = nf(D.rendimento_aa * 100, 1);
   const az = +plan.az || 0, ob = +plan.ob || 0, tot = az + ob;
   if (tot > 0) {
     const cur = az / tot, diff = cur - tgt / 100, move = Math.abs(diff) * tot;
     $("#rebal").innerHTML = `Oggi sei al <b>${pct(cur)}</b> in azioni. ` + (Math.abs(diff) >= 0.05
-      ? `Lo scarto supera i 5 punti: per tornare al ${tgt}% ${diff > 0 ? "sposta" : "investi"} circa <b>${money(move)}</b> ${diff > 0 ? "dalle azioni alle obbligazioni" : "dalle obbligazioni alle azioni"}. È proprio vendere quando sale e comprare quando scende (cap. 4).`
+      ? `Lo scarto supera i 5 punti: per tornare al ${tgt}% ${diff > 0 ? "sposta" : "investi"} circa <b>${money(move)}</b> ${diff > 0 ? "dalle azioni ai sukuk/liquidità" : "dai sukuk/liquidità alle azioni"}. È proprio vendere quando sale e comprare quando scende (cap. 4).`
       : `Sei vicino all'obiettivo: nessun ribilanciamento necessario.`);
   } else $("#rebal").textContent = "Inserisci i valori per sapere se serve ribilanciare.";
   if (plan.lastReb) { const d = new Date(plan.lastReb + "T12:00:00"); d.setMonth(d.getMonth() + 6); const late = d < new Date();
     $("#next-reb").innerHTML = `Prossimo ribilanciamento: <b>${d.toLocaleDateString("it-IT", {day: "numeric", month: "long", year: "numeric"})}</b>${late ? " — è già il momento." : "."}`;
   } else $("#next-reb").textContent = "";
   const m = +plan.monthly || 0;
-  $("#monthly-split").innerHTML = m > 0 ? `Ogni mese: <b>${money(m * tgt / 100)}</b> in azioni (per esempio un fondo indicizzato o i tuoi titoli) e <b>${money(m * (100 - tgt) / 100)}</b> in obbligazioni.` : "";
+  $("#monthly-split").innerHTML = m > 0 ? `Ogni mese: <b>${money(m * tgt / 100)}</b> in azioni halal (per esempio un ETF islamico o i tuoi titoli) e <b>${money(m * (100 - tgt) / 100)}</b> in sukuk o liquidità senza interessi.` : "";
   const pf = plan.pf.map(t => rows.find(r => r.t === t)).filter(Boolean);
   $("#pf").innerHTML = pf.length ? pf.map(r => `<li><span><b>${esc(r.t)}</b> <span class="small muted">${esc(r.n)} · ${esc(r.settore)}</span></span><button data-rm="${esc(r.t)}" aria-label="Togli ${esc(r.t)}">Togli</button></li>`).join("") : `<li class="muted">Nessun titolo ancora.</li>`;
   const bySect = {}; pf.forEach(r => bySect[r.settore] = (bySect[r.settore] || 0) + 1);
@@ -510,6 +549,7 @@ function renderPlan() {
   if (pf.length > 30) notes.push(`Hai ${pf.length} titoli: oltre 30 la diversificazione non aggiunge molto (cap. 5).`);
   if (topS && pf.length >= 4 && topS[1] / pf.length > 0.3) notes.push(`Il ${pct(topS[1] / pf.length)} dei titoli è nel settore ${topS[0]}: troppo concentrato.`);
   const weak = pf.filter(r => r.ver[0] !== "supera"); if (weak.length) notes.push(`${weak.length} titoli oggi non superano tutti i criteri difensivi.`);
+  const nonH = pf.filter(r => r.halal.st !== "halal"); if (nonH.length) notes.push(`Attenzione: ${nonH.map(r => r.t).join(", ")} ${nonH.length === 1 ? "non risulta" : "non risultano"} halal secondo i filtri.`);
   $("#pf-note").textContent = notes.join(" ");
   $("#signed").checked = !!plan.signed;
   $("#signed-on").textContent = plan.signed && plan.signedOn ? `Sottoscritto il ${new Date(plan.signedOn + "T12:00:00").toLocaleDateString("it-IT")}. Rileggilo quando ti viene voglia di vendere o comprare d'impulso.` : "";
@@ -546,6 +586,8 @@ function renderPrinciples() {
     ["Titoli net-net (cap. 7)", "Azioni quotate a meno di due terzi del capitale circolante netto: attività correnti meno tutte le passività. Si paga zero per fabbriche e marchi. Vanno comprate in gruppo, molte insieme."],
     ["Margine di sicurezza (cap. 20)", "Il concetto centrale: comprare molto sotto il valore. Il rendimento degli utili (utile ÷ prezzo) deve superare con ampiezza quello delle obbligazioni di qualità. Non esistono buone azioni, solo buoni prezzi."],
     ["Leggere gli utili (cap. 11, 12)", "Usare medie di più anni, diffidare degli oneri «straordinari» che ritornano, della diluizione e delle proiezioni troppo lunghe."],
+    ["Il filtro halal (AAOIFI, standard 21)", "Prima di Graham, ogni titolo passa il filtro della Shari'a. Attività: escluse banche, assicurazioni e credito convenzionali basati sugli interessi (riba), alcolici, maiale, tabacco, gioco d'azzardo; armi, intrattenimento, alberghi, ristoranti e supermercati sono segnalati come dubbi perché studiosi e indici islamici divergono. Bilancio: debito con interessi sotto il 30% e liquidità e titoli fruttiferi sotto il 30% della capitalizzazione media di 24 mesi, interessi attivi sotto il 5% dei ricavi. La quota di dividendo che corrisponde agli interessi va purificata."],
+    ["Graham per un musulmano", "Le obbligazioni convenzionali del piano di Graham pagano interessi: al loro posto sukuk e liquidità senza interessi. Comprare a margine e vendere allo scoperto sono vietati, e Graham li sconsiglia comunque. Tutto il resto del metodo (margine di sicurezza, Mr. Market, diversificazione, accumulo mensile) resta valido."],
     ["Cosa non fa questa app", "Non prevede i prezzi, non usa indicatori tecnici e non stima i dati mancanti: quando un dato manca, il criterio risulta «dati insufficienti»."]];
   $("#principles").innerHTML = S.map(([h, p]) => `<section><h3>${esc(h)}</h3><p>${esc(p)}</p></section>`).join("");
 }

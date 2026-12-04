@@ -56,6 +56,7 @@ def usa():
             "ticker": str(r["Symbol"]).replace(".", "-"),
             "nome": r["Security"],
             "settore": r["GICS Sector"],
+            "sottosettore": r["GICS Sub-Industry"],
             "cik": f"{int(r['CIK']):010d}",
             "indici": "S&P 500",
         })
@@ -82,6 +83,7 @@ def europa():
                 "ticker": tk,
                 "nome": str(_col(t, ncol)[_]).strip(),
                 "settore": str(_col(t, scol)[_]).strip() if scol else "",
+                "sottosettore": "",
                 "cik": "",
                 "indici": indice,
             }
@@ -94,7 +96,7 @@ CIK_STORICO = {"XOM": "0000034088", "APA": "0000006769", "BLK": "0001364742", "M
 
 def _write(name, rows):
     with open(DATA / name, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["ticker", "nome", "settore", "cik", "indici", "cik_storico"])
+        w = csv.DictWriter(f, fieldnames=["ticker", "nome", "settore", "sottosettore", "cik", "indici", "cik_storico"])
         w.writeheader()
         for r in rows:
             r.setdefault("cik_storico", CIK_STORICO.get(r["ticker"], ""))

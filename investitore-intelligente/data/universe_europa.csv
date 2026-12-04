@@ -1,303 +1,303 @@
-ticker,nome,settore,cik,indici
-ADS.DE,Adidas,Consumer Discretionary,,EURO STOXX 50; DAX
-ADYEN.AS,Adyen,Financials,,EURO STOXX 50; AEX
-AD.AS,Ahold Delhaize,Consumer Staples,,EURO STOXX 50; AEX
-AI.PA,Air Liquide,Materials,,EURO STOXX 50; CAC 40
-AIR.PA,Airbus,Industrials,,EURO STOXX 50; DAX; CAC 40
-ALV.DE,Allianz,Financials,,EURO STOXX 50; DAX
-ABI.BR,Anheuser-Busch InBev,Consumer Staples,,EURO STOXX 50
-ARGX.BR,Argenx,Health Care,,EURO STOXX 50
-ASML.AS,ASML Holding,Information Technology,,EURO STOXX 50; AEX
-CS.PA,Axa,Financials,,EURO STOXX 50; CAC 40
-BAS.DE,BASF,Materials,,EURO STOXX 50; DAX
-BAYN.DE,Bayer,Health Care,,EURO STOXX 50; DAX
-BBVA.MC,BBVA,Financials,,EURO STOXX 50; IBEX 35
-SAN.MC,Banco Santander,Financials,,EURO STOXX 50; IBEX 35
-BMW.DE,BMW,Consumer Discretionary,,EURO STOXX 50; DAX
-BNP.PA,BNP Paribas,Financials,,EURO STOXX 50; CAC 40
-BN.PA,Danone,Consumer Staples,,EURO STOXX 50; CAC 40
-DBK.DE,Deutsche Bank,Financials,,EURO STOXX 50; DAX
-DB1.DE,Deutsche Börse,Financials,,EURO STOXX 50; DAX
-DHL.DE,Deutsche Post,Industrials,,EURO STOXX 50; DAX
-DTE.DE,Deutsche Telekom,Communication,,EURO STOXX 50; DAX
-ENEL.MI,Enel,Utilities,,EURO STOXX 50; FTSE MIB
-ENGI.PA,Engie,Utilities,,EURO STOXX 50; CAC 40
-ENI.MI,Eni,Energy,,EURO STOXX 50; FTSE MIB
-EL.PA,EssilorLuxottica,Health Care,,EURO STOXX 50; CAC 40
-RACE.MI,Ferrari,Consumer Discretionary,,EURO STOXX 50; FTSE MIB
-RMS.PA,Hermès,Consumer Discretionary,,EURO STOXX 50; CAC 40
-IBE.MC,Iberdrola,Utilities,,EURO STOXX 50; IBEX 35
-ITX.MC,Inditex,Consumer Discretionary,,EURO STOXX 50; IBEX 35
-IFX.DE,Infineon Technologies,Information Technology,,EURO STOXX 50; DAX
-INGA.AS,ING Group,Financials,,EURO STOXX 50; AEX
-ISP.MI,Intesa Sanpaolo,Financials,,EURO STOXX 50; FTSE MIB
-OR.PA,L'Oréal,Consumer Staples,,EURO STOXX 50; CAC 40
-MC.PA,LVMH Moët Hennessy Louis Vuitton,Consumer Discretionary,,EURO STOXX 50; CAC 40
-MBG.DE,Mercedes-Benz Group,Consumer Discretionary,,EURO STOXX 50; DAX
-MUV2.DE,Munich Re,Financials,,EURO STOXX 50; DAX
-NOKIA.HE,Nokia,Information Technology,,EURO STOXX 50
-NDA-FI.HE,Nordea,Financials,,EURO STOXX 50
-PRX.AS,Prosus,Consumer Discretionary,,EURO STOXX 50; AEX
-RHM.DE,Rheinmetall,Industrials,,EURO STOXX 50; DAX
-SAF.PA,Safran,Industrials,,EURO STOXX 50; CAC 40
-SGO.PA,Saint-Gobain,Industrials,,EURO STOXX 50; CAC 40
-SAN.PA,Sanofi,Health Care,,EURO STOXX 50; CAC 40
-SAP.DE,SAP,Information Technology,,EURO STOXX 50; DAX
-SU.PA,Schneider Electric,Industrials,,EURO STOXX 50; CAC 40
-SIE.DE,Siemens,Industrials,,EURO STOXX 50; DAX
-ENR.DE,Siemens Energy,Industrials,,EURO STOXX 50; DAX
-TTE.PA,TotalEnergies,Energy,,EURO STOXX 50; CAC 40
-DG.PA,Vinci SA,Industrials,,EURO STOXX 50; CAC 40
-UCG.MI,UniCredit,Financials,,EURO STOXX 50; FTSE MIB
-BEI.DE,Beiersdorf,Consumer goods,,DAX
-BNR.DE,Brenntag,Distribution,,DAX
-CBK.DE,Commerzbank,Financial Services,,DAX
-CON.DE,Continental,Automotive,,DAX
-DTG.DE,Daimler Truck,Automotive,,DAX
-EOAN.DE,E.ON,Utilities,,DAX
-FRE.DE,Fresenius,Healthcare,,DAX
-FME.DE,Fresenius Medical Care,Healthcare,,DAX
-G1A.DE,GEA Group,Mechanical Engineering,,DAX
-HNR1.DE,Hannover Re,Insurance,,DAX
-HEI.DE,Heidelberg Materials,Construction Materials,,DAX
-HEN3.DE,Henkel,Consumer Goods,,DAX
-MRK.DE,Merck,Pharmaceuticals,,DAX
-MTX.DE,MTU Aero Engines,Aerospace & Defence,,DAX
-PAH3.DE,Porsche SE,Automotive,,DAX
-QIA.DE,Qiagen,Biotech,,DAX
-RWE.DE,RWE,Utilities,,DAX
-G24.DE,Scout24,E-Commerce,,DAX
-SHL.DE,Siemens Healthineers,Medical Equipment,,DAX
-SY1.DE,Symrise,Chemicals,,DAX
-VOW3.DE,Volkswagen Group,Automotive,,DAX
-VNA.DE,Vonovia,Real Estate,,DAX
-ZAL.DE,Zalando,E-Commerce,,DAX
-AC.PA,Accor,Consumer Services,,CAC 40
-MT.AS,ArcelorMittal,Basic Materials,,CAC 40; AEX
-EN.PA,Bouygues,Industrials,,CAC 40
-BVI.PA,Bureau Veritas,Industrials,,CAC 40
-CAP.PA,Capgemini,Technology,,CAC 40
-CA.PA,Carrefour,Consumer Defensive,,CAC 40
-ACA.PA,Crédit Agricole,Financial Services,,CAC 40
-DSY.PA,Dassault Systèmes,Technology,,CAC 40
-FGR.PA,Eiffage,Industrials,,CAC 40
-ERF.PA,Eurofins Scientific,Healthcare,,CAC 40
-ENX.PA,Euronext,Financial Services,,CAC 40
-KER.PA,Kering,Consumer Cyclical,,CAC 40
-LR.PA,Legrand,Industrials,,CAC 40
-ML.PA,Michelin,Industrials,,CAC 40
-ORA.PA,Orange,Communication Services,,CAC 40
-RI.PA,Pernod Ricard,Consumer Defensive,,CAC 40
-PUB.PA,Publicis,Communication Services,,CAC 40
-RNO.PA,Renault,Consumer Cyclical,,CAC 40
-GLE.PA,Société Générale,Financial Services,,CAC 40
-STLAP.PA,Stellantis,Consumer Cyclical,,CAC 40
-STMPA.PA,STMicroelectronics,Technology,,CAC 40
-HO.PA,Thales,Industrials,,CAC 40
-URW.PA,Unibail-Rodamco-Westfield,Real Estate,,CAC 40
-VIE.PA,Veolia,Industrials,,CAC 40
-A2A.MI,A2A,Utilities,,FTSE MIB
-AMP.MI,Amplifon,Health Care,,FTSE MIB
-AVIO.MI,Avio,Aerospace,,FTSE MIB
-AZM.MI,Azimut,Financial Services,,FTSE MIB
-BGN.MI,Banca Generali,Banks,,FTSE MIB
-BMED.MI,Banca Mediolanum,Financial Services,,FTSE MIB
-BMPS.MI,Banca Monte dei Paschi di Siena,Banks,,FTSE MIB
-BAMI.MI,Banco BPM,Banks,,FTSE MIB
-BPE.MI,BPER Banca,Banks,,FTSE MIB
-BC.MI,Brunello Cucinelli,Consumer Products and Services,,FTSE MIB
-BZU.MI,Buzzi,Construction and Materials,,FTSE MIB
-CPR.MI,Campari,"Food, Beverage and Tobacco",,FTSE MIB
-FCT.MI,Fincantieri,Shipbuilding,,FTSE MIB
-FBK.MI,FinecoBank,Banks,,FTSE MIB
-G.MI,Generali,Insurance,,FTSE MIB
-HER.MI,Hera,Utilities,,FTSE MIB
-INW.MI,INWIT,Telecommunications,,FTSE MIB
-IG.MI,Italgas,Utilities,,FTSE MIB
-LDO.MI,Leonardo,Industrial Goods and Services,,FTSE MIB
-LTMC.MI,Lottomatica Group,Gambling,,FTSE MIB
-MB.MI,Mediobanca,Banks,,FTSE MIB
-MONC.MI,Moncler,Consumer Products and Services,,FTSE MIB
-NEXI.MI,Nexi,Industrial Goods and Services,,FTSE MIB
-PIRC.MI,Pirelli & C.,Automobiles and Parts,,FTSE MIB
-PST.MI,Poste italiane,Financial Services,,FTSE MIB
-PRY.MI,Prysmian,Industrial Goods and Services,,FTSE MIB
-SPM.MI,Saipem,Energy,,FTSE MIB
-SRG.MI,Snam,Energy,,FTSE MIB
-STLAM.MI,Stellantis,Automobiles and Parts,,FTSE MIB
-STMMI.MI,STMicroelectronics,Technology,,FTSE MIB
-TPRO.MI,Technoprobe,Technology,,FTSE MIB
-TIT.MI,Telecom Italia,Telecommunications,,FTSE MIB
-TEN.MI,Tenaris,Energy,,FTSE MIB
-TRN.MI,Terna,Utilities,,FTSE MIB
-UNI.MI,Unipol,Insurance,,FTSE MIB
-ACS.MC,ACS,Construction,,IBEX 35
-ACX.MC,Acerinox,Steel,,IBEX 35
-AMS.MC,Amadeus IT Group,Tourism,,IBEX 35
-ANA.MC,Acciona,Construction,,IBEX 35
-ANE.MC,Acciona Energía,Energy,,IBEX 35
-BKT.MC,Bankinter,Financial Services,,IBEX 35
-CABK.MC,CaixaBank,Financial Services,,IBEX 35
-CLNX.MC,Cellnex Telecom,Telecommunications,,IBEX 35
-COL.MC,Inmobiliaria Colonial,Real Estate,,IBEX 35
-AENA.MC,AENA,Aviation,,IBEX 35
-ELE.MC,Endesa,Energy,,IBEX 35
-ENG.MC,Enagás,Energy,,IBEX 35
-FDR.MC,Fluidra,Manufacturing,,IBEX 35
-FER.MC,Ferrovial,Infrastructure,,IBEX 35
-GRF.MC,Grifols,Pharmaceuticals,,IBEX 35
-IAG.MC,International Airlines Group,Aviation,,IBEX 35
-IDR.MC,Indra,Information Technology,,IBEX 35
-LOG.MC,Logista,Logistics,,IBEX 35
-MAP.MC,Mapfre,Insurance,,IBEX 35
-MRL.MC,Merlin Properties,Real Estate,,IBEX 35
-MTS.MC,ArcelorMittal,Steel,,IBEX 35
-NTGY.MC,Naturgy,Energy,,IBEX 35
-PUIG.MC,Puig,Clothes and Cosmetics,,IBEX 35
-RED.MC,Redeia Corporación,Energy,,IBEX 35
-REP.MC,Repsol,Oil and Gas,,IBEX 35
-ROVI.MC,Laboratorios Rovi [es],Pharmaceuticals,,IBEX 35
-SAB.MC,Banco Sabadell,Financial Services,,IBEX 35
-SCYR.MC,Sacyr,Construction,,IBEX 35
-SLR.MC,Solaria,Solar Energy,,IBEX 35
-TEF.MC,Telefónica,Telecommunications,,IBEX 35
-UNI.MC,Unicaja,Financial Services,,IBEX 35
-ABN.AS,ABN AMRO,Financials,,AEX
-AGN.AS,Aegon,Financials,,AEX
-AKZA.AS,AkzoNobel,Basic Materials,,AEX
-ASM.AS,ASM International,Technology,,AEX
-ASRNL.AS,ASR Nederland,Financials,,AEX
-BESI.AS,BE Semiconductors,Technology,,AEX
-DSFIR.AS,DSM Firmenich AG,Consumer Staples,,AEX
-EXO.AS,Exor,Financials,,AEX
-HEIA.AS,Heineken,Consumer Staples,,AEX
-IMCD.AS,IMCD,Basic Materials,,AEX
-KPN.AS,KPN,Telecommunications,,AEX
-NN.AS,NN Group,Financials,,AEX
-PHIA.AS,Philips,Health Care,,AEX
-RAND.AS,Randstad,Industrials,,AEX
-REN.AS,RELX,Consumer Discretionary,,AEX
-SHELL.AS,Shell plc,Energy,,AEX
-UMG.AS,Universal Music Group,Consumer Discretionary,,AEX
-UNA.AS,Unilever,Consumer Staples,,AEX
-WKL.AS,Wolters Kluwer,Consumer Discretionary,,AEX
-NOVN.SW,Novartis International AG,Health care,,SMI
-ROP.SW,Roche Holding AG,Health care,,SMI
-NESN.SW,Nestlé SA,Retail staples,,SMI
-ABBN.SW,ABB Ltd,Industrials,,SMI
-UBSG.SW,UBS Group AG,Financials,,SMI
-CFR.SW,Compagnie Financière Richemont SA,Retail discretionary,,SMI
-ZURN.SW,Zurich Insurance Group AG,Financials,,SMI
-HOLN.SW,Holcim Limited,Materials,,SMI
-SREN.SW,Swiss Reinsurance Company Ltd,Financials,,SMI
-LONN.SW,Lonza Group AG,Healthcare,,SMI
-SDZ.SW,Sandoz,Healthcare,,SMI
-GIVN.SW,Givaudan SA,Materials,,SMI
-ALC.SW,Alcon Inc,Health care,,SMI
-SIKA.SW,Sika AG,Materials,,SMI
-AMRZ.SW,Amrize AG,Materials,,SMI
-SLHN.SW,Swiss Life Holding AG,Financials,,SMI
-GALD.SW,Galderma,Healthcare,,SMI
-GEBN.SW,Geberit AG,Industrials,,SMI
-PGHN.SW,Partners Group Holding AG,Financials,,SMI
-LOGN.SW,Logitech International SA,Information technology,,SMI
-III.L,3i,,,FTSE 100
-ABDN.L,Aberdeen Group,,,FTSE 100
-ADM.L,Admiral Group,,,FTSE 100
-AAF.L,Airtel Africa,,,FTSE 100
-ALW.L,Alliance Witan,,,FTSE 100
-AAL.L,Anglo American plc,,,FTSE 100
-ANTO.L,Antofagasta plc,,,FTSE 100
-ABF.L,Associated British Foods,,,FTSE 100
-AZN.L,AstraZeneca,,,FTSE 100
-AUTO.L,Autotrader Group,,,FTSE 100
-AV.L,Aviva,,,FTSE 100
-BAB.L,Babcock International,,,FTSE 100
-BA.L,BAE Systems,,,FTSE 100
-BBY.L,Balfour Beatty,,,FTSE 100
-BARC.L,Barclays,,,FTSE 100
-BTRW.L,Barratt Redrow,,,FTSE 100
-BP.L,BP,,,FTSE 100
-BATS.L,British American Tobacco,,,FTSE 100
-BLND.L,British Land,,,FTSE 100
-BT-A.L,BT Group,,,FTSE 100
-BNZL.L,Bunzl,,,FTSE 100
-BRBY.L,Burberry Group,,,FTSE 100
-CNA.L,Centrica,,,FTSE 100
-CCEP.L,Coca-Cola Europacific Partners,,,FTSE 100
-CCH.L,Coca-Cola HBC,,,FTSE 100
-CPG.L,Compass Group,,,FTSE 100
-CCC.L,Computacenter,,,FTSE 100
-CTEC.L,Convatec,,,FTSE 100
-CRDA.L,Croda International,,,FTSE 100
-DCC.L,DCC Energy,,,FTSE 100
-DGE.L,Diageo,,,FTSE 100
-DPLM.L,Diploma,,,FTSE 100
-EZJ.L,EasyJet,,,FTSE 100
-EDV.L,Endeavour Mining,,,FTSE 100
-EXPN.L,Experian,,,FTSE 100
-FCIT.L,F & C Investment Trust,,,FTSE 100
-FRES.L,Fresnillo plc,,,FTSE 100
-GAW.L,Games Workshop,,,FTSE 100
-GLEN.L,Glencore,,,FTSE 100
-GSK.L,GSK plc,,,FTSE 100
-HLN.L,Haleon,,,FTSE 100
-HLMA.L,Halma plc,,,FTSE 100
-HSX.L,Hiscox,,,FTSE 100
-HWDN.L,Howdens Joinery,,,FTSE 100
-HSBA.L,HSBC,,,FTSE 100
-ICG.L,ICG,,,FTSE 100
-IGG.L,IG Group,,,FTSE 100
-IHG.L,IHG Hotels & Resorts,,,FTSE 100
-IMI.L,IMI,,,FTSE 100
-IMB.L,Imperial Brands,,,FTSE 100
-INF.L,Informa,,,FTSE 100
-IAG.L,International Airlines Group,,,FTSE 100
-ITRK.L,Intertek,,,FTSE 100
-INVP.L,Investec,,,FTSE 100
-ITH.L,Ithaca Energy,,,FTSE 100
-JD.L,JD Sports,,,FTSE 100
-BGEO.L,Lion Finance Group,,,FTSE 100
-KGF.L,Kingfisher plc,,,FTSE 100
-LAND.L,Land Securities,,,FTSE 100
-LGEN.L,Legal & General,,,FTSE 100
-LLOY.L,Lloyds Banking Group,,,FTSE 100
-LMP.L,LondonMetric Property,,,FTSE 100
-LSEG.L,London Stock Exchange Group,,,FTSE 100
-MNG.L,M&G,,,FTSE 100
-MKS.L,Marks & Spencer,,,FTSE 100
-MRO.L,Melrose Industries,,,FTSE 100
-MTLN.L,Metlen Energy & Metals,,,FTSE 100
-NG.L,National Grid plc,,,FTSE 100
-NWG.L,NatWest Group,,,FTSE 100
-NXT.L,Next plc,,,FTSE 100
-PSON.L,Pearson plc,,,FTSE 100
-PSH.L,Pershing Square Holdings,,,FTSE 100
-PCT.L,Polar Capital Technology Trust,,,FTSE 100
-PRU.L,Prudential plc,,,FTSE 100
-RKT.L,Reckitt,,,FTSE 100
-REL.L,RELX,,,FTSE 100
-RTO.L,Rentokil Initial,,,FTSE 100
-RIO.L,Rio Tinto,,,FTSE 100
-RR.L,Rolls-Royce Holdings,,,FTSE 100
-SGE.L,Sage Group,,,FTSE 100
-SBRY.L,Sainsbury's,,,FTSE 100
-SMT.L,Scottish Mortgage Investment Trust,,,FTSE 100
-SGRO.L,Segro,,,FTSE 100
-SVT.L,Severn Trent,,,FTSE 100
-SHEL.L,Shell plc,,,FTSE 100
-SMIN.L,Smiths Group,,,FTSE 100
-SN.L,Smith & Nephew,,,FTSE 100
-SPX.L,Spirax Group,,,FTSE 100
-SSE.L,SSE plc,,,FTSE 100
-STAN.L,Standard Chartered,,,FTSE 100
-SDLF.L,Standard Life,,,FTSE 100
-STJ.L,St. James's Place,,,FTSE 100
-TSCO.L,Tesco,,,FTSE 100
-BBOX.L,Tritax Big Box REIT,,,FTSE 100
-ULVR.L,Unilever,,,FTSE 100
-UU.L,United Utilities,,,FTSE 100
-VOD.L,Vodafone Group,,,FTSE 100
-WEIR.L,Weir,,,FTSE 100
-WTB.L,Whitbread,,,FTSE 100
-WPP.L,WPP,,,FTSE 100
+ticker,nome,settore,sottosettore,cik,indici,cik_storico
+ADS.DE,Adidas,Consumer Discretionary,,,EURO STOXX 50; DAX,
+ADYEN.AS,Adyen,Financials,,,EURO STOXX 50; AEX,
+AD.AS,Ahold Delhaize,Consumer Staples,,,EURO STOXX 50; AEX,
+AI.PA,Air Liquide,Materials,,,EURO STOXX 50; CAC 40,
+AIR.PA,Airbus,Industrials,,,EURO STOXX 50; DAX; CAC 40,
+ALV.DE,Allianz,Financials,,,EURO STOXX 50; DAX,
+ABI.BR,Anheuser-Busch InBev,Consumer Staples,,,EURO STOXX 50,
+ARGX.BR,Argenx,Health Care,,,EURO STOXX 50,
+ASML.AS,ASML Holding,Information Technology,,,EURO STOXX 50; AEX,
+CS.PA,Axa,Financials,,,EURO STOXX 50; CAC 40,
+BAS.DE,BASF,Materials,,,EURO STOXX 50; DAX,
+BAYN.DE,Bayer,Health Care,,,EURO STOXX 50; DAX,
+BBVA.MC,BBVA,Financials,,,EURO STOXX 50; IBEX 35,
+SAN.MC,Banco Santander,Financials,,,EURO STOXX 50; IBEX 35,
+BMW.DE,BMW,Consumer Discretionary,,,EURO STOXX 50; DAX,
+BNP.PA,BNP Paribas,Financials,,,EURO STOXX 50; CAC 40,
+BN.PA,Danone,Consumer Staples,,,EURO STOXX 50; CAC 40,
+DBK.DE,Deutsche Bank,Financials,,,EURO STOXX 50; DAX,
+DB1.DE,Deutsche Börse,Financials,,,EURO STOXX 50; DAX,
+DHL.DE,Deutsche Post,Industrials,,,EURO STOXX 50; DAX,
+DTE.DE,Deutsche Telekom,Communication,,,EURO STOXX 50; DAX,
+ENEL.MI,Enel,Utilities,,,EURO STOXX 50; FTSE MIB,
+ENGI.PA,Engie,Utilities,,,EURO STOXX 50; CAC 40,
+ENI.MI,Eni,Energy,,,EURO STOXX 50; FTSE MIB,
+EL.PA,EssilorLuxottica,Health Care,,,EURO STOXX 50; CAC 40,
+RACE.MI,Ferrari,Consumer Discretionary,,,EURO STOXX 50; FTSE MIB,
+RMS.PA,Hermès,Consumer Discretionary,,,EURO STOXX 50; CAC 40,
+IBE.MC,Iberdrola,Utilities,,,EURO STOXX 50; IBEX 35,
+ITX.MC,Inditex,Consumer Discretionary,,,EURO STOXX 50; IBEX 35,
+IFX.DE,Infineon Technologies,Information Technology,,,EURO STOXX 50; DAX,
+INGA.AS,ING Group,Financials,,,EURO STOXX 50; AEX,
+ISP.MI,Intesa Sanpaolo,Financials,,,EURO STOXX 50; FTSE MIB,
+OR.PA,L'Oréal,Consumer Staples,,,EURO STOXX 50; CAC 40,
+MC.PA,LVMH Moët Hennessy Louis Vuitton,Consumer Discretionary,,,EURO STOXX 50; CAC 40,
+MBG.DE,Mercedes-Benz Group,Consumer Discretionary,,,EURO STOXX 50; DAX,
+MUV2.DE,Munich Re,Financials,,,EURO STOXX 50; DAX,
+NOKIA.HE,Nokia,Information Technology,,,EURO STOXX 50,
+NDA-FI.HE,Nordea,Financials,,,EURO STOXX 50,
+PRX.AS,Prosus,Consumer Discretionary,,,EURO STOXX 50; AEX,
+RHM.DE,Rheinmetall,Industrials,,,EURO STOXX 50; DAX,
+SAF.PA,Safran,Industrials,,,EURO STOXX 50; CAC 40,
+SGO.PA,Saint-Gobain,Industrials,,,EURO STOXX 50; CAC 40,
+SAN.PA,Sanofi,Health Care,,,EURO STOXX 50; CAC 40,
+SAP.DE,SAP,Information Technology,,,EURO STOXX 50; DAX,
+SU.PA,Schneider Electric,Industrials,,,EURO STOXX 50; CAC 40,
+SIE.DE,Siemens,Industrials,,,EURO STOXX 50; DAX,
+ENR.DE,Siemens Energy,Industrials,,,EURO STOXX 50; DAX,
+TTE.PA,TotalEnergies,Energy,,,EURO STOXX 50; CAC 40,
+DG.PA,Vinci SA,Industrials,,,EURO STOXX 50; CAC 40,
+UCG.MI,UniCredit,Financials,,,EURO STOXX 50; FTSE MIB,
+BEI.DE,Beiersdorf,Consumer goods,,,DAX,
+BNR.DE,Brenntag,Distribution,,,DAX,
+CBK.DE,Commerzbank,Financial Services,,,DAX,
+CON.DE,Continental,Automotive,,,DAX,
+DTG.DE,Daimler Truck,Automotive,,,DAX,
+EOAN.DE,E.ON,Utilities,,,DAX,
+FRE.DE,Fresenius,Healthcare,,,DAX,
+FME.DE,Fresenius Medical Care,Healthcare,,,DAX,
+G1A.DE,GEA Group,Mechanical Engineering,,,DAX,
+HNR1.DE,Hannover Re,Insurance,,,DAX,
+HEI.DE,Heidelberg Materials,Construction Materials,,,DAX,
+HEN3.DE,Henkel,Consumer Goods,,,DAX,
+MRK.DE,Merck,Pharmaceuticals,,,DAX,
+MTX.DE,MTU Aero Engines,Aerospace & Defence,,,DAX,
+PAH3.DE,Porsche SE,Automotive,,,DAX,
+QIA.DE,Qiagen,Biotech,,,DAX,
+RWE.DE,RWE,Utilities,,,DAX,
+G24.DE,Scout24,E-Commerce,,,DAX,
+SHL.DE,Siemens Healthineers,Medical Equipment,,,DAX,
+SY1.DE,Symrise,Chemicals,,,DAX,
+VOW3.DE,Volkswagen Group,Automotive,,,DAX,
+VNA.DE,Vonovia,Real Estate,,,DAX,
+ZAL.DE,Zalando,E-Commerce,,,DAX,
+AC.PA,Accor,Consumer Services,,,CAC 40,
+MT.AS,ArcelorMittal,Basic Materials,,,CAC 40; AEX,
+EN.PA,Bouygues,Industrials,,,CAC 40,
+BVI.PA,Bureau Veritas,Industrials,,,CAC 40,
+CAP.PA,Capgemini,Technology,,,CAC 40,
+CA.PA,Carrefour,Consumer Defensive,,,CAC 40,
+ACA.PA,Crédit Agricole,Financial Services,,,CAC 40,
+DSY.PA,Dassault Systèmes,Technology,,,CAC 40,
+FGR.PA,Eiffage,Industrials,,,CAC 40,
+ERF.PA,Eurofins Scientific,Healthcare,,,CAC 40,
+ENX.PA,Euronext,Financial Services,,,CAC 40,
+KER.PA,Kering,Consumer Cyclical,,,CAC 40,
+LR.PA,Legrand,Industrials,,,CAC 40,
+ML.PA,Michelin,Industrials,,,CAC 40,
+ORA.PA,Orange,Communication Services,,,CAC 40,
+RI.PA,Pernod Ricard,Consumer Defensive,,,CAC 40,
+PUB.PA,Publicis,Communication Services,,,CAC 40,
+RNO.PA,Renault,Consumer Cyclical,,,CAC 40,
+GLE.PA,Société Générale,Financial Services,,,CAC 40,
+STLAP.PA,Stellantis,Consumer Cyclical,,,CAC 40,
+STMPA.PA,STMicroelectronics,Technology,,,CAC 40,
+HO.PA,Thales,Industrials,,,CAC 40,
+URW.PA,Unibail-Rodamco-Westfield,Real Estate,,,CAC 40,
+VIE.PA,Veolia,Industrials,,,CAC 40,
+A2A.MI,A2A,Utilities,,,FTSE MIB,
+AMP.MI,Amplifon,Health Care,,,FTSE MIB,
+AVIO.MI,Avio,Aerospace,,,FTSE MIB,
+AZM.MI,Azimut,Financial Services,,,FTSE MIB,
+BGN.MI,Banca Generali,Banks,,,FTSE MIB,
+BMED.MI,Banca Mediolanum,Financial Services,,,FTSE MIB,
+BMPS.MI,Banca Monte dei Paschi di Siena,Banks,,,FTSE MIB,
+BAMI.MI,Banco BPM,Banks,,,FTSE MIB,
+BPE.MI,BPER Banca,Banks,,,FTSE MIB,
+BC.MI,Brunello Cucinelli,Consumer Products and Services,,,FTSE MIB,
+BZU.MI,Buzzi,Construction and Materials,,,FTSE MIB,
+CPR.MI,Campari,"Food, Beverage and Tobacco",,,FTSE MIB,
+FCT.MI,Fincantieri,Shipbuilding,,,FTSE MIB,
+FBK.MI,FinecoBank,Banks,,,FTSE MIB,
+G.MI,Generali,Insurance,,,FTSE MIB,
+HER.MI,Hera,Utilities,,,FTSE MIB,
+INW.MI,INWIT,Telecommunications,,,FTSE MIB,
+IG.MI,Italgas,Utilities,,,FTSE MIB,
+LDO.MI,Leonardo,Industrial Goods and Services,,,FTSE MIB,
+LTMC.MI,Lottomatica Group,Gambling,,,FTSE MIB,
+MB.MI,Mediobanca,Banks,,,FTSE MIB,
+MONC.MI,Moncler,Consumer Products and Services,,,FTSE MIB,
+NEXI.MI,Nexi,Industrial Goods and Services,,,FTSE MIB,
+PIRC.MI,Pirelli & C.,Automobiles and Parts,,,FTSE MIB,
+PST.MI,Poste italiane,Financial Services,,,FTSE MIB,
+PRY.MI,Prysmian,Industrial Goods and Services,,,FTSE MIB,
+SPM.MI,Saipem,Energy,,,FTSE MIB,
+SRG.MI,Snam,Energy,,,FTSE MIB,
+STLAM.MI,Stellantis,Automobiles and Parts,,,FTSE MIB,
+STMMI.MI,STMicroelectronics,Technology,,,FTSE MIB,
+TPRO.MI,Technoprobe,Technology,,,FTSE MIB,
+TIT.MI,Telecom Italia,Telecommunications,,,FTSE MIB,
+TEN.MI,Tenaris,Energy,,,FTSE MIB,
+TRN.MI,Terna,Utilities,,,FTSE MIB,
+UNI.MI,Unipol,Insurance,,,FTSE MIB,
+ACS.MC,ACS,Construction,,,IBEX 35,
+ACX.MC,Acerinox,Steel,,,IBEX 35,
+AMS.MC,Amadeus IT Group,Tourism,,,IBEX 35,
+ANA.MC,Acciona,Construction,,,IBEX 35,
+ANE.MC,Acciona Energía,Energy,,,IBEX 35,
+BKT.MC,Bankinter,Financial Services,,,IBEX 35,
+CABK.MC,CaixaBank,Financial Services,,,IBEX 35,
+CLNX.MC,Cellnex Telecom,Telecommunications,,,IBEX 35,
+COL.MC,Inmobiliaria Colonial,Real Estate,,,IBEX 35,
+AENA.MC,AENA,Aviation,,,IBEX 35,
+ELE.MC,Endesa,Energy,,,IBEX 35,
+ENG.MC,Enagás,Energy,,,IBEX 35,
+FDR.MC,Fluidra,Manufacturing,,,IBEX 35,
+FER.MC,Ferrovial,Infrastructure,,,IBEX 35,
+GRF.MC,Grifols,Pharmaceuticals,,,IBEX 35,
+IAG.MC,International Airlines Group,Aviation,,,IBEX 35,
+IDR.MC,Indra,Information Technology,,,IBEX 35,
+LOG.MC,Logista,Logistics,,,IBEX 35,
+MAP.MC,Mapfre,Insurance,,,IBEX 35,
+MRL.MC,Merlin Properties,Real Estate,,,IBEX 35,
+MTS.MC,ArcelorMittal,Steel,,,IBEX 35,
+NTGY.MC,Naturgy,Energy,,,IBEX 35,
+PUIG.MC,Puig,Clothes and Cosmetics,,,IBEX 35,
+RED.MC,Redeia Corporación,Energy,,,IBEX 35,
+REP.MC,Repsol,Oil and Gas,,,IBEX 35,
+ROVI.MC,Laboratorios Rovi [es],Pharmaceuticals,,,IBEX 35,
+SAB.MC,Banco Sabadell,Financial Services,,,IBEX 35,
+SCYR.MC,Sacyr,Construction,,,IBEX 35,
+SLR.MC,Solaria,Solar Energy,,,IBEX 35,
+TEF.MC,Telefónica,Telecommunications,,,IBEX 35,
+UNI.MC,Unicaja,Financial Services,,,IBEX 35,
+ABN.AS,ABN AMRO,Financials,,,AEX,
+AGN.AS,Aegon,Financials,,,AEX,
+AKZA.AS,AkzoNobel,Basic Materials,,,AEX,
+ASM.AS,ASM International,Technology,,,AEX,
+ASRNL.AS,ASR Nederland,Financials,,,AEX,
+BESI.AS,BE Semiconductors,Technology,,,AEX,
+DSFIR.AS,DSM Firmenich AG,Consumer Staples,,,AEX,
+EXO.AS,Exor,Financials,,,AEX,
+HEIA.AS,Heineken,Consumer Staples,,,AEX,
+IMCD.AS,IMCD,Basic Materials,,,AEX,
+KPN.AS,KPN,Telecommunications,,,AEX,
+NN.AS,NN Group,Financials,,,AEX,
+PHIA.AS,Philips,Health Care,,,AEX,
+RAND.AS,Randstad,Industrials,,,AEX,
+REN.AS,RELX,Consumer Discretionary,,,AEX,
+SHELL.AS,Shell plc,Energy,,,AEX,
+UMG.AS,Universal Music Group,Consumer Discretionary,,,AEX,
+UNA.AS,Unilever,Consumer Staples,,,AEX,
+WKL.AS,Wolters Kluwer,Consumer Discretionary,,,AEX,
+NOVN.SW,Novartis International AG,Health care,,,SMI,
+ROP.SW,Roche Holding AG,Health care,,,SMI,
+NESN.SW,Nestlé SA,Retail staples,,,SMI,
+ABBN.SW,ABB Ltd,Industrials,,,SMI,
+UBSG.SW,UBS Group AG,Financials,,,SMI,
+CFR.SW,Compagnie Financière Richemont SA,Retail discretionary,,,SMI,
+ZURN.SW,Zurich Insurance Group AG,Financials,,,SMI,
+HOLN.SW,Holcim Limited,Materials,,,SMI,
+SREN.SW,Swiss Reinsurance Company Ltd,Financials,,,SMI,
+LONN.SW,Lonza Group AG,Healthcare,,,SMI,
+SDZ.SW,Sandoz,Healthcare,,,SMI,
+GIVN.SW,Givaudan SA,Materials,,,SMI,
+ALC.SW,Alcon Inc,Health care,,,SMI,
+SIKA.SW,Sika AG,Materials,,,SMI,
+AMRZ.SW,Amrize AG,Materials,,,SMI,
+SLHN.SW,Swiss Life Holding AG,Financials,,,SMI,
+GALD.SW,Galderma,Healthcare,,,SMI,
+GEBN.SW,Geberit AG,Industrials,,,SMI,
+PGHN.SW,Partners Group Holding AG,Financials,,,SMI,
+LOGN.SW,Logitech International SA,Information technology,,,SMI,
+III.L,3i,,,,FTSE 100,
+ABDN.L,Aberdeen Group,,,,FTSE 100,
+ADM.L,Admiral Group,,,,FTSE 100,
+AAF.L,Airtel Africa,,,,FTSE 100,
+ALW.L,Alliance Witan,,,,FTSE 100,
+AAL.L,Anglo American plc,,,,FTSE 100,
+ANTO.L,Antofagasta plc,,,,FTSE 100,
+ABF.L,Associated British Foods,,,,FTSE 100,
+AZN.L,AstraZeneca,,,,FTSE 100,
+AUTO.L,Autotrader Group,,,,FTSE 100,
+AV.L,Aviva,,,,FTSE 100,
+BAB.L,Babcock International,,,,FTSE 100,
+BA.L,BAE Systems,,,,FTSE 100,
+BBY.L,Balfour Beatty,,,,FTSE 100,
+BARC.L,Barclays,,,,FTSE 100,
+BTRW.L,Barratt Redrow,,,,FTSE 100,
+BP.L,BP,,,,FTSE 100,
+BATS.L,British American Tobacco,,,,FTSE 100,
+BLND.L,British Land,,,,FTSE 100,
+BT-A.L,BT Group,,,,FTSE 100,
+BNZL.L,Bunzl,,,,FTSE 100,
+BRBY.L,Burberry Group,,,,FTSE 100,
+CNA.L,Centrica,,,,FTSE 100,
+CCEP.L,Coca-Cola Europacific Partners,,,,FTSE 100,
+CCH.L,Coca-Cola HBC,,,,FTSE 100,
+CPG.L,Compass Group,,,,FTSE 100,
+CCC.L,Computacenter,,,,FTSE 100,
+CTEC.L,Convatec,,,,FTSE 100,
+CRDA.L,Croda International,,,,FTSE 100,
+DCC.L,DCC Energy,,,,FTSE 100,
+DGE.L,Diageo,,,,FTSE 100,
+DPLM.L,Diploma,,,,FTSE 100,
+EZJ.L,EasyJet,,,,FTSE 100,
+EDV.L,Endeavour Mining,,,,FTSE 100,
+EXPN.L,Experian,,,,FTSE 100,
+FCIT.L,F & C Investment Trust,,,,FTSE 100,
+FRES.L,Fresnillo plc,,,,FTSE 100,
+GAW.L,Games Workshop,,,,FTSE 100,
+GLEN.L,Glencore,,,,FTSE 100,
+GSK.L,GSK plc,,,,FTSE 100,
+HLN.L,Haleon,,,,FTSE 100,
+HLMA.L,Halma plc,,,,FTSE 100,
+HSX.L,Hiscox,,,,FTSE 100,
+HWDN.L,Howdens Joinery,,,,FTSE 100,
+HSBA.L,HSBC,,,,FTSE 100,
+ICG.L,ICG,,,,FTSE 100,
+IGG.L,IG Group,,,,FTSE 100,
+IHG.L,IHG Hotels & Resorts,,,,FTSE 100,
+IMI.L,IMI,,,,FTSE 100,
+IMB.L,Imperial Brands,,,,FTSE 100,
+INF.L,Informa,,,,FTSE 100,
+IAG.L,International Airlines Group,,,,FTSE 100,
+ITRK.L,Intertek,,,,FTSE 100,
+INVP.L,Investec,,,,FTSE 100,
+ITH.L,Ithaca Energy,,,,FTSE 100,
+JD.L,JD Sports,,,,FTSE 100,
+BGEO.L,Lion Finance Group,,,,FTSE 100,
+KGF.L,Kingfisher plc,,,,FTSE 100,
+LAND.L,Land Securities,,,,FTSE 100,
+LGEN.L,Legal & General,,,,FTSE 100,
+LLOY.L,Lloyds Banking Group,,,,FTSE 100,
+LMP.L,LondonMetric Property,,,,FTSE 100,
+LSEG.L,London Stock Exchange Group,,,,FTSE 100,
+MNG.L,M&G,,,,FTSE 100,
+MKS.L,Marks & Spencer,,,,FTSE 100,
+MRO.L,Melrose Industries,,,,FTSE 100,
+MTLN.L,Metlen Energy & Metals,,,,FTSE 100,
+NG.L,National Grid plc,,,,FTSE 100,
+NWG.L,NatWest Group,,,,FTSE 100,
+NXT.L,Next plc,,,,FTSE 100,
+PSON.L,Pearson plc,,,,FTSE 100,
+PSH.L,Pershing Square Holdings,,,,FTSE 100,
+PCT.L,Polar Capital Technology Trust,,,,FTSE 100,
+PRU.L,Prudential plc,,,,FTSE 100,
+RKT.L,Reckitt,,,,FTSE 100,
+REL.L,RELX,,,,FTSE 100,
+RTO.L,Rentokil Initial,,,,FTSE 100,
+RIO.L,Rio Tinto,,,,FTSE 100,
+RR.L,Rolls-Royce Holdings,,,,FTSE 100,
+SGE.L,Sage Group,,,,FTSE 100,
+SBRY.L,Sainsbury's,,,,FTSE 100,
+SMT.L,Scottish Mortgage Investment Trust,,,,FTSE 100,
+SGRO.L,Segro,,,,FTSE 100,
+SVT.L,Severn Trent,,,,FTSE 100,
+SHEL.L,Shell plc,,,,FTSE 100,
+SMIN.L,Smiths Group,,,,FTSE 100,
+SN.L,Smith & Nephew,,,,FTSE 100,
+SPX.L,Spirax Group,,,,FTSE 100,
+SSE.L,SSE plc,,,,FTSE 100,
+STAN.L,Standard Chartered,,,,FTSE 100,
+SDLF.L,Standard Life,,,,FTSE 100,
+STJ.L,St. James's Place,,,,FTSE 100,
+TSCO.L,Tesco,,,,FTSE 100,
+BBOX.L,Tritax Big Box REIT,,,,FTSE 100,
+ULVR.L,Unilever,,,,FTSE 100,
+UU.L,United Utilities,,,,FTSE 100,
+VOD.L,Vodafone Group,,,,FTSE 100,
+WEIR.L,Weir,,,,FTSE 100,
+WTB.L,Whitbread,,,,FTSE 100,
+WPP.L,WPP,,,,FTSE 100,
