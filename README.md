@@ -34,3 +34,7 @@ Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salva
 
 I sorgenti sono in `zo-src/`: le schede in `zo-src/data/` (un file per area), l'elenco in `models.js`, l'app in `app.js`.
 Dopo una modifica, rigenera il file unico con `python3 zo-src/build.py`.
+
+## Modificare l'app con un'altra intelligenza artificiale
+
+`zo-app.zip` contiene i sorgenti, l'app pronta e `ISTRUZIONI-PER-AI.md`, che spiega struttura, formato delle schede, dati salvati e regole da rispettare, con un prompt pronto da incollare (per esempio in ChatGPT).
