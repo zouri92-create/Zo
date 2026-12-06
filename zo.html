@@ -76,7 +76,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600;
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)) }
-nav.tabs .in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr) }
+nav.tabs .in { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr) }
 nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 10px; color: var(--muted);
   text-decoration: none; font-size: .72rem; font-weight: 600; white-space: nowrap }
 nav.tabs a svg { width: 24px; height: 24px; padding: 3px; border-radius: 999px; box-sizing: content-box; padding-inline: 10px }
@@ -84,7 +84,7 @@ nav.tabs a[aria-current="page"] { color: var(--ink) }
 nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--paper) }
 
 /* plan */
-.hero { background: var(--teal); color: #fff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px }
+.hero { background: #0f4c4a; color: #fff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px }
 .hero .eyebrow { color: #ffb48a }
 .hero h1 { color: #fff }
 .hero p { color: #d7ecea }
@@ -185,6 +185,56 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 .fc-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line) }
 .fc-dots i.cur { outline: 2px solid var(--ink); outline-offset: 1px }
 .fc-dots i.r-si { background: var(--ok) } .fc-dots i.r-quasi { background: var(--orange) } .fc-dots i.r-no { background: var(--bad) }
+
+/* sessione guidata */
+body.focus nav.tabs { display: none }
+.player { display: flex; flex-direction: column; gap: 16px }
+.pbar { height: 6px; background: var(--teal-soft); border-radius: 3px; overflow: hidden }
+.pbar > i { display: block; height: 100%; background: var(--orange); border-radius: 3px; transition: width .35s ease }
+.stage { display: flex; flex-direction: column; gap: 16px; animation: stepin .28s ease-out }
+@keyframes stepin { from { opacity: 0; transform: translateX(18px) } to { opacity: 1; transform: none } }
+.motto { background: var(--orange-soft); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
+.motto p { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.3; color: var(--ink) }
+.lead { font-size: 1.08rem; line-height: 1.6 }
+.hint { font-size: .92rem; color: var(--muted); border-left: 3px solid var(--orange); padding-left: 12px }
+.actions { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 0; z-index: 5;
+  padding: 18px 0 calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, transparent, var(--bg) 35%) }
+.actions .ghost { align-self: center; color: var(--muted); font-weight: 500 }
+button.big, .btn.big { width: 100%; justify-content: center; padding: .95rem 1.2rem; font-size: 1.05rem }
+.signals { display: flex; flex-direction: column; gap: 10px }
+.signals article { display: flex; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px }
+.signals article > b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--paper); display: grid; place-items: center; font-size: .9rem }
+.signals p { margin-top: 2px; font-size: .95rem }
+.trap { background: color-mix(in srgb, var(--bad) 9%, var(--paper)); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px }
+.trap .eyebrow { color: var(--bad) }
+.rule { background: var(--teal-soft); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none }
+.rule .eyebrow { color: var(--teal) }
+.rule p { font-size: 1.05rem }
+.mission { background: #0f4c4a; border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
+.mission .eyebrow { color: #ffb48a }
+.mission p { font-size: 1.1rem; color: #fff }
+.pick { display: flex; flex-direction: column; gap: 8px }
+.pick button { border-radius: 12px; text-align: left; font-weight: 500; justify-content: flex-start }
+.pick button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); font-weight: 700 }
+.field > span { font-weight: 600; font-size: .92rem }
+div.field { display: flex; flex-direction: column; gap: 8px }
+.recall { text-align: center; padding: 28px 18px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center }
+.streak-big { font: 600 1.3rem var(--f-display); color: var(--orange) }
+.hero ol.plan { margin: 0; padding-left: 1.2em; color: #d7ecea; display: flex; flex-direction: column; gap: 4px }
+.hero ol.plan strong { color: #fff }
+.hero button.big { margin-top: 4px }
+.streak { display: inline-flex; gap: 4px; align-items: center; font-weight: 700; color: var(--orange) }
+.intro { border-color: var(--orange) }
+.how { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px }
+.ok-line { color: var(--ok); font-weight: 600 }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.tiles > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column }
+.tiles strong { font: 600 2rem/1.1 var(--f-display) }
+.tiles span { font-weight: 600 }
+.burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40 }
+.burst i { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; animation: fall 1.8s ease-in forwards }
+@keyframes fall { to { transform: translateY(105vh) rotate(600deg); opacity: .15 } }
+@media (prefers-reduced-motion: reduce) { .stage { animation: none } .burst { display: none } .pbar > i { transition: none } }
 </style>
 
 <div class="wrap">
@@ -199,7 +249,6 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 <nav class="tabs" aria-label="Sezioni">
   <div class="in">
     <a href="#piano" data-tab="piano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Oggi</a>
-    <a href="#settimana" data-tab="settimana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Lezione</a>
     <a href="#flashcard" data-tab="flashcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg>Flashcard</a>
     <a href="#biblioteca" data-tab="biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Biblioteca</a>
     <a href="#progressi" data-tab="progressi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progressi</a>
@@ -5099,7 +5148,7 @@ const DECISIONS = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const daysSince = (d) => d ? Math.max(0, Math.floor((Date.now() - new Date(d + "T00:00:00").getTime()) / 86400000)) : 0;
 const fmtDate = (d) => { try { return new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch { return d; } };
@@ -5117,7 +5166,8 @@ const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 
 /* ---------- storage: everything stays in this browser, works without internet ---------- */
 const KEY = "zo-offline-v1";
-let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "" };
+let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "",
+  prog: {}, rules: {}, day: {}, streak: {}, introSeen: false };
 function load() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
@@ -5132,7 +5182,7 @@ function load() {
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -5213,59 +5263,27 @@ function bindBack() { $("#back")?.addEventListener("click", () => history.length
 
 function route() {
   const h = (location.hash || "#piano").slice(1);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); document.body.classList.toggle("focus", h === "sessione");
   if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "settimana" : "biblioteca"); return renderModel(BY[view.slug]); }
   if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
+  if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
+  if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
   if (name === "piano") return renderPlan();
-  if (name === "settimana") { const m = currentModel(); return m ? renderModel(m) : renderPlan(); }
+  if (name === "settimana") { const m = currentModel(); if (m) { location.replace("#m-" + m.slug); return; } return renderPlan(); }
   if (name === "biblioteca") return renderLibrary();
   if (name === "progressi") return renderProgress();
   if (name === "flashcard") return renderFlash();
   return renderSettings();
 }
 
-/* Oggi: solo il modello in corso, cosa fare oggi e due scorciatoie. */
-function renderPlan() {
-  setTop();
-  const m = currentModel(); const done = doneCount();
-  if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
-  const sp = span(); const day = m ? Math.min(sp, daysSince(S.startedAt[m.slug]) + 1) : 0;
-  const exI = (day - 1) % 3; const exChecked = m && (S.ex[m.slug] || [])[exI];
-  const due = dueList();
-  app.innerHTML = `<div class="stack">
-    ${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : ""}
-    ${m ? `<div class="hero">
-      <span class="eyebrow">${weekLabel(done)}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1}/${ESSENTIAL.length}` : ""}</span>
-      <h1>${esc(m.title)}</h1>
-      <p>${esc(m.tag)}</p>
-      <div class="days" aria-label="Giorno ${day} di ${sp}">${Array.from({ length: sp }, (_, k) => `<i class="${k < day ? "on" : ""}"></i>`).join("")}</div>
-      <p class="small">Giorno ${day} di ${sp}</p>
-      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= sp ? `<button class="alt" id="finishWeek">Ho finito, avanti</button>` : ""}</div>
-    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1><p>Continua con il ripasso e le flashcard. I modelli rari li trovi nella Biblioteca.</p></div>`}
-  </div>
-  ${m ? `<section class="block" style="margin-top:18px">
-    <h2>Oggi</h2>
-    <article class="sheet"><span class="eyebrow">Esercizio</span><p>${esc(m.ex[exI])}</p>
-      <p class="muted small" style="margin-top:4px">Chiediti: ${esc(m.q[exI])}</p>
-      <div class="row"><button id="exToday" class="${exChecked ? "" : "primary"}">${exChecked ? "Fatto ✓" : "Segna come fatto"}</button></div></article>
-  </section>` : ""}
-  <section class="block" ${m ? "" : 'style="margin-top:18px"'}>
-    ${due.length ? `<a class="btn primary" href="#ripasso" style="justify-content:center">Ripasso di oggi · ${due.length}</a>` : ""}
-    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
-  </section>`;
-  $("#openWeek")?.addEventListener("click", () => { location.hash = "m-" + m.slug; });
-  $("#finishWeek")?.addEventListener("click", () => complete(m));
-  $("#exToday")?.addEventListener("click", () => { const a = S.ex[m.slug] || [false, false, false]; a[exI] = !a[exI]; S.ex[m.slug] = a; save(); renderPlan(); });
-}
-
 /* Progressi: quanto hai studiato, cosa viene dopo, ripasso e diario. */
 function renderProgress() {
   setTop();
-  const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue();
+  const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue(); const ms = mastery();
   const next = planOrder().filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
   const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
   app.innerHTML = `<div class="stack">
@@ -5273,6 +5291,15 @@ function renderProgress() {
     <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>
   </div>
   <section class="block" style="margin-top:14px">
+    <h2>Padronanza</h2>
+    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila"],
+      ["Usati nella vita", ms.used, "missione o caso reale"], ["Padroneggiati", ms.mastered, "ricordati e usati"]].map(([l, n, d]) =>
+      `<div><strong>${n}</strong><span>${l}</span><small class="muted">${d}</small></div>`).join("")}</div>
+    <p class="small muted">Un modello è davvero tuo quando lo ricordi anche a settimane di distanza e l'hai usato almeno una volta nella vita vera.</p>
+    <div class="row"><a class="btn" href="#regole">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a></div>
+  </section>
+  <section class="block">
+    <h2>Percorso</h2>
     <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
       ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
       ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
@@ -5398,6 +5425,8 @@ function renderModel(m) {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(m.title)}</h1>
+    ${isCur && !done ? `<div class="note">Questa è la scheda completa, da consultare quando vuoi. Per impararlo davvero segui la sessione guidata di oggi.<div style="margin-top:10px"><a class="btn primary small" href="#piano">Vai alla sessione di oggi</a></div></div>` : ""}
+    ${ruleHTML(m)}
     <div class="row"><span class="eyebrow">Difficoltà</span> ${bolts(m.d)}</div>
     <p class="small muted">Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(" · ")}</p>
     <div class="toggle" role="group" aria-label="Livello di lettura">
@@ -5466,14 +5495,14 @@ function renderModel(m) {
   });
   $("#complete")?.addEventListener("click", () => complete(m));
   $("#undo")?.addEventListener("click", () => undoComplete(m));
-  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "settimana"; });
+  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "piano"; });
   app.querySelectorAll("[data-go-uso]").forEach((a) => a.addEventListener("click", () => { filter = { cat: "", q: "", stato: "", lv: "", uso: a.dataset.goUso }; }));
 }
 
 function entryHTML(e) {
   const m = BY[e.slug];
   return `<div class="entry">
-    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}${e.tipo === "riflessione" ? " · Modello del giorno" : ""}</span>
+    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}${e.tipo === "riflessione" ? " · Modello del giorno" : ""}${e.tipo === "uso" ? " · Missione" : ""}</span>
       <button class="ghost small" data-del="${esc(e.id)}" aria-label="Elimina questa nota">Elimina</button></div>
     <p>${esc(e.testo)}</p>
     ${(e.risposte || []).map(([d, r]) => `<div class="fb"><strong>${esc(d)}</strong><br>${esc(r)}</div>`).join("")}
@@ -5798,7 +5827,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz e ripasso. Il diario resta.</p>
+    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -5821,8 +5850,342 @@ function renderSettings() {
   $("#reset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
-    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
+    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
+}
+
+
+
+/* ====================================================================
+   La sessione di oggi: circa 10 minuti, una schermata alla volta.
+   1. Ripasso: richiami a memoria i modelli già visti (è così che restano).
+   2. Lezione, pratica o allenamento sul modello in corso.
+   3. Missione: lo usi nella vita vera; la sera ZO chiede com'è andata.
+   Ogni scelta segue ciò che funziona per ricordare: provare prima di leggere,
+   collegare a un ricordo personale, richiamare invece di rileggere,
+   scrivere una regola «quando… mi chiedo…», ripassare a intervalli crescenti.
+   ==================================================================== */
+const REV_MAX = 5;
+const KIND = { lezione: "Lezione", pratica: "Pratica", allenamento: "Allenamento" };
+const KIND_DESC = {
+  lezione: "capisci l'idea, impari a riconoscerla e scrivi la tua regola",
+  pratica: "la richiami a memoria, vai più a fondo e la usi su un caso tuo",
+  allenamento: "la richiami, la riconosci in situazioni nuove",
+};
+const sessionsDone = (m) => S.prog[m.slug] | 0;
+const kindOf = (m) => ["lezione", "pratica"][sessionsDone(m)] || "allenamento";
+const isLast = (m) => sessionsDone(m) + 1 >= span();
+const lc = (t) => String(t).replace(/^([A-ZÀ-Ý])(?=[a-zà-ÿ ])/, (c) => c.toLowerCase());
+const rule = (m) => (S.rules[m.slug] ||= {});
+const ruleText = (r) => `Quando ${lc(r.when)}, mi chiedo: «${String(r.ask).replace(/^«|»$/g, "")}»`;
+function ruleHTML(m, label = "La tua regola") {
+  const r = S.rules[m.slug]; if (!r || !r.when) return "";
+  return `<div class="rule"><span class="eyebrow">${esc(label)}</span><p>${esc(ruleText(r))}</p></div>`;
+}
+
+function dayState() {
+  if (!S.day || S.day.date !== today()) S.day = { date: today(), done: false, sessions: 0, missions: [], sera: null };
+  return S.day;
+}
+function bumpStreak() {
+  const st = S.streak; if (st.last === today()) return;
+  st.n = st.last === addDays(today(), -1) ? (st.n | 0) + 1 : 1; st.last = today(); st.best = Math.max(st.best | 0, st.n);
+}
+const streakNow = () => (S.streak.last === today() || S.streak.last === addDays(today(), -1)) ? S.streak.n | 0 : 0;
+/* Ripasso a tre livelli: «Lo sapevo» allunga l'intervallo, «Più o meno» lo mantiene, «Non lo ricordavo» lo riporta a domani. */
+function grade3(slug, v) {
+  if (v !== "quasi") return grade(slug, v === "si");
+  const r = S.rev[slug]; if (!r) return; r.due = addDays(today(), INTERVALS[r.box]); r.n = (r.n | 0) + 1; save();
+}
+function markDone(m) {
+  S.done[m.slug] = today(); if (S.current === m.slug) S.current = null; schedule(m.slug);
+  const n = currentModel(); if (n && !S.startedAt[n.slug]) S.startedAt[n.slug] = today();
+}
+
+/* ---------- mattoncini delle schermate ---------- */
+const actions = (label, hidden) => `<div class="actions" id="actions"${hidden ? " hidden" : ""}><button class="primary big" id="go">${esc(label)}</button></div>`;
+function go(next, before) { $("#go").onclick = () => { if (before && before() === false) return; next(); }; }
+
+function quizStep(tag, m, q, i, title, intro, onAnswer) {
+  return { tag, run(el, next) {
+    const items = [{ m, q, i }];
+    el.innerHTML = `<h2>${esc(title)}</h2>${intro ? `<p class="muted">${esc(intro)}</p>` : ""}${quizHTML(items, "")}${actions("Avanti", true)}`;
+    bindQuiz(items, (ok) => { onAnswer?.(ok === 1); $("#actions").hidden = false; $("#actions").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    go(next);
+  } };
+}
+function whichStep(tag, m, k, onAnswer) {
+  const ws = whichQuestions(m); const w = ws[k % ws.length];
+  return quizStep(tag, m, w.q, w.i, "Quale modello?", "Una situazione reale: scegli il modello che ti aiuta.", onAnswer);
+}
+/* Richiamo a memoria: prima provi a ricordare, poi controlli. */
+function recallStep(tag, m, onRate) {
+  return { tag, run(el, next) {
+    const r = S.rules[m.slug] || {};
+    el.innerHTML = `<div class="recall"><span class="eyebrow">Ricordi?</span><h1>${esc(m.title)}</h1>
+        <p class="muted">Cosa dice questo modello? Dillo a mente, con parole tue e un esempio. Poi controlla.</p></div>
+      <div id="ans" class="stack" hidden>
+        <div class="motto"><span class="eyebrow">L'idea</span><p>${esc(m.tag)}</p></div>
+        ${ruleHTML(m)}
+        ${r.es ? `<div class="note"><strong>Il tuo esempio:</strong> ${esc(r.es)}</div>` : ""}
+        <p style="font-weight:600">Com'è andata?</p>
+        <div class="fc-rate"><button data-r="no">Non lo ricordavo</button><button data-r="quasi">Più o meno</button><button data-r="si" class="primary">Lo sapevo</button></div>
+      </div>
+      <div class="actions" id="reveal"><button class="primary big" id="show">Mostra la risposta</button></div>`;
+    $("#show").onclick = () => { $("#ans").hidden = false; $("#reveal").hidden = true; };
+    el.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { onRate?.(b.dataset.r); next(); }));
+  } };
+}
+function ideaStep(tag, m) {
+  return { tag, run(el, next) {
+    el.innerHTML = `<span class="eyebrow">${esc(CATS[m.cat])}</span><h1>${esc(m.title)}</h1>
+      <div class="motto"><span class="eyebrow">La frase da ricordare</span><p>${esc(m.tag)}</p></div>
+      <p class="lead">${esc(m.sp)}</p>
+      <p class="hint">Ripeti la frase ad alta voce, una volta. Dirla con la tua voce aiuta a fissarla.</p>${actions("Ho capito")}`;
+    go(next);
+  } };
+}
+function examplesStep(tag, m) {
+  return { tag, run(el, next) {
+    el.innerHTML = `<h2>Ti è mai capitato?</h2>
+      <div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div>
+      <label class="field" for="mine">Un esempio tuo, anche piccolo (facoltativo)<textarea id="mine" style="min-height:76px" placeholder="Mi è successo quando…">${esc(S.rules[m.slug]?.es || "")}</textarea></label>
+      <p class="hint">Collegare un'idea a un tuo ricordo è il modo più forte per non dimenticarla. Te lo mostrerò nei ripassi.</p>${actions("Avanti")}`;
+    go(next, () => { const t = $("#mine").value.trim().slice(0, 1000); if (t) { rule(m).es = t; save(); } });
+  } };
+}
+function signalsStep(tag, m) {
+  return { tag, run(el, next) {
+    el.innerHTML = `<h2>Come lo riconosci</h2>
+      <p class="muted">Tre segnali che ti dicono: «qui mi serve questo modello».</p>
+      <div class="signals">${m.ri.map(([a, b], i) => `<article><b>${i + 1}</b><div><strong>${esc(a)}</strong><p class="muted">${esc(b)}</p></div></article>`).join("")}</div>
+      <div class="trap"><span class="eyebrow">La trappola da evitare</span><p>${esc(m.er)}</p></div>${actions("Avanti")}`;
+    go(next);
+  } };
+}
+/* La regola «quando… mi chiedo…»: il ponte tra sapere una cosa e usarla davvero. */
+function ruleStep(tag, m) {
+  return { tag, run(el, next) {
+    const r = rule(m); let when = r.when || m.ri[0][0]; let ask = r.ask || m.q[0];
+    const own = !m.ri.some(([a]) => a === when);
+    el.innerHTML = `<h2>La tua regola</h2>
+      <p class="muted">Decidi adesso quando userai questo modello. Chi stabilisce in anticipo «quando succede X, faccio Y» lo applica molto più spesso.</p>
+      <div class="field"><span>Quando noto…</span>
+        <div class="pick" id="pWhen">${m.ri.map(([a]) => `<button data-v="${esc(a)}" aria-pressed="${a === when}">${esc(a)}</button>`).join("")}</div>
+        <input type="text" id="whenOwn" aria-label="Oppure scrivi tu la situazione" placeholder="…oppure scrivi tu la situazione" value="${own ? esc(when) : ""}"></div>
+      <div class="field"><span>…mi chiedo:</span>
+        <div class="pick" id="pAsk">${m.q.map((a) => `<button data-v="${esc(a)}" aria-pressed="${a === ask}">${esc(a)}</button>`).join("")}</div></div>
+      <div class="rule" id="preview"></div>${actions("Salva la mia regola")}`;
+    const draw = () => { $("#preview").innerHTML = `<span class="eyebrow">Ecco la tua regola</span><p>${esc(ruleText({ when, ask }))}</p>`; };
+    const press = (box, v) => box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === v));
+    $("#pWhen").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { when = b.dataset.v; $("#whenOwn").value = ""; press($("#pWhen"), when); draw(); }));
+    $("#pAsk").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { ask = b.dataset.v; press($("#pAsk"), ask); draw(); }));
+    $("#whenOwn").addEventListener("input", (e) => { const v = e.target.value.trim(); when = v || m.ri[0][0]; press($("#pWhen"), v ? null : when); draw(); });
+    draw();
+    go(next, () => { r.when = when.slice(0, 300); r.ask = ask; r.data = today(); save(); });
+  } };
+}
+function deeperStep(tag, m) {
+  return { tag, run(el, next) {
+    el.innerHTML = `<h2>Più a fondo</h2>
+      <div class="prose"><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p></div>${actions("Avanti")}`;
+    go(next);
+  } };
+}
+function applyStep(tag, m) {
+  return { tag, run(el, next) {
+    const ask = S.rules[m.slug]?.ask || m.q[0];
+    el.innerHTML = `<h2>Usalo su una cosa vera</h2>
+      <p class="muted">Pensa a una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
+      <label class="field" for="apSit">La situazione<textarea id="apSit" style="min-height:76px" placeholder="Es. Devo decidere se…"></textarea></label>
+      <label class="field" for="apAns">${esc(ask)}<textarea id="apAns" style="min-height:76px"></textarea></label>
+      <label class="field" for="apAct">Quindi farò…<input type="text" id="apAct" placeholder="Il primo passo, e quando"></label>
+      <div class="actions"><button class="primary big" id="go">Salva nel diario e continua</button><button class="ghost" id="skip">Salta: oggi non mi viene in mente niente</button></div>`;
+    $("#go").onclick = () => {
+      const sit = $("#apSit").value.trim(); if (!sit) { toast("Scrivi la situazione, oppure salta."); return $("#apSit").focus(); }
+      const ans = $("#apAns").value.trim().slice(0, 1500);
+      S.journal.push({ id: Date.now().toString(36), slug: m.slug, data: today(), tipo: "scheda", testo: sit.slice(0, 2000), risposte: ans ? [[ask, ans]] : [], azione: $("#apAct").value.trim().slice(0, 1500) });
+      save(); toast("Salvato nel diario"); next();
+    };
+    $("#skip").onclick = next;
+  } };
+}
+function missionStep(tag, m) {
+  const i = sessionsDone(m) % 3; const last = isLast(m);
+  return { tag, run(el, next) {
+    el.innerHTML = `<span class="eyebrow">Da portare con te oggi</span><h2>${esc(m.title)}</h2>
+      <div class="motto"><p>${esc(m.tag)}</p></div>
+      ${ruleHTML(m)}
+      <div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(m.ex[i])}</p></div>
+      <p class="hint">Stasera ZO ti chiederà com'è andata.${last ? " Con questo passo il modello è completo: da domani entra nel ripasso, che te lo riproporrà dopo 1, 3, 7, 14, 30 e 60 giorni." : ""}</p>
+      ${actions("Accetto la missione")}`;
+    go(next, () => {
+      const ds = dayState(); ds.missions.push({ slug: m.slug, i }); ds.sera = null;
+      S.prog[m.slug] = sessionsDone(m) + 1; if (last) markDone(m); save();
+    });
+  } };
+}
+
+/* ---------- le tre sessioni di un modello ---------- */
+function lessonSteps(m) {
+  const T = "Lezione";
+  return [
+    quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Non hai ancora letto niente: rispondi d'istinto. Provare prima, anche sbagliando, fa ricordare meglio la risposta giusta."),
+    ideaStep(T, m), examplesStep(T, m), signalsStep(T, m),
+    quizStep(T, m, m.qz[1], 1, "Verifica", "Una domanda per vedere se l'idea è chiara."),
+    ruleStep(T, m), missionStep(T, m),
+  ];
+}
+function practiceSteps(m) {
+  const T = "Pratica";
+  return [recallStep(T, m), deeperStep(T, m), whichStep(T, m, hash(m.slug)), applyStep(T, m), missionStep(T, m)];
+}
+function trainingSteps(m) {
+  const T = "Allenamento"; const n = sessionsDone(m);
+  return [recallStep(T, m), whichStep(T, m, n + 1), quizStep(T, m, m.qz[n % 2], n % 2, "Verifica", ""), missionStep(T, m)];
+}
+function reviewCard(m) {
+  const n = S.rev[m.slug]?.n | 0;
+  if (n % 2 === 0) return recallStep("Ripasso", m, (v) => grade3(m.slug, v));
+  return whichStep("Ripasso", m, n >> 1, (ok) => grade3(m.slug, ok ? "si" : "no"));
+}
+
+/* ---------- il lettore: una schermata alla volta ---------- */
+let SES = null;
+function buildSession() {
+  const ds = dayState();
+  const due = ds.sessions ? [] : dueList().slice(0, REV_MAX); // il ripasso entra solo nella prima sessione del giorno
+  const m = currentModel(); const kind = m && kindOf(m);
+  const steps = due.map((slug) => reviewCard(BY[slug]));
+  if (m) steps.push(...{ lezione: lessonSteps, pratica: practiceSteps, allenamento: trainingSteps }[kind](m));
+  return { steps, idx: 0, m, kind, nrev: due.length, date: today(), over: false };
+}
+function renderSession() {
+  if (!SES || SES.over || SES.date !== today()) SES = buildSession();
+  if (!SES.steps.length) { location.hash = "piano"; return; }
+  setTop(`<button class="iconbtn ghost" id="close" aria-label="Chiudi e torna a Oggi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  $("#close").onclick = () => { location.hash = "piano"; };
+  drawStep();
+}
+function drawStep() {
+  window.scrollTo(0, 0);
+  const s = SES.steps[SES.idx]; if (!s) return finishSession();
+  app.innerHTML = `<div class="player">
+    <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${SES.steps.length}" aria-valuenow="${SES.idx}"><i style="width:${Math.round(SES.idx / SES.steps.length * 100)}%"></i></div>
+    <span class="eyebrow" style="color:var(--muted)">${esc(s.tag)} · ${SES.idx + 1} di ${SES.steps.length}</span>
+    <div class="stage" id="stage"></div></div>`;
+  s.run($("#stage"), () => { SES.idx++; drawStep(); });
+}
+function finishSession() {
+  const ds = dayState(); ds.done = true; ds.sessions = (ds.sessions | 0) + 1; bumpStreak(); save();
+  SES.over = true;
+  const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
+  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#c9531d"];
+  app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % 5]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
+  <div class="player">
+    <div class="pbar"><i style="width:100%"></i></div>
+    <div class="recall"><span class="eyebrow">Sessione completata</span><h1>Fatto per oggi</h1>
+      <p class="streak-big">${n} ${n === 1 ? "giorno" : "giorni"} di fila</p>
+      <p class="muted">${SES.nrev ? `Hai ripassato ${SES.nrev} ${SES.nrev === 1 ? "modello" : "modelli"}. ` : ""}${SES.m ? `${KIND[SES.kind]} di «${esc(SES.m.title)}» fatta.` : ""}</p></div>
+    ${mm ? `<div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(mm.ex[mis.i])}</p></div>` : ""}
+    <p class="hint">Domani ti aspetta la prossima sessione. Ripassare un po' ogni giorno funziona molto più che tanto in un giorno solo.</p>
+    <div class="actions"><a class="btn primary big" href="#piano">Torna a Oggi</a></div>
+  </div>`;
+}
+
+/* ---------- Oggi ---------- */
+function renderPlan() {
+  setTop();
+  const ds = dayState(); const m = currentModel(); const due = dueList();
+  if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
+  const st = streakNow(); const nrev = ds.sessions ? 0 : Math.min(due.length, REV_MAX);
+  const kind = m && kindOf(m); const tot = span(); const step = m ? Math.min(sessionsDone(m) + 1, tot) : 0;
+  const mins = nrev + (kind === "lezione" ? 7 : kind === "pratica" ? 6 : 4);
+  const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
+  const resume = SES && !SES.over && SES.date === today() && SES.idx > 0;
+  const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
+  const intro = !S.introSeen ? `<div class="sheet intro">
+      <span class="eyebrow">Come funziona ZO</span>
+      <h2>10 minuti al giorno, un modello alla volta</h2>
+      <ol class="how">
+        <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti, prima di guardare la risposta. È così che restano in testa.</li>
+        <li><strong>Impari.</strong> Un modello nuovo in pochi passi: indovini, capisci l'idea, impari a riconoscerla e scrivi la tua regola.</li>
+        <li><strong>Lo usi.</strong> Ogni sessione finisce con una missione da fare nella giornata. La sera mi dici com'è andata.</li>
+      </ol>
+      <p class="small muted">Ogni modello ha una lezione e una pratica, poi torna nel ripasso dopo 1, 3, 7, 14, 30 e 60 giorni.</p>
+      <div><button id="introOk">Ho capito, cominciamo</button></div></div>` : "";
+
+  const todo = m || nrev ? `<div class="hero">
+      <span class="eyebrow">La tua sessione di oggi · circa ${mins} minuti</span>
+      ${m ? `<h1>${esc(m.title)}</h1><p>${esc(m.tag)}</p>` : `<h1>Ripasso di oggi</h1><p>Hai completato il percorso: tieni vivi i modelli con il ripasso.</p>`}
+      <ol class="plan">
+        ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}
+        ${m ? `<li><strong>${KIND[kind]}</strong> · ${KIND_DESC[kind]}</li><li><strong>Missione</strong> · da fare nella giornata</li>` : ""}
+      </ol>
+      ${m ? `<div class="days" aria-label="Passo ${step} di ${tot}">${Array.from({ length: tot }, (_, k) => `<i class="${k < step ? "on" : ""}"></i>`).join("")}</div>
+      <p class="small">Passo ${step} di ${tot} per questo modello${ess}</p>` : ""}
+      <button class="big" id="start">${resume ? "Riprendi da dove eri" : "Inizia"}</button>
+    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
+      <p>Oggi niente da ripassare. Continua con le flashcard; i modelli rari li trovi nella Biblioteca.</p></div>`;
+
+  const sera = mm ? `<div class="sheet">
+      <span class="eyebrow">La tua missione di oggi · ${esc(mm.title)}</span>
+      <p style="font-size:1.08rem">${esc(mm.ex[mis.i])}</p>
+      ${ruleHTML(mm)}
+      ${ds.sera === "si" ? `<p class="ok-line">Fatto. Una volta usato davvero, un modello non si dimentica più.</p>`
+        : ds.sera === "no" ? `<p class="muted">Va bene: la missione vale anche domani. Tienila in mente.</p>`
+        : `<p style="font-weight:600">Stasera: l'hai fatta? Dove hai visto questo modello in azione?</p>
+          <div class="row" id="seraBtns"><button class="primary" id="seraSi">Sì, l'ho fatta</button><button id="seraNo">Non ancora</button></div>
+          <div id="seraBox" class="stack" hidden><textarea id="seraTxt" aria-label="Cosa è successo" placeholder="Oggi ho…"></textarea><div><button class="primary" id="seraSave">Salva nel diario</button></div></div>`}
+    </div>` : "";
+
+  app.innerHTML = `<div class="stack">
+    ${S.nome || st ? `<div class="row" style="justify-content:space-between">${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : "<span></span>"}
+      ${st ? `<span class="streak" title="Giorni di fila con la sessione fatta">${FLAME} ${st} ${st === 1 ? "giorno" : "giorni"}</span>` : ""}</div>` : ""}
+    ${intro}
+    ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
+        <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
+  </div>
+  <section class="block" style="margin-top:18px">
+    ${ds.done && m ? `<button id="more" style="justify-content:center">Hai ancora tempo? ${KIND[kind]}: ${esc(m.title)}</button>` : ""}
+    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
+    <a class="btn" href="#regole" style="justify-content:center">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a>
+  </section>`;
+  $("#introOk")?.addEventListener("click", () => { S.introSeen = true; save(); renderPlan(); });
+  $("#start")?.addEventListener("click", () => { if (!S.introSeen) { S.introSeen = true; save(); } location.hash = "sessione"; });
+  $("#more")?.addEventListener("click", () => { SES = null; location.hash = "sessione"; });
+  $("#seraSi")?.addEventListener("click", () => { $("#seraBtns").hidden = true; $("#seraBox").hidden = false; $("#seraTxt").focus(); });
+  $("#seraNo")?.addEventListener("click", () => { ds.sera = "no"; save(); renderPlan(); });
+  $("#seraSave")?.addEventListener("click", () => {
+    const t = $("#seraTxt").value.trim().slice(0, 3000);
+    S.journal.push({ id: Date.now().toString(36), slug: mm.slug, data: today(), tipo: "uso", testo: t || mm.ex[mis.i] });
+    const a = S.ex[mm.slug] || [false, false, false]; a[mis.i] = true; S.ex[mm.slug] = a;
+    ds.sera = "si"; save(); toast("Salvato nel diario"); renderPlan();
+  });
+}
+const FLAME = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5.5-3 7.5S6 13.5 6 15a6 6 0 0 0 12 0c0-2.2-1-4-2.2-5.4-.3 1.6-1.1 2.6-2.3 3 .8-3.6-.3-7.5-1.5-10.6z"/></svg>';
+
+/* ---------- Le mie regole: il manuale personale ---------- */
+function renderRules() {
+  setTop(backBtn()); bindBack();
+  const list = Object.entries(S.rules).filter(([s, r]) => BY[s] && r.when).sort((a, b) => (b[1].data || "").localeCompare(a[1].data || ""));
+  app.innerHTML = `<div class="stack"><span class="eyebrow">Il tuo manuale</span><h1>Le mie regole</h1>
+    <p class="muted">${list.length ? `${list.length === 1 ? "La regola che hai scritto" : `Le ${list.length} regole che hai scritto`}. Rileggile prima di una decisione importante: sono il tuo manuale personale per pensare meglio.`
+      : "Qui raccogli le regole «quando… mi chiedo…» che scrivi alla fine di ogni lezione. Diventeranno il tuo manuale personale."}</p>
+    <div class="stack">${list.map(([s, r]) => `<a class="rule" href="#m-${s}"><span class="eyebrow">${esc(BY[s].title)}</span><p>${esc(ruleText(r))}</p>${r.es ? `<p class="small muted">Il tuo esempio: ${esc(r.es)}</p>` : ""}</a>`).join("")}</div></div>`;
+}
+
+/* ---------- Padronanza: quando un modello è davvero tuo ---------- */
+function mastery() {
+  const used = new Set(S.journal.filter((e) => ["uso", "scheda", "decisione"].includes(e.tipo)).flatMap((e) => e.slug ? [e.slug] : e.modelli || []));
+  const studied = MODELS.filter((m) => S.prog[m.slug] || S.done[m.slug]);
+  const box = (m) => S.rev[m.slug]?.box | 0;
+  return {
+    studied: studied.length,
+    remembered: studied.filter((m) => box(m) >= 2).length,
+    used: studied.filter((m) => used.has(m.slug)).length,
+    mastered: studied.filter((m) => box(m) >= 3 && used.has(m.slug)).length,
+  };
 }
 
 /* ---------- boot ---------- */

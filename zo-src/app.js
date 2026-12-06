@@ -65,7 +65,7 @@ const DECISIONS = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const daysSince = (d) => d ? Math.max(0, Math.floor((Date.now() - new Date(d + "T00:00:00").getTime()) / 86400000)) : 0;
 const fmtDate = (d) => { try { return new Date(d).toLocaleDateString("it-IT", { day: "numeric", month: "long" }); } catch { return d; } };
@@ -83,7 +83,8 @@ const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 
 /* ---------- storage: everything stays in this browser, works without internet ---------- */
 const KEY = "zo-offline-v1";
-let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "" };
+let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "",
+  prog: {}, rules: {}, day: {}, streak: {}, introSeen: false };
 function load() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
@@ -98,7 +99,7 @@ function load() {
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -179,59 +180,27 @@ function bindBack() { $("#back")?.addEventListener("click", () => history.length
 
 function route() {
   const h = (location.hash || "#piano").slice(1);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); document.body.classList.toggle("focus", h === "sessione");
   if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "settimana" : "biblioteca"); return renderModel(BY[view.slug]); }
   if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
+  if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
+  if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
   if (name === "piano") return renderPlan();
-  if (name === "settimana") { const m = currentModel(); return m ? renderModel(m) : renderPlan(); }
+  if (name === "settimana") { const m = currentModel(); if (m) { location.replace("#m-" + m.slug); return; } return renderPlan(); }
   if (name === "biblioteca") return renderLibrary();
   if (name === "progressi") return renderProgress();
   if (name === "flashcard") return renderFlash();
   return renderSettings();
 }
 
-/* Oggi: solo il modello in corso, cosa fare oggi e due scorciatoie. */
-function renderPlan() {
-  setTop();
-  const m = currentModel(); const done = doneCount();
-  if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
-  const sp = span(); const day = m ? Math.min(sp, daysSince(S.startedAt[m.slug]) + 1) : 0;
-  const exI = (day - 1) % 3; const exChecked = m && (S.ex[m.slug] || [])[exI];
-  const due = dueList();
-  app.innerHTML = `<div class="stack">
-    ${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : ""}
-    ${m ? `<div class="hero">
-      <span class="eyebrow">${weekLabel(done)}${ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1}/${ESSENTIAL.length}` : ""}</span>
-      <h1>${esc(m.title)}</h1>
-      <p>${esc(m.tag)}</p>
-      <div class="days" aria-label="Giorno ${day} di ${sp}">${Array.from({ length: sp }, (_, k) => `<i class="${k < day ? "on" : ""}"></i>`).join("")}</div>
-      <p class="small">Giorno ${day} di ${sp}</p>
-      <div class="row"><button id="openWeek">Apri la lezione</button>${day >= sp ? `<button class="alt" id="finishWeek">Ho finito, avanti</button>` : ""}</div>
-    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1><p>Continua con il ripasso e le flashcard. I modelli rari li trovi nella Biblioteca.</p></div>`}
-  </div>
-  ${m ? `<section class="block" style="margin-top:18px">
-    <h2>Oggi</h2>
-    <article class="sheet"><span class="eyebrow">Esercizio</span><p>${esc(m.ex[exI])}</p>
-      <p class="muted small" style="margin-top:4px">Chiediti: ${esc(m.q[exI])}</p>
-      <div class="row"><button id="exToday" class="${exChecked ? "" : "primary"}">${exChecked ? "Fatto ✓" : "Segna come fatto"}</button></div></article>
-  </section>` : ""}
-  <section class="block" ${m ? "" : 'style="margin-top:18px"'}>
-    ${due.length ? `<a class="btn primary" href="#ripasso" style="justify-content:center">Ripasso di oggi · ${due.length}</a>` : ""}
-    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
-  </section>`;
-  $("#openWeek")?.addEventListener("click", () => { location.hash = "m-" + m.slug; });
-  $("#finishWeek")?.addEventListener("click", () => complete(m));
-  $("#exToday")?.addEventListener("click", () => { const a = S.ex[m.slug] || [false, false, false]; a[exI] = !a[exI]; S.ex[m.slug] = a; save(); renderPlan(); });
-}
-
 /* Progressi: quanto hai studiato, cosa viene dopo, ripasso e diario. */
 function renderProgress() {
   setTop();
-  const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue();
+  const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue(); const ms = mastery();
   const next = planOrder().filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
   const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
   app.innerHTML = `<div class="stack">
@@ -239,6 +208,15 @@ function renderProgress() {
     <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>
   </div>
   <section class="block" style="margin-top:14px">
+    <h2>Padronanza</h2>
+    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila"],
+      ["Usati nella vita", ms.used, "missione o caso reale"], ["Padroneggiati", ms.mastered, "ricordati e usati"]].map(([l, n, d]) =>
+      `<div><strong>${n}</strong><span>${l}</span><small class="muted">${d}</small></div>`).join("")}</div>
+    <p class="small muted">Un modello è davvero tuo quando lo ricordi anche a settimane di distanza e l'hai usato almeno una volta nella vita vera.</p>
+    <div class="row"><a class="btn" href="#regole">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a></div>
+  </section>
+  <section class="block">
+    <h2>Percorso</h2>
     <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
       ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
       ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
@@ -364,6 +342,8 @@ function renderModel(m) {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(m.title)}</h1>
+    ${isCur && !done ? `<div class="note">Questa è la scheda completa, da consultare quando vuoi. Per impararlo davvero segui la sessione guidata di oggi.<div style="margin-top:10px"><a class="btn primary small" href="#piano">Vai alla sessione di oggi</a></div></div>` : ""}
+    ${ruleHTML(m)}
     <div class="row"><span class="eyebrow">Difficoltà</span> ${bolts(m.d)}</div>
     <p class="small muted">Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(" · ")}</p>
     <div class="toggle" role="group" aria-label="Livello di lettura">
@@ -432,14 +412,14 @@ function renderModel(m) {
   });
   $("#complete")?.addEventListener("click", () => complete(m));
   $("#undo")?.addEventListener("click", () => undoComplete(m));
-  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "settimana"; });
+  $("#pick")?.addEventListener("click", () => { S.current = m.slug; S.startedAt[m.slug] = today(); save(); toast(`“${m.title}” è il modello che stai studiando`); location.hash = "piano"; });
   app.querySelectorAll("[data-go-uso]").forEach((a) => a.addEventListener("click", () => { filter = { cat: "", q: "", stato: "", lv: "", uso: a.dataset.goUso }; }));
 }
 
 function entryHTML(e) {
   const m = BY[e.slug];
   return `<div class="entry">
-    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}${e.tipo === "riflessione" ? " · Modello del giorno" : ""}</span>
+    <div class="row" style="justify-content:space-between"><span class="eyebrow" style="color:var(--muted)">${esc(fmtDate(e.data))}${view.name === "diario" && m ? ` · <a href="#m-${m.slug}">${esc(m.title)}</a>` : ""}${e.tipo === "scheda" ? " · Applicazione" : ""}${e.tipo === "decisione" ? " · Decisione" : ""}${e.tipo === "riflessione" ? " · Modello del giorno" : ""}${e.tipo === "uso" ? " · Missione" : ""}</span>
       <button class="ghost small" data-del="${esc(e.id)}" aria-label="Elimina questa nota">Elimina</button></div>
     <p>${esc(e.testo)}</p>
     ${(e.risposte || []).map(([d, r]) => `<div class="fb"><strong>${esc(d)}</strong><br>${esc(r)}</div>`).join("")}
@@ -764,7 +744,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz e ripasso. Il diario resta.</p>
+    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -787,11 +767,8 @@ function renderSettings() {
   $("#reset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
-    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
+    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
 }
 
-/* ---------- boot ---------- */
-load();
-window.addEventListener("hashchange", route);
-route();
+
