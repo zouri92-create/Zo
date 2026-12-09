@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Mental Models 1 — capitolo per capitolo</title>
+<meta name="claude:search" content="Riassunto illustrato del libro The Great Mental Models, Volume 1, capitolo per capitolo: nove modelli mentali e tre idee di supporto spiegati in modo semplice. Ogni capitolo ha un diagramma che mostra come funziona il concetto, esempi pratici per chi gestisce una pizzeria e vuole aprire altri locali, e una spiegazione in due frasi per bambini. Una guida di studio e un quaderno di applicazione pratica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un maestro pizzaiolo che spiega a un collega: chiaro, caldo, concreto.
+   IDEA: il libro come una pizza da 12 spicchi; ogni capitolo è uno spicchio da gustare e usare.
+   PICTURE: la pizza tagliata in 12 spicchi numerati (link ai capitoli) + un diagramma per capitolo.
+   COLOUR and TYPE: bianco mozzarella, rosso pomodoro, verde basilico, impasto; Rubik + Source Sans 3.
+   LAYOUT: copertina con pizza, indice orizzontale, capitoli in bande: testo a sinistra, diagramma a destra. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1f1a16,#f2ece4);--muted:light-dark(#6b625a,#b3a99e);
+--red:light-dark(#c8371e,#ff7556);--basil:light-dark(#2f7d3a,#74c983);--dough:light-dark(#f5ead6,#2a221a);
+--panel:light-dark(#faf6ef,#1f1a15);--line:light-dark(#e4d9c8,#3a3128)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;margin:22px 0 8px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{font-size:19px;max-width:560px;margin:16px 0 0}
+.hero .who{opacity:.85;font-size:16px}
+.pizza svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.crust{fill:#e3a85b}.sauce{fill:#a8250f}.mozz{fill:#fff6e6}.basil{fill:#2f7d3a}.cut{stroke:#7a2a12;stroke-width:2}
+.badge{fill:#fff;stroke:#7a2a12;stroke-width:2}.bnum{font:700 15px Rubik,sans-serif;fill:#a8250f}
+.pizza a:focus-visible circle{stroke:#ffd24a;stroke-width:4}
+nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;background:var(--panel);font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a:hover{background:var(--dough)}.scroll a:focus-visible{outline:3px solid var(--red)}
+.ch:nth-of-type(even){background:var(--panel)}
+.kind{color:var(--red);font-weight:600;margin:0 0 6px;font-size:16px}
+.lead{font-size:20px;margin:12px 0 0;max-width:820px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:12px}
+.txt p{margin:0 0 12px;max-width:70ch}
+ul{padding-left:20px;margin:0}li{margin:4px 0}
+figure{margin:22px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ch:nth-of-type(odd) figure{background:var(--panel)}
+figure svg{width:100%;height:auto;display:block;color:var(--ink);font-family:"Source Sans 3",sans-serif}
+figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+svg text{font-size:13px;fill:currentColor}svg .b{font-weight:600}svg .s{font-size:12px}
+svg .ln{stroke:currentColor;stroke-width:1.6;fill:none}svg .bx{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+svg .r{fill:var(--red)}svg .rt{fill:var(--red)}svg .rs{stroke:var(--red);fill:none;stroke-width:2}
+svg .g{fill:var(--basil)}svg .gs{stroke:var(--basil);fill:none;stroke-width:2}
+svg .gf{fill:var(--basil);fill-opacity:.16;stroke:var(--basil);stroke-width:2}
+svg .rf{fill:var(--red);fill-opacity:.14;stroke:var(--red);stroke-width:2}
+svg .faint{stroke:currentColor;stroke-opacity:.18;fill:none}
+svg .dash{stroke-dasharray:5 4}svg .dot{fill:var(--red)}
+svg .mk{fill:currentColor}svg .mkr{fill:var(--red)}svg .mkg{fill:var(--basil)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+.app{background:var(--dough);border-radius:14px;padding:14px 16px}
+.ch:nth-of-type(even) .app{background:var(--bg)}
+.app b{display:block;font-family:Rubik,sans-serif;font-weight:600;margin-bottom:4px}
+.app p{margin:0;font-size:16px}
+.kid{margin-top:18px;border-radius:16px;padding:16px 18px;background:var(--basil);color:#fff}
+:root[data-theme=dark] .kid{color:#10200f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kid{color:#10200f}}
+.kid h3{margin:0 0 6px;font-size:17px}.kid p{margin:0;font-size:18px}
+.plan table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.plan th,.plan td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font-family:Rubik,sans-serif;font-weight:600}
+.plan td:first-child{white-space:nowrap}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero p{font-size:17px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>The Great Mental Models, Vol. 1: 12 spicchi per pensare meglio</h1>
+   <p>Shane Parrish e Rhiannon Beaubien. Ogni capitolo è uno strumento per decidere meglio: qui li trovi spiegati in modo semplice, disegnati e applicati alla vita di un pizzaiolo che vuole aprire più locali, guadagnare di più ed essere un buon padre e un buon figlio.</p>
+   <p class="who">Capitoli 1–9: i modelli mentali. Capitoli 10–12: le idee di supporto. Tocca uno spicchio per andare al capitolo.</p>
+  </div>
+  <div class="pizza">
+   <svg viewBox="0 0 340 340" role="img" aria-label="Una pizza tagliata in 12 spicchi numerati, uno per capitolo"><circle cx="170" cy="170" r="158" class="crust"/>
+<circle cx="170" cy="170" r="138" class="sauce"/>
+<circle cx="171" cy="181" r="15" class="mozz"/>
+<circle cx="160" cy="171" r="9" class="mozz"/>
+<circle cx="88" cy="229" r="9" class="mozz"/>
+<circle cx="180" cy="228" r="13" class="mozz"/>
+<circle cx="187" cy="81" r="13" class="mozz"/>
+<circle cx="193" cy="269" r="13" class="mozz"/>
+<circle cx="177" cy="150" r="13" class="mozz"/>
+<circle cx="146" cy="262" r="14" class="mozz"/>
+<circle cx="227" cy="205" r="15" class="mozz"/>
+<circle cx="150" cy="169" r="16" class="mozz"/>
+<circle cx="151" cy="272" r="13" class="mozz"/>
+<circle cx="202" cy="171" r="13" class="mozz"/>
+<circle cx="202" cy="124" r="15" class="mozz"/>
+<circle cx="142" cy="185" r="16" class="mozz"/>
+<circle cx="188" cy="198" r="9" class="mozz"/>
+<circle cx="214" cy="195" r="13" class="mozz"/>
+<ellipse cx="89" cy="160" rx="9" ry="5" transform="rotate(179 89 160)" class="basil"/>
+<ellipse cx="110" cy="262" rx="9" ry="5" transform="rotate(50 110 262)" class="basil"/>
+<ellipse cx="264" cy="212" rx="9" ry="5" transform="rotate(162 264 212)" class="basil"/>
+<ellipse cx="135" cy="131" rx="9" ry="5" transform="rotate(91 135 131)" class="basil"/>
+<ellipse cx="99" cy="200" rx="9" ry="5" transform="rotate(162 99 200)" class="basil"/>
+<line x1="170" y1="170" x2="170.0" y2="12.0" class="cut"/>
+<line x1="170" y1="170" x2="249.0" y2="33.2" class="cut"/>
+<line x1="170" y1="170" x2="306.8" y2="91.0" class="cut"/>
+<line x1="170" y1="170" x2="328.0" y2="170.0" class="cut"/>
+<line x1="170" y1="170" x2="306.8" y2="249.0" class="cut"/>
+<line x1="170" y1="170" x2="249.0" y2="306.8" class="cut"/>
+<line x1="170" y1="170" x2="170.0" y2="328.0" class="cut"/>
+<line x1="170" y1="170" x2="91.0" y2="306.8" class="cut"/>
+<line x1="170" y1="170" x2="33.2" y2="249.0" class="cut"/>
+<line x1="170" y1="170" x2="12.0" y2="170.0" class="cut"/>
+<line x1="170" y1="170" x2="33.2" y2="91.0" class="cut"/>
+<line x1="170" y1="170" x2="91.0" y2="33.2" class="cut"/>
+<a href="#c1"><circle cx="199" cy="62" r="15" class="badge"/><text x="199" y="67" text-anchor="middle" class="bnum">1</text></a>
+<a href="#c2"><circle cx="249" cy="91" r="15" class="badge"/><text x="249" y="96" text-anchor="middle" class="bnum">2</text></a>
+<a href="#c3"><circle cx="278" cy="141" r="15" class="badge"/><text x="278" y="146" text-anchor="middle" class="bnum">3</text></a>
+<a href="#c4"><circle cx="278" cy="199" r="15" class="badge"/><text x="278" y="204" text-anchor="middle" class="bnum">4</text></a>
+<a href="#c5"><circle cx="249" cy="249" r="15" class="badge"/><text x="249" y="254" text-anchor="middle" class="bnum">5</text></a>
+<a href="#c6"><circle cx="199" cy="278" r="15" class="badge"/><text x="199" y="283" text-anchor="middle" class="bnum">6</text></a>
+<a href="#c7"><circle cx="141" cy="278" r="15" class="badge"/><text x="141" y="283" text-anchor="middle" class="bnum">7</text></a>
+<a href="#c8"><circle cx="91" cy="249" r="15" class="badge"/><text x="91" y="254" text-anchor="middle" class="bnum">8</text></a>
+<a href="#c9"><circle cx="62" cy="199" r="15" class="badge"/><text x="62" y="204" text-anchor="middle" class="bnum">9</text></a>
+<a href="#c10"><circle cx="62" cy="141" r="15" class="badge"/><text x="62" y="146" text-anchor="middle" class="bnum">10</text></a>
+<a href="#c11"><circle cx="91" cy="91" r="15" class="badge"/><text x="91" y="96" text-anchor="middle" class="bnum">11</text></a>
+<a href="#c12"><circle cx="141" cy="62" r="15" class="badge"/><text x="141" y="67" text-anchor="middle" class="bnum">12</text></a></svg>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="Capitoli"><div class="scroll">
+ <a href="#c1">1 Mappa</a><a href="#c2">2 Cerchio</a><a href="#c3">3 Principi primi</a><a href="#c4">4 Esperimento mentale</a><a href="#c5">5 Secondo ordine</a><a href="#c6">6 Probabilità</a><a href="#c7">7 Inversione</a><a href="#c8">8 Occam</a><a href="#c9">9 Hanlon</a><a href="#c10">10 Falsificabilità</a><a href="#c11">11 Necessario e sufficiente</a><a href="#c12">12 Causa e correlazione</a><a href="#piano">Piano 12 settimane</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section class="band ch" id="c1"><div class="wrap">
+ <p class="kind">Capitolo 1 · Modello mentale</p>
+ <h2>La mappa non è il territorio</h2>
+ <p class="lead">Ogni descrizione della realtà è una semplificazione: utile per orientarsi, pericolosa se la scambi per la realtà.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Una "mappa" è qualunque versione semplificata di una cosa complicata: una cartina, un bilancio, una ricetta, una valutazione, una recensione. Deve per forza lasciare fuori dei dettagli: una mappa grande quanto il paese, come quella immaginata da Lewis Carroll, sarebbe perfetta ma inutile. Il problema nasce quando dimentichiamo che è una semplificazione e la trattiamo come la realtà, come chi segue il navigatore e non vede il burrone.</p>
+   <p>Il matematico Alfred Korzybski (1931) lo spiega in quattro punti. Primo, una mappa può somigliare o no al territorio: la cartina della metro di Londra serve ai passeggeri, non ai macchinisti. Secondo, se è corretta conserva le relazioni reali: se mostra Dresda tra Parigi e Varsavia, è così anche nella realtà. Terzo, la mappa non è il territorio: non ti dice com'è stare dentro la stazione. Quarto, una mappa perfetta dovrebbe contenere la mappa di se stessa, all'infinito, e diventerebbe ingestibile.</p>
+   <p>Le mappe invecchiano, perché il territorio cambia. La fisica di Newton è ancora utilissima, ma Einstein ha mostrato dove smette di funzionare: i bravi scienziati conoscono con precisione i confini di ogni mappa. Il libro dà tre regole: la realtà è l'aggiornamento finale, quindi correggi la mappa con quello che vedi; considera il cartografo, cioè chi l'ha disegnata e con quali interessi, come i confini del Medio Oriente tracciati da Francia e Inghilterra; e ricorda che le mappe possono cambiare il territorio, come gli urbanisti criticati da Jane Jacobs che piegavano le città ai loro modelli.</p>
+   <p>Elinor Ostrom avverte che i modelli sono guide per esplorare, non leggi da imporre. Lo statistico George Box riassume: tutti i modelli sono sbagliati, la vera domanda è quanto. Anche il metodo di gestione di Taylor ha funzionato per un periodo, poi la realtà l'ha superato.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Le mappe servono: semplificano. Ma tralasciano sempre qualcosa.</li>
+    <li>I rischi più grandi sono proprio quelli che la mappa non mostra.</li>
+    <li>Aggiorna la mappa con la realtà, chiediti chi l'ha fatta e perché, non forzare la realtà dentro la mappa.</li>
+    <li>Anche gli stereotipi sono mappe: comodi, ma le persone sono molto più complesse.</li>
+    <li>Riquadro "Tragedia dei beni comuni": se una risorsa è di tutti, ognuno ne prende un po' di più perché il guadagno è suo e il danno è diviso, e alla fine la risorsa si esaurisce.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 250" role="img" aria-label="La mappa guida, il territorio la corregge: il dirupo non è sulla mappa">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="a1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mkr"/></marker></defs>
+    <text x="100" y="26" text-anchor="middle" class="b">Mappa</text>
+    <text x="340" y="26" text-anchor="middle" class="b">Territorio</text>
+    <rect x="20" y="40" width="160" height="150" rx="10" class="bx"/>
+    <path d="M60 40V190M100 40V190M140 40V190M20 90H180M20 140H180" class="faint"/>
+    <polyline points="34,165 80,165 80,115 150,115 150,65" class="rs dash"/>
+    <circle cx="150" cy="65" r="5" class="r"/>
+    <rect x="260" y="40" width="160" height="150" rx="10" class="bx"/>
+    <path d="M262 150H322V188M352 188V150H418" class="ln"/>
+    <path d="M270 150l14-30l14 30M380 150l12-24l12 24" class="gs"/>
+    <circle cx="337" cy="170" r="10" class="r"/><text x="337" y="175" text-anchor="middle" class="b" style="fill:#fff">!</text>
+    <text x="337" y="138" text-anchor="middle" class="s b rt">dirupo</text>
+    <line x1="186" y1="80" x2="254" y2="80" class="ln" marker-end="url(#a1)"/>
+    <text x="220" y="70" text-anchor="middle" class="s">ti guida</text>
+    <line x1="254" y1="160" x2="186" y2="160" class="rs" marker-end="url(#a1r)"/>
+    <text x="220" y="180" text-anchor="middle" class="s rt">la corregge</text>
+    <text x="220" y="230" text-anchor="middle" class="s">la mappa semplifica · la realtà ha sempre l'ultima parola</text>
+   </svg>
+   <figcaption>La mappa ti porta dritto; il territorio ha un dirupo che la mappa non mostra. La freccia rossa è l'aggiornamento: quello che vedi sul campo corregge la mappa.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>In pizzeria</b><p>Il gestionale e il food cost sono la mappa; il territorio è la cucina alle 21 di sabato. Una sera al mese siediti a un tavolo come un cliente: cronometra l'attesa, assaggia, guarda la sala.</p></div>
+  <div class="app"><b>La ricetta dell'impasto</b><p>La ricetta è la mappa; farina, umidità e temperatura di oggi sono il territorio. Il pizzaiolo bravo aggiusta idratazione e maturazione invece di seguire i numeri alla cieca.</p></div>
+  <div class="app"><b>Il secondo locale</b><p>Il business plan è una mappa. Prima di firmare l'affitto, passa tre sere e un pranzo davanti al locale e conta chi passa, chi si ferma, dove parcheggia.</p></div>
+  <div class="app"><b>Recensioni e consigli</b><p>Considera il cartografo: chi scrive una recensione, chi ti vende un forno, chi ti propone un franchising ha i suoi interessi. Chiediti sempre: chi ha disegnato questa mappa e perché?</p></div>
+  <div class="app"><b>Da padre e da figlio</b><p>I libri su come crescere i figli, e il modo in cui ti ha cresciuto tuo padre, sono mappe. Tuo figlio è il territorio: osservalo e aggiorna.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Una cartina del parco ti aiuta a trovare le altalene, ma non ti dice che oggi c'è una pozzanghera enorme. Guarda la cartina, ma tieni anche gli occhi aperti.</p></div>
+</div></section>
+
+<!-- 2 -->
+<section class="band ch" id="c2"><div class="wrap">
+ <p class="kind">Capitolo 2 · Modello mentale</p>
+ <h2>Cerchio di competenza</h2>
+ <p class="lead">Sapere bene dove sei esperto e dove non lo sei: dentro decidi, fuori chiedi aiuto e vai piano.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Il cerchio di competenza è la zona in cui conosci davvero come funzionano le cose. Il libro lo spiega con due personaggi: il Residente, che vive in un paese da sempre e ne conosce ogni segreto, e lo Straniero, che arriva da qualche giorno e crede di sapere già tutto. Lo Straniero rischia più di quanto pensa, perché non sa cosa non sa. Senza alcuni anni di esperienza e qualche errore alle spalle, non puoi dirti competente in qualcosa.</p>
+   <p>L'esempio è l'Everest: sulla montagna ci sono circa 200 corpi di persone convinte di farcela. Gli Sherpa sono i veri Residenti: Tenzing Norgay arrivò in cima nel 1953 dopo vent'anni di lavoro e tentativi nella regione.</p>
+   <p>Dentro il tuo cerchio sai esattamente cosa non sai, decidi in fretta e bene, prevedi le obiezioni e hai molte soluzioni per ogni problema. Il cerchio si costruisce lentamente; il poeta Alexander Pope dice che un po' di sapere è una cosa pericolosa. Il cerchio va anche mantenuto, perché il mondo cambia.</p>
+   <p>Per costruirlo e mantenerlo servono tre cose: curiosità (imparare anche dagli errori degli altri, che costa meno), monitorare onestamente i propri risultati con un diario, e chiedere feedback esterno. Il chirurgo Atul Gawande, già tra i migliori, ha assunto un coach ed è migliorato. Quando sei fuori dal cerchio: impara almeno le basi, sapendo che le basi danno una falsa sicurezza; chiedi a un esperto con domande precise, controllando quali sono i suoi limiti e i suoi interessi; usa i modelli mentali generali per orientarti.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Il pericolo non è non sapere: è non sapere di non sapere.</li>
+    <li>Costruisci il cerchio con curiosità, diario dei risultati e feedback esterno.</li>
+    <li>Fuori dal cerchio: basi, esperti con domande precise, modelli generali.</li>
+    <li>Riquadro sugli incentivi: chi ti consiglia (consulente, meccanico, venditore) ha interessi diversi dai tuoi. Scopri come viene pagato.</li>
+    <li>Elisabetta I ammise ciò che non sapeva e si circondò di un consiglio piccolo e vario, dove si discuteva davvero. "Mrs. B." (Rose Blumkin) costruì un impero dei mobili restando su ciò che capiva: contanti, mobili e immobili, mai azioni.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 300" role="img" aria-label="Il cerchio di competenza: dentro le cose che conosci, il confine dove sai cosa non sai, fuori le cose che non conosci">
+    <circle cx="220" cy="160" r="125" class="faint dash" style="stroke-opacity:.6"/>
+    <circle cx="220" cy="160" r="82" class="gf"/>
+    <text x="220" y="142" text-anchor="middle" class="b">Il tuo cerchio</text>
+    <text x="220" y="162" text-anchor="middle" class="s">impasto · forno</text>
+    <text x="220" y="179" text-anchor="middle" class="s">sala · costi di una pizzeria</text>
+    <text x="12" y="22" class="b">Fuori: non sai cosa non sai</text>
+    <text x="12" y="40" class="s">finanza · contratti · marketing online</text>
+    <line x1="350" y1="80" x2="312" y2="100" class="ln"/>
+    <text x="300" y="58" class="s">confine:</text>
+    <text x="300" y="73" class="s">sai cosa non sai</text>
+    <text x="12" y="282" class="s rt">cresce con: curiosità · diario · feedback</text>
+   </svg>
+   <figcaption>Dentro il cerchio verde decidi da Residente. Sul confine sai cosa ti manca. Fuori sei uno Straniero: qui servono basi, esperti e prudenza.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Il tuo cerchio oggi</b><p>Impasto, forno, sala, i costi di una pizzeria: lì sei un Residente. Gestire più locali senza essere fisicamente presente è un cerchio diverso, ancora da costruire.</p></div>
+  <div class="app"><b>Aprire altri locali</b><p>Trova chi ha già 3–5 locali e fagli domande precise: come controlli la qualità quando non ci sei? Quali numeri guardi ogni settimana? Qual è stato l'errore più caro?</p></div>
+  <div class="app"><b>Soldi e investimenti</b><p>Se non sai spiegare un investimento in due frasi, è fuori dal tuo cerchio. Chiedi sempre al consulente come viene pagato e quanto guadagna se firmi.</p></div>
+  <div class="app"><b>Diario delle decisioni</b><p>Ogni domenica, 10 minuti: tre decisioni della settimana, cosa ti aspettavi, com'è andata. In tre mesi vedrai dove sei davvero bravo e dove no.</p></div>
+  <div class="app"><b>Da figlio</b><p>Tuo padre ha un cerchio che tu non hai: anni di esperienza su soldi, persone, fatiche. Chiedigli un parere su una decisione vera, con domande precise.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Sei bravissimo con i Lego perché ci giochi da anni, ma non sai guidare un aereo. Quando fai una cosa che non conosci, chiedi aiuto a chi la sa fare.</p></div>
+</div></section>
+
+<!-- 3 -->
+<section class="band ch" id="c3"><div class="wrap">
+ <p class="kind">Capitolo 3 · Modello mentale</p>
+ <h2>Pensare per principi primi</h2>
+ <p class="lead">Smonta un problema fino ai pezzi veri, butta via le abitudini travestite da regole e ricostruisci.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Un principio primo è un pezzo che, in una certa situazione, non si può scomporre ulteriormente. Pensare per principi primi significa separare i fatti di base dalle supposizioni costruite sopra, e poi ricostruire da quei fatti. L'idea viene da Socrate, Platone, Aristotele e Cartesio, ma non cerca verità assolute: i principi cambiano con il contesto. Per chi progetta un frigorifero le leggi della termodinamica sono il punto di partenza; un fisico può scomporle ancora.</p>
+   <p>Una frase forte del capitolo: tutto ciò che non è una legge di natura è una credenza condivisa, come il denaro, i confini o "si è sempre fatto così".</p>
+   <p>La prima tecnica sono le domande socratiche, in 6 passi: chiarisci cosa pensi e perché; metti in dubbio le supposizioni; cerca le prove; considera altri punti di vista; esamina le conseguenze se ti sbagli; metti in dubbio la domanda stessa. La seconda tecnica sono i cinque perché: chiedi "perché?" più volte, come fanno i bambini. Se arrivi a un fatto verificabile, hai trovato un principio; se arrivi a "perché è così", hai trovato un dogma.</p>
+   <p>Esempi: per decenni i medici credevano che lo stomaco fosse sterile, quindi nessuno cercava batteri; Warren e Marshall scoprirono l'H. pylori, causa della maggior parte delle ulcere, e vinsero il Nobel nel 2005. Temple Grandin spiega che il suo corridoio curvo per il bestiame è solo una tattica: il principio è ridurre lo stress degli animali, e se conosci il principio puoi cambiare tattica. Gli scienziati della carne coltivata si sono chiesti cosa sia davvero la carne per chi la mangia: sapore, consistenza, profumo, uso in cucina. "Essere stata parte di un animale" non è un principio. Questi metodi rallentano all'inizio, ma evitano errori costosi dopo.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Principi primi = ciò che resta quando togli supposizioni e abitudini.</li>
+    <li>Dipendono dal contesto e cambiano quando impari di più.</li>
+    <li>Due strumenti: domande socratiche (6 passi) e cinque perché.</li>
+    <li>Tattica ≠ principio: copiare la tattica di altri senza capirne il principio porta fuori strada.</li>
+    <li>"I metodi sono milioni, i principi pochi" (Harrington Emerson).</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 310" role="img" aria-label="Smonti come si fa di solito, tieni i principi, butti le supposizioni, ricostruisci una soluzione nuova">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+    <rect x="110" y="10" width="220" height="40" rx="8" class="bx"/>
+    <text x="220" y="35" text-anchor="middle" class="b">Come si fa di solito</text>
+    <line x1="220" y1="50" x2="220" y2="78" class="ln" marker-end="url(#a3)"/>
+    <text x="230" y="68" class="s">1 smonta</text>
+    <text x="12" y="96" class="s b">2 tieni i principi</text>
+    <g class="s">
+     <rect x="12" y="104" width="96" height="34" rx="6" class="gf"/><text x="60" y="126" text-anchor="middle">gusto</text>
+     <rect x="118" y="104" width="96" height="34" rx="6" class="gf"/><text x="166" y="126" text-anchor="middle">profumo</text>
+     <rect x="224" y="104" width="96" height="34" rx="6" class="gf"/><text x="272" y="126" text-anchor="middle">consistenza</text>
+     <rect x="330" y="104" width="96" height="34" rx="6" class="gf"/><text x="378" y="126" text-anchor="middle">calore e prezzo</text>
+    </g>
+    <text x="12" y="166" class="s b rt">butta le supposizioni</text>
+    <rect x="12" y="174" width="200" height="34" rx="6" class="faint dash" style="stroke-opacity:.7"/><text x="112" y="196" text-anchor="middle" class="s">«si è sempre fatto così»</text>
+    <line x1="22" y1="191" x2="202" y2="191" class="rs"/>
+    <rect x="226" y="174" width="200" height="34" rx="6" class="faint dash" style="stroke-opacity:.7"/><text x="326" y="196" text-anchor="middle" class="s">«serve per forza X»</text>
+    <line x1="236" y1="191" x2="416" y2="191" class="rs"/>
+    <line x1="220" y1="216" x2="220" y2="248" class="ln" marker-end="url(#a3)"/>
+    <text x="230" y="238" class="s">3 ricostruisci</text>
+    <rect x="110" y="254" width="220" height="42" rx="8" class="rf"/>
+    <text x="220" y="280" text-anchor="middle" class="b">Una soluzione nuova</text>
+   </svg>
+   <figcaption>Tre mosse: smonti, tieni solo i pezzi veri (verde), scarti le abitudini travestite da regole (barrate) e costruisci qualcosa di nuovo.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>La tua pizza</b><p>Cosa vuole davvero il cliente? Gusto, profumo, cornicione, digeribilità, pizza calda al tavolo, prezzo giusto. Il tipo di forno è un principio o una tattica? Se il principio è "cottura veloce ad alta temperatura", le strade possono essere più di una.</p></div>
+  <div class="app"><b>Il nuovo locale</b><p>"Mi serve un locale grande in centro." Perché? Cinque volte. Forse il principio è "stare dove passano persone affamate", e un laboratorio da 40 m² solo asporto e consegne costa un terzo.</p></div>
+  <div class="app"><b>Diventare più ricco</b><p>Il guadagno è fatto di pochi pezzi: margine per pizza × clienti × quante volte tornano, meno i costi fissi. Le tue ore non compaiono nella formula: lavorare di più non è un principio.</p></div>
+  <div class="app"><b>Formare i pizzaioli</b><p>Come Grandin: insegna il perché (maturazione, idratazione, temperatura), non solo la ricetta. Chi capisce i principi sa adattarsi quando cambia la farina o fa caldo.</p></div>
+  <div class="app"><b>Da padre</b><p>"Si va a letto alle 21." Perché? Perché un bambino ha bisogno di tante ore di sonno. Il principio resta, l'orario esatto (la tattica) può cambiare d'estate.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Se smonti una torre di Lego fino ai singoli mattoncini, puoi costruirci una macchina, una casa o un razzo. Non copiare soltanto quello che hanno fatto gli altri: guarda i mattoncini.</p></div>
+</div></section>
+
+<!-- 4 -->
+<section class="band ch" id="c4"><div class="wrap">
+ <p class="kind">Capitolo 4 · Modello mentale</p>
+ <h2>Esperimento mentale</h2>
+ <p class="lead">Provare le cose nella testa, con metodo, prima di provarle nella realtà.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Un esperimento mentale è uno "strumento dell'immaginazione" per capire come funzionano le cose. Non è sognare a occhi aperti: segue gli stessi passi di un esperimento vero. Fai una domanda, raccogli informazioni, formuli un'ipotesi, la metti alla prova nella testa, analizzi i risultati e correggi l'ipotesi.</p>
+   <p>Esempio: chi vince a basket tra LeBron James e Woody Allen? Scommetteresti tutto. E tra LeBron e Kevin Durant? Molto meno. Hai risposto immaginando la partita, non organizzandola. Il vantaggio è che puoi rigiocarla 100.000 volte cambiando una variabile alla volta, e vedere tutti i risultati possibili, non solo quello che è capitato.</p>
+   <p>Il libro indica tre usi. Primo, immaginare l'impossibile: Einstein si chiese se, chiuso in un ascensore, potresti distinguere la gravità da un'accelerazione, e da lì nacque la relatività generale. Anche domande come "se i soldi non fossero un problema, cosa faresti?" sono esperimenti mentali e rivelano cosa conta per te. Secondo, riscrivere la storia ("e se…?"), ma con cautela, perché la storia è un sistema caotico in cui un piccolo cambiamento produce grandi differenze. Con l'attentato di Sarajevo, più scenari trovi in cui la guerra scoppia comunque, meno l'attentato è stato la causa decisiva. Terzo, controllare l'intuito: con il "velo d'ignoranza" di Rawls progetti regole giuste senza sapere che posto avrai tu.</p>
+   <p>Il riquadro "Ridurre il ruolo del caso" mostra il punto chiave. Compri azioni Google per metà a debito, il titolo raddoppia e triplichi i soldi: ti senti un genio. Ma se prima fosse sceso del 50%, ti avrebbero chiuso la posizione e avresti perso tutto. L'esperimento mentale ti dice se hai deciso bene o se sei stato solo fortunato.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Sei passi: domanda, ricerca, ipotesi, prova, analisi, correzione.</li>
+    <li>Tre usi: l'impossibile, la storia rivista, l'intuito messo alla prova.</li>
+    <li>Cambia una variabile alla volta e ripeti molte volte.</li>
+    <li>Ti mostra i limiti di ciò che sai e di ciò che dovresti tentare.</li>
+    <li>Riquadro sul problema del carrello: deviare per uccidere uno invece di cinque? Gli esperimenti mentali permettono di esplorare dilemmi morali senza fare danni.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 300" role="img" aria-label="Il ciclo in sei passi dell'esperimento mentale">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+    <path d="M261.2 48.0 A110 110 0 0 1 287.7 63.3" class="ln" marker-end="url(#a4)"/>
+<path d="M328.9 134.7 A110 110 0 0 1 328.9 165.3" class="ln" marker-end="url(#a4)"/>
+<path d="M287.7 236.7 A110 110 0 0 1 261.2 252.0" class="ln" marker-end="url(#a4)"/>
+<path d="M178.8 252.0 A110 110 0 0 1 152.3 236.7" class="ln" marker-end="url(#a4)"/>
+<path d="M111.1 165.3 A110 110 0 0 1 111.1 134.7" class="ln" marker-end="url(#a4)"/>
+<path d="M152.3 63.3 A110 110 0 0 1 178.8 48.0" class="ln" marker-end="url(#a4)"/>
+    <rect x="162" y="24" width="116" height="32" rx="16" class="bx"/><text x="220" y="45" text-anchor="middle" class="s b">1 Domanda</text><rect x="257" y="79" width="116" height="32" rx="16" class="bx"/><text x="315" y="100" text-anchor="middle" class="s b">2 Ricerca</text><rect x="257" y="189" width="116" height="32" rx="16" class="bx"/><text x="315" y="210" text-anchor="middle" class="s b">3 Ipotesi</text><rect x="162" y="244" width="116" height="32" rx="16" class="bx"/><text x="220" y="265" text-anchor="middle" class="s b">4 Prova in testa</text><rect x="67" y="189" width="116" height="32" rx="16" class="bx"/><text x="125" y="210" text-anchor="middle" class="s b">5 Analizza</text><rect x="67" y="79" width="116" height="32" rx="16" class="bx"/><text x="125" y="100" text-anchor="middle" class="s b">6 Correggi</text>
+    <text x="220" y="146" text-anchor="middle" class="s b rt">ripeti cambiando</text>
+    <text x="220" y="163" text-anchor="middle" class="s b rt">una variabile</text>
+   </svg>
+   <figcaption>Il ciclo non finisce al passo 6: la correzione apre una nuova domanda. Rigiocare lo scenario tante volte mostra quanto conta il caso.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Prima di aprire</b><p>Immagina 10 versioni del primo anno del nuovo locale. In quante va bene? In quante perde 5.000 € al mese per sei mesi? Se in quei casi non reggi, riduci il rischio: meno debito, locale più piccolo, apertura in un periodo migliore.</p></div>
+  <div class="app"><b>Cosa vuoi davvero</b><p>"Se i soldi non fossero un problema, come passerei la settimana?" Forse scopri che vuoi tre pizzerie e più sere a casa, non dieci pizzerie e nessuna sera libera. Allora l'obiettivo cambia.</p></div>
+  <div class="app"><b>Regole per il personale</b><p>Velo d'ignoranza: scrivi turni, mance e ferie come se non sapessi se sarai il titolare o l'aiuto pizzaiolo. Escono regole più giuste, e meno persone se ne vanno.</p></div>
+  <div class="app"><b>Merito o fortuna?</b><p>Un sabato da record: era la pizza nuova o la partita in TV? Rigiocalo nella testa senza la partita prima di cambiare il menu.</p></div>
+  <div class="app"><b>Da padre</b><p>"Se fossi mio figlio, come vorrei che mi parlasse mio padre quando sbaglio?" Fai l'esperimento prima di rispondere a caldo.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Prima di saltare da un muretto puoi immaginare nella testa come andrà: se è troppo alto, ti fai male. Immaginare bene e tante volte ti aiuta a scegliere meglio.</p></div>
+</div></section>
+
+<!-- 5 -->
+<section class="band ch" id="c5"><div class="wrap">
+ <p class="kind">Capitolo 5 · Modello mentale</p>
+ <h2>Pensiero di secondo ordine</h2>
+ <p class="lead">Tutti vedono l'effetto immediato. Chi vince si chiede: "E poi?"</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Il pensiero di primo ordine guarda solo la conseguenza immediata: è facile, e ti fa ottenere gli stessi risultati di tutti. Il pensiero di secondo ordine guarda anche gli effetti degli effetti. L'ecologo Garrett Hardin lo riassume così: "Non puoi mai fare una cosa sola", perché ogni azione tocca una rete di collegamenti.</p>
+   <p>Gli esempi di chi non l'ha fatto abbondano. A Delhi gli inglesi pagavano un premio per ogni cobra morto e la gente cominciò ad allevare cobra. Gli antibiotici dati agli animali li fanno ingrassare (primo ordine) ma creano batteri resistenti (secondo ordine). Buffett usa l'immagine della parata: se qualcuno si alza in punta di piedi, tutti devono farlo, nessuno vede meglio e stanno tutti più scomodi.</p>
+   <p>Non serve a prevedere il futuro: serve a considerare le conseguenze probabili con le informazioni che hai. Il libro indica due usi. Primo, preferire il lungo periodo al guadagno immediato, come rinunciare ai dolci oggi per la salute di domani. Cleopatra si alleò con Cesare accettando un dolore immediato, una guerra civile e un assedio, in cambio di un regno stabile. Anche la fiducia nasce dal secondo ordine: si costruisce con interazioni ripetute, mentre chi punta al guadagno immediato trasforma ogni rapporto in un affare da una volta sola.</p>
+   <p>Secondo uso, argomentare meglio: Mary Wollstonecraft non chiese soltanto diritti per le donne, ma mostrò i benefici che ne avrebbe avuto tutta la società. Attenzione però al "pendio scivoloso": se pensi a tutte le conseguenze possibili non fai più niente. Valuta le conseguenze più probabili, caso per caso.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Domanda chiave: "E poi?"</li>
+    <li>Più un sistema è collegato, più le conseguenze si allargano.</li>
+    <li>Un piccolo dolore oggi può valere un grande guadagno domani, e viceversa.</li>
+    <li>Gli argomenti convincono di più se mostrano gli effetti di secondo ordine.</li>
+    <li>Non cadere nella paralisi: guarda le conseguenze probabili, non tutte quelle possibili.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 460 300" role="img" aria-label="Uno sconto due per uno porta subito più clienti, ma poi clienti che aspettano lo sconto, margine più basso e staff stressato">
+    <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+    <text x="65" y="22" text-anchor="middle" class="s b">Decisione</text>
+    <text x="220" y="22" text-anchor="middle" class="s b">1° ordine: subito</text>
+    <text x="385" y="22" text-anchor="middle" class="s b rt">2° ordine: e poi?</text>
+    <rect x="10" y="125" width="110" height="52" rx="8" class="bx"/>
+    <text x="65" y="147" text-anchor="middle" class="s">Sconto 2×1</text><text x="65" y="164" text-anchor="middle" class="s">il martedì</text>
+    <line x1="120" y1="151" x2="156" y2="151" class="ln" marker-end="url(#a5)"/>
+    <rect x="160" y="125" width="120" height="52" rx="8" class="gf"/>
+    <text x="220" y="147" text-anchor="middle" class="s">martedì</text><text x="220" y="164" text-anchor="middle" class="s">pieno</text>
+    <path d="M280 151C300 151 300 66 316 66" class="ln" marker-end="url(#a5)"/>
+    <line x1="280" y1="151" x2="316" y2="151" class="ln" marker-end="url(#a5)"/>
+    <path d="M280 151C300 151 300 236 316 236" class="ln" marker-end="url(#a5)"/>
+    <rect x="320" y="40" width="132" height="52" rx="8" class="rf"/>
+    <text x="386" y="62" text-anchor="middle" class="s">i clienti aspettano</text><text x="386" y="79" text-anchor="middle" class="s">lo sconto</text>
+    <rect x="320" y="125" width="132" height="52" rx="8" class="rf"/>
+    <text x="386" y="147" text-anchor="middle" class="s">margine più</text><text x="386" y="164" text-anchor="middle" class="s">basso</text>
+    <rect x="320" y="210" width="132" height="52" rx="8" class="rf"/>
+    <text x="386" y="232" text-anchor="middle" class="s">pizzaioli sotto</text><text x="386" y="249" text-anchor="middle" class="s">stress</text>
+    <text x="230" y="290" text-anchor="middle" class="s">prima di decidere, scrivi almeno una casella rossa</text>
+   </svg>
+   <figcaption>L'effetto verde lo vedono tutti. Le caselle rosse arrivano dopo e restano: il secondo ordine sta lì.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Sconti e promozioni</b><p>Prima di ogni promozione scrivi due righe: cosa succede subito, cosa succede dopo tre mesi. Meglio un regalo che porta valore (una bibita, un assaggio della pizza nuova) che un prezzo più basso a cui i clienti si abituano.</p></div>
+  <div class="app"><b>Risparmiare sugli ingredienti</b><p>Una mozzarella più economica fa risparmiare 300 € al mese. E poi? Il cliente fisso se ne accorge, arriva una recensione, perdi due tavoli a settimana: più di 300 €.</p></div>
+  <div class="app"><b>Il personale</b><p>Pagare poco fa risparmiare oggi. E poi? Persone che se ne vanno, settimane per formare i nuovi, errori nei sabati pieni. Il dipendente che resta tre anni vale oro.</p></div>
+  <div class="app"><b>Il debito per crescere</b><p>Il prestito ti fa aprire subito. E poi? Una rata fissa anche nei mesi peggiori, come gennaio. Calcola la rata sul mese peggiore, non su quello medio.</p></div>
+  <div class="app"><b>Da padre</b><p>Dare il tablet per avere dieci minuti di calma funziona subito. E poi? Capricci quando lo togli e un'abitudine difficile da cambiare. Meglio dieci minuti di gioco insieme.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Se mangi tutta la torta adesso sei felice, ma poi ti fa male la pancia e domani non ne resta. Prima di fare una cosa, chiediti: e dopo cosa succede?</p></div>
+</div></section>
+
+<!-- 6 -->
+<section class="band ch" id="c6"><div class="wrap">
+ <p class="kind">Capitolo 6 · Modello mentale</p>
+ <h2>Pensiero probabilistico</h2>
+ <p class="lead">Non sappiamo il futuro, ma possiamo stimare quanto è probabile ogni risultato e prepararci di conseguenza.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Il futuro non si conosce, perché le variabili sono troppe e anche un piccolo errore nei dati cambia le previsioni. Si può però stimare quanto è probabile ogni risultato, e questo rende le decisioni più precise. Le scorciatoie mentali studiate da Kahneman e Tversky sono nate per sopravvivere, non per gestire affari complessi, quindi bisogna aggiungere consapevolmente uno strato di ragionamento sulle probabilità. Il libro dà tre attrezzi.</p>
+   <p><b>1. Pensiero bayesiano:</b> quando arriva una notizia nuova, mettila sopra ciò che sapevi già, il "dato di partenza". "Gli accoltellamenti raddoppiano" fa paura, ma se si passa da 1 a 2 casi su 10.000 il rischio resta bassissimo. Il diabete negli Stati Uniti è salito invece in modo costante, dallo 0,93% al 7,4%: lì c'è da preoccuparsi. Anche le tue convinzioni di partenza sono probabilità e vanno corrette quando arrivano prove nuove. Il riquadro sulla probabilità condizionata aggiunge: guarda le condizioni. Se scelgo sempre vaniglia, è perché mi piace o perché il cioccolato era già finito?</p>
+   <p><b>2. Code grasse:</b> nella curva a campana gli estremi sono limitati: nessuno è alto dieci volte la media. In altri campi, come la ricchezza o gli eventi rari, gli estremi non hanno limite e un solo evento può pesare più di tutti gli altri. Taleb nota che sugli eventi estremi possiamo sbagliare di 10, 100 o 1.000 volte. Lì non si prevede: ci si prepara per sopravvivere o addirittura guadagnarci.</p>
+   <p><b>3. Asimmetrie:</b> le nostre stime sbagliano quasi sempre dalla stessa parte, quella dell'ottimismo. Col traffico arrivi spesso in ritardo e quasi mai in anticipo; gli investitori puntano al 25% annuo e fanno il 10%, mentre la Borsa americana ha reso il 7–8% sul lungo periodo. Vera Atkins, che durante la guerra mandava agenti segreti in Francia, pesava ogni informazione incerta: dei suoi 400 agenti, 100 non tornarono. Il pensiero probabilistico ti avvicina al bersaglio, ma non garantisce il successo.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Parti dal dato di partenza, poi aggiorna con le novità (Bayes).</li>
+    <li>Controlla se gli eventi sono indipendenti o condizionati da ciò che è successo prima.</li>
+    <li>Nei mondi a coda grassa prepararsi batte prevedere.</li>
+    <li>Le stime sbagliano per ottimismo: correggile sempre in senso prudente.</li>
+    <li>Riquadro sull'antifragilità (Taleb): cerca occasioni in cui il peggio che può capitare è "niente"; fallisci bene, cioè mai un rischio che ti fa uscire dal gioco, e impara dall'errore. Le assicurazioni vivono di questo: non indovinano il futuro, ma fanno il prezzo giusto per ogni rischio.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 260" role="img" aria-label="Curva a campana stretta contro curva a coda grassa, con la coda di eventi estremi evidenziata">
+    <polygon points="330,210 330,205.8 335,206.0 340,206.2 345,206.4 350,206.6 355,206.8 360,206.9 365,207.1 370,207.2 375,207.3 380,207.4 385,207.5 390,207.6 395,207.7 400,207.8 405,207.9 410,208.0 415,208.1 420,208.2 420,210" class="r" style="fill-opacity:.25"/>
+    <line x1="20" y1="210" x2="420" y2="210" class="ln"/>
+    <polyline points="20,210.0 25,210.0 30,210.0 35,210.0 40,210.0 45,210.0 50,210.0 55,209.9 60,209.9 65,209.7 70,209.5 75,209.0 80,208.2 85,206.9 90,205.0 95,202.0 100,197.6 105,191.5 110,183.4 115,173.1 120,160.5 125,145.8 130,129.6 135,112.7 140,96.3 145,81.6 150,70.0 155,62.6 160,60.0 165,62.6 170,70.0 175,81.6 180,96.3 185,112.7 190,129.6 195,145.8 200,160.5 205,173.1 210,183.4 215,191.5 220,197.6 225,202.0 230,205.0 235,206.9 240,208.2 245,209.0 250,209.5 255,209.7 260,209.9 265,209.9 270,210.0 275,210.0 280,210.0 285,210.0 290,210.0 295,210.0 300,210.0 305,210.0 310,210.0 315,210.0 320,210.0 325,210.0 330,210.0 335,210.0 340,210.0 345,210.0 350,210.0 355,210.0 360,210.0 365,210.0 370,210.0 375,210.0 380,210.0 385,210.0 390,210.0 395,210.0 400,210.0 405,210.0 410,210.0 415,210.0 420,210.0" class="gs"/>
+    <polyline points="20,203.9 25,203.4 30,203.0 35,202.4 40,201.8 45,201.2 50,200.4 55,199.6 60,198.6 65,197.5 70,196.3 75,194.8 80,193.2 85,191.2 90,189.0 95,186.4 100,183.3 105,179.6 110,175.2 115,170.0 120,163.9 125,156.6 130,148.2 135,138.6 140,128.3 145,117.9 150,108.8 155,102.3 160,100.0 165,102.3 170,108.8 175,117.9 180,128.3 185,138.6 190,148.2 195,156.6 200,163.9 205,170.0 210,175.2 215,179.6 220,183.3 225,186.4 230,189.0 235,191.2 240,193.2 245,194.8 250,196.3 255,197.5 260,198.6 265,199.6 270,200.4 275,201.2 280,201.8 285,202.4 290,203.0 295,203.4 300,203.9 305,204.3 310,204.6 315,205.0 320,205.2 325,205.5 330,205.8 335,206.0 340,206.2 345,206.4 350,206.6 355,206.8 360,206.9 365,207.1 370,207.2 375,207.3 380,207.4 385,207.5 390,207.6 395,207.7 400,207.8 405,207.9 410,208.0 415,208.1 420,208.2" class="rs"/>
+    <line x1="250" y1="26" x2="272" y2="26" class="gs"/><text x="278" y="30" class="s">campana: altezza, peso</text>
+    <line x1="250" y1="48" x2="272" y2="48" class="rs"/><text x="278" y="52" class="s">coda grassa: ricchezza,</text>
+    <text x="278" y="68" class="s">crisi, eventi rari</text>
+    <text x="375" y="168" text-anchor="middle" class="s b rt">rari ma</text>
+    <text x="375" y="184" text-anchor="middle" class="s b rt">enormi</text>
+    <text x="160" y="232" text-anchor="middle" class="s">media</text>
+    <text x="400" y="232" text-anchor="end" class="s">estremi →</text>
+   </svg>
+   <figcaption>Nella campana verde gli estremi spariscono in fretta. Nella curva rossa la coda resta alta: gli eventi rari ma giganti, come una crisi, una chiusura forzata o un guasto grave, sono ciò a cui prepararsi.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Un sabato vuoto</b><p>Bayes: non è una crisi finché non lo confronti con la media degli ultimi 12 sabati e con lo stesso mese dell'anno scorso. Un dato nuovo corregge la stima, non la sostituisce.</p></div>
+  <div class="app"><b>Business plan prudente</b><p>Asimmetria: aumenta del 50% i tempi dei lavori e il budget, togli il 30% agli incassi dei primi sei mesi. Se il piano regge così, è un buon piano.</p></div>
+  <div class="app"><b>Prepararsi alle code</b><p>Forno guasto a Ferragosto, strada chiusa per lavori, una nuova chiusura forzata: tieni un fondo pari a 3–6 mesi di costi fissi, un'assicurazione seria e almeno due fornitori per farina e mozzarella.</p></div>
+  <div class="app"><b>Antifragile in menu</b><p>Una pizza speciale nuova ogni mese costa poco: se va male, finisce lì; se va bene, entra in menu. Tante piccole prove con poco da perdere e molto da guadagnare.</p></div>
+  <div class="app"><b>Da padre e da figlio</b><p>Mai un rischio che fa uscire dal gioco tutta la famiglia: non garantire il nuovo locale con la casa dove vivono i tuoi figli o i tuoi genitori.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Se il cielo è pieno di nuvole nere probabilmente pioverà, quindi prendi l'ombrello anche se non sei sicuro. Non sappiamo il futuro, ma guardando gli indizi possiamo indovinare meglio.</p></div>
+</div></section>
+
+<!-- 7 -->
+<section class="band ch" id="c7"><div class="wrap">
+ <p class="kind">Capitolo 7 · Modello mentale</p>
+ <h2>Inversione</h2>
+ <p class="lead">Gira il problema al contrario: parti dalla fine, o da ciò che vuoi evitare.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Di solito pensiamo in avanti: come arrivo al mio obiettivo? L'inversione ci fa partire dalla fine o dal contrario. Il matematico Carl Jacobi ripeteva: "Inverti, inverti sempre". Il principio è che evitare gli errori stupidi è più facile che cercare l'idea geniale.</p>
+   <p>Il primo modo è supporre che una cosa sia vera e chiedersi cos'altro dovrebbe essere vero. Ippaso, non riuscendo a calcolare la radice di 2, si chiese cosa quel numero non potesse essere, e scoprì i numeri irrazionali. Sherlock Holmes ragiona così: se Irene Adler tiene una foto preziosa, la terrà a portata di mano. Simula un incendio, lei corre a prenderla e gli mostra dove la nasconde. Edward Bernays, per vendere sigarette alle donne negli anni '20, non si chiese "come vendo più sigarette?" ma "come dovrebbe essere il mondo perché le donne fumino ovunque?". Poi cambiò quel mondo: menu, cucine, pubblicità, perfino una sfilata. È un esempio efficace ma eticamente discutibile, e lui stesso non ci credeva.</p>
+   <p>Il secondo modo è chiedersi cosa vuoi evitare. John Bogle non si chiese come battere il mercato, cosa che quasi nessuno riesce a fare con costanza, ma come far perdere meno soldi agli investitori in commissioni ed errori: inventò i fondi indicizzati. Applicato a te: non "come divento ricco?" ma "come evito di diventare povero?", cioè non spendere più di quanto guadagni, evitare i debiti con interessi alti e cominciare presto a risparmiare.</p>
+   <p>Lo psicologo Kurt Lewin ha trasformato l'inversione in un metodo in 5 passi: individua il problema; definisci l'obiettivo; elenca le forze che spingono verso l'obiettivo; elenca le forze che lo frenano; rafforza le prime e soprattutto togli le seconde. Quasi tutti si fermano al terzo passo. Florence Nightingale, raccogliendo statistiche, dimostrò che i soldati morivano soprattutto per la sporcizia negli ospedali: la mortalità scese dal 23% al 2,5%, e lei spostò l'attenzione dal curare al prevenire.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Due modi: "se fosse vero, cos'altro sarebbe vero?" e "cosa voglio evitare?"</li>
+    <li>Evitare gli errori stupidi spesso vale più che cercare il colpo di genio.</li>
+    <li>Metodo di Lewin: non solo spingere, ma togliere i freni.</li>
+    <li>Prevenire batte curare (Nightingale).</li>
+    <li>Riquadro: Marie Van Brittan Brown, infermiera che si sentiva insicura a casa da sola, si chiese cosa dovesse cambiare e inventò la videosorveglianza a circuito chiuso (brevetto del 1966).</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 280" role="img" aria-label="Analisi del campo di forze: le forze a favore spingono, quelle contro frenano, e toglierne una conta quanto aggiungerne">
+    <defs><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mkg"/></marker><marker id="a7r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mkr"/></marker></defs>
+    <text x="105" y="22" text-anchor="middle" class="b">A favore</text>
+    <text x="335" y="22" text-anchor="middle" class="b rt">Contro</text>
+    <line x1="220" y1="34" x2="220" y2="236" class="ln" style="stroke-width:3"/>
+    <text x="220" y="258" text-anchor="middle" class="s b">la situazione di oggi</text>
+    <text x="220" y="274" text-anchor="middle" class="s">obiettivo: due locali che girano senza di te</text>
+    <g class="s">
+     <text x="20" y="60">voglia di crescere</text><line x1="20" y1="70" x2="208" y2="70" class="gs" marker-end="url(#a7)"/>
+     <text x="20" y="120">ricetta collaudata</text><line x1="20" y1="130" x2="208" y2="130" class="gs" marker-end="url(#a7)"/>
+     <text x="20" y="180">clienti fedeli</text><line x1="20" y1="190" x2="208" y2="190" class="gs" marker-end="url(#a7)"/>
+     <text x="420" y="80" text-anchor="end">tutto passa da te</text><line x1="420" y1="90" x2="232" y2="90" class="rs" marker-end="url(#a7r)"/>
+     <text x="420" y="140" text-anchor="end">conti non chiari</text><line x1="420" y1="150" x2="232" y2="150" class="rs" marker-end="url(#a7r)"/>
+     <text x="420" y="200" text-anchor="end">nessun responsabile</text><line x1="420" y1="210" x2="232" y2="210" class="rs" marker-end="url(#a7r)"/>
+    </g>
+    <path d="M318 140l16 20M334 140l-16 20" class="ln" style="stroke-width:3"/>
+    <text x="326" y="176" text-anchor="middle" class="s b">tolta</text>
+   </svg>
+   <figcaption>Verde: le forze che ti spingono. Rosso: quelle che ti frenano. L'inversione sta nel lato rosso: togliere un freno (la X) spesso fa avanzare più che spingere più forte.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Come far fallire la pizzeria?</b><p>Impasto incostante, attese di 50 minuti, staff scontento, conti guardati una volta l'anno, recensioni ignorate. Fai la lista completa, poi controlla una voce a settimana e toglila.</p></div>
+  <div class="app"><b>Tre locali fra tre anni</b><p>Se fosse vero, cosa dovrebbe essere vero? Ricette e procedure scritte, un responsabile per locale, cinque numeri controllati ogni lunedì, un fornitore che regge i volumi, tu che lavori sul sistema e non solo al forno.</p></div>
+  <div class="app"><b>Più ricco</b><p>Prima togli ciò che ti tiene povero: abbonamenti inutili, debiti con interessi alti, spese che crescono con gli incassi. Poi metti da parte una percentuale fissa ogni mese, automaticamente.</p></div>
+  <div class="app"><b>Più produttivo</b><p>Cosa ti ruba il tempo? Il telefono sempre in mano, rispondere subito a tutti, fare cose che un collaboratore potrebbe fare. Elimina un freno alla volta.</p></div>
+  <div class="app"><b>Da padre</b><p>Come potrei diventare un padre di cui mio figlio non si fida? Promesse non mantenute, telefono a tavola, urla senza spiegazioni. Evita queste tre cose e sei già molto avanti.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Per non cadere dalla bicicletta, pensa a cosa ti fa cadere: andare troppo veloce, non guardare avanti, frenare di colpo. Se eviti quelle cose, vai già benissimo.</p></div>
+</div></section>
+
+<!-- 8 -->
+<section class="band ch" id="c8"><div class="wrap">
+ <p class="kind">Capitolo 8 · Modello mentale</p>
+ <h2>Il rasoio di Occam</h2>
+ <p class="lead">Se due spiegazioni funzionano allo stesso modo, quella semplice è più probabilmente vera.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Tendiamo a inventare spiegazioni complicate e drammatiche. Il marito è in ritardo: avrà avuto un incidente? Il dito del piede fa male: sarà un tumore? Più probabilmente è rimasto al lavoro e la scarpa è stretta. Il rasoio di Occam, dal filosofo medievale Guglielmo di Ockham, dice di non aggiungere pezzi a una spiegazione se non servono. A parità di capacità di spiegare i fatti, scegli quella con meno pezzi. Non è una legge di ferro, è una tendenza.</p>
+   <p>Hume lo applicava ai miracoli: è più probabile che il testimone si sbagli, o che ci sia una legge di natura che ancora non conosciamo, piuttosto che un vero miracolo. Carl Sagan diceva che affermazioni straordinarie richiedono prove straordinarie.</p>
+   <p>Il perché si vede con i numeri. Se ogni passaggio di una spiegazione ha il 99% di probabilità di essere giusto, una spiegazione con 3 passaggi è sbagliata nel 3% dei casi circa, una con 30 passaggi nel 26%. Più pezzi ci sono, più occasioni di errore. Vera Rubin vide che le galassie ruotavano "in modo sbagliato": la spiegazione oggi più semplice è la materia oscura, che però nessuno ha ancora visto direttamente. Se diventasse troppo complicata, si cambierà spiegazione.</p>
+   <p>La semplicità fa anche risparmiare tempo e soldi. Los Angeles doveva coprire un bacino d'acqua dal sole: invece di un telo o di una cupola usò milioni di palline nere galleggianti da 40 centesimi l'una. In India una maschera con un volto, indossata dietro la testa, fermò gli attacchi delle tigri, che colpiscono solo quando credono di non essere viste. In medicina si dice: "se senti zoccoli, pensa ai cavalli, non alle zebre". Ma attenzione: alcune cose sono davvero complesse, come le truffe piramidali o il volo umano. Non bisogna inventare una semplicità che non c'è: si semplifica solo finché la spiegazione resta corretta.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>A parità di potere esplicativo, vince la spiegazione con meno pezzi.</li>
+    <li>Ogni pezzo in più è un'occasione di errore in più.</li>
+    <li>Le soluzioni semplici sono spesso le più efficaci e le meno costose.</li>
+    <li>Limite: la complessità vera esiste, non semplificare a forza.</li>
+    <li>Riquadro: Louis Gerstner salvò IBM negli anni '90 dicendo che l'ultima cosa che le serviva era "una visione". Servivano clienti serviti bene ed esecuzione concreta.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 220" role="img" aria-label="Una catena di 3 passaggi è giusta nel 97 per cento dei casi, una di 30 passaggi solo nel 74 per cento">
+    <text x="20" y="30" class="b">Spiegazione semplice</text>
+    <line x1="40" y1="62" x2="140" y2="62" class="gs"/>
+    <circle cx="40" cy="62" r="11" class="g"/><circle cx="90" cy="62" r="11" class="g"/><circle cx="140" cy="62" r="11" class="g"/>
+    <text x="175" y="58" class="s">3 passaggi al 99%</text>
+    <text x="175" y="76" class="b" style="fill:var(--basil)">97% di essere giusta</text>
+    <text x="20" y="122" class="b">Spiegazione complicata</text>
+    <line x1="24" y1="152" x2="412" y2="152" class="rs"/><circle cx="24.0" cy="152" r="5" class="r"/><circle cx="37.4" cy="152" r="5" class="r"/><circle cx="50.8" cy="152" r="5" class="r"/><circle cx="64.2" cy="152" r="5" class="r"/><circle cx="77.6" cy="152" r="5" class="r"/><circle cx="91.0" cy="152" r="5" class="r"/><circle cx="104.4" cy="152" r="5" class="r"/><circle cx="117.8" cy="152" r="5" class="r"/><circle cx="131.2" cy="152" r="5" class="r"/><circle cx="144.6" cy="152" r="5" class="r"/><circle cx="158.0" cy="152" r="5" class="r"/><circle cx="171.4" cy="152" r="5" class="r"/><circle cx="184.8" cy="152" r="5" class="r"/><circle cx="198.2" cy="152" r="5" class="r"/><circle cx="211.6" cy="152" r="5" class="r"/><circle cx="225.0" cy="152" r="5" class="r"/><circle cx="238.4" cy="152" r="5" class="r"/><circle cx="251.8" cy="152" r="5" class="r"/><circle cx="265.2" cy="152" r="5" class="r"/><circle cx="278.6" cy="152" r="5" class="r"/><circle cx="292.0" cy="152" r="5" class="r"/><circle cx="305.4" cy="152" r="5" class="r"/><circle cx="318.8" cy="152" r="5" class="r"/><circle cx="332.2" cy="152" r="5" class="r"/><circle cx="345.6" cy="152" r="5" class="r"/><circle cx="359.0" cy="152" r="5" class="r"/><circle cx="372.4" cy="152" r="5" class="r"/><circle cx="385.8" cy="152" r="5" class="r"/><circle cx="399.2" cy="152" r="5" class="r"/><circle cx="412.6" cy="152" r="5" class="r"/>
+    <text x="20" y="190" class="s">30 passaggi al 99%</text>
+    <text x="20" y="208" class="b rt">74% di essere giusta</text>
+   </svg>
+   <figcaption>Ogni pallino è un passaggio che deve essere vero. Più pallini, più occasioni di sbagliare: a parità di spiegazione, vince la catena corta.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Calano i clienti</b><p>Prima di pensare al complotto della concorrenza, controlla le cause semplici: lavori in strada, prezzi appena aumentati, attese più lunghe, una recensione negativa in cima, un pizzaiolo nuovo, la stagione.</p></div>
+  <div class="app"><b>L'impasto non viene</b><p>Cavalli, non zebre: temperatura dell'acqua, temperatura della stanza, lievito, lotto di farina. Controlla queste quattro cose prima di cambiare tutta la ricetta.</p></div>
+  <div class="app"><b>Gestire come Gerstner</b><p>Prima delle grandi idee, fai benissimo le cose semplici che già portano soldi: pizza costante, servizio veloce, conti chiari. La visione arriva dopo.</p></div>
+  <div class="app"><b>Soluzioni da 40 centesimi</b><p>Prima di comprare un software da migliaia di euro, prova una lavagna, un foglio condiviso o una checklist appesa vicino al forno. Spesso bastano.</p></div>
+  <div class="app"><b>Da padre</b><p>Bambino nervoso e capriccioso? Prima di tutto: fame, sonno, stanchezza. Le spiegazioni complicate vengono dopo.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Se trovi briciole sul divano e tuo fratello ha in mano un biscotto, probabilmente è stato lui, non un ladro di biscotti invisibile. La spiegazione più semplice di solito è quella giusta.</p></div>
+</div></section>
+
+<!-- 9 -->
+<section class="band ch" id="c9"><div class="wrap">
+ <p class="kind">Capitolo 9 · Modello mentale</p>
+ <h2>Il rasoio di Hanlon</h2>
+ <p class="lead">Non dare la colpa alla cattiveria quando basta l'errore, la fretta o la distrazione a spiegare cos'è successo.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Il rasoio di Hanlon dice di non attribuire a malizia ciò che si spiega più facilmente con stupidità, ignoranza o pigrizia. La spiegazione più probabile è quella che richiede meno intenzione. Se qualcuno ti taglia la strada, farlo apposta richiederebbe di vederti, calcolare la tua velocità e infilarsi al momento giusto senza causare un incidente: troppa fatica. Molto più probabile che non ti abbia visto.</p>
+   <p>Perché allora pensiamo subito alla cattiveria? Il "problema di Linda" di Kahneman e Tversky mostra che i dettagli vividi ci ingannano. Descrivono Linda come impegnata nelle cause sociali, e la maggior parte delle persone giudica più probabile che sia "cassiera di banca e femminista" piuttosto che "cassiera di banca", anche se logicamente è impossibile: ogni cassiera femminista è prima di tutto una cassiera. Allo stesso modo, quando succede qualcosa di brutto, l'emozione ci fa "aggiungere" un'intenzione che non c'è.</p>
+   <p>Vedere cattiveria ovunque ti rende paranoico, ti mette al centro del mondo e ti chiude in difesa, così non vedi le soluzioni. Nel 408 l'imperatore Onorio sospettò tradimento dal suo miglior generale, Stilicone, e lo fece giustiziare: due anni dopo i Visigoti di Alarico saccheggiarono Roma. Nel 1962 invece l'ufficiale sovietico Vasilij Archipov, sotto le cariche di profondità americane, rifiutò di dare il consenso al lancio di un siluro nucleare: non diede per scontato un attacco, insistette per risalire e contattare Mosca, ed evitò una guerra nucleare.</p>
+   <p>Non bisogna esagerare: la cattiveria esiste. Ma per ogni atto di malizia ci sono molti più casi di ignoranza, fretta, pigrizia e incentivi sbagliati. Le persone non sono cattive: sono umane, e sbagliano come noi.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Prima ipotesi: errore, fretta, distrazione. La cattiveria viene dopo.</li>
+    <li>Le emozioni e i dettagli vividi ci fanno vedere intenzioni che non ci sono.</li>
+    <li>Pensare sempre al peggio ti chiude in difesa e ti fa perdere opportunità.</li>
+    <li>Riquadro sulla "fallacia del diavolo" (Heinlein): attribuiamo alla malvagità ciò che nasce da stupidità e necessità.</li>
+    <li>Non è ingenuità: valuta anche gli incentivi, ma parti dall'ipotesi meno cattiva.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 260" role="img" aria-label="Quando succede qualcosa di brutto, la strada larga porta all'errore, molto probabile; quella sottile alla cattiveria, rara">
+    <defs><marker id="a9" viewBox="0 0 10 10" refX="3" refY="5" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto"><path d="M0 0L10 5L0 10z" class="mkg"/></marker><marker id="a9r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="mkr"/></marker></defs>
+    <rect x="10" y="104" width="130" height="54" rx="8" class="bx"/>
+    <text x="75" y="127" text-anchor="middle" class="s">Succede qualcosa</text><text x="75" y="144" text-anchor="middle" class="s">di brutto</text>
+    <path d="M140 118C190 118 200 70 230 70" class="gs" style="stroke-width:14" marker-end="url(#a9)"/>
+    <path d="M140 146C190 146 200 196 240 196" class="rs" style="stroke-width:1.5" marker-end="url(#a9r)"/>
+    <rect x="256" y="40" width="176" height="62" rx="8" class="gf"/>
+    <text x="344" y="64" text-anchor="middle" class="s b">errore, fretta, distrazione</text>
+    <text x="344" y="84" text-anchor="middle" class="s">molto probabile</text>
+    <rect x="256" y="166" width="176" height="62" rx="8" class="rf"/>
+    <text x="344" y="190" text-anchor="middle" class="s b">cattiveria</text>
+    <text x="344" y="210" text-anchor="middle" class="s">rara</text>
+    <text x="344" y="122" text-anchor="middle" class="s">→ correggi il sistema</text>
+    <text x="344" y="248" text-anchor="middle" class="s">→ solo allora difenditi</text>
+   </svg>
+   <figcaption>Lo spessore della freccia è la probabilità. Se parti dalla strada larga, sistemi il processo e mantieni il rapporto; se parti da quella sottile, spesso rompi tutto per niente.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Il dipendente che sbaglia</b><p>Comanda sbagliata o pizza bruciata: prima di pensare "lo fa apposta", chiediti se era formato, se la comanda era chiara, se era il suo dodicesimo turno di fila. Di solito si sistema il processo, non la persona.</p></div>
+  <div class="app"><b>Il fornitore in ritardo</b><p>Probabilmente è disorganizzato, non ce l'ha con te. Parlaci con calma e metti per iscritto orari e penali. Ti conviene più che cambiarlo di colpo.</p></div>
+  <div class="app"><b>La recensione cattiva</b><p>Quasi sempre è un cliente con una brutta serata, non un nemico. Rispondi con calma e una soluzione: chi legge giudica la tua risposta più della recensione.</p></div>
+  <div class="app"><b>Soci e responsabili</b><p>Nel secondo locale ci saranno errori, e non sono tradimenti. Hanlon vale per le intenzioni; per i soldi tieni comunque i numeri sotto controllo ogni settimana.</p></div>
+  <div class="app"><b>Da padre e da figlio</b><p>Tuo figlio rompe un bicchiere, tuo padre ti critica il locale: quasi mai c'è cattiveria. Rispondi all'errore o alla preoccupazione, non a un'intenzione che non c'è.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Se un compagno ti pesta un piede, quasi sempre non l'ha fatto apposta: non ti aveva visto. Prima di arrabbiarti, pensa che forse è stato solo un errore.</p></div>
+</div></section>
+
+<!-- 10 -->
+<section class="band ch" id="c10"><div class="wrap">
+ <p class="kind">Capitolo 10 · Idea di supporto</p>
+ <h2>Falsificabilità</h2>
+ <p class="lead">Un'idea vale qualcosa solo se potrebbe essere smentita dai fatti.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Il filosofo Karl Popper dice che una teoria è scientifica solo se l'esperienza può smentirla. Se non puoi dimostrare che un'idea è falsa, non puoi dimostrare nemmeno che è vera. Una buona teoria si prende un rischio: si deve poter dire "se succede X, la teoria Y è sbagliata". Poi si prova a smentirla, e se non ci si riesce la teoria diventa più forte. È l'opposto del cercare solo conferme.</p>
+   <p>Per Popper la psicoanalisi di Freud non è falsificabile, perché non fa previsioni precise che si possano verificare: forse contiene verità, ma non possiamo saperlo. Lo stesso vale per lo "storicismo", l'idea che la storia segua leggi fisse. Spesso chiamiamo "legge" quella che è solo una tendenza, e così la rendiamo immune ai fatti contrari. Una tendenza non è un destino.</p>
+   <p>L'esempio di Bertrand Russell: un pollo viene nutrito ogni giorno e conclude che sarà sempre così, finché un giorno il contadino gli tira il collo. Era una tendenza, non una legge. Allo stesso modo pensiamo che il peggio già successo sia il peggio possibile, ma ogni record negativo ha battuto quello precedente: bisogna prepararsi agli estremi possibili, non solo a quelli già visti. Quando una teoria non si può verificare, il meglio che possiamo fare è stimare quanto è probabile che sia vera.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Un'idea seria dice in anticipo cosa la smentirebbe.</li>
+    <li>Cerca di smentire, non solo di confermare.</li>
+    <li>Tendenza ≠ legge: il passato non garantisce il futuro.</li>
+    <li>Il peggio visto finora non è il peggio possibile.</li>
+    <li>Se un'idea non è verificabile, ragiona in probabilità.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 240" role="img" aria-label="La fiducia del pollo cresce ogni giorno finché, il giorno mille, crolla: una tendenza non è una legge">
+    <line x1="40" y1="20" x2="40" y2="200" class="ln"/><line x1="40" y1="200" x2="420" y2="200" class="ln"/>
+    <path d="M42 190C120 175 220 120 360 54" class="gs" style="stroke-width:3"/>
+    <line x1="360" y1="54" x2="364" y2="198" class="rs" style="stroke-width:3"/>
+    <circle cx="360" cy="54" r="5" class="r"/>
+    <text x="352" y="40" text-anchor="end" class="s b rt">giorno 1000</text>
+    <text x="60" y="34" class="s b">tendenza ≠ legge</text>
+    <text x="230" y="222" text-anchor="middle" class="s">giorni in cui il contadino porta da mangiare</text>
+    <text x="22" y="110" class="s" transform="rotate(-90 22 110)" text-anchor="middle">fiducia del pollo</text>
+   </svg>
+   <figcaption>Per 999 giorni ogni dato conferma la teoria del pollo, e un solo giorno la smentisce. Le conferme non bastano: chiediti cosa smentirebbe la tua idea.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>La pizza nuova</b><p>Non "secondo me piacerà", ma una frase verificabile: "se in 4 settimane ne vendiamo meno di 20 a settimana, la tolgo". Così il menu migliora con i fatti, non con le opinioni.</p></div>
+  <div class="app"><b>Pubblicità e social</b><p>"Se dopo due mesi non porta almeno 30 prenotazioni tracciate, smetto di pagarla." Decidilo prima, non dopo.</p></div>
+  <div class="app"><b>"Siamo sempre pieni"</b><p>È il pollo che parla. Un concorrente nuovo, l'affitto che sale, la strada chiusa: tendenza, non legge. Usa gli anni buoni per mettere da parte soldi.</p></div>
+  <div class="app"><b>Assumere</b><p>"Mi sembra bravo" non si può smentire. Una prova pratica con criteri decisi prima (tempi, costanza, pulizia del banco) sì.</p></div>
+  <div class="app"><b>Da padre</b><p>"Questa punizione funziona": decidi prima cosa ti direbbe che non funziona, per esempio se tra un mese lo stesso comportamento si ripete uguale, e allora cambia strada.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Il pollo pensa che il contadino gli porterà da mangiare per sempre, perché finora è sempre successo. Ma "è sempre successo" non vuol dire "succederà sempre".</p></div>
+</div></section>
+
+<!-- 11 -->
+<section class="band ch" id="c11"><div class="wrap">
+ <p class="kind">Capitolo 11 · Idea di supporto</p>
+ <h2>Necessità e sufficienza</h2>
+ <p class="lead">Avere ciò che serve non significa avere tutto ciò che basta.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Una condizione necessaria è una cosa senza la quale il risultato non arriva. Una condizione sufficiente è una cosa che basta perché il risultato arrivi. L'errore comune è credere che, avendo alcune condizioni necessarie, abbiamo anche tutte quelle sufficienti. Saper scrivere bene è necessario per pubblicare un libro e per diventare J.K. Rowling, ma non basta per diventare J.K. Rowling.</p>
+   <p>Per entrare tra le grandi aziende della Fortune 500 servono capitale, lavoro duro e intelligenza, ma nessuno dei tre basta: serve anche molta fortuna. Per questo non esiste una ricetta del successo. In battaglia devi studiare il nemico, preparare un piano, curare i rifornimenti e restare flessibile: senza queste cose perdi sicuramente, ma con queste cose non vinci sicuramente. Nello sport servono fisico, tempo e mezzi per allenarsi, eppure tanti atleti forti e lavoratori non diventano professionisti.</p>
+   <p>Il punto meno ovvio è che lo spazio tra necessario e sufficiente è spesso riempito da fortuna, caso o fattori fuori dal tuo controllo. In matematica si ragiona con gli insiemi: le condizioni necessarie sono solo una parte, più piccola, dell'insieme delle condizioni sufficienti. Senza questa distinzione ci facciamo ingannare dalle storie sbagliate, per esempio "ha avuto successo perché lavorava tanto".</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Necessario = senza non succede. Sufficiente = basta perché succeda.</li>
+    <li>Avere il necessario non garantisce il risultato.</li>
+    <li>Il divario tra i due è spesso fortuna o fattori esterni: non esiste una ricetta.</li>
+    <li>Diffida delle storie di successo che indicano una sola causa.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 260" role="img" aria-label="Il necessario è un cerchio piccolo dentro il grande insieme del sufficiente, che contiene anche posizione, servizio, tempismo e fortuna">
+    <ellipse cx="220" cy="134" rx="208" ry="116" class="faint" style="stroke-opacity:.7;stroke-width:2"/>
+    <text x="220" y="44" text-anchor="middle" class="b">Sufficiente: tutto ciò che serve davvero</text>
+    <circle cx="150" cy="146" r="72" class="gf"/>
+    <text x="150" y="124" text-anchor="middle" class="s b">Necessario</text>
+    <text x="150" y="146" text-anchor="middle" class="s">pizza buona</text>
+    <text x="150" y="164" text-anchor="middle" class="s">lavoro duro</text>
+    <text x="150" y="182" text-anchor="middle" class="s">capitale</text>
+    <g class="s"><text x="310" y="100" text-anchor="middle">posizione</text><text x="310" y="128" text-anchor="middle">servizio</text><text x="310" y="156" text-anchor="middle">tempismo</text></g>
+    <text x="310" y="188" text-anchor="middle" class="s b rt">fortuna</text>
+   </svg>
+   <figcaption>Il cerchio verde è indispensabile, ma è solo una parte. Il resto dell'insieme, compresa la fortuna, decide se il risultato arriva.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Pizza ottima, locale vuoto?</b><p>La pizza buona è necessaria, non sufficiente. Servono anche posizione, servizio, prezzo giusto, visibilità, conti in ordine e un po' di fortuna. Controlla tutto l'insieme, non solo il forno.</p></div>
+  <div class="app"><b>Copiare il primo locale</b><p>Il successo del primo locale è necessario per aprirne un secondo, non sufficiente. Chiediti cosa c'era nel primo che non si copia: forse eri tu, ogni sera, al banco.</p></div>
+  <div class="app"><b>Lavorare tanto</b><p>È necessario per diventare ricco, non sufficiente. Servono margini sani, risparmio costante, investimenti fatti bene e tempo: lavorare 14 ore senza questi pezzi non basta.</p></div>
+  <div class="app"><b>Giudicare un fallimento</b><p>Se hai fatto tutto il necessario e non è andata, forse è stata sfortuna. Giudica il processo, non solo il risultato, prima di buttare via un'idea buona.</p></div>
+  <div class="app"><b>Da padre</b><p>Voler bene a tuo figlio è necessario, non sufficiente: servono anche tempo, presenza, regole chiare ed esempio.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>Per fare una torta servono le uova, ma con le sole uova la torta non viene: ci vogliono anche farina, zucchero e il forno. Avere una cosa che serve non vuol dire avere tutto.</p></div>
+</div></section>
+
+<!-- 12 -->
+<section class="band ch" id="c12"><div class="wrap">
+ <p class="kind">Capitolo 12 · Idea di supporto</p>
+ <h2>Causalità e correlazione</h2>
+ <p class="lead">Due cose che succedono insieme non vuol dire che una causi l'altra.</p>
+ <div class="grid">
+  <div class="txt">
+   <h3>Cosa dice il capitolo</h3>
+   <p>Correlazione significa che due cose si muovono insieme; causalità significa che una provoca l'altra. Confonderle porta a decisioni sbagliate che, quando funzionano, funzionano solo per fortuna. La correlazione si misura con un numero da −1 a 1. Consumo di acqua in bottiglia e tasso di suicidi non hanno nulla in comune, quindi la correlazione è vicina a 0. Gradi Celsius e Fahrenheit misurano la stessa cosa, quindi la correlazione è 1. Altezza e peso stanno in mezzo: l'altezza aiuta a prevedere il peso, ma contano anche altri fattori.</p>
+   <p>La relazione può anche andare al contrario. Uno studio trova che i figli di genitori che bevono molto vanno peggio a scuola: forse il bere dei genitori danneggia i figli, ma forse i brutti voti dei figli spingono i genitori a bere. Provare a invertire la relazione aiuta a capire.</p>
+   <p>Poi c'è la regressione verso la media: quando la correlazione non è perfetta, i casi estremi tendono a tornare verso la normalità da soli. Il migliore sembrerà peggiorare e il peggiore migliorare, qualunque cosa tu faccia. Kahneman fa l'esempio dei bambini depressi: dopo qualche mese migliorano, che bevano una bevanda energetica o abbraccino un gatto, perché erano un gruppo estremo. Rischiamo così di attribuire a una cura un effetto che sarebbe arrivato comunque.</p>
+   <p>La soluzione è il gruppo di controllo: un gruppo che non riceve il trattamento e migliora solo per regressione. Se il gruppo trattato migliora di più, l'effetto è reale. Nella vita reale, con persone e squadre, spesso un gruppo di controllo non c'è: ci si confronta con la media del settore, con i colleghi o con lo storico, che però sono misure imperfette.</p>
+   <h3>Punti essenziali</h3>
+   <ul>
+    <li>Insieme ≠ a causa di.</li>
+    <li>Correlazione da −1 a 1: 0 nessun legame, 1 legame perfetto.</li>
+    <li>Prova a invertire la freccia: e se fosse il contrario?</li>
+    <li>Regressione verso la media: gli estremi si normalizzano da soli.</li>
+    <li>Per sapere se qualcosa funziona davvero serve un confronto, cioè un gruppo di controllo.</li>
+   </ul>
+  </div>
+  <figure>
+   <svg viewBox="0 0 440 210" role="img" aria-label="Tre grafici a punti: nessuna correlazione, correlazione media, correlazione perfetta">
+    <g class="faint" style="stroke-opacity:.5"><rect x="10" y="20" width="130" height="130" rx="6"/><rect x="155" y="20" width="130" height="130" rx="6"/><rect x="300" y="20" width="130" height="130" rx="6"/></g>
+    <circle cx="56" cy="123" r="3.2" class="dot"/>
+<circle cx="92" cy="132" r="3.2" class="dot"/>
+<circle cx="79" cy="100" r="3.2" class="dot"/>
+<circle cx="26" cy="84" r="3.2" class="dot"/>
+<circle cx="24" cy="92" r="3.2" class="dot"/>
+<circle cx="28" cy="130" r="3.2" class="dot"/>
+<circle cx="67" cy="49" r="3.2" class="dot"/>
+<circle cx="34" cy="115" r="3.2" class="dot"/>
+<circle cx="89" cy="36" r="3.2" class="dot"/>
+<circle cx="83" cy="96" r="3.2" class="dot"/>
+<circle cx="127" cy="135" r="3.2" class="dot"/>
+<circle cx="114" cy="108" r="3.2" class="dot"/>
+<circle cx="36" cy="127" r="3.2" class="dot"/>
+<circle cx="54" cy="50" r="3.2" class="dot"/>
+<circle cx="40" cy="76" r="3.2" class="dot"/>
+<circle cx="90" cy="99" r="3.2" class="dot"/>
+<circle cx="80" cy="133" r="3.2" class="dot"/>
+<circle cx="27" cy="117" r="3.2" class="dot"/>
+<circle cx="95" cy="93" r="3.2" class="dot"/>
+<circle cx="55" cy="76" r="3.2" class="dot"/>
+<circle cx="70" cy="107" r="3.2" class="dot"/>
+<circle cx="107" cy="63" r="3.2" class="dot"/>
+<circle cx="47" cy="77" r="3.2" class="dot"/>
+<circle cx="78" cy="44" r="3.2" class="dot"/>
+<circle cx="100" cy="108" r="3.2" class="dot"/>
+<circle cx="128" cy="127" r="3.2" class="dot"/>
+<circle cx="66" cy="57" r="3.2" class="dot"/>
+<circle cx="37" cy="86" r="3.2" class="dot"/><circle cx="169" cy="138" r="3.2" class="dot"/>
+<circle cx="228" cy="100" r="3.2" class="dot"/>
+<circle cx="261" cy="61" r="3.2" class="dot"/>
+<circle cx="230" cy="56" r="3.2" class="dot"/>
+<circle cx="229" cy="104" r="3.2" class="dot"/>
+<circle cx="269" cy="38" r="3.2" class="dot"/>
+<circle cx="217" cy="90" r="3.2" class="dot"/>
+<circle cx="242" cy="72" r="3.2" class="dot"/>
+<circle cx="236" cy="46" r="3.2" class="dot"/>
+<circle cx="196" cy="105" r="3.2" class="dot"/>
+<circle cx="207" cy="97" r="3.2" class="dot"/>
+<circle cx="216" cy="91" r="3.2" class="dot"/>
+<circle cx="183" cy="111" r="3.2" class="dot"/>
+<circle cx="250" cy="58" r="3.2" class="dot"/>
+<circle cx="179" cy="117" r="3.2" class="dot"/>
+<circle cx="261" cy="38" r="3.2" class="dot"/>
+<circle cx="174" cy="139" r="3.2" class="dot"/>
+<circle cx="262" cy="46" r="3.2" class="dot"/>
+<circle cx="255" cy="49" r="3.2" class="dot"/>
+<circle cx="211" cy="101" r="3.2" class="dot"/>
+<circle cx="204" cy="71" r="3.2" class="dot"/>
+<circle cx="182" cy="140" r="3.2" class="dot"/>
+<circle cx="184" cy="112" r="3.2" class="dot"/>
+<circle cx="218" cy="76" r="3.2" class="dot"/>
+<circle cx="230" cy="77" r="3.2" class="dot"/>
+<circle cx="211" cy="91" r="3.2" class="dot"/>
+<circle cx="206" cy="129" r="3.2" class="dot"/>
+<circle cx="241" cy="83" r="3.2" class="dot"/><circle cx="367" cy="83" r="3.2" class="dot"/>
+<circle cx="378" cy="72" r="3.2" class="dot"/>
+<circle cx="384" cy="66" r="3.2" class="dot"/>
+<circle cx="316" cy="134" r="3.2" class="dot"/>
+<circle cx="409" cy="41" r="3.2" class="dot"/>
+<circle cx="396" cy="54" r="3.2" class="dot"/>
+<circle cx="406" cy="44" r="3.2" class="dot"/>
+<circle cx="398" cy="52" r="3.2" class="dot"/>
+<circle cx="353" cy="97" r="3.2" class="dot"/>
+<circle cx="354" cy="96" r="3.2" class="dot"/>
+<circle cx="321" cy="129" r="3.2" class="dot"/>
+<circle cx="380" cy="70" r="3.2" class="dot"/>
+<circle cx="317" cy="133" r="3.2" class="dot"/>
+<circle cx="317" cy="133" r="3.2" class="dot"/>
+<circle cx="333" cy="117" r="3.2" class="dot"/>
+<circle cx="328" cy="122" r="3.2" class="dot"/>
+<circle cx="347" cy="103" r="3.2" class="dot"/>
+<circle cx="316" cy="134" r="3.2" class="dot"/>
+<circle cx="310" cy="140" r="3.2" class="dot"/>
+<circle cx="327" cy="123" r="3.2" class="dot"/>
+<circle cx="321" cy="129" r="3.2" class="dot"/>
+<circle cx="350" cy="100" r="3.2" class="dot"/>
+<circle cx="313" cy="137" r="3.2" class="dot"/>
+<circle cx="406" cy="44" r="3.2" class="dot"/>
+<circle cx="378" cy="72" r="3.2" class="dot"/>
+<circle cx="326" cy="124" r="3.2" class="dot"/>
+<circle cx="338" cy="112" r="3.2" class="dot"/>
+<circle cx="348" cy="102" r="3.2" class="dot"/>
+    <g class="s" text-anchor="middle">
+     <text x="75" y="172" class="b">nessuna (0)</text><text x="75" y="190">acqua / suicidi</text>
+     <text x="220" y="172" class="b">media</text><text x="220" y="190">altezza / peso</text>
+     <text x="365" y="172" class="b">perfetta (1)</text><text x="365" y="190">°C / °F</text>
+    </g>
+   </svg>
+   <figcaption>Più i punti stanno su una linea, più forte è la correlazione. Ma anche una linea perfetta non ti dice chi causa chi: per quello serve un confronto.</figcaption>
+  </figure>
+ </div>
+ <h3>Come lo usi tu</h3>
+ <div class="apps">
+  <div class="app"><b>Insegna nuova, incassi su</b><p>È stata l'insegna o la primavera? Confronta con lo stesso mese dell'anno scorso e con l'andamento degli altri locali della zona prima di dare il merito all'insegna.</p></div>
+  <div class="app"><b>Dopo il mese peggiore</b><p>Regressione: dopo il mese peggiore dell'anno qualunque cosa farai sembrerà funzionare; dopo il mese record qualunque cosa sembrerà peggiorare. Non cambiare tutto per un solo mese estremo.</p></div>
+  <div class="app"><b>Il tuo gruppo di controllo</b><p>Prova una promozione solo in settimane alterne, o, quando avrai due locali, solo in uno dei due. La differenza tra i due è l'effetto vero.</p></div>
+  <div class="app"><b>Lodi e rimproveri</b><p>Lodi il pizzaiolo dopo una serata perfetta e la volta dopo va peggio; lo rimproveri dopo una serata pessima e poi migliora. Spesso è regressione, non l'effetto della lode o del rimprovero: guarda la media di un mese.</p></div>
+  <div class="app"><b>Da padre</b><p>Un voto pessimo, poi un rimprovero, poi un voto migliore: forse è il rimprovero, forse il voto era solo un caso estremo. Guarda l'andamento, non un singolo voto.</p></div>
+ </div>
+ <div class="kid"><h3>Spiegato a un bambino</h3><p>D'estate si vendono più gelati e ci sono più scottature, ma non sono i gelati a scottarti: è il sole. Due cose che succedono insieme non vuol dire che una provochi l'altra.</p></div>
+</div></section>
+
+<!-- piano -->
+<section class="band plan" id="piano"><div class="wrap">
+ <h2>Piano di 12 settimane: un modello a settimana</h2>
+ <p class="lead">Ogni settimana scegli un modello, fai l'azione indicata e scrivi due righe nel diario della domenica: cosa hai fatto, cosa hai imparato.</p>
+ <table class="stack">
+  <thead><tr><th>Settimana</th><th>Modello</th><th>Azione</th><th>Come sai che l'hai fatta</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>Inversione</td><td>Lista "come far fallire la mia pizzeria"</td><td>10 voci scritte, 1 eliminata</td></tr>
+   <tr><td>2</td><td>Mappa e territorio</td><td>Una sera seduto al tavolo come cliente</td><td>Tempi di attesa annotati</td></tr>
+   <tr><td>3</td><td>Cerchio di competenza</td><td>Disegna il tuo cerchio e trova un mentore con più locali</td><td>Un appuntamento fissato</td></tr>
+   <tr><td>4</td><td>Secondo ordine</td><td>"E poi?" su ogni promozione o spesa sopra 500 €</td><td>Due righe scritte per ogni decisione</td></tr>
+   <tr><td>5</td><td>Principi primi</td><td>Cinque perché su "mi serve un locale grande"</td><td>Il principio trovato, scritto</td></tr>
+   <tr><td>6</td><td>Probabilità</td><td>Business plan con tempi +50% e incassi −30%</td><td>Il piano regge o no</td></tr>
+   <tr><td>7</td><td>Esperimento mentale</td><td>Dieci versioni del primo anno del nuovo locale</td><td>Quante vanno male, quanto perdi</td></tr>
+   <tr><td>8</td><td>Occam</td><td>Per ogni problema, controlla prima le tre cause più semplici</td><td>Un problema risolto così</td></tr>
+   <tr><td>9</td><td>Hanlon</td><td>Al prossimo errore di un collaboratore, prima chiedi "cosa è mancato?"</td><td>Un processo corretto</td></tr>
+   <tr><td>10</td><td>Falsificabilità</td><td>Pizza nuova con una soglia decisa prima</td><td>Soglia scritta, risultato letto</td></tr>
+   <tr><td>11</td><td>Necessario e sufficiente</td><td>Elenca cosa del primo locale non si copia</td><td>Lista di 5 voci</td></tr>
+   <tr><td>12</td><td>Causa e correlazione</td><td>Una prova a settimane alterne</td><td>Differenza misurata</td></tr>
+  </tbody>
+ </table>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Riassunto e applicazioni a uso di studio personale di "The Great Mental Models, Volume 1: General Thinking Concepts" di Shane Parrish e Rhiannon Beaubien. Le citazioni sono parafrasate; le applicazioni alla pizzeria sono esempi, non contenuti del libro.</div></footer>
+</body>
+</html>
