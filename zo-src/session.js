@@ -1,7 +1,7 @@
 /* ====================================================================
    La sessione di oggi: circa 10 minuti, una schermata alla volta.
    1. Ripasso: richiami a memoria i modelli già visti (è così che restano).
-   2. Lezione, pratica o allenamento sul modello in corso.
+   2. Lezione (con una storia da ricordare), pratica o allenamento sul modello in corso.
    3. Missione: lo usi nella vita vera; la sera ZO chiede com'è andata.
    Ogni scelta segue ciò che funziona per ricordare: provare prima di leggere,
    collegare a un ricordo personale, richiamare invece di rileggere,
@@ -10,7 +10,7 @@
 const REV_MAX = 5;
 const KIND = { lezione: "Lezione", pratica: "Pratica", allenamento: "Allenamento" };
 const KIND_DESC = {
-  lezione: "capisci l'idea, impari a riconoscerla e scrivi la tua regola",
+  lezione: "una storia da ricordare, l'idea, come riconoscerla e la tua regola",
   pratica: "la richiami a memoria, vai più a fondo e la usi su un caso tuo",
   allenamento: "la richiami, la riconosci in situazioni nuove",
 };
@@ -66,6 +66,7 @@ function recallStep(tag, m, onRate) {
     const r = S.rules[m.slug] || {};
     el.innerHTML = `<div class="recall"><span class="eyebrow">Ricordi?</span><h1>${esc(m.title)}</h1>
         <p class="muted">Cosa dice questo modello? Dillo a mente, con parole tue e un esempio. Poi controlla.</p></div>
+      ${m.st ? `<div class="stack" id="hintBox"><button class="ghost small" id="hint" style="align-self:center">Non ti viene? Un indizio: la sua storia</button></div>` : ""}
       <div id="ans" class="stack" hidden>
         <div class="motto"><span class="eyebrow">L'idea</span><p>${esc(m.tag)}</p></div>
         ${ruleHTML(m)}
@@ -74,8 +75,18 @@ function recallStep(tag, m, onRate) {
         <div class="fc-rate"><button data-r="no">Non lo ricordavo</button><button data-r="quasi">Più o meno</button><button data-r="si" class="primary">Lo sapevo</button></div>
       </div>
       <div class="actions" id="reveal"><button class="primary big" id="show">Mostra la risposta</button></div>`;
-    $("#show").onclick = () => { $("#ans").hidden = false; $("#reveal").hidden = true; };
+    $("#show").onclick = () => { $("#ans").hidden = false; $("#reveal").hidden = true; $("#hint")?.remove(); };
+    $("#hint")?.addEventListener("click", () => { $("#hintBox").innerHTML = storyHTML(m, "Un indizio: la storia"); });
     el.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { onRate?.(b.dataset.r); next(); }));
+  } };
+}
+/* Una storia vera (o una leggenda dichiarata come tale) prima della definizione: il concreto si ricorda meglio dell'astratto. */
+function storyStep(tag, m) {
+  return { tag, run(el, next) {
+    el.innerHTML = `<span class="eyebrow">Una storia per ricordarlo</span><h1>${esc(m.title)}</h1>
+      <div class="story"><p>${esc(m.st)}</p></div>
+      <p class="hint">Le storie restano in mente più delle definizioni. Quando ripenserai a questo modello, parti dalla storia: l'idea verrà dietro.</p>${actions("Avanti")}`;
+    go(next);
   } };
 }
 function ideaStep(tag, m) {
@@ -130,7 +141,8 @@ function ruleStep(tag, m) {
 function deeperStep(tag, m) {
   return { tag, run(el, next) {
     el.innerHTML = `<h2>Più a fondo</h2>
-      <div class="prose"><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p></div>${actions("Avanti")}`;
+      <div class="prose"><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p></div>
+      ${evHTML(m)}${actions("Avanti")}`;
     go(next);
   } };
 }
@@ -173,7 +185,7 @@ function lessonSteps(m) {
   const T = "Lezione";
   return [
     quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Non hai ancora letto niente: rispondi d'istinto. Provare prima, anche sbagliando, fa ricordare meglio la risposta giusta."),
-    ideaStep(T, m), examplesStep(T, m), signalsStep(T, m),
+    ...(m.st ? [storyStep(T, m)] : []), ideaStep(T, m), examplesStep(T, m), signalsStep(T, m),
     quizStep(T, m, m.qz[1], 1, "Verifica", "Una domanda per vedere se l'idea è chiara."),
     ruleStep(T, m), missionStep(T, m),
   ];
@@ -242,7 +254,7 @@ function renderPlan() {
   if (m && !S.startedAt[m.slug]) { S.startedAt[m.slug] = today(); save(); }
   const st = streakNow(); const nrev = ds.sessions ? 0 : Math.min(due.length, REV_MAX);
   const kind = m && kindOf(m); const tot = span(); const step = m ? Math.min(sessionsDone(m) + 1, tot) : 0;
-  const mins = nrev + (kind === "lezione" ? 7 : kind === "pratica" ? 6 : 4);
+  const mins = nrev + (kind === "lezione" ? 8 : kind === "pratica" ? 6 : 4);
   const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
   const resume = SES && !SES.over && SES.date === today() && SES.idx > 0;
   const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
@@ -251,7 +263,7 @@ function renderPlan() {
       <h2>10 minuti al giorno, un modello alla volta</h2>
       <ol class="how">
         <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti, prima di guardare la risposta. È così che restano in testa.</li>
-        <li><strong>Impari.</strong> Un modello nuovo in pochi passi: indovini, capisci l'idea, impari a riconoscerla e scrivi la tua regola.</li>
+        <li><strong>Impari.</strong> Un modello nuovo in pochi passi: indovini, leggi una storia che lo fa ricordare, capisci l'idea, impari a riconoscerla e scrivi la tua regola.</li>
         <li><strong>Lo usi.</strong> Ogni sessione finisce con una missione da fare nella giornata. La sera mi dici com'è andata.</li>
       </ol>
       <p class="small muted">Ogni modello ha una lezione e una pratica, poi torna nel ripasso dopo 1, 3, 7, 14, 30 e 60 giorni.</p>

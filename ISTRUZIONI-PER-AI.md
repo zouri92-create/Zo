@@ -13,8 +13,8 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
 2. **Lavoro sul modello in corso.** Una delle tre sessioni, a seconda del punto in cui si è arrivati:
-   - **lezione**: prova a indovinare, l'idea, esempi, segnali per riconoscerlo, verifica, la regola personale «quando… mi chiedo…»;
-   - **pratica**: richiamo a memoria, approfondimento, «quale modello?», applicazione a un caso vero;
+   - **lezione**: prova a indovinare, una storia da ricordare, l'idea, esempi, segnali per riconoscerlo, verifica, la regola personale «quando… mi chiedo…»;
+   - **pratica**: richiamo a memoria (con la storia come indizio), approfondimento, «quale modello?», applicazione a un caso vero;
    - **allenamento**.
 3. **Missione.** Un compito da fare nella giornata, con un controllo la sera.
 
@@ -28,7 +28,7 @@ Le altre sezioni (la barra in basso) sono: Oggi, Flashcard, Biblioteca, Progress
    ```
    python3 zo-src/build.py
    ```
-3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 1,2 MB).
+3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 1,6 MB).
 4. Consegna il nuovo `zo.html` aggiornato e anche i file di `zo-src/` che hai cambiato.
 
 Lo script incolla in un unico file, in quest'ordine:
@@ -51,6 +51,7 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/models.js` | Le 9 aree (`CATS`, `SHORT`) e i primi 87 modelli (`RAW`: area, titolo, frase breve). |
 | `zo-src/data/*.js` | Il **contenuto** di ogni scheda (vedi il formato più sotto). |
 | `zo-src/data/15-livelli.js` | `LIVELLI`: quali titoli sono di uso frequente e quali rari. Tutti gli altri sono «meno frequenti». |
+| `zo-src/data/17-plus.js` | `PLUS`: per ogni modello la storia da ricordare, su cosa si basa, un esercizio di trasferimento e i collegamenti con altri modelli (vedi più sotto). |
 | `zo-src/data/16-usi.js` | `USI`: a cosa serve ogni modello. Chiavi: `p` produttività, `r` problemi, `d` decidere, `l` lavoro, `b` attività e strategia, `s` soldi, `e` persone, `c` comunicare, `i` imparare e abitudini, `v` benessere, `k` pensiero critico, `m` capire il mondo. |
 | `zo-src/app.js` | Elenco dei modelli, dati salvati, percorso, ripasso, navigazione e le pagine Progressi, Biblioteca, Scheda del modello, Ripasso libero, Decisione, Flashcard, Diario, Opzioni. |
 | `zo-src/session.js` | La **sessione guidata**, la pagina **Oggi** (`renderPlan`), la pagina **Le mie regole**, la padronanza e l'avvio dell'app. |
@@ -82,6 +83,26 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 1. Aggiungi la scheda completa in un file di `data/`, con `c` e `tg`.
 2. Se serve, aggiungi il titolo in `15-livelli.js` (frequenti o rari) e in `16-usi.js` (almeno un uso).
 3. Il numero «465» scritto nei testi si aggiorna da solo, perché il codice usa `MODELS.length`.
+
+## Storie, basi e collegamenti (`data/17-plus.js`)
+
+`PLUS` è un oggetto con una voce per ogni modello. La chiave è il **titolo esatto** del modello.
+
+```
+"Titolo del modello": {ev: "r", st: "La storia…", tr: "Nuovo ambito: …", l: [["Altro titolo", "s"], …]},
+```
+
+| Campo | Contenuto |
+|---|---|
+| `st` | La storia da ricordare: 35–75 parole, italiano semplice. La mostrano la scheda, la lezione e l'indizio del ripasso. |
+| `ev` | Su cosa si basa: `m` matematica e logica, `s` scienza consolidata, `a` analogia dalla scienza, `r` ricerca solida, `d` ricerca discussa, `e` regola empirica, `p` strumento pratico, `f` saggezza e filosofia. Le frasi che spiegano ogni livello sono in `EV`, in `app.js`. |
+| `tr` | Un esercizio di trasferimento in un ambito nuovo. Per ora non è mostrato: servirà alla Palestra. |
+| `l` | Collegamenti con altri modelli: `s` si somiglia, `c` si combina, `o` fa da contrappeso. Valgono nei due sensi. Per ora non sono mostrati: serviranno al Reticolo. |
+
+**Regole per le storie:**
+- Fatti veri, con date e numeri controllati. Se un aneddoto è incerto, dillo («si racconta che…»).
+- Non ripetere l'esempio o l'aneddoto già presenti nella scheda (`sp`, `ap`, `es`, `ex`), né la storia di un altro modello.
+- Se la ricerca su cui si basa è stata messa in dubbio, usa `ev: "d"`.
 
 ## Dati salvati (da non rompere)
 
@@ -144,7 +165,7 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 3. Apri `zo.html` nel browser e prova:
    - la pagina Oggi;
    - **Inizia**, fino alla fine della sessione;
-   - Biblioteca, una scheda, Progressi, Le mie regole e Opzioni.
+   - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 
 ## Prompt pronto da incollare in ChatGPT

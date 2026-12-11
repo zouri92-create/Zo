@@ -8,6 +8,24 @@ const BY = Object.fromEntries(MODELS.map((m) => [m.slug, m]));
 const BY_T = Object.fromEntries(MODELS.map((m) => [m.title, m]));
 const pick = (titles) => titles.map((t) => BY_T[t]).filter(Boolean);
 
+/* Spiegazioni approfondite (data/17-plus.js): per ogni modello una storia da ricordare (st)
+   e su cosa si basa (ev), con una frase che spiega cosa vuol dire quel livello. */
+const EV = {
+  m: ["Matematica e logica", "È una verità logica o matematica: se le premesse valgono, la conclusione è certa."],
+  s: ["Scienza consolidata", "Viene dalle scienze naturali ed è confermato da moltissime prove."],
+  a: ["Analogia dalla scienza", "Il fenomeno è reale nella sua scienza; applicato alla vita di tutti i giorni è un paragone utile, non una legge."],
+  r: ["Ricerca solida", "Molti studi lo confermano. Vale in media, non in ogni singolo caso."],
+  d: ["Ricerca discussa", "Ci sono studi a favore, ma alcuni risultati non si sono ripetuti quando li hanno rifatti. Usalo con prudenza."],
+  e: ["Regola empirica", "Nasce dall'esperienza di chi lo usa: spesso funziona, ma nessuno l'ha misurato con precisione."],
+  p: ["Strumento pratico", "Non è una scoperta ma un metodo: vale per quanto ti aiuta a pensare o a lavorare meglio."],
+  f: ["Saggezza e filosofia", "Un'idea antica e condivisa per pensare meglio: non si dimostra con un esperimento."],
+};
+const PLUS_ = typeof PLUS === "object" ? PLUS : {};
+MODELS.forEach((m) => { const p = PLUS_[m.title] || {}; m.st = p.st || ""; m.ev = EV[p.ev] ? p.ev : ""; });
+const evHTML = (m) => m.ev ? `<div class="evbox ev-${m.ev}"><span class="eyebrow">Su cosa si basa</span>
+  <p><strong><i class="dot" aria-hidden="true"></i>${esc(EV[m.ev][0])}.</strong> ${esc(EV[m.ev][1])}</p></div>` : "";
+const storyHTML = (m, label = "La storia") => m.st ? `<div class="story"><span class="eyebrow">${esc(label)}</span><p>${esc(m.st)}</p></div>` : "";
+
 /* Percorso essenziale: i modelli più utili nella vita di tutti i giorni, in un ordine pensato. */
 const ESSENTIAL = pick([
   "La mappa non è il territorio", "Il cerchio di competenza", "Il pensiero di secondo ordine", "L'inversione",
@@ -286,7 +304,7 @@ function renderLibrary() {
     const q = slugify(filter.q);
     const list = MODELS.filter((m) => (!filter.uso || m.usi.includes(filter.uso)) && (!filter.cat || m.cat === filter.cat) && (!filter.lv || m.lv === filter.lv)
       && (!filter.stato || (filter.stato === "ess" ? ESSENTIAL_SET.has(m.slug) : (filter.stato === "fatti") === !!S.done[m.slug]))
-      && (!q || slugify([m.title, m.tag, m.sp].join(" ")).includes(q)));
+      && (!q || slugify([m.title, m.tag, m.sp, m.st].join(" ")).includes(q)));
     if (filter.uso && !filter.stato) list.sort((a, b) => (b.lv === "f") - (a.lv === "f") || (a.lv === "r") - (b.lv === "r") || a.n - b.n);
     $("#count").textContent = `${list.length} modelli${filter.uso ? " · prima quelli di uso frequente" : ""}`;
     $("#results").innerHTML = list.length ? list.map((m) => itemHTML(m)).join("") : `<p class="muted" style="padding:18px 4px">Nessun modello corrisponde alla ricerca.</p>`;
@@ -378,8 +396,8 @@ function renderModel(m) {
   </div></section>`;
 
   const drawReading = () => {
-    $("#reading").innerHTML = view.mode === "rapida" ? `<p>${esc(m.sp)}</p>`
-      : `<p>${esc(m.sp)}</p><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p>`;
+    $("#reading").innerHTML = storyHTML(m) + (view.mode === "rapida" ? `<p>${esc(m.sp)}</p>`
+      : `<h3>L'idea</h3><p>${esc(m.sp)}</p><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p>`) + evHTML(m);
   };
   drawReading();
   app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
