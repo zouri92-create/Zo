@@ -19,6 +19,7 @@ Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salva
 
 - **Sessione guidata di oggi** (circa 10 minuti, una schermata alla volta): ripasso dei modelli già visti richiamandoli a memoria, poi la sessione del modello in corso, poi una missione da fare nella giornata; la sera ZO chiede com'è andata. Ogni modello ha una *lezione* (indovina prima di leggere, una storia da ricordare, l'idea e la frase da ricordare, «ti è mai capitato?» con un esempio tuo, i segnali per riconoscerlo e la trappola, una verifica, la tua regola «quando… mi chiedo…»), una *pratica* (richiamo a memoria, approfondimento, «quale modello?», applicazione a un caso tuo) e, con ritmo 1 o 2, degli *allenamenti*. Codice in `zo-src/session.js`.
 - **Storie da ricordare e «Su cosa si basa»** (ZO 2, `zo-src/data/17-plus.js`): ogni modello ha una breve storia vera, o dichiarata come aneddoto («si racconta»), che lo fa ricordare. Compare nella scheda, nella lezione e come indizio nel ripasso. Ogni scheda dice anche su cosa si basa il modello: matematica e logica, scienza consolidata, analogia dalla scienza, ricerca solida, ricerca discussa, regola empirica, strumento pratico, saggezza e filosofia.
+- **Atlante visivo** (ZO 2): dalla Biblioteca si aprono 84 diagrammi, uno per modello, e 18 simulatori da muovere con i cursori, per esempio «Crescita composta» o «Il dilemma del prigioniero». Nella scheda del modello compaiono il diagramma prima del testo e, quando c'è, la sezione «Provalo».
 - **Le mie regole**: il manuale personale con tutte le regole «quando… mi chiedo…» scritte nelle lezioni; compaiono anche nei ripassi e nelle schede.
 - **Serie di giorni** e **Padronanza** (in Progressi): studiati, ricordati, usati nella vita, padroneggiati.
 - **Flashcard**: ogni giorno un modello del giorno su cui riflettere (con riflessione serale nel diario) e 6 carte di ripasso veloce. Entrambi girano in ordine casuale tra tutti i modelli senza ripetizioni nel giro; le carte «Non lo sapevo» tornano il giorno dopo.
@@ -33,7 +34,7 @@ Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salva
 - **Ripasso** con quiz dai modelli completati e **Diario** di note e schede.
 - **Impostazioni**: nome, ordine del percorso, copia di sicurezza dei dati, azzera progressi.
 
-I sorgenti sono in `zo-src/`: le schede in `zo-src/data/` (un file per area), l'elenco in `models.js`, l'app in `app.js`.
+I sorgenti sono in `zo-src/`: le schede in `zo-src/data/` (un file per area), l'elenco in `models.js`, l'app in `app.js`, l'Atlante visivo in `atlas-*.js` e `sim-*.js` (i diagrammi in `data/20-diagrammi.js`, `21-diagrammi.js` e `22-diagrammi.js`).
 Dopo una modifica, rigenera il file unico con `python3 zo-src/build.py`.
 
 ## Modificare l'app con un'altra intelligenza artificiale

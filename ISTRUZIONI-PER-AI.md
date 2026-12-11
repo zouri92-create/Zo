@@ -9,6 +9,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Offline.** Funziona senza internet e senza account.
 - **Un solo file.** Tutta l'app sta in `zo.html`, che si apre in qualsiasi browser.
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
+- **Atlante visivo** (ZO 2): 84 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -37,7 +38,8 @@ Lo script incolla in un unico file, in quest'ordine:
 3. i file di `data/`, in ordine di numero iniziale;
 4. `models.js`;
 5. `app.js`;
-6. `session.js`.
+6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
+7. `session.js`.
 
 Tutto finisce in un unico `<script>`. Per questo:
 - le variabili dichiarate in un file sono visibili negli altri;
@@ -55,6 +57,11 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/data/16-usi.js` | `USI`: a cosa serve ogni modello. Chiavi: `p` produttività, `r` problemi, `d` decidere, `l` lavoro, `b` attività e strategia, `s` soldi, `e` persone, `c` comunicare, `i` imparare e abitudini, `v` benessere, `k` pensiero critico, `m` capire il mondo. |
 | `zo-src/app.js` | Elenco dei modelli, dati salvati, percorso, ripasso, navigazione e le pagine Progressi, Biblioteca, Scheda del modello, Ripasso libero, Decisione, Flashcard, Diario, Opzioni. |
 | `zo-src/session.js` | La **sessione guidata**, la pagina **Oggi** (`renderPlan`), la pagina **Le mie regole**, la padronanza e l'avvio dell'app. |
+| `zo-src/data/20-diagrammi.js`, `21-diagrammi.js`, `22-diagrammi.js` | `DIAG`: i diagrammi dell'Atlante, uno per modello (vedi «Diagrammi e simulatori»). |
+| `zo-src/atlas-1.js` | Aiuti per il disegno (testo, scatole, frecce) e le forme più semplici (`DG.ciclo`, `DG.flusso`, …). |
+| `zo-src/atlas-2.js` | Le altre forme (`DG.curva`, `DG.albero`, `DG.rete`, …) e `diagramSVG`, che disegna un diagramma. |
+| `zo-src/atlas-3.js` | La pagina Atlante visivo (`renderAtlas`), e il diagramma e il simulatore nella scheda del modello. |
+| `zo-src/sim-1.js`, `zo-src/sim-2.js` | `SIMS`: i 18 simulatori (comandi, testo e calcolo). |
 | `zo-src/build.py` | Lo script che genera `zo.html`. |
 | `zo-src/*.md` | Appunti sulle fonti dei modelli. Non servono per far funzionare l'app. |
 
@@ -83,6 +90,7 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 1. Aggiungi la scheda completa in un file di `data/`, con `c` e `tg`.
 2. Se serve, aggiungi il titolo in `15-livelli.js` (frequenti o rari) e in `16-usi.js` (almeno un uso).
 3. Il numero «465» scritto nei testi si aggiorna da solo, perché il codice usa `MODELS.length`.
+4. Se serve anche un diagramma o un simulatore, vedi «Diagrammi e simulatori».
 
 ## Storie, basi e collegamenti (`data/17-plus.js`)
 
@@ -103,6 +111,57 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 - Fatti veri, con date e numeri controllati. Se un aneddoto è incerto, dillo («si racconta che…»).
 - Non ripetere l'esempio o l'aneddoto già presenti nella scheda (`sp`, `ap`, `es`, `ex`), né la storia di un altro modello.
 - Se la ricerca su cui si basa è stata messa in dubbio, usa `ev: "d"`.
+
+## Diagrammi e simulatori (Atlante visivo)
+
+Per molti modelli l'Atlante mostra un **diagramma** e un **simulatore**. Non sono obbligatori: un modello può averne uno, tutti e due o nessuno.
+
+**Diagramma.** Una riga in `zo-src/data/20-diagrammi.js` (o `21-`, `22-`):
+```
+DIAG.push(["Titolo esatto del modello", "forma", ["etichetta", "etichetta", "…"]]);
+```
+Le forme sono in `atlas-1.js` e `atlas-2.js`. Ecco come si leggono le etichette:
+
+| Forma | Etichette |
+|---|---|
+| `ciclo` | passi in tondo; il primo è evidenziato |
+| `flusso` | passi in sequenza: in riga fino a 3, a serpente con 4, in colonna da 5 |
+| `scala` | gradini: l'ultimo è il più alto |
+| `imbuto` | livelli dal più largo al più stretto; il centrale è evidenziato |
+| `piramide` | il messaggio in cima, le ragioni sotto |
+| `matrice` | le 4 caselle (alto-sinistra, alto-destra, basso-sinistra, basso-destra), poi l'asse x e l'asse y |
+| `bersaglio` | il centro, poi le fasce verso l'esterno; ogni etichetta è collegata al suo anello |
+| `contrasto` | due lati a confronto, poi un legame facoltativo: se è breve («≠») va al centro, altrimenti sotto |
+| `venn` | solo a sinistra, solo a destra, al centro (facoltativa) |
+| `centro` | l'elemento al centro, poi quelli intorno |
+| `curva` | prima il tipo di curva (`campana`, `coda`, `perdita`, `barriera`, `equilibrio`, `salita`, `kano`, `antifragile`); le altre etichette sono annotazioni, o la legenda se le curve sono più di una |
+| `linea` | punti su una retta; l'ultimo è evidenziato |
+| `colonne` | una colonna per stato, per esempio «Da fare», «In corso», «Fatto» |
+| `albero` | la radice, poi le sue parti |
+| `triangolo` | tre vertici: in alto, in basso a sinistra, in basso a destra |
+| `elenco` | righe numerate, una per punto |
+| `strati` | livelli sovrapposti dall'alto in basso |
+| `formula` | la formula, poi le sue parti |
+| `T` | la barra in alto (ampiezza), poi il gambo (profondità) |
+| `rete` | tutti gli elementi, ciascuno collegato agli altri |
+
+**Simulatore.** Una voce in `zo-src/sim-1.js` o `zo-src/sim-2.js`:
+```
+SIMS.push({
+  id: "nome-unico", m: "Titolo esatto del modello", t: "Titolo del simulatore",
+  intro: "Due righe su cosa si muove.",
+  ctl: [{ k: "r", l: "Tasso annuo", min: 1, max: 15, step: 1, v: 7, fmt: (v) => v + "%" }],
+  run: ({ r }) => simChart(…) + simStats(…)
+});
+```
+- `ctl`: di solito 1 o 2 cursori. `k` è il nome con cui il valore arriva a `run`, `v` il valore iniziale, `fmt` come si scrive.
+- `run(valori, stato)` restituisce HTML: `simChart` per i grafici, `simBars` per le barre, `simStats` per i numeri; `fmtN`, `fmtP` ed `fmtE` formattano le cifre.
+- Se il risultato dipende dal caso, metti `rand: true`: compare il pulsante «Nuova simulazione» e il generatore usa `seeded(stato.seed * 7919 + 13)`, come in «Regressione verso la media». Così il risultato non cambia a ogni movimento del cursore.
+
+**Regole:**
+- `DIAG` e `SIMS` si leggono quando si apre una pagina, non all'avvio: l'ordine dei file non conta. Non usarli in variabili di primo livello in `app.js` o `models.js`.
+- Il titolo in `DIAG` e in `m` deve essere quello esatto della scheda, altrimenti il diagramma o il simulatore non compare. L'`id` di ogni simulatore deve essere unico.
+- I numeri «84 diagrammi» e «18 simulatori» nelle pagine si aggiornano da soli.
 
 ## Dati salvati (da non rompere)
 
@@ -166,6 +225,7 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
    - la pagina Oggi;
    - **Inizia**, fino alla fine della sessione;
    - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
+   - Biblioteca → Atlante visivo: diagrammi e simulatori senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 
 ## Prompt pronto da incollare in ChatGPT

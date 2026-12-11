@@ -1,5 +1,5 @@
-<title>ZO 2 Modelli Mentali</title>
-<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni giorno propone una sessione guidata di circa 8 minuti con ripasso, una storia da ricordare, esercizi e una regola personale, più una biblioteca di schede da sfogliare e cercare. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso. Ricorda un corso a schede o un'app di flashcard.">
+<title>ZO 2 Atlante visivo</title>
+<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
@@ -243,6 +243,58 @@ div.field { display: flex; flex-direction: column; gap: 8px }
 .burst i { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; animation: fall 1.8s ease-in forwards }
 @keyframes fall { to { transform: translateY(105vh) rotate(600deg); opacity: .15 } }
 @media (prefers-reduced-motion: reduce) { .stage { animation: none } .burst { display: none } .pbar > i { transition: none } }
+/* Atlante visivo: diagrammi, simulatori e la loro disposizione */
+.dg{display:block;width:100%;height:auto}
+.dg text{font:600 14px var(--f-ui);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.dg .sm{font-size:12px;font-weight:500;fill:var(--muted)}
+.dg .num{font:700 13px var(--f-ui);fill:var(--ink);paint-order:normal;stroke:none}
+.dg .fx{font:700 17px var(--f-ui);fill:var(--ink);paint-order:normal;stroke:none}
+.dg .t-box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.dg .t-acc{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.dg .t-or{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1.5}
+.dg .tri{fill:var(--teal-soft);fill-opacity:.4;stroke:var(--line);stroke-width:2}
+.dg .hole{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.dg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.dg .fine{stroke:var(--line);stroke-width:1.2;fill:none}
+.dg .dash{stroke-dasharray:4 4}
+.dg .ah{fill:var(--muted)}
+.dg .dot{fill:var(--teal)}
+.dg .dot2{fill:var(--orange)}
+.dg .c1{stroke:var(--teal);stroke-width:2.6;fill:none}
+.dg .c2{stroke:var(--orange);stroke-width:2.6;fill:none}
+.dg .c3{stroke:var(--muted);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.dg .lev-bar{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.fig-atl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+.atl-fig{margin:14px 0 0;min-width:0}
+.atl-fig figcaption{margin-top:6px}
+.atl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;min-width:0}
+.atl-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px;color:var(--ink);text-decoration:none;min-width:0}
+.atl-card h3{font-size:15px;line-height:1.25;margin:8px 2px 2px}
+.atl-card p{margin:0 2px}
+.atl-cta{display:block;background:var(--teal-soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-decoration:none;font-weight:600}
+.atl-cta span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.sim{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.sim-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.sim-head h3{margin:0;font-size:18px}
+.sim-ctl{display:grid;gap:10px}
+.sim-row{display:grid;gap:4px;font-size:15px}
+.sim-row input{width:100%;accent-color:var(--teal)}
+.sim-out{display:grid;gap:10px;min-width:0}
+.sim-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.sim-stats div{background:var(--teal-soft);border-radius:10px;padding:8px 10px;min-width:0}
+.sim-stats strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.sim-again{justify-self:start}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar span{overflow-wrap:anywhere}
+.track{height:12px;background:var(--teal-soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal)}
+.track i.o{background:var(--orange)}
+.bar b{white-space:nowrap}
+.rng{position:relative;height:16px;background:var(--teal-soft);border-radius:8px;margin:14px 0 4px}
+.rng i{position:absolute;top:0;bottom:0;background:var(--teal);opacity:.35;border-radius:8px}
+.rng em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.rng b{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:var(--orange);border-radius:3px}
 </style>
 
 <div class="wrap">

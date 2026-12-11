@@ -1,5 +1,5 @@
-<title>ZO 2 Modelli Mentali</title>
-<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni giorno propone una sessione guidata di circa 8 minuti con ripasso, una storia da ricordare, esercizi e una regola personale, più una biblioteca di schede da sfogliare e cercare. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso. Ricorda un corso a schede o un'app di flashcard.">
+<title>ZO 2 Atlante visivo</title>
+<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
@@ -243,6 +243,58 @@ div.field { display: flex; flex-direction: column; gap: 8px }
 .burst i { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; animation: fall 1.8s ease-in forwards }
 @keyframes fall { to { transform: translateY(105vh) rotate(600deg); opacity: .15 } }
 @media (prefers-reduced-motion: reduce) { .stage { animation: none } .burst { display: none } .pbar > i { transition: none } }
+/* Atlante visivo: diagrammi, simulatori e la loro disposizione */
+.dg{display:block;width:100%;height:auto}
+.dg text{font:600 14px var(--f-ui);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.dg .sm{font-size:12px;font-weight:500;fill:var(--muted)}
+.dg .num{font:700 13px var(--f-ui);fill:var(--ink);paint-order:normal;stroke:none}
+.dg .fx{font:700 17px var(--f-ui);fill:var(--ink);paint-order:normal;stroke:none}
+.dg .t-box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.dg .t-acc{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+.dg .t-or{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1.5}
+.dg .tri{fill:var(--teal-soft);fill-opacity:.4;stroke:var(--line);stroke-width:2}
+.dg .hole{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.dg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+.dg .fine{stroke:var(--line);stroke-width:1.2;fill:none}
+.dg .dash{stroke-dasharray:4 4}
+.dg .ah{fill:var(--muted)}
+.dg .dot{fill:var(--teal)}
+.dg .dot2{fill:var(--orange)}
+.dg .c1{stroke:var(--teal);stroke-width:2.6;fill:none}
+.dg .c2{stroke:var(--orange);stroke-width:2.6;fill:none}
+.dg .c3{stroke:var(--muted);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.dg .lev-bar{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.fig-atl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0}
+.atl-fig{margin:14px 0 0;min-width:0}
+.atl-fig figcaption{margin-top:6px}
+.atl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;min-width:0}
+.atl-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px;color:var(--ink);text-decoration:none;min-width:0}
+.atl-card h3{font-size:15px;line-height:1.25;margin:8px 2px 2px}
+.atl-card p{margin:0 2px}
+.atl-cta{display:block;background:var(--teal-soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-decoration:none;font-weight:600}
+.atl-cta span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.sim{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.sim-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.sim-head h3{margin:0;font-size:18px}
+.sim-ctl{display:grid;gap:10px}
+.sim-row{display:grid;gap:4px;font-size:15px}
+.sim-row input{width:100%;accent-color:var(--teal)}
+.sim-out{display:grid;gap:10px;min-width:0}
+.sim-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.sim-stats div{background:var(--teal-soft);border-radius:10px;padding:8px 10px;min-width:0}
+.sim-stats strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.sim-again{justify-self:start}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar span{overflow-wrap:anywhere}
+.track{height:12px;background:var(--teal-soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal)}
+.track i.o{background:var(--orange)}
+.bar b{white-space:nowrap}
+.rng{position:relative;height:16px;background:var(--teal-soft);border-radius:8px;margin:14px 0 4px}
+.rng i{position:absolute;top:0;bottom:0;background:var(--teal);opacity:.35;border-radius:8px}
+.rng em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.rng b{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:var(--orange);border-radius:3px}
 </style>
 
 <div class="wrap">
@@ -6390,6 +6442,100 @@ const PLUS = {
   l: [["Le richieste di attenzione","s"],["Comunicazione nonviolenta","c"],["Fare per primi il passo positivo","c"]]}
 };
 
+/* Atlante visivo, parte 1 di 3: [titolo del modello, forma, etichette].
+   Forme: ciclo, flusso, scala, imbuto, piramide, matrice, bersaglio, contrasto, venn, centro,
+   curva, linea, colonne, albero, triangolo, elenco, strati, formula, T, rete.
+   Le etichette sono in ordine: vedi atlas-1.js e atlas-2.js per il significato di ciascuna forma. */
+const DIAG = [];
+DIAG.push(["La mappa non è il territorio", "contrasto", ["Mappa: semplifica, quindi lascia fuori", "Territorio: la realtà intera", "≠"]]);
+DIAG.push(["Il cerchio di competenza", "bersaglio", ["Cerchio di competenza", "Ciò che conosci in parte", "Ciò che non conosci"]]);
+DIAG.push(["Il pensiero di secondo ordine", "linea", ["Azione", "Prima conseguenza", "Conseguenze delle conseguenze"]]);
+DIAG.push(["L'inversione", "flusso", ["Vuoi ottenere un risultato?", "Chiediti cosa lo farebbe fallire", "Evita quelle cose"]]);
+DIAG.push(["Il rasoio di Occam", "contrasto", ["Poche ipotesi: preferibile", "Molte ipotesi: più fragile", "a parità di spiegazione"]]);
+DIAG.push(["Correlazione e causalità", "centro", ["Causa comune", "Fatto A", "Fatto B"]]);
+DIAG.push(["I cinque perché", "scala", ["Problema", "Perché?", "Perché?", "Perché?", "Perché?", "Causa radice"]]);
+DIAG.push(["Le due liste di Buffett", "contrasto", ["I 5 più importanti: perseguili", "Gli altri 20: evitali", "vs"]]);
+DIAG.push(["Il test CRAAP per le fonti", "elenco", ["Attualità", "Rilevanza", "Autorità", "Accuratezza", "Scopo"]]);
+DIAG.push(["Dividere e affrontare", "albero", ["Problema grande", "Parte A", "Parte B", "Parte C"]]);
+DIAG.push(["Pensiero veloce e lento", "contrasto", ["Sistema 1: veloce, intuitivo", "Sistema 2: lento, riflessivo", "vs"]]);
+DIAG.push(["Avversione alla perdita", "curva", ["perdita", "Guadagno di 100", "Perdita di 100"]]);
+DIAG.push(["Il processo decisionale WRAP", "flusso", ["Allarga le opzioni", "Verifica le ipotesi", "Prendi distanza", "Preparati a sbagliare"]]);
+DIAG.push(["L'errore fondamentale di attribuzione", "contrasto", ["Gli altri: colpa del carattere", "Noi: colpa delle circostanze", "vs"]]);
+DIAG.push(["L'effetto Dunning-Kruger", "contrasto", ["Poca competenza: sovrastima sé stessi", "Molta competenza: si sottovaluta un po'", "vs"]]);
+DIAG.push(["Il ragionamento motivato", "ciclo", ["Ho una convinzione", "Cerco le prove che la confermano", "Respingo quelle contrarie", "Mi sento sicuro"]]);
+DIAG.push(["Relatività", "contrasto", ["Osservatore fermo", "Osservatore in movimento", "≠"]]);
+DIAG.push(["Termodinamica", "flusso", ["Energia in ingresso", "Ordine temporaneo", "Disordine senza energia"]]);
+DIAG.push(["Catalizzatori", "curva", ["barriera", "Senza catalizzatore", "Con catalizzatore"]]);
+DIAG.push(["Equilibrio", "curva", ["equilibrio", "Torna allo stato stabile", "Spinto troppo, cambia stato"]]);
+DIAG.push(["Colli di bottiglia", "imbuto", ["Richieste in arrivo", "Il passaggio più lento", "Risultati"]]);
+DIAG.push(["Ricambio", "ciclo", ["Entrano parti nuove", "Il sistema cambia", "Escono le vecchie"]]);
+DIAG.push(["Sistemi adattivi complessi", "rete", ["Persone", "Aziende", "Regole", "Tecnologia", "Ambiente"]]);
+DIAG.push(["Reazione a catena ed effetto domino", "flusso", ["Primo evento", "Provoca il secondo", "E così via, a catena"]]);
+DIAG.push(["Il quadro Cynefin", "elenco", ["Chiaro: applica la pratica consolidata", "Complicato: analizza con gli esperti", "Complesso: prova e osserva", "Caotico: agisci per primo"]]);
+DIAG.push(["La legge di Goodhart", "contrasto", ["Misura utile: descrive la realtà", "Obiettivo premiato: la realtà si piega alla misura", "vs"]]);
+DIAG.push(["Il modello del formaggio svizzero", "strati", ["Regole", "Controlli", "Formazione", "Procedure"]]);
+DIAG.push(["Circuiti di retroazione", "ciclo", ["Stato attuale", "Confronto con l'obiettivo", "Azione correttiva"]]);
+
+/* Atlante visivo, parte 2 di 3. */
+DIAG.push(["L'antifragilità", "curva", ["antifragile", "Fragile: si rompe", "Robusto: resiste", "Antifragile: migliora"]]);
+DIAG.push(["Selezione naturale ed estinzione", "ciclo", ["Variazione tra individui", "Chi si adatta sopravvive", "Si riproduce e trasmette i tratti", "Il ciclo continua"]]);
+DIAG.push(["Adattamento ed effetto Regina Rossa", "ciclo", ["Il predatore migliora", "La preda si difende meglio", "Il predatore si evolve ancora"]]);
+DIAG.push(["Nicchie", "venn", ["Nicchia A", "Nicchia B", "Concorrenza"]]);
+DIAG.push(["Le cinque fasi di un gruppo", "scala", ["Formazione", "Conflitto", "Regole", "Lavoro", "Chiusura"]]);
+DIAG.push(["Il modello SCARF", "centro", ["Bisogni sociali", "Status", "Certezza", "Autonomia", "Relazione", "Equità"]]);
+DIAG.push(["Incentivi", "flusso", ["Cosa viene premiato", "Cosa fanno le persone", "Il risultato che ottieni"]]);
+DIAG.push(["Compromessi", "contrasto", ["Ciò che scegli", "Ciò a cui rinunci", "vs"]]);
+DIAG.push(["Specializzazione", "flusso", ["Ognuno fa ciò che sa fare meglio", "Ci si scambia il surplus", "Più produzione per tutti"]]);
+DIAG.push(["Esternalità", "flusso", ["Scelta di A", "Ricade su B", "B non è pagato né compensato"]]);
+DIAG.push(["La matrice crescita-quota BCG", "matrice", ["Punti interrogativi", "Stelle", "Cani", "Mucche da mungere", "Quota di mercato: bassa → alta", "Crescita del mercato: bassa → alta"]]);
+DIAG.push(["Il ciclo OODA", "ciclo", ["Osservare", "Orientarsi", "Decidere", "Agire"]]);
+DIAG.push(["Le cinque forze di Porter", "centro", ["Redditività del settore", "Concorrenti", "Nuovi entranti", "Fornitori", "Clienti", "Sostituti"]]);
+DIAG.push(["Preservare l'opzionalità", "albero", ["Futuro incerto", "Opzione A", "Opzione B", "Opzione C"]]);
+DIAG.push(["Strategia e tattica", "albero", ["Obiettivo", "Strategia: il piano generale", "Tattica: le mosse di oggi"]]);
+DIAG.push(["Metodo agile", "ciclo", ["Pianifica un passo piccolo", "Consegna", "Ascolta il feedback", "Correggi"]]);
+DIAG.push(["Lavorare a ritroso dal cliente", "flusso", ["Comunicato del lancio", "Cosa serve per farlo", "Cosa costruire oggi"]]);
+DIAG.push(["Design thinking", "flusso", ["Empatia", "Definizione", "Idee", "Prototipo", "Prova"]]);
+DIAG.push(["La matrice impatto-sforzo", "matrice", ["Vittorie rapide", "Progetti grandi", "Riempitivi", "Da evitare", "Sforzo: basso → alto", "Impatto: basso → alto"]]);
+DIAG.push(["Kanban: rendere visibile il lavoro", "colonne", ["Da fare", "In corso", "Fatto"]]);
+DIAG.push(["Il modello Kano", "curva", ["kano", "Requisiti di base", "Più ce n'è, meglio", "Entusiasmo"]]);
+DIAG.push(["Lean Startup", "ciclo", ["Costruisci", "Misura", "Impara", "Decidi: continuare o cambiare"]]);
+DIAG.push(["Il metodo MoSCoW", "elenco", ["Must: indispensabile", "Should: importante", "Could: utile se c'è tempo", "Won't: non questa volta"]]);
+DIAG.push(["Il punteggio RICE", "formula", ["(Portata × Impatto × Fiducia) ÷ Sforzo", "Portata: quante persone tocca", "Impatto: quanto le cambia la vita", "Fiducia: quanto sei sicuro", "Sforzo: quanto costa"]]);
+DIAG.push(["Scrum", "ciclo", ["Pianificazione dello sprint", "Lavoro quotidiano", "Revisione", "Retrospettiva"]]);
+DIAG.push(["Competenze a forma di T", "T", ["Ampia conoscenza in molti campi", "Profondità in un campo"]]);
+DIAG.push(["Il modello Hooked", "ciclo", ["Innesco", "Azione", "Ricompensa variabile", "Investimento"]]);
+DIAG.push(["La retorica di Aristotele", "triangolo", ["Ethos: credibilità", "Pathos: emozione", "Logos: logica e prove"]]);
+
+/* Atlante visivo, parte 3 di 3. */
+DIAG.push(["La vendita Challenger", "flusso", ["Insegna qualcosa di nuovo", "Adatta il messaggio al cliente", "Prendi il controllo della trattativa"]]);
+DIAG.push(["I sei principi di influenza di Cialdini", "centro", ["Sei principi", "Reciprocità", "Impegno e coerenza", "Prova sociale", "Autorità", "Simpatia", "Scarsità"]]);
+DIAG.push(["Caratteristiche e benefici", "flusso", ["Caratteristica: cosa è", "Beneficio: cosa fa per te", "Valore: cosa cambia nella tua vita"]]);
+DIAG.push(["La piramide di Minto e SCQA", "piramide", ["Conclusione", "Ragione 1", "Ragione 2", "Ragione 3"]]);
+DIAG.push(["La finestra di Overton", "bersaglio", ["Politica attuale", "Popolare", "Accettabile", "Radicale", "Impensabile"]]);
+DIAG.push(["La regola del tre", "elenco", ["Veni, vidi, vici", "Libertà, uguaglianza, fraternità", "Sangue, sudore e lacrime"]]);
+DIAG.push(["ADKAR: accompagnare il cambiamento", "scala", ["Consapevolezza", "Desiderio", "Conoscenza", "Capacità", "Rinforzo"]]);
+DIAG.push(["Cerchio di preoccupazione e influenza", "bersaglio", ["Cerchio di influenza", "Cerchio di preoccupazione"]]);
+DIAG.push(["COM-B e cambiamento del comportamento", "centro", ["Comportamento", "Capacità", "Opportunità", "Motivazione"]]);
+DIAG.push(["Pratica deliberata", "ciclo", ["Obiettivo preciso sul punto debole", "Esercizio concentrato", "Riscontro immediato", "Correzione"]]);
+DIAG.push(["La matrice di Eisenhower", "matrice", ["Importante, non urgente: pianifica", "Urgente e importante: fai ora", "Né urgente né importante: elimina", "Urgente, non importante: delega", "Urgenza: bassa → alta", "Importanza: bassa → alta"]]);
+DIAG.push(["Pensiero focalizzato e diffuso", "contrasto", ["Modo focalizzato: concentrazione su un problema", "Modo diffuso: pause in cui le idee si collegano", "vs"]]);
+DIAG.push(["Getting Things Done", "flusso", ["Raccogli tutto", "Decidi cosa è", "Organizza", "Rivedi", "Fai"]]);
+DIAG.push(["Il modello GROW", "flusso", ["Goal: l'obiettivo", "Reality: la realtà", "Options: le opzioni", "Will: la volontà"]]);
+DIAG.push(["Il ciclo dell'abitudine", "ciclo", ["Segnale", "Routine", "Ricompensa"]]);
+DIAG.push(["Il sistema Leitner", "flusso", ["Sbagli: torna alla prima scatola", "Rispondi bene: scatola successiva", "Più avanti, ripasso più raro"]]);
+DIAG.push(["La tecnica del pomodoro", "ciclo", ["25 minuti di lavoro", "5 minuti di pausa", "Ogni 4 cicli: pausa lunga"]]);
+DIAG.push(["La tecnica di Feynman", "flusso", ["Scegli un concetto", "Spiegalo a un ragazzo", "Trova i punti vuoti", "Semplifica e riprova"]]);
+DIAG.push(["Il patto di Ulisse", "flusso", ["Sai che sarai tentato", "Ti vincoli in anticipo", "Il comportamento è protetto"]]);
+DIAG.push(["Le difficoltà desiderabili", "curva", ["salita", "Più fatica mentre impari", "Più ricordi dopo"]]);
+DIAG.push(["La dicotomia del controllo", "bersaglio", ["Ciò che dipende da me", "Ciò che non dipende da me"]]);
+DIAG.push(["La mentalità di crescita", "contrasto", ["Mentalità fissa: il talento è dato", "Mentalità di crescita: si sviluppa con l'impegno", "vs"]]);
+DIAG.push(["Distribuzioni", "curva", ["campana", "Media e mediana", "Code: i casi rari"]]);
+DIAG.push(["Il cigno nero", "curva", ["coda", "Normale: estremi quasi impossibili", "Code grasse: estremi possibili"]]);
+DIAG.push(["Test A/B e confronti controllati", "contrasto", ["Versione A: quella attuale", "Versione B: con una sola modifica", "vs"]]);
+DIAG.push(["L'effetto Lindy", "linea", ["Nato molto tempo fa", "Oggi", "Probabilmente durerà ancora"]]);
+DIAG.push(["Visione interna e visione esterna", "contrasto", ["Visione interna: il tuo caso", "Visione esterna: casi simili", "vs"]]);
+DIAG.push(["Il valore atteso", "flusso", ["Un possibile esito", "Moltiplica per la sua probabilità", "Somma tutti gli esiti"]]);
+
 /* ---------- the 87 models ---------- */
 const CATS = {
   rag: "Ragionamento e decisioni",
@@ -6699,6 +6845,7 @@ function route() {
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
   if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
+  if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -6774,6 +6921,7 @@ function renderLibrary() {
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
+    <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
@@ -6864,7 +7012,7 @@ function renderModel(m) {
       <button data-mode="approfondita" aria-pressed="${view.mode === "approfondita"}">Approfondita</button>
     </div>
     <div class="idea">${esc(m.tag)}</div>
-    <div class="prose" id="reading"></div>
+    ${atlasFigHTML(m)}<div class="prose" id="reading"></div>${atlasSimHTML(m)}
   </div>
   <section class="block" style="margin-top:18px"><h2>Come riconoscerlo</h2><div>${m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div></section>
   <section class="block"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
@@ -6895,6 +7043,7 @@ function renderModel(m) {
       : `<h3>L'idea</h3><p>${esc(m.sp)}</p><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p>`) + evHTML(m);
   };
   drawReading();
+  if (simFor(m.title)) mountSim(simFor(m.title), app);
   app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
     view.mode = b.dataset.mode; app.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawReading(); }));
   app.querySelectorAll("[data-ex]").forEach((c) => c.addEventListener("change", () => {
@@ -7285,6 +7434,684 @@ function renderSettings() {
 }
 
 
+
+/* Atlante visivo, parte 1: aiuti per il disegno e le forme base.
+   Ogni diagramma è un SVG con viewBox 400x240: si ridimensiona da solo in ogni schermo. */
+let dgCur = "ah", dgSeq = 0;
+const dgWrap = (text, max) => {
+  const out = []; let cur = "";
+  for (const w of String(text).split(" ")) {
+    const next = cur ? cur + " " + w : w;
+    if (cur && next.length > max) { out.push(cur); cur = w; } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const dgText = (x, y, lines, cls = "", lh = 16) => {
+  const y0 = y - (lines.length - 1) * lh / 2;
+  return `<text${cls ? ` class="${cls}"` : ""} text-anchor="middle" x="${x}" y="${y0}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+};
+const dgBox = (x, y, w, h, label, cls = "t-box", max = 18, lh = 16) =>
+  `<rect class="${cls}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10"/>` + dgText(x, y, dgWrap(label, max), "", lh);
+const dgEdge = (c, w, h, ux, uy) => {
+  const t = Math.min(ux ? w / 2 / Math.abs(ux) : Infinity, uy ? h / 2 / Math.abs(uy) : Infinity);
+  return [c[0] + ux * t, c[1] + uy * t];
+};
+/* Freccia dal bordo della scatola a al bordo della scatola b (centri e dimensioni dati). */
+const dgArrow = (a, b, wa, ha, wb = wa, hb = ha) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+  const [x1, y1] = dgEdge(a, wa, ha, ux, uy), [x2, y2] = dgEdge(b, wb, hb, -ux, -uy), g = 4;
+  return `<line class="ln" marker-end="url(#${dgCur})" x1="${(x1 + ux * g).toFixed(1)}" y1="${(y1 + uy * g).toFixed(1)}" x2="${(x2 - ux * g).toFixed(1)}" y2="${(y2 - uy * g).toFixed(1)}"/>`;
+};
+const dgDefs = () => `<defs><marker id="${dgCur}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>`;
+
+/* Forme base. Ogni funzione riceve le etichette e restituisce gli elementi SVG. */
+const DG = {};
+
+/* ciclo: passi in tondo, ultimo torna al primo */
+DG.ciclo = (L) => {
+  const n = L.length, w = 120, h = 54;
+  const pts = L.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [200 + 135 * Math.cos(a), 120 + 80 * Math.sin(a)]; });
+  let s = "";
+  for (let i = 0; i < n; i++) s += dgArrow(pts[i], pts[(i + 1) % n], w, h);
+  pts.forEach((p, i) => { s += dgBox(p[0], p[1], w, h, L[i], i === 0 ? "t-acc" : "t-box", 15); });
+  return s;
+};
+
+/* flusso: passi in sequenza; tre in fila, quattro a serpente, cinque o più in colonna */
+DG.flusso = (L) => {
+  const n = L.length; let P, w, h, max;
+  if (n <= 3) { w = Math.min(124, (360 - (n - 1) * 24) / n); h = 80; max = Math.floor(w / 7.6); P = L.map((_, i) => [200 + (i - (n - 1) / 2) * (w + 24), 120]); }
+  else if (n === 4) { w = 150; h = 62; max = 20; P = [[115, 62], [285, 62], [285, 178], [115, 178]]; }
+  else { w = 280; h = 34; max = 40; const gap = (224 - n * h) / (n - 1); P = L.map((_, i) => [200, 8 + h / 2 + i * (h + gap)]); }
+  let s = "";
+  for (let i = 0; i < n - 1; i++) s += dgArrow(P[i], P[i + 1], w, h);
+  P.forEach((p, i) => { s += dgBox(p[0], p[1], w, h, L[i], i === 0 ? "t-acc" : "t-box", max, 15); });
+  return s;
+};
+
+/* scala: gradini che salgono, l'ultimo è il più alto */
+DG.scala = (L) => {
+  const n = L.length, bw = 360 / n, base = 230, small = n >= 6 ? "sm" : "";
+  return L.map((t, i) => {
+    const h = 44 + i * (168 / Math.max(1, n - 1)), x = 20 + i * bw;
+    return `<rect class="${i === n - 1 ? "t-acc" : "t-box"}" x="${x + 3}" y="${base - h}" width="${bw - 6}" height="${h}" rx="6"/>`
+      + dgText(x + bw / 2, base - h + 24, dgWrap(t, Math.max(6, Math.floor(bw / 8))), small, 15);
+  }).join("");
+};
+
+/* imbuto: largo in alto, stretto in basso; il livello centrale è evidenziato */
+DG.imbuto = (L) => {
+  const n = L.length, band = 210 / n;
+  return L.map((t, i) => {
+    const w = 340 - i * (240 / Math.max(1, n - 1)), y = 14 + i * band, hh = band - 8;
+    return `<rect class="${i === Math.floor(n / 2) ? "t-or" : "t-acc"}" x="${200 - w / 2}" y="${y}" width="${w}" height="${hh}" rx="8"/>`
+      + dgText(200, y + hh / 2, dgWrap(t, Math.floor(w / 8)), "", 16);
+  }).join("");
+};
+
+/* piramide: il messaggio sta in cima (stretto), le ragioni sotto (larghe) */
+DG.piramide = (L) => {
+  const n = L.length, band = 210 / n;
+  return L.map((t, i) => {
+    const w = 110 + i * (250 / Math.max(1, n - 1)), y = 15 + i * band, hh = band - 8;
+    return `<rect class="${i === 0 ? "t-acc" : "t-box"}" x="${200 - w / 2}" y="${y}" width="${w}" height="${hh}" rx="8"/>`
+      + dgText(200, y + hh / 2, dgWrap(t, Math.floor(w / 8)), "", 16);
+  }).join("");
+};
+
+/* matrice 2x2: L = [alto-sinistra, alto-destra, basso-sinistra, basso-destra, asse x, asse y] */
+DG.matrice = (L) => {
+  const x0 = 62, x1 = 392, y0 = 14, y1 = 204, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+  const cell = (x, y, label) => `<rect class="t-box" x="${x + 3}" y="${y + 3}" width="${(x1 - x0) / 2 - 6}" height="${(y1 - y0) / 2 - 6}" rx="8"/>`
+    + dgText((x + x + (x1 - x0) / 2) / 2, (y + y + (y1 - y0) / 2) / 2, dgWrap(label, 17), "", 16);
+  return cell(x0, y0, L[0]) + cell(mx, y0, L[1]) + cell(x0, my, L[2]) + cell(mx, my, L[3])
+    + `<text class="sm" text-anchor="middle" x="${(x0 + x1) / 2}" y="236">${esc(L[4] || "")}</text>`
+    + `<text class="sm" text-anchor="middle" transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)">${esc(L[5] || "")}</text>`;
+};
+
+/* bersaglio: cerchi concentrici; L[0] al centro, poi verso l'esterno. Le etichette stanno a destra, ognuna unita con una linea al suo anello */
+DG.bersaglio = (L) => {
+  const n = L.length, R = 96, cx = 108, cy = 122, X = 246, y0 = 34, y1 = 206, lh = 15, a = -40 * Math.PI / 180;
+  let s = "";
+  for (let k = n - 1; k >= 0; k--) s += `<circle class="${k === 0 ? "t-acc" : "t-box"}" cx="${cx}" cy="${cy}" r="${(R * (k + 1) / n).toFixed(1)}"/>`;
+  for (let j = 0; j < n; j++) {
+    const yl = n > 1 ? y0 + (n - 1 - j) * (y1 - y0) / (n - 1) : (y0 + y1) / 2;
+    const m = j === 0 ? 0 : R * (2 * j + 1) / (2 * n);
+    const ax = (cx + m * Math.cos(a)).toFixed(1), ay = (cy + m * Math.sin(a)).toFixed(1);
+    const lines = dgWrap(L[j], 16), yb = yl - (lines.length - 1) * lh / 2 + 4;
+    s += `<line class="ln" x1="${ax}" y1="${ay}" x2="${X}" y2="${yl}"/><circle class="dot" cx="${ax}" cy="${ay}" r="3"/>`
+      + `<text x="${X + 5}" y="${yb}">${lines.map((l, i) => `<tspan x="${X + 5}" dy="${i ? lh : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+  }
+  return s;
+};
+
+/* contrasto: due lati a confronto; L[2] (facoltativa) è il legame tra loro */
+DG.contrasto = (L) => {
+  const c = L[2] || "vs", short = c.length <= 2;
+  let s = `<rect class="t-acc" x="18" y="46" width="164" height="128" rx="12"/>` + dgText(100, 110, dgWrap(L[0], 19), "", 17)
+    + `<rect class="t-or" x="218" y="46" width="164" height="128" rx="12"/>` + dgText(300, 110, dgWrap(L[1], 19), "", 17)
+    + `<circle class="t-box" cx="200" cy="110" r="17"/><text class="sm" text-anchor="middle" x="200" y="115">${esc(short ? c : "vs")}</text>`;
+  if (!short) s += dgText(200, 206, dgWrap(c, 30), "sm", 14);
+  return s;
+};
+
+/* venn: due cerchi che si sovrappongono; L = [solo a sinistra, solo a destra, al centro] */
+DG.venn = (L) => `<circle class="t-acc" cx="150" cy="120" r="92"/><circle class="t-or" cx="250" cy="120" r="92"/>`
+  + dgText(104, 120, dgWrap(L[0], 13), "", 16) + dgText(296, 120, dgWrap(L[1], 13), "", 16) + dgText(200, 120, dgWrap(L[2] || "", 10), "", 15);
+
+/* centro: un elemento al centro collegato a quelli intorno */
+DG.centro = (L) => {
+  const n = L.length - 1, rx = 138, ry = 84, w = 116, h = 46;
+  const P = L.slice(1).map((_, i) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [200 + rx * Math.cos(a), 120 + ry * Math.sin(a)];
+  });
+  return P.map((p) => `<line class="ln" x1="200" y1="120" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join("")
+    + dgBox(200, 120, 120, 58, L[0], "t-acc", 16)
+    + P.map((p, i) => dgBox(p[0], p[1], w, h, L[i + 1], "t-box", 15)).join("");
+};
+
+/* Atlante visivo, parte 2: le altre forme e la scelta della forma per ogni diagramma. */
+
+/* curva: L[0] è il tipo di curva; con una curva le altre etichette sono annotazioni, con più curve sono la legenda */
+DG.curva = (L) => {
+  const shape = L[0], ann = L.slice(1), X0 = 34, X1 = 384, Y0 = 18, Y1 = 170;
+  const px = (t) => X0 + t * (X1 - X0), py = (v) => Y1 - v * (Y1 - Y0);
+  const g = (t, c, s) => Math.exp(-((t - c) ** 2) / (2 * s * s));
+  const CURVES = {
+    campana: [(t) => 0.75 * g(t, 0.5, 0.12)],
+    coda: [(t) => 0.75 * g(t, 0.5, 0.09), (t) => 0.85 * (0.7 * g(t, 0.5, 0.09) + 0.3 * Math.exp(-Math.abs(t - 0.5) * 5))],
+    perdita: [(t) => { const x = (t - 0.5) * 2; return x >= 0 ? 0.5 + 0.3 * x ** 0.8 : 0.5 - 0.45 * (-x) ** 0.6; }],
+    barriera: [(t) => 0.12 + 0.12 * t + 0.62 * g(t, 0.5, 0.12), (t) => 0.12 + 0.12 * t + 0.3 * g(t, 0.5, 0.12)],
+    equilibrio: [(t) => 0.12 + 3.2 * (t - 0.5) ** 2],
+    salita: [(t) => 0.05 + 0.9 / (1 + Math.exp(-10 * (t - 0.5)))],
+    kano: [(t) => 0.25 + 0.45 * (1 - Math.exp(-4 * t)), (t) => 0.1 + 0.8 * t, (t) => 0.05 + 0.85 * t ** 3],
+    antifragile: [(t) => 0.85 - 0.6 * t, () => 0.5, (t) => 0.12 + 0.7 * t * t],
+  };
+  const fs = CURVES[shape] || CURVES.campana;
+  let s = `<line class="fine" x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}"/><line class="fine" x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}"/>`;
+  fs.forEach((f, k) => {
+    const pts = Array.from({ length: 61 }, (_, i) => `${px(i / 60).toFixed(1)},${py(f(i / 60)).toFixed(1)}`).join(" ");
+    s += `<polyline class="c${k + 1}" points="${pts}"/>`;
+  });
+  if (shape === "equilibrio") s += `<circle class="t-or" cx="${px(0.5)}" cy="${py(0.12)}" r="7"/>`;
+  if (fs.length > 1) {
+    ann.forEach((t, k) => {
+      const y = 186 + k * 16;
+      s += `<line class="c${k + 1}" x1="${X0}" y1="${y - 4}" x2="${X0 + 22}" y2="${y - 4}"/><text class="sm" x="${X0 + 30}" y="${y}">${esc(t)}</text>`;
+    });
+  } else {
+    const POS = { campana: [[200, 36, "middle"], [92, 152, "start"]], perdita: [[300, 40, "middle"], [60, 60, "start"]],
+      equilibrio: [[200, 130, "middle"], [200, 50, "middle"]], salita: [[200, 192, "middle"], [54, 40, "start"]] }[shape] || [];
+    ann.forEach((t, k) => {
+      const p = POS[k] || [200, 20 + 16 * k, "middle"];
+      s += `<text class="sm" text-anchor="${p[2]}" x="${p[0]}" y="${p[1]}">${esc(t)}</text>`;
+    });
+  }
+  return s;
+};
+
+/* linea: punti su una retta, etichette alternate sopra e sotto */
+DG.linea = (L) => {
+  const n = L.length, xs = L.map((_, i) => 60 + i * (280 / Math.max(1, n - 1)));
+  let s = `<line class="ln" x1="30" y1="128" x2="372" y2="128"/>`;
+  L.forEach((t, i) => {
+    s += `<circle class="${i === n - 1 ? "dot2" : "dot"}" cx="${xs[i]}" cy="128" r="7"/>`;
+    s += dgText(xs[i], i % 2 === 0 ? 88 : 180, dgWrap(t, n > 3 ? 12 : 14), "", 15);
+  });
+  return s;
+};
+
+/* colonne: una lavagna con una colonna per stato e le schede dentro */
+DG.colonne = (L) => {
+  const n = L.length, gap = 12, w = (360 - (n - 1) * gap) / n; let s = "";
+  L.forEach((t, i) => {
+    const x = 20 + i * (w + gap);
+    s += `<rect class="t-acc" x="${x}" y="18" width="${w}" height="44" rx="10"/>` + dgText(x + w / 2, 40, dgWrap(t, Math.floor(w / 8)), "", 15);
+    [0, 1, 2].forEach((k) => { s += `<rect class="t-box" x="${x + 6}" y="${76 + k * 46}" width="${w - 12}" height="34" rx="8"/>`; });
+  });
+  return s;
+};
+
+/* albero: una radice e le sue parti, collegate a gomito */
+DG.albero = (L) => {
+  const kids = L.slice(1), k = kids.length, w = Math.min(124, 360 / k - 10), h = 58;
+  const xs = kids.map((_, i) => 200 + (i - (k - 1) / 2) * (360 / k));
+  let s = "";
+  xs.forEach((x) => { s += `<path class="ln" d="M200 66 V108 H${x.toFixed(1)} V121"/>`; });
+  s += dgBox(200, 40, 150, 52, L[0], "t-acc", 22);
+  kids.forEach((t, i) => { s += dgBox(xs[i], 150, w, h, t, "t-box", Math.floor(w / 8)); });
+  return s;
+};
+
+/* triangolo: tre vertici che si richiamano l'un l'altro */
+DG.triangolo = (L) => `<polygon class="tri" points="200,40 72,200 328,200"/>`
+  + dgBox(200, 40, 132, 50, L[0], "t-acc", 20) + dgBox(72, 200, 132, 50, L[1], "t-box", 20) + dgBox(328, 200, 132, 50, L[2], "t-box", 20);
+
+/* elenco: righe numerate, una per punto */
+DG.elenco = (L) => {
+  const n = L.length, rh = Math.min(44, 216 / n);
+  return L.map((t, i) => {
+    const y = 12 + i * rh, cy = y + rh / 2;
+    return `<rect class="t-box" x="8" y="${y + 3}" width="384" height="${rh - 6}" rx="10"/>`
+      + `<circle class="t-acc" cx="34" cy="${cy}" r="13"/><text class="num" text-anchor="middle" x="34" y="${cy + 5}">${i + 1}</text>`
+      + `<text text-anchor="start" x="58" y="${cy + 5}">${esc(t)}</text>`;
+  }).join("");
+};
+
+/* strati: livelli sovrapposti con buchi sfalsati, come il formaggio svizzero */
+DG.strati = (L) => {
+  const n = L.length, gap = 8, bh = (216 - (n - 1) * gap) / n;
+  return L.map((t, i) => {
+    const y = 12 + i * (bh + gap), mid = y + bh / 2;
+    return `<rect class="${i % 2 ? "t-or" : "t-acc"}" x="18" y="${y}" width="364" height="${bh}" rx="10"/>`
+      + `<text text-anchor="start" x="32" y="${mid + 5}">${esc(t)}</text>`
+      + `<ellipse class="hole" cx="${262 + ((i * 47) % 70)}" cy="${mid}" rx="13" ry="${Math.min(10, bh / 2 - 4)}"/>`;
+  }).join("");
+};
+
+/* formula: la formula in alto, poi le sue parti */
+DG.formula = (L) => `<text class="fx" text-anchor="middle" x="200" y="58">${esc(L[0])}</text>`
+  + L.slice(1).map((t, i) => `<text text-anchor="start" x="40" y="${100 + i * 30}">• ${esc(t)}</text>`).join("");
+
+/* T: una barra in alto (ampiezza) e un gambo (profondità) */
+DG.T = (L) => `<rect class="t-acc" x="36" y="16" width="328" height="64" rx="12"/>` + dgText(200, 48, dgWrap(L[0], 30), "", 16)
+  + `<rect class="t-or" x="158" y="86" width="84" height="136" rx="12"/>` + dgText(200, 154, dgWrap(L[1], 10), "", 15);
+
+/* rete: ogni elemento è collegato a tutti gli altri */
+DG.rete = (L) => {
+  const n = L.length, P = L.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [200 + 140 * Math.cos(a), 120 + 84 * Math.sin(a)]; });
+  let s = "";
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    s += `<line class="ln" x1="${P[i][0].toFixed(1)}" y1="${P[i][1].toFixed(1)}" x2="${P[j][0].toFixed(1)}" y2="${P[j][1].toFixed(1)}"/>`;
+  }
+  P.forEach((p, i) => { s += dgBox(p[0], p[1], 104, 40, L[i], i % 2 ? "t-box" : "t-acc", 13); });
+  return s;
+};
+
+/* Un diagramma completo (SVG autonomo). entry = [titolo, forma, etichette] */
+function diagramSVG(entry) {
+  dgCur = "ah" + (++dgSeq);
+  const draw = DG[entry[1]] || DG.elenco;
+  return `<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="${esc(entry[0])}">${dgDefs()}${draw(entry[2])}</svg>`;
+}
+
+/* Atlante visivo, parte 3: la pagina dell'Atlante, le schede dei simulatori e i diagrammi nelle schede dei modelli.
+   Le ricerche (diagFor, simFor) avvengono quando si apre la pagina, così l'ordine dei file non conta. */
+const diagFor = (title) => DIAG.find((d) => d[0] === title);
+const simFor = (title) => SIMS.find((s) => s.m === title);
+let atlTab = "dia";
+
+/* Scheda di un simulatore: comandi, testo e uno spazio per il risultato (riempito da mountSim). */
+function simCard(s) {
+  const m = BY_T[s.m];
+  return `<article class="sim" data-sim="${s.id}">
+    <div class="sim-head"><h3>${esc(s.t)}</h3>${m ? `<a class="small" href="#m-${m.slug}">${esc(s.m)}</a>` : ""}</div>
+    <p class="small muted">${esc(s.intro)}</p>
+    <div class="sim-ctl">${s.ctl.map((c) => `<label class="sim-row"><span>${esc(c.l)}: <output data-o="${c.k}">${esc(c.fmt(c.v))}</output></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}"></label>`).join("")}</div>
+    ${s.rand ? `<button type="button" class="sim-again">Nuova simulazione</button>` : ""}
+    <div class="sim-out" aria-live="polite"></div>
+  </article>`;
+}
+
+/* Collega i comandi di una scheda al calcolo: a ogni cambio ricalcola il risultato. */
+function mountSim(s, root) {
+  const card = root.querySelector(`[data-sim="${s.id}"]`);
+  if (!card) return;
+  const st = { seed: 7 }, out = card.querySelector(".sim-out");
+  const read = () => Object.fromEntries(s.ctl.map((c) => [c.k, +card.querySelector(`input[data-k="${c.k}"]`).value]));
+  const draw = () => {
+    const p = read();
+    s.ctl.forEach((c) => { card.querySelector(`output[data-o="${c.k}"]`).textContent = c.fmt(p[c.k]); });
+    out.innerHTML = s.run(p, st);
+  };
+  card.querySelectorAll("input[data-k]").forEach((el) => el.addEventListener("input", draw));
+  card.querySelector(".sim-again")?.addEventListener("click", () => { st.seed += 1; draw(); });
+  draw();
+}
+
+/* Pagina dell'Atlante: due elenchi, diagrammi e simulatori, scelti con i pulsanti in alto. */
+function renderAtlas() {
+  setTop(backBtn());
+  bindBack();
+  app.innerHTML = `<div class="stack">
+    <h1>Atlante visivo</h1>
+    <p class="muted">${DIAG.length} diagrammi e ${SIMS.length} simulatori. Ogni diagramma mostra la forma di un modello; ogni simulatore ti fa muovere i numeri per vedere cosa cambia.</p>
+    <div class="toggle" role="group" aria-label="Cosa vedere">
+      <button data-at="dia" aria-pressed="${atlTab === "dia"}">Diagrammi · ${DIAG.length}</button>
+      <button data-at="sim" aria-pressed="${atlTab === "sim"}">Simulatori · ${SIMS.length}</button>
+    </div>
+    <div id="atlBody"></div>
+  </div>`;
+  const draw = () => {
+    const body = $("#atlBody");
+    if (atlTab === "sim") {
+      body.innerHTML = `<div class="stack">${SIMS.map((s) => simCard(s)).join("")}</div>`;
+      SIMS.forEach((s) => mountSim(s, body));
+    } else {
+      body.innerHTML = `<div class="atl-grid">${DIAG.map((d) => {
+        const m = BY_T[d[0]];
+        return m ? `<a class="atl-card" href="#m-${m.slug}"><div class="fig-atl">${diagramSVG(d)}</div><h3>${esc(d[0])}</h3><p class="small muted">${esc(CATS[m.cat] || "")}</p></a>` : "";
+      }).join("")}</div>`;
+    }
+  };
+  draw();
+  app.querySelectorAll("[data-at]").forEach((b) => b.addEventListener("click", () => {
+    atlTab = b.dataset.at;
+    app.querySelectorAll("[data-at]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw();
+  }));
+}
+
+/* Nella scheda di un modello: il diagramma prima del testo, il simulatore dopo. */
+function atlasFigHTML(m) {
+  const d = diagFor(m.title);
+  return d ? `<figure class="atl-fig"><div class="fig-atl">${diagramSVG(d)}</div><figcaption class="small muted">Diagramma, dall'Atlante visivo</figcaption></figure>` : "";
+}
+function atlasSimHTML(m) {
+  const s = simFor(m.title);
+  return s ? `<section class="block" id="provalo"><h2>Provalo</h2>${simCard(s)}</section>` : "";
+}
+
+/* Simulatori dell'Atlante, parte 1: aiuti per i grafici e i primi nove simulatori.
+   Ogni simulatore ha: i comandi (ctl), un testo (intro) e una funzione run(valori, stato) che restituisce HTML.
+   Se rand è vero, il simulatore ha il pulsante «Nuova simulazione» e usa il seme in stato.seed. */
+const SIMS = [];
+const fmtN = (x, d = 0) => Number(x).toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtP = (x, d = 0) => fmtN(100 * x, d) + "%";
+const fmtE = (x, d = 0) => fmtN(x, d) + " €";
+const gauss = (R) => Math.sqrt(-2 * Math.log(R() || 1e-9)) * Math.cos(2 * Math.PI * R());
+const simStats = (items) => `<div class="sim-stats">${items.map(([k, v]) => `<div><span class="small muted">${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("")}</div>`;
+const simBars = (items) => `<div class="bars">${items.map(([l, v, t, c]) => `<div class="bar"><span>${esc(l)}</span><div class="track"><i class="${c || ""}" style="width:${Math.max(0, Math.min(100, 100 * v)).toFixed(1)}%"></i></div><b>${esc(t)}</b></div>`).join("")}</div>`;
+
+/* Grafico a linee: series = [{pts: [[x, y], ...], c: "c1" | "c2" | "c3"}], o = limiti e etichette */
+function simChart(series, o) {
+  const X0 = 44, X1 = 352, Y0 = 14, Y1 = 146, dx = (o.x1 - o.x0) || 1, dy = (o.y1 - o.y0) || 1;
+  const sx = (x) => X0 + (x - o.x0) / dx * (X1 - X0), sy = (y) => Y1 - (y - o.y0) / dy * (Y1 - Y0);
+  let s = `<line class="fine" x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}"/><line class="fine" x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1}"/>`;
+  if (o.hline != null) s += `<line class="fine dash" x1="${X0}" y1="${sy(o.hline).toFixed(1)}" x2="${X1}" y2="${sy(o.hline).toFixed(1)}"/>`;
+  series.forEach((se) => { s += `<polyline class="${se.c}" points="${se.pts.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(" ")}"/>`; });
+  s += `<text class="sm" text-anchor="end" x="${X0 - 6}" y="${Y0 + 4}">${esc(fmtN(o.y1, o.dec || 0))}</text>`
+    + `<text class="sm" text-anchor="end" x="${X0 - 6}" y="${Y1}">${esc(fmtN(o.y0, o.dec || 0))}</text>`
+    + `<text class="sm" text-anchor="start" x="${X0}" y="170">${esc(o.xl || "")}</text>`
+    + `<text class="sm" text-anchor="end" x="${X1}" y="170">${esc(o.xr || "")}</text>`;
+  return `<svg class="dg sc" viewBox="0 0 360 180" role="img" aria-label="${esc(o.alt || "Grafico")}">${s}</svg>`;
+}
+
+SIMS.push({
+  id: "compound", m: "Crescita composta", t: "Interesse semplice o composto",
+  intro: "Partono entrambi da 1.000 €. Con l'interesse semplice ogni anno guadagni sempre la stessa cifra; con quello composto guadagni anche sui guadagni precedenti.",
+  ctl: [{ k: "r", l: "Tasso annuo", min: 1, max: 15, step: 1, v: 7, fmt: (v) => v + "%" }, { k: "n", l: "Anni", min: 1, max: 40, step: 1, v: 20, fmt: (v) => v + " anni" }],
+  run: ({ r, n }) => {
+    const i = r / 100, P = 1000, simple = [], comp = [];
+    for (let t = 0; t <= n; t++) { simple.push([t, P * (1 + i * t)]); comp.push([t, P * (1 + i) ** t]); }
+    const a = P * (1 + i * n), b = P * (1 + i) ** n;
+    return simChart([{ pts: simple, c: "c3" }, { pts: comp, c: "c1" }], { x0: 0, x1: n, y0: P, y1: Math.ceil(b / 500) * 500, xl: "anno 0", xr: "anno " + n, alt: "Crescita semplice e composta" })
+      + simStats([["Interesse semplice", fmtE(a)], ["Interesse composto", fmtE(b)], ["Differenza", fmtE(b - a)]]);
+  }
+});
+
+SIMS.push({
+  id: "regression", m: "Regressione verso la media", t: "Il peso della fortuna", rand: true,
+  intro: "Ogni persona ha una capacità costante più una parte di fortuna che cambia a ogni prova. Chi vince il primo turno, in gran parte, ha avuto fortuna: al secondo la fortuna torna normale.",
+  ctl: [{ k: "w", l: "Peso della fortuna", min: 0, max: 100, step: 5, v: 50, fmt: (v) => v + "%" }],
+  run: ({ w }, st) => {
+    const R = seeded(st.seed * 7919 + 13), N = 2000, sd = w / 50, people = [];
+    for (let i = 0; i < N; i++) { const skill = gauss(R); people.push([skill + sd * gauss(R), skill + sd * gauss(R)]); }
+    const top = [...people].sort((a, b) => b[0] - a[0]).slice(0, N / 10);
+    const m1 = top.reduce((s, p) => s + p[0], 0) / top.length, m2 = top.reduce((s, p) => s + p[1], 0) / top.length;
+    return simBars([["Primo turno", m1 / 3, fmtN(m1, 2), ""], ["Secondo turno", Math.max(0, m2) / 3, fmtN(m2, 2), "o"]])
+      + `<p class="small">I migliori 10% al primo turno valgono in media ${fmtN(m1, 2)} punti; al secondo scendono a ${fmtN(m2, 2)}, verso la media (0).</p>`;
+  }
+});
+
+SIMS.push({
+  id: "pareto", m: "Principio di Pareto", t: "Quanto pesa il 20% più forte",
+  intro: "In una distribuzione di Pareto il risultato si concentra su pochi casi. Più α è vicino a 1, più il risultato è concentrato: con α ≈ 1,16 il 20% produce circa l'80%.",
+  ctl: [{ k: "a", l: "Concentrazione (α)", min: 1.1, max: 3, step: 0.02, v: 1.16, fmt: (v) => fmtN(v, 2) }],
+  run: ({ a }) => {
+    const e = (a - 1) / a, t20 = 0.2 ** e, t1 = 0.01 ** e;
+    return simBars([["Il 20% più forte ha", t20, fmtP(t20), ""], ["L'1% più forte ha", t1, fmtP(t1), "o"]])
+      + simStats([["Il restante 80% ha", fmtP(1 - t20)], ["Formula", "quota = p^((α−1)/α)"]]);
+  }
+});
+
+SIMS.push({
+  id: "bayes", m: "Il pensiero probabilistico", t: "Un test positivo vuol dire malattia?",
+  intro: "Un test riconosce il 90% dei malati e lascia liberi il 90% dei sani. Ti sembra affidabile? Dipende da quanto è diffusa la malattia: cambia il valore e vedi cosa succede.",
+  ctl: [
+    { k: "p", l: "Quanto è diffusa (su 100 persone)", min: 0.1, max: 20, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) + "%" },
+    { k: "s", l: "Il test trova i malati", min: 50, max: 100, step: 1, v: 90, fmt: (v) => v + "%" },
+    { k: "c", l: "Il test lascia liberi i sani", min: 50, max: 100, step: 1, v: 90, fmt: (v) => v + "%" }],
+  run: ({ p, s, c }) => {
+    const sick = 1000 * p / 100, tp = sick * s / 100, fp = (1000 - sick) * (1 - c / 100), pos = tp + fp, post = pos ? tp / pos : 0;
+    return simBars([["Malati tra i positivi", tp / pos, fmtN(tp), ""], ["Sani tra i positivi (falsi allarmi)", fp / pos, fmtN(fp), "o"]])
+      + simStats([["Su 1.000 persone, positivi", fmtN(pos)], ["Un positivo è davvero malato nel", fmtP(post)]]);
+  }
+});
+
+const PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
+const STRAT = ["Collabori sempre", "Tradisci sempre", "Occhio per occhio"];
+SIMS.push({
+  id: "prisoner", m: "Il dilemma del prigioniero", t: "Giocare più turni",
+  intro: "Ogni turno scegli se collaborare o tradire. Tradire rende di più nel singolo turno, ma se collaborate entrambi ottenete di più. Con più turni conta la reputazione.",
+  ctl: [
+    { k: "n", l: "Turni", min: 1, max: 50, step: 1, v: 10, fmt: (v) => v + "" },
+    { k: "s", l: "Tu", min: 0, max: 2, step: 1, v: 2, fmt: (v) => STRAT[v] },
+    { k: "o", l: "L'altro", min: 0, max: 2, step: 1, v: 1, fmt: (v) => STRAT[v] }],
+  run: ({ n, s, o }) => {
+    const move = (strat, theirs) => strat === 0 ? "C" : strat === 1 ? "D" : (theirs.length ? theirs[theirs.length - 1] : "C");
+    const mine = [], his = []; let A = 0, B = 0;
+    for (let t = 0; t < n; t++) {
+      const a = move(s, his), b = move(o, mine);
+      A += PAY[a + b][0]; B += PAY[a + b][1];
+      mine.push(a); his.push(b);
+    }
+    return simBars([["Tu", A / (5 * n), fmtN(A), ""], ["L'altro", B / (5 * n), fmtN(B), "o"]])
+      + simStats([["Se collaborate sempre, ciascuno", fmtN(3 * n)], ["Il massimo possibile per te", fmtN(5 * n)]]);
+  }
+});
+
+SIMS.push({
+  id: "sampling", m: "Campionamento", t: "Quante persone servono per stimare", rand: true,
+  intro: "Nella realtà il 30% delle persone è d'accordo. Ne intervistiamo un campione: quanto è affidabile la stima? Premi «Nuova simulazione» per un altro campione.",
+  ctl: [{ k: "n", l: "Persone intervistate", min: 10, max: 2000, step: 10, v: 100, fmt: (v) => fmtN(v) }],
+  run: ({ n }, st) => {
+    const R = seeded(st.seed * 104729 + 3); let k = 0;
+    for (let i = 0; i < n; i++) if (R() < 0.3) k++;
+    const est = k / n, m = 1.96 * Math.sqrt(est * (1 - est) / n), lo = Math.max(0, est - m), hi = Math.min(1, est + m);
+    const at = (x) => (x / 0.6 * 100).toFixed(1) + "%";
+    return `<div class="rng" role="img" aria-label="Intervallo di stima da 0 a 60 per cento"><i style="left:${at(lo)};width:${((hi - lo) / 0.6 * 100).toFixed(1)}%"></i><em style="left:${at(0.3)}"></em><b style="left:${at(est)}"></b></div>`
+      + `<p class="small muted">Scala da 0% a 60%. Il segno arancio è la stima; la linea scura è il 30% reale.</p>`
+      + simStats([["Stima", fmtP(est, 1)], ["Margine di errore", "±" + fmtN(100 * m, 1) + " punti"], ["Con 2.000 persone", "±" + fmtN(100 * 1.96 * Math.sqrt(0.21 / 2000), 1) + " punti"]]);
+  }
+});
+
+const ARMS = [0.3, 0.5, 0.7];
+SIMS.push({
+  id: "bandit", m: "Esplorare o sfruttare", t: "Tre macchinette", rand: true,
+  intro: "Tre macchinette pagano con probabilità diverse, che all'inizio non conosci. Ogni giro scegli: provare una macchina poco usata (esplorare) o giocare quella che sembra migliore (sfruttare).",
+  ctl: [
+    { k: "e", l: "Quanto esplori", min: 0, max: 100, step: 5, v: 10, fmt: (v) => v + "%" },
+    { k: "t", l: "Giri", min: 50, max: 1000, step: 50, v: 300, fmt: (v) => fmtN(v) }],
+  run: ({ e, t }, st) => {
+    const R = seeded(st.seed * 31337 + 5), cnt = [0, 0, 0], sum = [0, 0, 0], pts = [[0, 0]]; let tot = 0, best = 0;
+    for (let i = 0; i < t; i++) {
+      let arm;
+      if (i < 3) arm = i;
+      else if (R() < e / 100) arm = Math.floor(R() * 3);
+      else arm = sum.map((x, j) => x / cnt[j]).reduce((b, v, j, a) => v > a[b] ? j : b, 0);
+      const win = R() < ARMS[arm] ? 1 : 0;
+      cnt[arm]++; sum[arm] += win; tot += win; best += arm === 2 ? 1 : 0;
+      pts.push([i + 1, tot]);
+    }
+    const optimal = 0.7 * t;
+    return simChart([{ pts, c: "c1" }, { pts: [[0, 0], [t, optimal]], c: "c3" }], { x0: 0, x1: t, y0: 0, y1: Math.ceil(optimal / 10) * 10, xl: "giro 0", xr: "giro " + fmtN(t), alt: "Vincite cumulate nel tempo" })
+      + simStats([["Vincite totali", fmtN(tot)], ["Con la macchina migliore sempre", fmtN(optimal)], ["Giri sulla macchina migliore", fmtP(best / t)]])
+      + `<p class="small muted">Le tre macchine pagavano il 30%, il 50% e il 70% dei giri.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "diversify", m: "Diversificazione", t: "Quanti titoli nel paniere",
+  intro: "Ogni titolo oscilla del 20% all'anno. Mescolarne di più riduce l'oscillazione del paniere, ma meno se i titoli si muovono insieme (correlazione alta).",
+  ctl: [
+    { k: "n", l: "Numero di titoli", min: 1, max: 30, step: 1, v: 1, fmt: (v) => v + "" },
+    { k: "c", l: "Quanto si muovono insieme", min: 0, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) }],
+  run: ({ n, c }) => {
+    const sig = (N) => 20 * Math.sqrt((1 + (N - 1) * c / 100) / N), pts = [];
+    for (let N = 1; N <= 30; N++) pts.push([N, sig(N)]);
+    const cur = sig(n);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 30, y0: 0, y1: 20, hline: 20, xl: "1 titolo", xr: "30 titoli", alt: "Oscillazione del paniere in base al numero di titoli" })
+      + simStats([["Oscillazione del paniere", fmtN(cur, 1) + "%"], ["Un solo titolo", "20%"], ["Riduzione", fmtP(1 - cur / 20)]]);
+  }
+});
+
+SIMS.push({
+  id: "critical", m: "Massa critica", t: "Il passaparola", rand: true,
+  intro: "Ogni adottante contatta alcune persone e ogni contatto può convincerle. Se in media ne convince più di una, il fenomeno cresce da solo; altrimenti si spegne.",
+  ctl: [
+    { k: "k", l: "Contatti per persona a ogni passo", min: 1, max: 10, step: 1, v: 3, fmt: (v) => v + "" },
+    { k: "p", l: "Probabilità di convincere un contatto", min: 0, max: 100, step: 5, v: 15, fmt: (v) => v + "%" }],
+  run: ({ k, p }, st) => {
+    const R = seeded(st.seed * 65537 + 9), N = 500, steps = 20, pts = [];
+    let on = new Set([0, 1, 2, 3, 4]);
+    pts.push([0, on.size / N * 100]);
+    for (let t = 1; t <= steps; t++) {
+      const next = new Set(on);
+      on.forEach(() => { for (let j = 0; j < k; j++) { const q = Math.floor(R() * N); if (!next.has(q) && R() < p / 100) next.add(q); } });
+      on = next; pts.push([t, on.size / N * 100]);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: steps, y0: 0, y1: 100, xl: "passo 0", xr: "passo " + steps, alt: "Quota di adottanti nel tempo" })
+      + simStats([["Adottanti dopo " + steps + " passi", fmtN(on.size / N * 100) + "%"], ["Contatti × probabilità", fmtN(k * p / 100, 2)]]);
+  }
+});
+
+/* Simulatori dell'Atlante, parte 2: gli ultimi nove. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "thermostat", m: "Circuiti di retroazione", t: "Il termostato",
+  intro: "Un termostato misura la temperatura, la confronta con l'obiettivo e accende o spegne il riscaldamento. Se reagisce troppo forte o con ritardo, la temperatura oscilla invece di fermarsi.",
+  ctl: [
+    { k: "g", l: "Forza della correzione", min: 5, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) },
+    { k: "d", l: "Ritardo della misura (passi)", min: 0, max: 10, step: 1, v: 0, fmt: (v) => v + "" }],
+  run: ({ g, d }) => {
+    const goal = 20, steps = 60, k = g / 100, T = [15];
+    for (let t = 0; t < steps; t++) T.push(T[t] + k * (goal - T[Math.max(0, t - d)]));
+    const lo = Math.min(...T), hi = Math.max(...T, goal), tail = T.slice(-20), amp = Math.max(...tail) - Math.min(...tail);
+    return simChart([{ pts: T.map((y, t) => [t, y]), c: "c1" }], { x0: 0, x1: steps, y0: Math.floor(lo / 5) * 5, y1: Math.ceil(hi / 5) * 5, hline: goal, xl: "passo 0", xr: "passo " + steps, alt: "Temperatura nel tempo" })
+      + simStats([["Obiettivo", "20 °C"], ["Temperatura più alta", fmtN(Math.max(...T), 1) + " °C"], ["Oscillazione negli ultimi passi", fmtN(amp, 1) + " °C"]]);
+  }
+});
+
+SIMS.push({
+  id: "forgetting", m: "Recupero distribuito nel tempo", t: "Studiare una volta o ripassare",
+  intro: "Dimenticare è normale: la memoria perde terreno in fretta. Ogni ripasso fatto quando stai per dimenticare rende il ricordo più durevole. Il modello è semplificato, ma la forma della curva è quella osservata da Ebbinghaus.",
+  ctl: [{ k: "n", l: "Giorni da guardare", min: 7, max: 60, step: 1, v: 30, fmt: (v) => v + " giorni" }],
+  run: ({ n }) => {
+    const reviews = [1, 3, 7, 14, 30].filter((d) => d <= n);
+    const curve = (times) => {
+      const pts = [];
+      for (let t = 0; t <= n; t += 0.5) {
+        let last = 0, S = 1;
+        times.forEach((rt, j) => { if (rt <= t) { last = rt; S = 2.5 ** (j + 1); } });
+        pts.push([t, 100 * Math.exp(-(t - last) / S)]);
+      }
+      return pts;
+    };
+    const once = curve([]), spaced = curve(reviews);
+    return simChart([{ pts: once, c: "c3" }, { pts: spaced, c: "c1" }], { x0: 0, x1: n, y0: 0, y1: 100, xl: "giorno 0", xr: "giorno " + n, alt: "Ricordo nel tempo, con o senza ripassi" })
+      + simStats([["Studio unico, dopo " + n + " giorni", fmtN(once[once.length - 1][1]) + "%"], ["Con i ripassi", fmtN(spaced[spaced.length - 1][1]) + "%"], ["Giorni dei ripassi", reviews.join(", ")]]);
+  }
+});
+
+SIMS.push({
+  id: "arrhenius", m: "Energia di attivazione", t: "Quanto accelera il calore",
+  intro: "Molte reazioni hanno bisogno di una spinta iniziale: più è alta la barriera, più la temperatura fa la differenza. Con barriere comuni, salire di 10 °C raddoppia o triplica la velocità.",
+  ctl: [
+    { k: "e", l: "Altezza della barriera", min: 20, max: 120, step: 5, v: 50, fmt: (v) => v + " kJ/mol" },
+    { k: "t", l: "Temperatura", min: 0, max: 60, step: 1, v: 20, fmt: (v) => v + " °C" }],
+  run: ({ e, t }) => {
+    const A = e * 1000 / 8.314, rel = (T) => Math.exp(A * (1 / 273.15 - 1 / (273.15 + T)));
+    const f10 = Math.exp(A * (1 / (273.15 + t) - 1 / (283.15 + t)));
+    const pts = []; for (let T = 0; T <= 80; T += 2) pts.push([T, rel(T)]);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 80, y0: 1, y1: Math.ceil(rel(80) / 10) * 10, xl: "0 °C", xr: "80 °C", alt: "Velocità della reazione in funzione della temperatura" })
+      + simStats([["Se sali di 10 °C, la velocità cresce di", "×" + fmtN(f10, 1)], ["Riferimento", "velocità a 0 °C = 1"]]);
+  }
+});
+
+SIMS.push({
+  id: "lever", m: "Leva", t: "Quanto solleva una leva",
+  intro: "Con una leva uno sforzo piccolo solleva un peso grande, se il braccio dello sforzo è più lungo di quello del carico. Il vantaggio è il rapporto tra i due bracci.",
+  ctl: [
+    { k: "f", l: "Sforzo", min: 10, max: 500, step: 10, v: 100, fmt: (v) => v + " N" },
+    { k: "a", l: "Braccio dello sforzo", min: 20, max: 300, step: 10, v: 150, fmt: (v) => v + " cm" },
+    { k: "b", l: "Braccio del carico", min: 10, max: 100, step: 5, v: 30, fmt: (v) => v + " cm" }],
+  run: ({ f, a, b }) => {
+    const load = f * a / b, fx = 20 + 360 * (b / (a + b));
+    const svg = `<svg class="dg" viewBox="0 0 400 110" role="img" aria-label="Leva con sforzo e carico">`
+      + `<line class="lev-bar" x1="20" y1="58" x2="380" y2="58"/>`
+      + `<polygon class="tri" points="${fx.toFixed(1)},58 ${(fx - 16).toFixed(1)},96 ${(fx + 16).toFixed(1)},96"/>`
+      + `<rect class="t-or" x="6" y="18" width="52" height="34" rx="6"/><text class="sm" text-anchor="middle" x="32" y="39">carico</text>`
+      + `<line class="ln" x1="360" y1="20" x2="360" y2="50"/><text class="sm" text-anchor="middle" x="360" y="14">sforzo</text></svg>`;
+    return svg + simStats([["Carico che puoi sollevare", fmtN(load) + " N"], ["Vantaggio della leva", "×" + fmtN(a / b, 1)]]);
+  }
+});
+
+SIMS.push({
+  id: "logistic", m: "Dinamiche caotiche", t: "Piccole differenze, grandi effetti",
+  intro: "A ogni passo la crescita dipende da quanto è già grande, e un limite la frena. Con alcuni valori l'andamento è stabile; con altri, due punti di partenza quasi identici si allontanano senza più ritrovarsi.",
+  ctl: [
+    { k: "r", l: "Velocità di crescita (r)", min: 2.5, max: 4, step: 0.01, v: 3.7, fmt: (v) => fmtN(v, 2) },
+    { k: "d", l: "Differenza di partenza", min: 0, max: 100, step: 1, v: 1, fmt: (v) => fmtN(v / 10000, 4) }],
+  run: ({ r, d }) => {
+    const steps = 60, A = [0.2], B = [0.2 + d / 10000];
+    for (let t = 1; t <= steps; t++) { A.push(r * A[t - 1] * (1 - A[t - 1])); B.push(r * B[t - 1] * (1 - B[t - 1])); }
+    return simChart([{ pts: A.map((y, t) => [t, y]), c: "c1" }, { pts: B.map((y, t) => [t, y]), c: "c2" }], { x0: 0, x1: steps, y0: 0, y1: 1, dec: 1, xl: "passo 0", xr: "passo " + steps, alt: "Due traiettorie che partono quasi uguali" })
+      + simStats([["Distanza finale tra le due", fmtN(Math.abs(A[steps] - B[steps]), 3)], ["Valore finale della prima", fmtN(A[steps], 3)]]);
+  }
+});
+
+SIMS.push({
+  id: "supply", m: "Domanda e offerta", t: "Dove si incontrano",
+  intro: "Il prezzo si ferma dove la quantità che i compratori vogliono è uguale a quella che i venditori offrono. Sposta una delle due curve e vedrai il prezzo cambiare.",
+  ctl: [
+    { k: "a", l: "Domanda: prezzo massimo che accettano", min: 50, max: 150, step: 5, v: 100, fmt: (v) => v + " €" },
+    { k: "b", l: "Domanda: quanto scende il prezzo", min: 0.5, max: 3, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) },
+    { k: "c", l: "Offerta: prezzo minimo per vendere", min: 0, max: 100, step: 5, v: 20, fmt: (v) => v + " €" },
+    { k: "d", l: "Offerta: quanto sale il prezzo", min: 0.5, max: 3, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) }],
+  run: ({ a, b, c, d }) => {
+    const Q = (a - c) / (b + d), P = a - b * Q, qmax = a / b, top = Math.max(a, c + d * qmax);
+    if (Q <= 0) return `<p class="note">Qui il prezzo minimo per vendere è più alto di quello che i compratori accettano: non c'è scambio.</p>`;
+    return simChart([{ pts: [[0, a], [qmax, 0]], c: "c1" }, { pts: [[0, c], [qmax, c + d * qmax]], c: "c2" }], { x0: 0, x1: qmax, y0: 0, y1: Math.ceil(top / 10) * 10, xl: "0 unità", xr: fmtN(qmax, 0) + " unità", alt: "Curve di domanda e offerta" })
+      + simStats([["Prezzo di equilibrio", fmtN(P) + " €"], ["Quantità scambiata", fmtN(Q, 1) + " unità"]])
+      + `<p class="small muted">Teal: domanda. Arancio: offerta.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "loan", m: "Debito", t: "Quanto ti costa davvero",
+  intro: "Il debito ti dà subito quello che vuoi e ti chiede di restituire di più. Scegli quanto prendi, a che tasso e quanto paghi ogni mese: vedrai per quanto tempo pagherai e quanto ti costa.",
+  ctl: [
+    { k: "p", l: "Quanto prendi in prestito", min: 1000, max: 50000, step: 500, v: 10000, fmt: (v) => fmtE(v) },
+    { k: "r", l: "Tasso annuo", min: 0, max: 20, step: 0.5, v: 8, fmt: (v) => fmtN(v, 1) + "%" },
+    { k: "q", l: "Rata mensile", min: 50, max: 1000, step: 10, v: 300, fmt: (v) => fmtE(v) }],
+  run: ({ p, r, q }) => {
+    const i = r / 100 / 12;
+    if (q <= p * i) return `<p class="note">Con questa rata non ripaghi mai il debito: ogni mese gli interessi superano quanto versi.</p>`;
+    const n = i ? -Math.log(1 - p * i / q) / Math.log(1 + i) : p / q, months = Math.ceil(n), total = q * months;
+    const bal = (t) => i ? p * (1 + i) ** t - q * ((1 + i) ** t - 1) / i : p - q * t;
+    const pts = []; for (let t = 0; t <= months; t++) pts.push([t, Math.max(0, bal(t))]);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: months, y0: 0, y1: p, xl: "mese 0", xr: "mese " + months, alt: "Debito residuo nel tempo" })
+      + simStats([["Mesi per restituire", fmtN(months)], ["Interessi pagati", fmtE(total - p)], ["Totale restituito (circa)", fmtE(total)]]);
+  }
+});
+
+SIMS.push({
+  id: "breakeven", m: "Costi fissi e variabili", t: "Il punto di pareggio",
+  intro: "I costi fissi ci sono comunque, quelli variabili crescono con ogni pezzo venduto. Il punto di pareggio è quanti pezzi devi vendere perché ricavi e costi si equivalgano.",
+  ctl: [
+    { k: "f", l: "Costi fissi al mese", min: 0, max: 10000, step: 100, v: 2000, fmt: (v) => fmtE(v) },
+    { k: "v", l: "Costo variabile per pezzo", min: 0, max: 50, step: 1, v: 10, fmt: (v) => fmtE(v) },
+    { k: "p", l: "Prezzo di vendita", min: 1, max: 100, step: 1, v: 25, fmt: (v) => fmtE(v) }],
+  run: ({ f, v, p }) => {
+    if (p <= v) return `<p class="note">Ogni pezzo costa più di quanto rende: non c'è pareggio. Alza il prezzo o abbassa il costo variabile.</p>`;
+    const Q = f / (p - v), xmax = Math.max(10, Math.ceil(2 * Q));
+    return simChart([{ pts: [[0, 0], [xmax, p * xmax]], c: "c1" }, { pts: [[0, f], [xmax, f + v * xmax]], c: "c2" }], { x0: 0, x1: xmax, y0: 0, y1: Math.ceil(p * xmax / 100) * 100, xl: "0 pezzi", xr: fmtN(xmax) + " pezzi", alt: "Ricavi e costi al variare dei pezzi venduti" })
+      + simStats([["Pareggio a", fmtN(Math.ceil(Q)) + " pezzi"], ["Ricavo di pareggio", fmtE(Q * p)], ["Guadagno per pezzo", fmtE(p - v)]])
+      + `<p class="small muted">Teal: ricavi. Arancio: costi totali.</p>`;
+  }
+});
+
+/* Funzione degli errori e distribuzione normale, per il margine di sicurezza */
+const erf = (x) => {
+  const sgn = x < 0 ? -1 : 1, t = 1 / (1 + 0.3275911 * Math.abs(x));
+  const y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sgn * y;
+};
+const Phi = (z) => 0.5 * (1 + erf(z / Math.SQRT2));
+
+SIMS.push({
+  id: "safety", m: "Margine di sicurezza", t: "Quando il carico supera la capacità",
+  intro: "Carico e capacità reali oscillano attorno alla media. Il cedimento avviene quando il carico supera la capacità. Più margine c'è tra le medie, e meno variano, più raramente succede.",
+  ctl: [
+    { k: "L", l: "Carico medio", min: 50, max: 150, step: 5, v: 100, fmt: (v) => v + "" },
+    { k: "C", l: "Capacità media", min: 100, max: 200, step: 5, v: 150, fmt: (v) => v + "" },
+    { k: "sL", l: "Variabilità del carico", min: 0, max: 50, step: 1, v: 15, fmt: (v) => v + "" },
+    { k: "sC", l: "Variabilità della capacità", min: 0, max: 50, step: 1, v: 15, fmt: (v) => v + "" }],
+  run: ({ L, C, sL, sC }) => {
+    const sd = Math.sqrt(sL * sL + sC * sC), z = sd ? (C - L) / sd : (C >= L ? Infinity : -Infinity), pf = 1 - Phi(z);
+    const spread = Math.max(10, 4 * Math.max(sL, sC)), lo = Math.min(L, C) - spread, hi = Math.max(L, C) + spread;
+    const curve = (mu, s0) => {
+      const s = Math.max(s0, 1), pts = [];
+      for (let i = 0; i <= 80; i++) { const x = lo + (hi - lo) * i / 80; pts.push([x, 100 * Math.exp(-((x - mu) ** 2) / (2 * s * s))]); }
+      return pts;
+    };
+    return simChart([{ pts: curve(C, sC), c: "c1" }, { pts: curve(L, sL), c: "c2" }], { x0: lo, x1: hi, y0: 0, y1: 100, xl: fmtN(lo), xr: fmtN(hi), alt: "Distribuzioni di carico e capacità" })
+      + simStats([["Probabilità di cedimento", fmtP(pf, 2)], ["Margine tra le medie", fmtN(C - L)], ["Variabilità combinata", fmtN(sd, 1)]])
+      + `<p class="small muted">Teal: capacità. Arancio: carico.</p>`;
+  }
+});
 
 /* ====================================================================
    La sessione di oggi: circa 10 minuti, una schermata alla volta.

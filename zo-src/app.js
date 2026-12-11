@@ -204,6 +204,7 @@ function route() {
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
   if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
+  if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -279,6 +280,7 @@ function renderLibrary() {
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
+    <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
@@ -369,7 +371,7 @@ function renderModel(m) {
       <button data-mode="approfondita" aria-pressed="${view.mode === "approfondita"}">Approfondita</button>
     </div>
     <div class="idea">${esc(m.tag)}</div>
-    <div class="prose" id="reading"></div>
+    ${atlasFigHTML(m)}<div class="prose" id="reading"></div>${atlasSimHTML(m)}
   </div>
   <section class="block" style="margin-top:18px"><h2>Come riconoscerlo</h2><div>${m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div></section>
   <section class="block"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
@@ -400,6 +402,7 @@ function renderModel(m) {
       : `<h3>L'idea</h3><p>${esc(m.sp)}</p><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p>`) + evHTML(m);
   };
   drawReading();
+  if (simFor(m.title)) mountSim(simFor(m.title), app);
   app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
     view.mode = b.dataset.mode; app.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawReading(); }));
   app.querySelectorAll("[data-ex]").forEach((c) => c.addEventListener("change", () => {
