@@ -1,0 +1,78 @@
+/* Palestra del ragionamento, casi avanzati (4 di 4). Casi inventati, ispirati a situazioni comuni. */
+CASI.push({
+  id: "c34", t: "La presentazione con quaranta diapositive",
+  st: "Una consulente deve presentare al cliente i risultati di un'analisi di sei mesi. La presentazione ha quaranta diapositive, con grafici dettagliati e la metodologia nelle prime quindici. Il cliente è il direttore generale, che ha quindici minuti. La consulente vuole mostrare tutto il lavoro, per dimostrare che ha fatto bene il suo compito. Il suo capo le chiede di ridurre il numero di diapositive.",
+  q: ["Cosa vuole sapere davvero il direttore generale?", "Come struttureresti i primi tre minuti?"],
+  m: ["La piramide di Minto e SCQA", "Pubblico", "Fare domande migliori"],
+  sol: "Pubblico: il lavoro è importante per la consulente, ma il pubblico ha bisogno della conclusione e della decisione da prendere. Una presentazione che mostra tutta la fatica dimostra il lavoro; una presentazione per il direttore deve mostrare la scelta.\n\nLa piramide di Minto e SCQA: si parte dalla risposta, poi si danno le ragioni principali, e solo dopo i dettagli. SCQA aiuta a costruire l'apertura: situazione condivisa, complicazione, domanda e risposta. Fare domande migliori: prima della presentazione, la consulente può chiedere al direttore quale decisione deve prendere e quale dato lo farebbe cambiare idea. La versione giusta ha poche diapositive: la raccomandazione, tre ragioni, due rischi e un'appendice con la metodologia per chi la vuole."
+});
+CASI.push({
+  id: "c35", t: "Il discorso sui tagli",
+  st: "Il CEO di un'azienda di trasporti deve annunciare un piano di riorganizzazione che porta a centocinquanta esuberi, con una parte dei lavori spostata in un'altra regione. I dipendenti sono preoccupati e diffidenti. Il CEO ha preparato un discorso con dati sui conti e una frase di incoraggiamento alla fine. Il direttore delle risorse umane gli dice che i dipendenti vogliono sapere perché, e cosa succederà a loro.",
+  q: ["Quali tre leve servono in un annuncio così difficile?", "Come aprirebbe il CEO il suo discorso?"],
+  m: ["La retorica di Aristotele", "L'equazione della fiducia", "La gerarchia del disaccordo"],
+  sol: "La retorica di Aristotele: l'etica (ethos) richiede di mostrare rispetto e responsabilità, la emotività (pathos) di riconoscere la perdita, e la logica (logos) i dati e le ragioni. Il discorso del CEO ha solo logos e una frase di pathos, poco credibile.\n\nL'equazione della fiducia: credibilità, affidabilità e attenzione verso le persone contano più dei dati. Un annuncio che parte dai conti e non dalle persone aumenta la diffidenza. La gerarchia del disaccordo: le critiche più utili riguardano il merito, non le persone, e vanno accolte con domande aperte. La prima frase deve riconoscere la difficoltà, dire cosa succederà e a chi, e impegnarsi a rispondere alle domande, anche le più dure, nei giorni successivi."
+});
+CASI.push({
+  id: "c36", t: "La notizia che esplode sui social",
+  st: "Un'azienda alimentare scopre che un lotto di prodotti può contenere un contaminante. Il ritiro è già in corso, ma sui social circola un video con voci allarmistiche. Il responsabile comunicazione propone di aspettare i risultati di laboratorio prima di dire qualcosa. Un collega teme che il silenzio venga letto come un'ammissione di colpa, e che i clienti smettano di fidarsi.",
+  q: ["Cosa crea il silenzio in un'emergenza, per i clienti e per i giornalisti?", "Quale comunicazione faresti nelle prime due ore?"],
+  m: ["La spirale del silenzio", "Le richieste di attenzione", "Persuadere o costringere"],
+  sol: "La spirale del silenzio: quando un'azienda tace, chi parla di più occupa lo spazio, e le voci allarmistiche sembrano la maggioranza. Il silenzio non è neutro: viene riempito da altri.\n\nLe richieste di attenzione: in un'emergenza le persone chiedono informazioni immediate, chiare e sincere, e ogni ritardo sembra reticenza. Persuadere o costringere: meglio convincere con i fatti che rassicurare a parole, perché le frasi tranquillizzanti senza dati aumentano il sospetto. La risposta migliore è dire subito ciò che si sa, ciò che non si sa ancora e quando lo si saprà, indicare cosa devono fare i clienti che hanno acquistato il prodotto, e aggiornare con regolarità."
+});
+CASI.push({
+  id: "c37", t: "Il cliente che ha aspettato troppo",
+  st: "Un cliente di un'impresa di traslochi ha aspettato sei ore il camion, senza ricevere alcuna notizia. Ora scrive una mail furiosa: minaccia una recensione negativa e di non pagare. L'addetta al servizio clienti vorrebbe rispondere con le scuse standard e uno sconto. Il titolare chiede di scrivere una risposta personale, ma non sa cosa mettere nella lettera.",
+  q: ["Di cosa ha bisogno davvero il cliente, oltre allo sconto?", "Come scriveresti la prima frase della risposta?"],
+  m: ["Ascoltare davvero", "Dare un riscontro utile", "Comunicazione nonviolenta"],
+  sol: "Ascoltare davvero: il cliente non vuole soltanto uno sconto. Ha perso una mattina, ha organizzato male la giornata e non ha ricevuto nessuna comunicazione. Prima di rispondere serve riassumere ciò che ha vissuto, per dimostrare di averlo capito.\n\nDare un riscontro utile: la risposta deve dire cosa è successo, cosa cambierà e cosa si fa adesso, con dettagli concreti e una data. Comunicazione nonviolenta: separare il fatto (sei rimasto ad aspettare sei ore) dal giudizio sull'azienda, e riconoscere il bisogno (essere informati) aiuta a ridurre la tensione. Una prima frase come «Hai aspettato sei ore senza notizie, e hai ragione a essere arrabbiato» apre la strada alle scuse, al rimborso e alla spiegazione."
+});
+CASI.push({
+  id: "c38", t: "La vendita che dura un anno",
+  st: "Un venditore di software per la logistica sta trattando con un'azienda da dieci mesi. Il cliente ha chiesto più volte presentazioni, ma non ha mai firmato. Il venditore ha offerto sconti e funzioni in più. Il suo responsabile gli chiede un piano per chiudere entro il trimestre. Il cliente, nel frattempo, valuta altri tre fornitori, ognuno con un'offerta diversa.",
+  q: ["Cosa manca nella trattativa: un prezzo più basso o un'idea nuova?", "Come cambieresti il modo di presentare il valore al cliente?"],
+  m: ["La vendita Challenger", "I sei principi di influenza di Cialdini", "Il paradosso della scelta"],
+  sol: "La vendita Challenger: il venditore più efficace insegna al cliente qualcosa che non sapeva sui propri costi o rischi, adatta il messaggio alla sua organizzazione e prende il controllo del processo con una proposta chiara. Qui il venditore ha offerto sconti e funzioni, ma non una nuova prospettiva.\n\nI sei principi di influenza di Cialdini: reciprocità, impegno, riprova sociale e autorità hanno un ruolo, ma funzionano meglio se il cliente sente che la decisione è sua, e non uno sconto a scadenza. Il paradosso della scelta: tre fornitori con offerte diverse rendono più difficile decidere, e il cliente può rinviare. Il venditore può proporre un confronto semplice, con i costi attuali del cliente e un solo criterio di scelta, e fissare un prossimo passo concreto."
+});
+CASI.push({
+  id: "c39", t: "Il regalo che nessuno usa",
+  st: "In una famiglia, ogni Natale ci si scambia regali costosi, ma molti restano nei cassetti. Marco ha speso centocinquanta euro per una sorella che, come ha scoperto, non usa quasi niente di ciò che riceve. Quest'anno propone di limitare i regali a un budget di trenta euro, o di scambiarsi esperienze. Un cugino dice che il regalo deve sorprendere, non essere utile.",
+  q: ["Quanto valore si perde quando un regalo non corrisponde a ciò che la persona vuole?", "Quale regola proporresti alla famiglia?"],
+  m: ["L'inefficienza dei regali", "Il consumo vistoso", "L'effetto dotazione"],
+  sol: "L'inefficienza dei regali: un regalo scelto senza conoscere i gusti del destinatario vale spesso meno di ciò che costa a chi lo compra. La perdita è netta: il budget speso non torna sotto forma di uso.\n\nIl consumo vistoso: spendere molto per mostrare affetto o status spinge a comprare oggetti appariscenti, che però non sono quelli più utili. L'effetto dotazione: chi possiede un oggetto tende a valutarlo più di quanto farebbe prima di averlo, e chi regala non vede il valore che l'oggetto avrà per chi lo riceve. La regola più sensata è un budget basso e una lista di desideri condivisa, oppure un regalo di esperienza scelto insieme. La sorpresa resta, ma si basa sulla conoscenza reciproca, non sul prezzo."
+});
+CASI.push({
+  id: "c40", t: "Il software che non si può lasciare",
+  st: "Un'impresa di trenta dipendenti deve scegliere una piattaforma per gestire contabilità, magazzino e clienti. Il fornitore più economico offre un prezzo per utente molto basso, ma i dati si esportano solo in un formato proprietario. Un altro fornitore costa il doppio, con dati esportabili liberamente. L'amministratore pensa che il primo sia la scelta più razionale. Il responsabile IT chiede quanto costerebbe, tra cinque anni, cambiare piattaforma.",
+  q: ["Quale costo conta davvero nel tempo, oltre al canone mensile?", "Quali conseguenze produce la scelta tra cinque anni?"],
+  m: ["Costi fissi e variabili", "L'effetto lock-in", "Il pensiero di secondo ordine"],
+  sol: "Costi fissi e variabili: il canone per utente è un costo variabile e visibile, ma la migrazione è un costo futuro spesso molto più alto. Il confronto va fatto sul costo totale, incluse le ore di esportazione e i rischi di interruzione.\n\nL'effetto lock-in: quando cambiare costa troppo, il cliente resta anche se il prezzo sale o il servizio peggiora. Il pensiero di secondo ordine: il fornitore più economico è conveniente nel primo anno, ma dal quarto il potere contrattuale è passato a lui. La scelta più solida è valutare il costo di uscita prima di firmare, chiedere garanzie sull'esportazione dei dati e preferire il fornitore che lascia la porta aperta, anche se costa di più oggi."
+});
+CASI.push({
+  id: "c41", t: "La catena di panifici",
+  st: "Una catena di sette panifici in Emilia vuole crescere. Il fondatore propone di aprire un punto vendita a Milano, di vendere anche pasta fresca e di lanciare un'app di consegna. Ogni proposta ha sostenitori entusiasti. Una collaboratrice chiede: cosa vorranno i nostri clienti tra dieci anni, e cosa non cambierà mai? Il fondatore non ha una risposta chiara.",
+  q: ["Quali scelte rendono la strategia coerente, e quali la disperdono?", "Su cosa costruiresti la crescita dei prossimi cinque anni?"],
+  m: ["La strategia come insieme di scelte", "Ciò che non cambia", "La strategia dell'oceano blu"],
+  sol: "La strategia come insieme di scelte: una strategia è un insieme coerente di scelte su cosa fare e cosa non fare. Tre proposte diverse, senza un filo comune, non sono una strategia ma un elenco di desideri.\n\nCiò che non cambia: la domanda della collaboratrice cerca ciò che resterà vero per dieci anni, per esempio pane buono, vicinanza, prezzi giusti. Su quello si costruiscono le scelte. La strategia dell'oceano blu: invece di competere in un mercato affollato, si cerca uno spazio dove la concorrenza conta poco, per esempio un servizio di pane di qualità con ritiro e consegna programmati nel quartiere. La catena dovrebbe scegliere una sola direzione coerente con ciò che non cambia, e rinviare le altre."
+});
+CASI.push({
+  id: "c42", t: "Il sistema che sbaglia con una logica sensata",
+  st: "Una banca regionale usa un modello automatico per decidere quali richieste di prestito approvare. Il modello è accurato nei test, ma nell'ultimo anno ha respinto molte richieste di giovani che lavorano in settori nuovi. Il team scopre che il modello ha imparato che il codice postale di residenza è legato al rischio, anche se la causa vera è il reddito. Un funzionario si fida del sistema perché le risposte sembrano sempre motivate.",
+  q: ["Perché un modello con buoni risultati nei test può penalizzare alcune persone?", "Quale controllo aggiungeresti prima di usarlo di nuovo?"],
+  m: ["Correlazione e causalità", "L'effetto ELIZA", "Il paradosso dell'automazione"],
+  sol: "Correlazione e causalità: il modello ha trovato una correlazione utile nei dati storici, ma non una causa. Il codice postale è un indicatore indiretto di altre condizioni, e la correlazione si rompe quando cambiano le persone e i settori.\n\nL'effetto ELIZA: le persone attribuiscono comprensione a un sistema che produce risposte fluide, e così si fidano di spiegazioni solo apparenti. Il paradosso dell'automazione: con il modello, il funzionario controlla meno e conosce meno i casi difficili. Servono un controllo umano sui rifiuti, un'analisi dei gruppi colpiti e una verifica delle variabili legate al reddito, prima di riattivare il sistema."
+});
+CASI.push({
+  id: "c43", t: "Lo sport scelto dai genitori",
+  st: "Sara ha dodici anni e gioca a calcio da due stagioni con poco entusiasmo. Il padre, ex nuotatore, l'ha iscritta anche a un corso di nuoto agonistico, con allenamenti cinque giorni a settimana. Sara dice che le piacerebbe fare arrampicata, ma non osa parlarne. Il padre ripete che il nuoto le darà una disciplina che il calcio non le dà. La madre non è convinta, ma non sa come intervenire.",
+  q: ["Cosa sta comunicando il padre con le sue aspettative?", "Come aiuteresti Sara a scoprire cosa la appassiona davvero?"],
+  m: ["Imparare giocando", "L'effetto Pigmalione", "Coltivare la passione invece di seguirla"],
+  sol: "L'effetto Pigmalione: le aspettative degli adulti influenzano il comportamento dei ragazzi. Il padre vede in Sara una nuotatrice, e Sara si adegua per non deluderlo. La sua voce, che propone l'arrampicata, non trova spazio.\n\nImparare giocando: provare sport diversi con curiosità e poca pressione aiuta a scoprire cosa piace, senza trasformare ogni attività in un obbligo. Coltivare la passione invece di seguirla: l'interesse nasce dalla competenza e dal controllo che si costruiscono provando, non da una passione già chiara. La soluzione migliore è far provare l'arrampicata per un mese, lasciando a Sara la scelta, e riconoscere che la disciplina si costruisce anche in un'attività che le piace."
+});
+CASI.push({
+  id: "c44", t: "Cambiare vita a quarantacinque anni",
+  st: "Franco ha quarantacinque anni e lavora da vent'anni come contabile. Ha sempre sognato di aprire una piccola falegnameria. Un amico gli dice che dovrebbe seguire la sua passione e lasciare tutto. Un altro gli dice che un lavoro sicuro vale più di un sogno. Franco guarda gli annunci di chi ha cambiato strada a cinquant'anni e si sente in ritardo rispetto a loro.",
+  q: ["Quali domande aiuterebbero Franco a scegliere, oltre al sogno?", "Quale passo di prova faresti prima di decidere?"],
+  m: ["Ikigai: ragioni per vivere", "Coltivare la passione invece di seguirla", "Il pericolo di paragonarsi agli altri"],
+  sol: "Ikigai: ragioni per vivere: il modello invita a cercare l'intersezione tra ciò che si ama, ciò in cui si è bravi, ciò di cui il mondo ha bisogno e ciò per cui si può essere pagati. Franco può usarlo per capire cosa unisce la falegnameria alle sue competenze di contabile, per esempio la precisione e la gestione dei costi.\n\nColtivare la passione invece di seguirla: la passione spesso nasce dalla competenza e dal controllo che si costruiscono facendo, non prima di farlo. Il pericolo di paragonarsi agli altri: guardare chi ha cambiato strada e ha avuto successo crea un confronto distorto, perché non si vedono gli insuccessi. La decisione più utile è un passo di prova: un corso serale, qualche lavoro su commissione nel fine settimana e una scadenza per valutare i risultati prima di lasciare il lavoro attuale."
+});

@@ -1,5 +1,5 @@
-<title>ZO 2 Atlante visivo</title>
-<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
+<title>ZO 2 Palestra</title>
+<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. La Palestra del ragionamento propone 465 esercizi di trasferimento e 44 casi avanzati inventati, da risolvere usando più modelli insieme. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
@@ -295,6 +295,22 @@ div.field { display: flex; flex-direction: column; gap: 8px }
 .rng i{position:absolute;top:0;bottom:0;background:var(--teal);opacity:.35;border-radius:8px}
 .rng em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
 .rng b{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:var(--orange);border-radius:3px}
+/* Palestra del ragionamento */
+.pal-ex,.pal-caso{min-width:0}
+.pal-text{margin:0;font-size:1.12rem;line-height:1.55;padding-left:14px;border-left:3px solid var(--teal)}
+.pal-ans{display:grid;gap:6px;font-size:15px}
+.pal-st{margin:0;font-size:1.04rem;line-height:1.6}
+.pal-q{margin:0;padding-left:1.3em;line-height:1.5}
+.pal-q li{margin:6px 0}
+.pal-sol{background:var(--teal-soft);border-radius:var(--r);padding:14px 16px}
+.pal-sol p{margin:0;line-height:1.6}
+.pal-sol h3{margin:0}
+.pal-models{margin:0;padding-left:1.2em}
+.pal-models li{margin:6px 0}
+.pal-case{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-left-width:4px;border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.pal-case:hover{border-color:var(--teal)}
+.pal-case.read{border-left-color:var(--teal)}
+.pal-case-t{font-weight:600;font-size:1.04rem;line-height:1.3}
 </style>
 
 <div class="wrap">
@@ -6442,6 +6458,324 @@ const PLUS = {
   l: [["Le richieste di attenzione","s"],["Comunicazione nonviolenta","c"],["Fare per primi il passo positivo","c"]]}
 };
 
+/* Palestra del ragionamento, casi avanzati (1 di 4). Casi inventati, ispirati a situazioni comuni.
+   Ogni caso ha: t (titolo), st (la situazione e la decisione), q (domande), m (modelli da usare, titoli esatti), sol (soluzione e conseguenze). */
+const CASI = [];
+CASI.push({
+  id: "c01", t: "Il lancio che slitta",
+  st: "Marta è la responsabile prodotto di un'app per prenotare i ristoranti. Il lancio è fissato per il primo settembre, ma il test sui pagamenti ha trovato un difetto che richiede tre settimane di lavoro. Il team ha già speso sei mesi di sviluppo, e il budget pubblicitario è firmato con un partner. L'amministratore delegato chiede: lanciamo lo stesso, con il difetto corretto a metà, oppure aspettiamo? Il difetto riguarda solo una parte degli utenti, ma li bloccherebbe proprio nei fine settimana di maggior traffico.",
+  q: ["Quali costi pesano davvero nella decisione, e quali no?", "Cosa succede dopo un mese e dopo un anno con ciascuna scelta?"],
+  m: ["La fallacia dei costi sommersi", "Il pensiero di secondo ordine", "Colli di bottiglia"],
+  sol: "I sei mesi di sviluppo e il budget pubblicitario sono costi sommersi: non tornano indietro, qualunque cosa si decida. Contano solo i costi e i benefici futuri: le tre settimane di ritardo, il rinvio con il partner, il rischio che i pagamenti falliscano nei giorni di picco. Il collo di bottiglia è la verifica dei pagamenti, non lo sviluppo: finché quella fase non è sicura, ogni giorno di lancio aumenta il rischio.\n\nIl pensiero di secondo ordine mostra la conseguenza più importante: un primo mese con pagamenti che falliscono lascia recensioni negative e clienti che non tornano, e recuperare la fiducia costa più di tre settimane. La scelta più sensata è rinviare il lancio pubblico, aprire prima a un gruppo ristretto di utenti e rinegoziare la data con il partner."
+});
+CASI.push({
+  id: "c02", t: "La startup che assume in fretta",
+  st: "Una startup di logistica ha chiuso un contratto con un grande cliente: il fatturato potrebbe triplicare in un anno. Il fondatore vuole assumere venti persone in due mesi, per non perdere l'occasione. Il conto in banca basta per altri undici mesi con i costi attuali. Il direttore finanziario propone di assumere a ritmo più lento e di mantenere almeno sei mesi di costi come riserva. Il contratto però si può disdire con un preavviso di novanta giorni.",
+  q: ["Cosa cambia se il fatturato cresce più lentamente del previsto?", "Quante persone assumeresti, e con quale calendario?"],
+  m: ["Crescita composta", "Margine di sicurezza", "Rendimenti decrescenti"],
+  sol: "Crescita composta: se il fatturato cresce molto ogni anno, anche un ritardo di pochi mesi pesa parecchio. Ma se il contratto viene disdetto dopo novanta giorni, la base su cui crescere può sparire in un trimestre. Il margine di sicurezza serve proprio a questo: sei mesi di costi in riserva trasformano un errore in un rallentamento, non in un fallimento.\n\nRendimenti decrescenti: le prime assunzioni portano lavoro necessario, ma oltre una certa soglia un team più grande si coordina peggio e produce meno per persona. La scelta ragionevole è assumere a ondate legate al fatturato reale, mantenendo la riserva, e non in base a un contratto ancora da confermare."
+});
+CASI.push({
+  id: "c03", t: "Il cliente che vale il sessanta per cento",
+  st: "Un piccolo produttore di componenti per auto ottiene il sessanta per cento del fatturato da un solo cliente. Il cliente chiede uno sconto del quindici per cento sul prossimo contratto, altrimenti minaccia di passare a un concorrente. Il titolare sospetta che il cliente abbia già un fornitore alternativo quasi pronto, ma non sa quanto gli costerebbe cambiare. Il direttore commerciale vuole accettare subito, per non perdere nulla. Il titolare si chiede se sia il momento di cercare altri clienti, anche se costa tempo e margine.",
+  q: ["Quale alternativa ha davvero il titolare nella trattativa?", "Cosa faresti nei prossimi dodici mesi?"],
+  m: ["BATNA e ZOPA", "Principio di Pareto", "Diversificazione"],
+  sol: "BATNA e ZOPA: prima di trattare bisogna sapere qual è la migliore alternativa se la trattativa fallisce. Il titolare non la conosce. Se il cliente ha davvero un fornitore pronto, la sua alternativa è forte, e lo sconto va contrattato in cambio di impegni (volumi, tempi di pagamento), non accettato come un ultimatum.\n\nPrincipio di Pareto: se il sessanta per cento del fatturato dipende da un cliente, la vulnerabilità è concentrata. Diversificare vuol dire portare altri clienti prima che la dipendenza diventi una minaccia. È più lento e costa margine nel breve periodo, ma riduce il potere del cliente in ogni trattativa futura. La mossa più solida è concedere lo sconto solo con impegni precisi, e dedicare subito una parte del tempo commerciale a nuovi clienti."
+});
+CASI.push({
+  id: "c04", t: "Il test che sembra vincere",
+  st: "Il team marketing di un negozio online confronta due versioni di una pagina d'acquisto. Dopo tre giorni la versione B converte il nove per cento dei visitatori, contro il sei per cento della A. Il direttore vuole chiudere il test e cambiare la pagina per tutti. Il campione però è di circa quattrocento visitatori, e i tre giorni comprendono un solo fine settimana. Un analista nota che la versione B è stata mostrata per prima alla fascia di clienti più fedeli. Il direttore non vuole aspettare altre due settimane.",
+  q: ["Il risultato di tre giorni è affidabile? Perché?", "Come organizzeresti il test per avere una risposta sicura?"],
+  m: ["Test A/B e confronti controllati", "Campionamento", "Regressione verso la media"],
+  sol: "Test A/B e confronti controllati: un confronto ha senso solo se le due versioni vengono mostrate a caso alla stessa popolazione, per un tempo che copra i ritmi della settimana. Qui la versione B ha ricevuto i clienti più fedeli: la differenza può dipendere da chi l'ha vista, non dalla pagina. Chiudere il test dopo tre giorni, perché il risultato sembra favorevole, è uno degli errori più comuni.\n\nCampionamento: quattrocento visitatori danno un'idea molto incerta di un tasso del sei o del nove per cento, e la differenza potrebbe essere rumore. Regressione verso la media: i risultati estremi dei primi giorni tendono ad attenuarsi. La scelta corretta è decidere in anticipo quanti visitatori servono, ripartire il traffico a caso e aspettare il campione previsto, con almeno due settimane complete."
+});
+CASI.push({
+  id: "c05", t: "La riunione che non decide mai",
+  st: "Nel gruppo di progetto di una banca regionale ci sono sei persone e un incontro settimanale di un'ora e mezza. Da tre mesi le riunioni finiscono senza una decisione: si discute a lungo dei dettagli, mentre la scelta del fornitore del software resta in sospeso. Il responsabile sospetta che alcuni colleghi non dicano quello che pensano davvero, e che altri parlino solo delle questioni che conoscono bene. Vuole cambiare il formato degli incontri, ma non sa da dove cominciare.",
+  q: ["Perché le riunioni si bloccano sui dettagli?", "Quale cambiamento proveresti per primo?"],
+  m: ["L'effetto bikeshed", "La spirale del silenzio", "Sicurezza psicologica"],
+  sol: "L'effetto bikeshed, cioè del capannone per le biciclette: il gruppo spende più tempo sulle questioni che tutti capiscono, come i dettagli, e meno su quelle difficili, come il fornitore, che richiedono competenza e scelte scomode. Il tempo finisce dove è più facile partecipare, non dove serve decidere.\n\nLa spirale del silenzio: chi crede di essere in minoranza tende a tacere, e il silenzio sembra consenso. Sicurezza psicologica: senza la certezza di non essere penalizzati per un dubbio, le persone non lo esprimono. Il primo cambiamento utile è chiedere pareri scritti prima della riunione e fissare una sola domanda da decidere per incontro, con un responsabile che dichiara la decisione e la data in cui verrà riesaminata."
+});
+CASI.push({
+  id: "c06", t: "Il collaboratore brillante che sfinisce il team",
+  st: "Luca è lo sviluppatore più bravo del reparto: risolve i problemi più difficili, e tutti lo chiamano per le emergenze. Negli ultimi mesi però i colleghi evitano le sue revisioni del codice, perché sono severe e a volte umilianti. Due sviluppatori junior hanno chiesto di cambiare team. Il capo pensa di promuovere Luca a responsabile tecnico, perché è il più competente, ma teme di sbagliare. Chiede un consiglio su come trattare la questione.",
+  q: ["Cosa rischia l'azienda se promuove Luca solo per la sua competenza tecnica?", "Quale comportamento chiederesti a Luca prima della promozione?"],
+  m: ["Il principio di Peter", "Le prestazioni non bastano per fare carriera", "Il pensiero di secondo ordine"],
+  sol: "Il principio di Peter: le persone tendono a essere promosse fino al livello in cui non sono più competenti. Un ottimo tecnico può diventare un cattivo responsabile se il nuovo ruolo richiede altre capacità, come insegnare, ascoltare e delegare. Le prestazioni non bastano per fare carriera: la promozione premia ciò che è già stato dimostrato, ma il nuovo ruolo chiede competenze diverse.\n\nIl pensiero di secondo ordine: la promozione produce effetti a catena. Gli junior se ne vanno, la qualità del codice cala, la fiducia nel capo si incrina. La scelta migliore è un passo intermedio: un ruolo di mentore con un obiettivo misurabile sulla crescita degli altri, e una conversazione chiara sul modo di fare le revisioni prima di qualsiasi promozione."
+});
+CASI.push({
+  id: "c07", t: "Il sistema che misura la cosa sbagliata",
+  st: "Un'azienda di assistenza clienti misura gli operatori dal numero di chiamate chiuse in fretta. Il tempo medio di chiamata è sceso del trenta per cento in sei mesi, e il direttore è soddisfatto. Ma le lamentele sono raddoppiate e molti clienti richiamano per lo stesso problema. Un operatore ammette che, per chiudere in fretta, consiglia soluzioni provvisorie. Il direttore vuole aggiungere un premio per chi ha pochi richiami, ma non è sicuro che basti.",
+  q: ["Cosa sta succedendo davvero dentro l'azienda?", "Quale misura proporresti al posto di quella attuale?"],
+  m: ["La legge di Goodhart", "Incentivi", "Il pensiero di secondo ordine"],
+  sol: "La legge di Goodhart: quando una misura diventa un obiettivo, smette di misurare bene ciò che conta. Il tempo di chiamata è diventato l'obiettivo, e gli operatori lo ottimizzano chiudendo in fretta, anche a costo di soluzioni provvisorie. Il dato migliora mentre la qualità peggiora.\n\nIncentivi: il premio per i pochi richiami è un altro incentivo che può essere aggirato nello stesso modo. Il pensiero di secondo ordine avverte che nel breve periodo i numeri migliorano, ma nel medio periodo i clienti perdono fiducia e se ne vanno. Una misura più utile combina la soluzione al primo contatto con una verifica della soddisfazione qualche giorno dopo, senza premiare solo la velocità."
+});
+CASI.push({
+  id: "c08", t: "Il team che lavora su quindici progetti",
+  st: "Il team di sviluppo di un'agenzia digitale lavora su quindici progetti contemporaneamente. Ogni persona passa da un lavoro all'altro, e le consegne arrivano in ritardo di settimane. La responsabile vuole introdurre una lavagna visiva con le colonne da fare, in corso, in revisione e fatto, e un limite al numero di lavori aperti. Alcuni colleghi temono che limitare i lavori in corso significhi lavorare di meno.",
+  q: ["Dove si accumula il lavoro, e perché le consegne ritardano?", "Che limite proporresti al lavoro in corso, e perché?"],
+  m: ["Kanban: rendere visibile il lavoro", "Colli di bottiglia", "Rendimenti decrescenti"],
+  sol: "Colli di bottiglia: il lavoro si accumula davanti alla fase più lenta, e le persone che passano da un progetto all'altro creano code invisibili. Finché il sistema non mostra dove sono i blocchi, nessuno li vede.\n\nKanban: rendere visibile il lavoro: le colonne mostrano il flusso, e il limite ai lavori in corso costringe a finire prima di iniziare. Rendimenti decrescenti: con quindici progetti aperti ogni lavoro riceve una frazione dell'attenzione, e ogni cambio di contesto costa tempo. Limitare il lavoro in corso non riduce la produzione: spesso la aumenta, perché le consegne arrivano davvero. Un limite iniziale ragionevole è il numero delle persone del team, da rivedere dopo qualche settimana con i dati reali."
+});
+CASI.push({
+  id: "c09", t: "La piattaforma che diventa indispensabile",
+  st: "Una piccola società ha creato un'app per la gestione dei turni nei bar. Cento locali la usano già, ma chiedono solo funzioni semplici. Un investitore propone di spendere molto in pubblicità per arrivare a mille locali in un anno: ogni nuovo locale, dice, attira gli altri, perché i dipendenti cambiano bar. Il fondatore non è convinto. La pubblicità costa e la concorrenza è forte.",
+  q: ["Quali meccanismi rendono l'app più utile man mano che cresce?", "Qual è la soglia che conta davvero, e come la raggiungeresti?"],
+  m: ["Effetti di rete", "Massa critica", "Il fossato competitivo"],
+  sol: "Effetti di rete: il valore dell'app cresce con il numero di persone che la usano, perché i dipendenti che cambiano bar la portano con sé. L'effetto però funziona solo se la rete è densa nello stesso posto: mille locali sparsi valgono meno di cento locali nello stesso quartiere.\n\nMassa critica: esiste una soglia oltre la quale la crescita si sostiene da sola. Prima di quella soglia la pubblicità costa e non basta. La strategia più sensata è concentrarsi su una città o un quartiere finché la densità locale non si autoalimenta, e solo dopo espandersi. Il fossato competitivo nasce così: una rete densa e difficile da copiare in fretta."
+});
+CASI.push({
+  id: "c10", t: "Il fornitore unico",
+  st: "Un'azienda alimentare dipende da un solo fornitore di imballaggi, che garantisce prezzi bassi e consegne puntuali. Il fornitore propone un contratto di cinque anni con un aumento del quattro per cento l'anno. Il responsabile acquisti dice che cambiare richiederebbe nuovi stampi e sei mesi di prove, e che ora non ne vale la pena. La direzione chiede una decisione entro il mese.",
+  q: ["Quali rischi si accumulano se si firma per cinque anni?", "Quale alternativa costruiresti, anche se oggi costa di più?"],
+  m: ["Monopolio e concorrenza", "Preservare l'opzionalità", "Diversificazione"],
+  sol: "Monopolio e concorrenza: un fornitore unico ha potere sul prezzo. Il contratto di cinque anni con aumenti annuali fissa quel potere per il futuro. Il costo di cambiare, cioè stampi e prove, misura la dipendenza: più è alto, più il fornitore può alzare i prezzi senza perdere il cliente.\n\nPreservare l'opzionalità: mantenere la possibilità di cambiare ha valore anche se oggi non la si usa. Diversificazione: un secondo fornitore, anche più piccolo e più costoso, rende credibile la trattativa. La scelta più prudente è non firmare il contratto di cinque anni, chiedere condizioni migliori in cambio di un impegno più breve e avviare subito una prova con un secondo fornitore, così il costo di cambiare si abbassa."
+});
+CASI.push({
+  id: "c11", t: "L'offerta di lavoro all'estero",
+  st: "Giulia lavora da otto anni come analista in un'azienda di Milano, con uno stipendio stabile e un buon equilibrio di vita. Ha ricevuto un'offerta da una società di Londra: più soldi, più responsabilità e un trasferimento di due anni. Non è sicura che le piacerà la città, e la nuova azienda sembra più instabile. Ha tre settimane per decidere. Un'amica le dice: se non accetti, a settant'anni te ne pentirai.",
+  q: ["Cosa cambia se Giulia guarda al rimpianto tra cinque anni, invece che a settant'anni?", "Quale informazione le manca per decidere con più sicurezza?"],
+  m: ["Ridurre il rimpianto futuro", "Rischio e incertezza", "Il cerchio di competenza"],
+  sol: "Ridurre il rimpianto futuro: il consiglio dell'amica guarda al rimpianto a settant'anni, ma la vita si decide ogni giorno. Immaginare il rimpianto a cinque anni, da entrambe le parti, cioè come sarebbe rimanere e come sarebbe partire, aiuta a vedere quale perdita pesa di più.\n\nRischio e incertezza: il rischio ha probabilità che si possono stimare; qui l'incertezza riguarda l'azienda e la città, che Giulia può ridurre parlando con chi lavora lì e chiedendo dettagli su orari, rinnovi e condizioni di uscita. Il cerchio di competenza: sa valutare il lavoro, ma non ancora la vita a Londra. La scelta più solida è chiedere due colloqui con ex dipendenti e concordare un periodo di prova prima di decidere."
+});
+
+/* Palestra del ragionamento, casi avanzati (2 di 4). Casi inventati, ispirati a situazioni comuni. */
+CASI.push({
+  id: "c12", t: "La casa e lo sconto che tenta",
+  st: "Anna e Paolo devono scegliere tra due case. La prima costa 210 mila euro e ha bisogno di lavori per circa 30 mila; la seconda costa 225 mila e non richiede interventi. L'agente immobiliare insiste che la prima è un'occasione, e che il mutuo a tasso fisso offerto oggi scade domani. Anna nota che i lavori potrebbero costare molto di più del previsto. Paolo vuole decidere subito, perché ha paura di perdere l'occasione.",
+  q: ["Quale parte del costo è davvero decisa oggi?", "Come ti comporteresti di fronte alla scadenza del mutuo?"],
+  m: ["Lo sconto iperbolico", "La fallacia della pianificazione", "Margine di sicurezza"],
+  sol: "Lo sconto iperbolico: la scadenza di domani fa sembrare grande il vantaggio immediato e piccolo il costo futuro. Il mutuo è una scadenza costruita per spingere a decidere in fretta: un'offerta che vale solo oggi è un segnale da verificare, non un'urgenza da assecondare.\n\nLa fallacia della pianificazione: i lavori su una casa costano quasi sempre più del preventivo, e la prima casa sembra conveniente solo sulla carta. Margine di sicurezza: calcolare il costo reale con una riserva del venti per cento sui lavori mostra se i conti reggono davvero. La decisione prudente è chiedere una proroga o un preventivo scritto dei lavori, confrontare il costo complessivo delle due case e non accettare la scadenza come un dato di fatto."
+});
+CASI.push({
+  id: "c13", t: "Il fondo di emergenza",
+  st: "Davide è un freelance con entrate che cambiano molto da un mese all'altro: nei mesi buoni guadagna il doppio di un dipendente, in quelli cattivi quasi niente. Ha risparmiato quattromila euro e vorrebbe investirli in un fondo che promette il dieci per cento l'anno. Il consulente gli consiglia di mettere prima da parte almeno sei mesi di spese. Davide pensa che il fondo di emergenza sia una cosa da dipendenti, e che lui debba cogliere ogni opportunità.",
+  q: ["Quanto deve valere la riserva per un lavoratore con entrate irregolari?", "Quale parte dei risparmi investiresti, e in che ordine?"],
+  m: ["Margine di sicurezza", "Il cigno nero", "Crescita composta"],
+  sol: "Margine di sicurezza: un freelance con entrate irregolari ha bisogno di una riserva più grande, non più piccola, di un dipendente. Sei mesi di spese sono il cuscinetto che permette di non vendere al momento sbagliato e di non indebitarsi nei mesi cattivi.\n\nIl cigno nero: un evento raro, come una malattia o un cliente che sparisce, può azzerare entrate e risparmi in poche settimane. Crescita composta: il rendimento del fondo conta solo se il capitale resta investito; un prelievo forzato nel momento sbagliato annulla il vantaggio. La scelta più solida è costruire prima la riserva su un conto disponibile e investire, con quello che avanza, una somma che non serve nei mesi difficili."
+});
+CASI.push({
+  id: "c14", t: "Il corso che non finisci mai",
+  st: "Chiara ha comprato un corso online di programmazione a trecento euro. Dopo quattro mesi ha completato solo il primo modulo, ma continua a pagare l'abbonamento mensile: dice di aver già speso tanto e non vuole buttare i soldi. Ogni volta che apre il corso si sente in colpa. Un'amica le propone di sospenderlo e di usare quel tempo per un progetto piccolo, ma Chiara non riesce a decidere.",
+  q: ["Quali soldi e quale tempo pesano davvero sulla decisione?", "Cosa faresti nei prossimi trenta giorni?"],
+  m: ["La fallacia dei costi sommersi", "L'effetto Zeigarnik", "Le mini-abitudini"],
+  sol: "La fallacia dei costi sommersi: i trecento euro già spesi non tornano, e continuare solo per non sprecarli aggiunge spesa senza benefici. Conta il costo futuro: l'abbonamento mensile e le ore che Chiara non dedica al progetto che vuole davvero.\n\nL'effetto Zeigarnik: i compiti non finiti restano in mente e generano un senso di colpa che spinge a riaprire il corso senza progredire. Le mini-abitudini: una scelta piccola e concreta, come dieci minuti al giorno su un progetto reale, funziona meglio di un corso lungo e pesante. La decisione più sensata è disdire l'abbonamento, tenere il primo modulo come base e dedicare un mese a un progetto piccolo con uno scopo chiaro."
+});
+CASI.push({
+  id: "c15", t: "La dieta del fine settimana",
+  st: "Matteo si impegna a mangiare sano dal lunedì al venerdì e a fare due corse a settimana. Ogni sabato però si concede una cena fuori con un dolce, e la domenica sente di aver rovinato tutto. Il lunedì ricomincia con più rigidità, finché il weekend successivo cede di nuovo. In sei mesi il peso è cambiato poco. Il medico gli suggerisce un approccio meno rigido, ma Matteo teme che senza regole non ci sarà più nessun risultato.",
+  q: ["Cosa alimenta il ciclo tra rigidità e cedimento?", "Quale regola semplice e sostenibile gli proporresti?"],
+  m: ["Il ciclo dell'abitudine", "L'autoefficacia", "Lo sconto iperbolico"],
+  sol: "Lo sconto iperbolico: il piacere immediato del sabato pesa molto più dei benefici lontani, e la rigidità della settimana rende la trasgressione ancora più attraente. Il ciclo dell'abitudine: un segnale (il sabato), una routine (la cena fuori) e una ricompensa (il piacere) si rinforzano. Il senso di colpa della domenica diventa un nuovo segnale che porta a ripartire con più rigidità.\n\nL'autoefficacia: più Matteo si sente incapace di tenere la regola, più la trasgressione sembra inevitabile. Una regola semplice, per esempio un dolce a settimana scelto in anticipo e nessun senso di colpa per il resto, rompe il ciclo. Il risultato dipende dalla costanza nel tempo, non da una settimana perfetta."
+});
+CASI.push({
+  id: "c16", t: "La cena di famiglia e la critica",
+  st: "Silvia ha organizzato la cena di Natale a casa sua. Il fratello critica in modo pungente le sue scelte di lavoro davanti a tutti. Silvia reagisce con sarcasmo, e la serata finisce in un silenzio gelido. Il giorno dopo vuole chiarire, ma non sa se parlarne in privato o aspettare che si calmi. Il fratello dice che lei non ascolta mai e che lui voleva solo aiutarla.",
+  q: ["Quale parte del conflitto nasce dal modo in cui è stato detto, e quale dal contenuto?", "Come imposteresti la conversazione di chiarimento?"],
+  m: ["Comunicazione nonviolenta", "Schiettezza accompagnata da cura", "L'errore fondamentale di attribuzione"],
+  sol: "Comunicazione nonviolenta: distinguere l'osservazione dal giudizio, e il bisogno dalla strategia, aiuta a capire cosa ciascuno voleva davvero. Il fratello forse cercava di proteggerla da un errore; Silvia ha sentito un attacco davanti agli altri. Partire dal bisogno, per esempio «ho bisogno di sentire che le mie scelte sono rispettate», apre la conversazione.\n\nSchiettezza accompagnata da cura: dire chiaramente cosa non è andato, senza smettere di mostrare affetto, evita che il fastidio si accumuli. L'errore fondamentale di attribuzione: entrambi attribuiscono al carattere dell'altro ciò che è anche effetto della situazione, cioè una cena davanti a tutti. La conversazione migliore è privata, breve, concreta, e non cerca di stabilire chi ha colpa."
+});
+CASI.push({
+  id: "c17", t: "Il lavoro che stanca senza motivo",
+  st: "Elena è project manager in un'agenzia. Le sue giornate sono piene di riunioni, messaggi e piccole decisioni, eppure a fine giornata non ha finito il lavoro importante. Ogni mattina perde un'ora a scegliere da quale attività partire. Il direttore le chiede più velocità. Elena pensa di dover lavorare di più, ma si sente già esausta.",
+  q: ["Cosa consuma le sue energie oltre al tempo?", "Quali tre cambiamenti proporresti per la settimana successiva?"],
+  m: ["Gestire l'energia, non solo il tempo", "La fatica decisionale", "Lavoro profondo"],
+  sol: "Gestire l'energia, non solo il tempo: Elena organizza le ore, ma non le energie. Le riunioni e le piccole decisioni la svuotano prima che arrivi il lavoro importante. La fatica decisionale: ogni scelta, anche piccola, consuma risorse, e la mattina passata a decidere da dove partire ne consuma parecchie.\n\nLavoro profondo: il lavoro che richiede concentrazione va protetto in blocchi senza interruzioni, per esempio due mattine a settimana senza riunioni né messaggi. Tre cambiamenti utili: fissare ogni sera il primo compito del giorno dopo, concentrare le riunioni in un pomeriggio, e chiedere al direttore di decidere insieme le priorità della settimana, invece di aumentare il ritmo."
+});
+CASI.push({
+  id: "c18", t: "Il sindaco e il parcheggio",
+  st: "Il Comune vuole eliminare gran parte dei parcheggi nel centro storico, per ridurre il traffico e rendere le strade più sicure. I commercianti protestano: temono di perdere i clienti che arrivano in auto. Il sindaco propone un test di sei mesi con più autobus e un piccolo pedaggio per chi entra in auto. Il consiglio comunale vuole sapere se la misura conviene davvero, prima di votare.",
+  q: ["Chi paga i costi e chi riceve i benefici della scelta?", "Quali effetti si vedranno solo dopo un anno?"],
+  m: ["Esternalità", "Il pensiero di secondo ordine", "Incentivi"],
+  sol: "Esternalità: il traffico ha costi che non pagano gli automobilisti, come l'inquinamento, il rumore e i rischi per i pedoni. Il valore del centro, però, dipende anche dalla possibilità di raggiungerlo. Chi guadagna e chi perde va calcolato per categorie, non solo dalle impressioni dei commercianti.\n\nIl pensiero di secondo ordine: se i parcheggi spariscono, qualche cliente resta a casa, ma altri arrivano a piedi o in autobus, e la strada diventa più piacevole per i negozi che restano. Incentivi: un pedaggio o un autobus gratuito cambiano il comportamento, quindi vanno misurati nel tempo. La scelta più solida è il test: misurare traffico, vendite e incidenti prima e dopo, con una data fissata per decidere."
+});
+CASI.push({
+  id: "c19", t: "La pizzeria in crisi",
+  st: "Mario gestisce una pizzeria da dieci anni. Gli incassi sono scesi del quindici per cento in un anno, e i margini sono quasi spariti. Pensa di abbassare i prezzi del dieci per cento per attirare più clienti. Il commercialista gli ricorda che il locale, il personale e l'affitto restano uguali anche con più coperti. Un amico gli suggerisce invece di alzare il prezzo di una pizza speciale, per comunicare qualità.",
+  q: ["Quanti clienti in più servono per compensare lo sconto del dieci per cento?", "Quale mossa faresti per prima, e come la misureresti?"],
+  m: ["Costi fissi e variabili", "Analisi costi-benefici", "Il prezzo come segnale di qualità"],
+  sol: "Costi fissi e variabili: affitto, personale e bollette restano uguali con più o meno coperti; le materie prime, invece, seguono i piatti venduti. Se il margine di una pizza è il quaranta per cento del prezzo, uno sconto del dieci per cento lo porta al trenta per cento del prezzo originale: per guadagnare lo stesso servono circa il trentatré per cento di clienti in più. Il conto va fatto prima di scegliere.\n\nAnalisi costi-benefici: confrontare il margine complessivo con e senza lo sconto, e stimare quanti clienti in più servono davvero, mostra se la mossa conviene. Il prezzo come segnale di qualità: un prezzo più alto su un prodotto speciale può comunicare valore, purché il prodotto sia percepito come tale. La mossa più sensata è testare un piatto più ricercato a prezzo più alto e misurare per un mese margini e clienti abituali, prima di toccare il listino."
+});
+CASI.push({
+  id: "c20", t: "Il progetto scolastico",
+  st: "In una classe terza di scuola media, la maestra Irene ha introdotto un sistema di punti: ogni compito consegnato vale un punto, e chi arriva a dieci ottiene un premio. In poche settimane i compiti arrivano tutti, ma gli studenti chiedono subito il punteggio, e quando il premio non c'è più nessuno si impegna. Irene si chiede se togliere i punti o cambiare sistema. Alcuni genitori sostengono che senza premi non si studia.",
+  q: ["Cosa succede alla curiosità degli studenti quando il compito diventa un modo per ottenere punti?", "Quale sistema proporresti per mantenere l'impegno?"],
+  m: ["Motivazione intrinseca ed estrinseca", "L'effetto Pigmalione", "Incentivi"],
+  sol: "Motivazione intrinseca ed estrinseca: quando un'attività piacevole o di valore viene ricompensata con un premio esterno, la motivazione può spostarsi dal piacere di imparare al premio. Gli studenti chiedono i punti, non la comprensione, e l'impegno si affievolisce quando il premio sparisce.\n\nL'effetto Pigmalione: le aspettative degli adulti influenzano il rendimento. Se Irene vede la classe come un gruppo che studia per i punti, rischia di confermare proprio quello scenario. Incentivi: un premio cambia il comportamento, ma va costruito con cura. La soluzione più equilibrata è dare un riscontro sul lavoro, con domande e commenti, riconoscere i progressi e non solo i risultati, e legare il lavoro a un progetto che gli studenti scelgono."
+});
+CASI.push({
+  id: "c21", t: "L'errore quasi fatale in ospedale",
+  st: "In un reparto di medicina interna, un infermiere ha quasi somministrato a un paziente una dose doppia di farmaco: se ne è accorto all'ultimo controllo, e il paziente non ha subito danni. Il primario vuole capire cosa è successo. Nella riunione emerge che il farmaco aveva due confezioni con nomi simili, la prescrizione era stata scritta in fretta, il turno era pieno e nessuno aveva segnalato prima il problema delle confezioni. Alcuni infermieri dicono che avrebbero voluto parlarne, ma temevano di sembrare impreparati.",
+  q: ["Quali barriere hanno fallito, e perché il problema è arrivato fino al paziente?", "Quale cambiamento renderebbe l'errore meno probabile e più facile da segnalare?"],
+  m: ["Il modello del formaggio svizzero", "Reazione a catena ed effetto domino", "Sicurezza psicologica"],
+  sol: "Il modello del formaggio svizzero: ogni difesa, come la prescrizione, la doppia verifica o il controllo visivo, ha dei buchi. Di solito l'incidente succede quando i buchi si allineano. Qui sono allineati: confezioni simili, prescrizione frettolosa, turno pieno, nessuna segnalazione precedente.\n\nReazione a catena ed effetto domino: un errore piccolo può trasformarsi in un danno grave se nessuna barriera lo ferma in tempo. Sicurezza psicologica: senza la certezza di non essere giudicati, gli infermieri hanno taciuto. È un problema di sistema, non di colpa individuale. Il cambiamento più utile è separare le confezioni simili negli scaffali, rendere facile e senza conseguenze personali la segnalazione dei quasi-errori, e rivedere la doppia verifica nei turni più pieni."
+});
+CASI.push({
+  id: "c22", t: "La cooperativa dei pescatori",
+  st: "In un porto del Mediterraneo, dodici pescatori usano la stessa area di pesca. Quest'anno il pescato è calato del trenta per cento. Ognuno sa che pescare di più conviene a sé, ma danneggia tutti gli altri nel lungo periodo. La cooperativa propone un limite di cattura per barca e controlli a campione. Due pescatori dicono che, se loro rispettano il limite, gli altri ne approfitteranno, e propongono di non aderire finché non lo fanno tutti.",
+  q: ["Perché ognuno ha un incentivo a pescare di più, anche sapendo che è dannoso?", "Quale regola renderebbe conveniente per tutti rispettare il limite?"],
+  m: ["Esternalità", "Il dilemma del prigioniero", "Teoria dei giochi"],
+  sol: "Esternalità: il pescatore che esce in più ottiene il guadagno, mentre il danno, cioè il pesce che non si riproduce, si distribuisce su tutti. Il costo non lo paga chi lo causa, e così la pesca eccessiva diventa la scelta razionale del singolo.\n\nIl dilemma del prigioniero e la teoria dei giochi: se ognuno sceglie in base al proprio interesse immediato, il risultato collettivo peggiora per tutti. Le regole funzionano quando cambiano il gioco: un limite verificato, controlli a campione, una sanzione credibile e un'interazione che si ripete nel tempo, così la collaborazione diventa il modo migliore di proteggere il proprio guadagno futuro. La soluzione più solida è iniziare con un limite chiaro e controlli reali, coinvolgendo gli stessi pescatori nel definire la regola."
+});
+
+/* Palestra del ragionamento, casi avanzati (3 di 4). Casi inventati, ispirati a situazioni comuni. */
+CASI.push({
+  id: "c23", t: "Il bando per la scuola nuova",
+  st: "Un Comune deve scegliere una ditta per costruire una nuova scuola. Il progetto dichiara diciotto mesi di lavori e un costo di 6,2 milioni di euro. Il tecnico comunale ricorda che opere pubbliche simili nella regione hanno spesso superato tempi e costi di molto. La ditta migliore propone un cronoprogramma ottimista e un ribasso di gara del dieci per cento. L'assessore vuole approvare subito il progetto, per aprire la scuola all'anno scolastico successivo.",
+  q: ["Quanto tempo e quanti soldi servirebbero, secondo le opere simili già completate?", "Quale clausola inseriresti nel contratto?"],
+  m: ["Visione interna e visione esterna", "La fallacia della pianificazione", "Ordine di grandezza"],
+  sol: "Visione interna e visione esterna: il progetto della ditta è la visione interna, costruita sui passaggi previsti. La visione esterna guarda alle opere simili già concluse nella regione e chiede quanto ci hanno messo davvero. Il tecnico porta la seconda, che di solito è più affidabile.\n\nLa fallacia della pianificazione: chi pianifica sottostima sistematicamente tempi e costi, perché immagina il percorso senza imprevisti. Ordine di grandezza: prima di discutere il dettaglio, si può stimare se il costo è plausibile confrontandolo con progetti analoghi per metro quadro e per aula. La scelta prudente è basare il bando su un budget che includa una riserva e una data realistica, valutando l'offerta non solo per il prezzo, ma per la credibilità del cronoprogramma."
+});
+CASI.push({
+  id: "c24", t: "Il vino che non si vende",
+  st: "Una piccola cantina della Valpolicella vende un rosso a otto euro, ma le bottiglie restano sugli scaffali dei negozi. Il titolare pensa di abbassare ancora il prezzo. Una consulente gli propone di alzarlo a quindici euro e di aggiungere una seconda etichetta a dodici, meno pregiata. Il titolare teme di sembrare arrogante. Le sue etichette elencano uvaggio, altitudine dei vigneti e anni di affinamento.",
+  q: ["Cosa comunica il prezzo a chi non conosce il vino?", "Come riscriveresti l'etichetta per parlare al cliente?"],
+  m: ["Il prezzo come segnale di qualità", "L'effetto esca", "Caratteristiche e benefici"],
+  sol: "Il prezzo come segnale di qualità: chi non conosce il vino usa il prezzo per capire quanto vale. A otto euro la bottiglia sembra una scelta qualunque; a quindici sembra una scelta da fare. Il prezzo non è solo un costo: è un messaggio.\n\nL'effetto esca: un'opzione in più, come la seconda etichetta a dodici euro, rende la bottiglia a quindici più attraente per confronto. Caratteristiche e benefici: l'etichetta elenca caratteristiche, ma il cliente compra un beneficio, come una serata con gli amici o una cena in famiglia. Riscrivere l'etichetta con le occasioni d'uso, e provare il nuovo prezzo per qualche settimana nei negozi migliori, funziona meglio che abbassarlo ancora."
+});
+CASI.push({
+  id: "c25", t: "Il quartiere che cambia",
+  st: "In un quartiere periferico di Torino chiudono i negozi storici e aprono solo uffici. Il Comune vuole un piano per riportare vita e commercio. L'ufficio tecnico propone di aprire piazze, abbassare i canoni per le nuove attività e finanziare eventi. Un residente osserva che, quando un caffè apre, altri locali cominciano ad aprire, ma che la rinascita non è mai stata programmata da nessuno.",
+  q: ["Perché la vitalità di un quartiere si autoalimenta a partire da un certo punto?", "Cosa farebbe un piano che lascia spazio alla spontaneità?"],
+  m: ["Massa critica", "Emergenza", "Sistemi adattivi complessi"],
+  sol: "Massa critica: un quartiere diventa vivo quando abbastanza persone e attività si trovano nello stesso posto. Sotto quella soglia gli interventi isolati non bastano; sopra, la crescita si sostiene da sola. Per questo un caffè isolato può chiudere, mentre tre locali vicini possono cambiare la zona.\n\nEmergenza: la vita del quartiere non è pianificata da nessuno; nasce dalle interazioni di molti attori, come clienti, proprietari e vicini. Sistemi adattivi complessi: ogni intervento cambia il comportamento degli altri, quindi il piano va verificato e corretto nel tempo. Un approccio utile è creare piccole condizioni favorevoli, come canoni ridotti per alcune attività vicine e spazi pubblici curati, e poi osservare cosa succede e rafforzare ciò che funziona."
+});
+CASI.push({
+  id: "c26", t: "La previsione dell'inflazione",
+  st: "Il consiglio di amministrazione di un'azienda di macchinari deve decidere quanto investire nei prossimi tre anni. Il direttore finanziario presenta la previsione di un'economia stabile, basata su un unico economista di fiducia. Un collega propone di raccogliere le stime di molti analisti, anche di chi lavora in altri settori, e di aggiornare la previsione ogni trimestre. Il presidente diffida di chi non si sbilancia.",
+  q: ["Cosa rende una previsione più affidabile di quella di un singolo esperto?", "Come useresti le previsioni per decidere l'investimento?"],
+  m: ["I comandamenti dei superprevisori", "Perché le previsioni degli esperti falliscono", "La saggezza della folla"],
+  sol: "I comandamenti dei superprevisori: chi prevede bene di solito aggiorna le proprie idee con i nuovi dati, usa più punti di vista, distingue ciò che sa da ciò che immagina e verifica le proprie previsioni nel tempo. La sicurezza non basta: conta la calibrazione, cioè la corrispondenza tra quanto si è sicuri e quanto si ha ragione.\n\nPerché le previsioni degli esperti falliscono: un singolo esperto, specializzato e sicuro di sé, tende a sovrastimare le proprie spiegazioni e a ignorare gli scenari alternativi. La saggezza della folla: le stime indipendenti di molte persone, se non si influenzano a vicenda, tendono a essere più accurate di quella del singolo. La decisione più solida usa una media di più previsioni, la confronta con uno scenario prudente e stabilisce in anticipo quali segnali indicherebbero di cambiare piano."
+});
+CASI.push({
+  id: "c27", t: "La startup che costruisce troppo",
+  st: "Giorgia vuole lanciare un'app per la spesa a domicilio. Ha un team di sei persone e otto mesi di tempo prima di esaurire i soldi. Il piano prevede di costruire tutte le funzioni, compresi il pagamento e il tracciamento dei corrieri, prima di mostrarla a un cliente. Un mentore le chiede: sai già che le persone pagherebbero per questo servizio? Giorgia risponde di no, ma dice che ha tutte le funzioni pronte da mesi.",
+  q: ["Qual è l'ipotesi più rischiosa del progetto?", "Cosa costruiresti nelle prossime due settimane?"],
+  m: ["Lean Startup", "Mettere alla prova l'ipotesi più rischiosa", "Il prodotto minimo utile a imparare"],
+  sol: "Mettere alla prova l'ipotesi più rischiosa: il rischio maggiore non è tecnico, ma sapere se qualcuno pagherebbe. Prima di costruire tutto, va verificata quella ipotesi con una prova semplice, come una pagina che propone il servizio e raccoglie prenotazioni, o una consegna fatta a mano per pochi clienti.\n\nIl prodotto minimo utile a imparare: basta la versione più piccola capace di dare una risposta, non il prodotto completo. Lean Startup: il ciclo costruisci, misura, impara riduce il tempo perso. Se nessuno ordina nelle prime settimane, la scelta giusta è cambiare direzione, prima di aver speso otto mesi. Se qualcuno ordina, si costruisce la funzione che quei clienti usano davvero."
+});
+CASI.push({
+  id: "c28", t: "Trenta richieste per un team piccolo",
+  st: "Il team di prodotto di una società di software riceve trenta richieste dagli utenti e dai commerciali, ma può farne solo tre per trimestre. Ogni richiesta arriva con un'urgenza dichiarata, spesso alta. Il responsabile vuole un criterio condiviso per scegliere, senza che la decisione sembri arbitraria. Alcuni commerciali minacciano di cambiare fornitore se la loro richiesta non entra nel prossimo trimestre.",
+  q: ["Quale criterio useresti per confrontare richieste così diverse?", "Come spiegheresti ai commerciali la scelta finale?"],
+  m: ["Il punteggio RICE", "La matrice impatto-sforzo", "Il metodo MoSCoW"],
+  sol: "Il punteggio RICE: per ogni richiesta si stimano quanti utenti tocca, quanto li cambia, quanto si è sicuri della stima e quanto costa farla. Il punteggio rende visibile il confronto e riduce la pressione di chi insiste di più.\n\nLa matrice impatto-sforzo: serve a separare le cose molto utili e facili da quelle costose e marginali, così si vede subito cosa conviene fare. Il metodo MoSCoW: dividere le richieste in indispensabili, importanti, opzionali e non previste nel trimestre rende chiaro cosa si promette. Ai commerciali si spiega il criterio, non solo il risultato: la richiesta che non entra oggi ha un punteggio più basso e una data in cui sarà riesaminata."
+});
+CASI.push({
+  id: "c29", t: "Le recensioni che sembrano vere",
+  st: "Un ristorante di Bologna ha recensioni quasi sempre positive. Da due settimane però ne arrivano dieci a cinque stelle in un solo giorno, tutte da profili nuovi e con frasi simili tra loro. Il titolare sospetta che un concorrente abbia comprato recensioni false. Pensa di rispondere pubblicamente accusando il concorrente, ma la responsabile social lo sconsiglia. Le recensioni vere, intanto, sono diventate meno numerose.",
+  q: ["Cosa succede alla fiducia nelle recensioni quando quelle false aumentano?", "Come verificheresti se le recensioni sono genuine, senza accusare nessuno?"],
+  m: ["Legge di Gresham", "Come veniamo truffati", "Il pensiero probabilistico"],
+  sol: "Legge di Gresham: quando circola una moneta cattiva, quella buona scompare dalla circolazione. Lo stesso accade con le recensioni: quelle false riducono la fiducia in tutte, e i clienti sinceri scrivono meno. Il danno è già in corso, anche se le recensioni false sono poche.\n\nCome veniamo truffati: le recensioni arrivano in ondate, da profili nuovi, con frasi simili: sono segnali tipici di manipolazione. Il pensiero probabilistico: una serie di dieci recensioni in un giorno ha una probabilità bassa di essere spontanea, ma non certezza. La scelta prudente è segnalare le recensioni sospette alla piattaforma, rispondere con un invito concreto alla trasparenza e cercare più fonti di fiducia, come clienti abituali e passaparola."
+});
+CASI.push({
+  id: "c30", t: "Il premio che spegne l'entusiasmo",
+  st: "Un'azienda di giochi per il cellulare ha un team creativo che lavora con passione. Il direttore introduce bonus legati ai ricavi di ciascun gioco. In pochi mesi i designer parlano solo di metriche, e alcune idee originali spariscono. Due dei migliori autori chiedono di andarsene, dicendo che il lavoro è diventato una gara per i bonus. Il direttore difende il sistema: i bonus sono un incentivo, e funzionano sempre.",
+  q: ["Cosa succede alla motivazione interna quando una ricompensa diventa il motivo per lavorare?", "Quale sistema di riconoscimento proporresti?"],
+  m: ["Motivazione intrinseca ed estrinseca", "Gli incentivi creano la cultura", "Incentivi"],
+  sol: "Motivazione intrinseca ed estrinseca: quando un'attività piacevole viene premiata con un bonus legato a un risultato misurabile, la motivazione può spostarsi dal piacere di creare al premio. Le idee rischiose, che all'inizio portano pochi ricavi, diventano meno attraenti.\n\nGli incentivi creano la cultura: ciò che viene premiato diventa ciò che la squadra fa, e ciò che non viene misurato scompare. Incentivi: i bonus legati ai ricavi non sono sbagliati in sé, ma vanno combinati con obiettivi di qualità e con riconoscimenti per il lavoro creativo. Una soluzione più equilibrata è un bonus di squadra per i lanci riusciti, più uno spazio protetto per le idee sperimentali che non vengono valutate per i ricavi immediati."
+});
+CASI.push({
+  id: "c31", t: "Il pilota e l'automazione",
+  st: "Una compagnia aerea ha adottato sistemi automatici che gestiscono quasi tutte le fasi del volo. Gli equipaggi sono più rilassati e gli incidenti ordinari sono diminuiti. Un'indagine segnala però che, in una situazione rara, il pilota ha faticato a riprendere il controllo manuale, perché esercita le manovre sempre meno. La direzione valuta se ridurre le ore di simulazione per contenere i costi.",
+  q: ["Perché l'automazione che riduce gli errori comuni può aumentare il rischio nei casi rari?", "Quale programma di addestramento proporresti?"],
+  m: ["Il paradosso dell'automazione", "Pratica deliberata", "Il modello del formaggio svizzero"],
+  sol: "Il paradosso dell'automazione: più un sistema automatico fa il lavoro, meno le persone si esercitano a farlo a mano. Gli errori comuni diminuiscono, ma quando il sistema fallisce, l'operatore è meno preparato proprio nel momento più difficile.\n\nPratica deliberata: le abilità rare e critiche richiedono esercizio mirato e regolare, anche simulato, che tenga viva la capacità di intervenire. Il modello del formaggio svizzero: l'automazione è un'altra difesa con dei buchi, e nelle situazioni rare i buchi si allineano. Ridurre le simulazioni per risparmiare sarebbe il taglio più rischioso. La scelta più sensata è mantenere le ore di addestramento e renderle più mirate sulle manovre manuali che il sistema non copre."
+});
+CASI.push({
+  id: "c32", t: "I dati dei clienti",
+  st: "Una catena di abbigliamento vuole usare i dati d'acquisto per proporre a ogni cliente offerte personalizzate. Il team marketing è entusiasta: gli incassi potrebbero crescere del quindici per cento. Il responsabile legale ricorda che molti clienti non sanno quali dati vengono raccolti. Una cliente abituale scrive sui social che si è sentita seguita dopo aver cercato un regalo. La direzione deve decidere se procedere.",
+  q: ["Cosa rischia l'azienda se la personalizzazione sembra spiare i clienti?", "Come useresti i dati per guadagnare fiducia invece di perderla?"],
+  m: ["L'equazione della fiducia", "La bolla dei filtri", "Esternalità"],
+  sol: "L'equazione della fiducia: la fiducia cresce con affidabilità e competenza, e cala quando sembra che l'altro agisca solo nel proprio interesse. Un'offerta che sembra spiare il cliente aumenta la diffidenza, e il danno non si misura solo sulle vendite di oggi.\n\nLa bolla dei filtri: la personalizzazione spinge sempre verso ciò che il cliente ha già mostrato di volere, e rischia di ridurre la scoperta di prodotti nuovi e la fiducia nel marchio. Esternalità: il costo di un cliente deluso ricade sul marchio e sugli altri clienti, non sul solo reparto marketing. La scelta più solida è dire chiaramente quali dati si usano, dare ai clienti il controllo e misurare la fiducia insieme alle vendite, prima di estendere il sistema."
+});
+CASI.push({
+  id: "c33", t: "La promessa del venti per cento",
+  st: "Un amico di Luca gli presenta un fondo che promette il venti per cento di rendimento annuo, con garanzie quasi certe e pochi dettagli sulla strategia. Il fondo accetta versamenti solo entro la settimana, per un «posto riservato». Luca ha messo da parte cinquemila euro e vorrebbe investirli tutti. Il suo consulente ricorda che rendimenti così alti sono rari nel lungo periodo, e che le offerte con scadenze molto strette meritano attenzione.",
+  q: ["Qual è il rendimento atteso se si considera anche la possibilità di perdere tutto?", "Quali domande farebbe Luca prima di versare un euro?"],
+  m: ["Il signor Mercato", "Il valore atteso", "Come veniamo truffati"],
+  sol: "Il valore atteso: il rendimento promesso va pesato con la probabilità che accada davvero, compresa quella di perdere tutto. Se la probabilità di perdita è anche solo piccola, il valore atteso può essere molto più basso della promessa.\n\nIl signor Mercato: nella metafora di Graham, il mercato propone prezzi e offerte ogni giorno; sta a noi decidere se accettarli, senza farci guidare dall'urgenza. Come veniamo truffati: scadenze strette, «posti riservati», garanzie quasi certe e pochi dettagli sono segnali tipici di truffa. Luca dovrebbe chiedere il prospetto ufficiale, verificare che l'intermediario sia autorizzato e non investire tutta la somma, perché un'offerta seria non scompare in una settimana."
+});
+
+/* Palestra del ragionamento, casi avanzati (4 di 4). Casi inventati, ispirati a situazioni comuni. */
+CASI.push({
+  id: "c34", t: "La presentazione con quaranta diapositive",
+  st: "Una consulente deve presentare al cliente i risultati di un'analisi di sei mesi. La presentazione ha quaranta diapositive, con grafici dettagliati e la metodologia nelle prime quindici. Il cliente è il direttore generale, che ha quindici minuti. La consulente vuole mostrare tutto il lavoro, per dimostrare che ha fatto bene il suo compito. Il suo capo le chiede di ridurre il numero di diapositive.",
+  q: ["Cosa vuole sapere davvero il direttore generale?", "Come struttureresti i primi tre minuti?"],
+  m: ["La piramide di Minto e SCQA", "Pubblico", "Fare domande migliori"],
+  sol: "Pubblico: il lavoro è importante per la consulente, ma il pubblico ha bisogno della conclusione e della decisione da prendere. Una presentazione che mostra tutta la fatica dimostra il lavoro; una presentazione per il direttore deve mostrare la scelta.\n\nLa piramide di Minto e SCQA: si parte dalla risposta, poi si danno le ragioni principali, e solo dopo i dettagli. SCQA aiuta a costruire l'apertura: situazione condivisa, complicazione, domanda e risposta. Fare domande migliori: prima della presentazione, la consulente può chiedere al direttore quale decisione deve prendere e quale dato lo farebbe cambiare idea. La versione giusta ha poche diapositive: la raccomandazione, tre ragioni, due rischi e un'appendice con la metodologia per chi la vuole."
+});
+CASI.push({
+  id: "c35", t: "Il discorso sui tagli",
+  st: "Il CEO di un'azienda di trasporti deve annunciare un piano di riorganizzazione che porta a centocinquanta esuberi, con una parte dei lavori spostata in un'altra regione. I dipendenti sono preoccupati e diffidenti. Il CEO ha preparato un discorso con dati sui conti e una frase di incoraggiamento alla fine. Il direttore delle risorse umane gli dice che i dipendenti vogliono sapere perché, e cosa succederà a loro.",
+  q: ["Quali tre leve servono in un annuncio così difficile?", "Come aprirebbe il CEO il suo discorso?"],
+  m: ["La retorica di Aristotele", "L'equazione della fiducia", "La gerarchia del disaccordo"],
+  sol: "La retorica di Aristotele: l'etica (ethos) richiede di mostrare rispetto e responsabilità, la emotività (pathos) di riconoscere la perdita, e la logica (logos) i dati e le ragioni. Il discorso del CEO ha solo logos e una frase di pathos, poco credibile.\n\nL'equazione della fiducia: credibilità, affidabilità e attenzione verso le persone contano più dei dati. Un annuncio che parte dai conti e non dalle persone aumenta la diffidenza. La gerarchia del disaccordo: le critiche più utili riguardano il merito, non le persone, e vanno accolte con domande aperte. La prima frase deve riconoscere la difficoltà, dire cosa succederà e a chi, e impegnarsi a rispondere alle domande, anche le più dure, nei giorni successivi."
+});
+CASI.push({
+  id: "c36", t: "La notizia che esplode sui social",
+  st: "Un'azienda alimentare scopre che un lotto di prodotti può contenere un contaminante. Il ritiro è già in corso, ma sui social circola un video con voci allarmistiche. Il responsabile comunicazione propone di aspettare i risultati di laboratorio prima di dire qualcosa. Un collega teme che il silenzio venga letto come un'ammissione di colpa, e che i clienti smettano di fidarsi.",
+  q: ["Cosa crea il silenzio in un'emergenza, per i clienti e per i giornalisti?", "Quale comunicazione faresti nelle prime due ore?"],
+  m: ["La spirale del silenzio", "Le richieste di attenzione", "Persuadere o costringere"],
+  sol: "La spirale del silenzio: quando un'azienda tace, chi parla di più occupa lo spazio, e le voci allarmistiche sembrano la maggioranza. Il silenzio non è neutro: viene riempito da altri.\n\nLe richieste di attenzione: in un'emergenza le persone chiedono informazioni immediate, chiare e sincere, e ogni ritardo sembra reticenza. Persuadere o costringere: meglio convincere con i fatti che rassicurare a parole, perché le frasi tranquillizzanti senza dati aumentano il sospetto. La risposta migliore è dire subito ciò che si sa, ciò che non si sa ancora e quando lo si saprà, indicare cosa devono fare i clienti che hanno acquistato il prodotto, e aggiornare con regolarità."
+});
+CASI.push({
+  id: "c37", t: "Il cliente che ha aspettato troppo",
+  st: "Un cliente di un'impresa di traslochi ha aspettato sei ore il camion, senza ricevere alcuna notizia. Ora scrive una mail furiosa: minaccia una recensione negativa e di non pagare. L'addetta al servizio clienti vorrebbe rispondere con le scuse standard e uno sconto. Il titolare chiede di scrivere una risposta personale, ma non sa cosa mettere nella lettera.",
+  q: ["Di cosa ha bisogno davvero il cliente, oltre allo sconto?", "Come scriveresti la prima frase della risposta?"],
+  m: ["Ascoltare davvero", "Dare un riscontro utile", "Comunicazione nonviolenta"],
+  sol: "Ascoltare davvero: il cliente non vuole soltanto uno sconto. Ha perso una mattina, ha organizzato male la giornata e non ha ricevuto nessuna comunicazione. Prima di rispondere serve riassumere ciò che ha vissuto, per dimostrare di averlo capito.\n\nDare un riscontro utile: la risposta deve dire cosa è successo, cosa cambierà e cosa si fa adesso, con dettagli concreti e una data. Comunicazione nonviolenta: separare il fatto (sei rimasto ad aspettare sei ore) dal giudizio sull'azienda, e riconoscere il bisogno (essere informati) aiuta a ridurre la tensione. Una prima frase come «Hai aspettato sei ore senza notizie, e hai ragione a essere arrabbiato» apre la strada alle scuse, al rimborso e alla spiegazione."
+});
+CASI.push({
+  id: "c38", t: "La vendita che dura un anno",
+  st: "Un venditore di software per la logistica sta trattando con un'azienda da dieci mesi. Il cliente ha chiesto più volte presentazioni, ma non ha mai firmato. Il venditore ha offerto sconti e funzioni in più. Il suo responsabile gli chiede un piano per chiudere entro il trimestre. Il cliente, nel frattempo, valuta altri tre fornitori, ognuno con un'offerta diversa.",
+  q: ["Cosa manca nella trattativa: un prezzo più basso o un'idea nuova?", "Come cambieresti il modo di presentare il valore al cliente?"],
+  m: ["La vendita Challenger", "I sei principi di influenza di Cialdini", "Il paradosso della scelta"],
+  sol: "La vendita Challenger: il venditore più efficace insegna al cliente qualcosa che non sapeva sui propri costi o rischi, adatta il messaggio alla sua organizzazione e prende il controllo del processo con una proposta chiara. Qui il venditore ha offerto sconti e funzioni, ma non una nuova prospettiva.\n\nI sei principi di influenza di Cialdini: reciprocità, impegno, riprova sociale e autorità hanno un ruolo, ma funzionano meglio se il cliente sente che la decisione è sua, e non uno sconto a scadenza. Il paradosso della scelta: tre fornitori con offerte diverse rendono più difficile decidere, e il cliente può rinviare. Il venditore può proporre un confronto semplice, con i costi attuali del cliente e un solo criterio di scelta, e fissare un prossimo passo concreto."
+});
+CASI.push({
+  id: "c39", t: "Il regalo che nessuno usa",
+  st: "In una famiglia, ogni Natale ci si scambia regali costosi, ma molti restano nei cassetti. Marco ha speso centocinquanta euro per una sorella che, come ha scoperto, non usa quasi niente di ciò che riceve. Quest'anno propone di limitare i regali a un budget di trenta euro, o di scambiarsi esperienze. Un cugino dice che il regalo deve sorprendere, non essere utile.",
+  q: ["Quanto valore si perde quando un regalo non corrisponde a ciò che la persona vuole?", "Quale regola proporresti alla famiglia?"],
+  m: ["L'inefficienza dei regali", "Il consumo vistoso", "L'effetto dotazione"],
+  sol: "L'inefficienza dei regali: un regalo scelto senza conoscere i gusti del destinatario vale spesso meno di ciò che costa a chi lo compra. La perdita è netta: il budget speso non torna sotto forma di uso.\n\nIl consumo vistoso: spendere molto per mostrare affetto o status spinge a comprare oggetti appariscenti, che però non sono quelli più utili. L'effetto dotazione: chi possiede un oggetto tende a valutarlo più di quanto farebbe prima di averlo, e chi regala non vede il valore che l'oggetto avrà per chi lo riceve. La regola più sensata è un budget basso e una lista di desideri condivisa, oppure un regalo di esperienza scelto insieme. La sorpresa resta, ma si basa sulla conoscenza reciproca, non sul prezzo."
+});
+CASI.push({
+  id: "c40", t: "Il software che non si può lasciare",
+  st: "Un'impresa di trenta dipendenti deve scegliere una piattaforma per gestire contabilità, magazzino e clienti. Il fornitore più economico offre un prezzo per utente molto basso, ma i dati si esportano solo in un formato proprietario. Un altro fornitore costa il doppio, con dati esportabili liberamente. L'amministratore pensa che il primo sia la scelta più razionale. Il responsabile IT chiede quanto costerebbe, tra cinque anni, cambiare piattaforma.",
+  q: ["Quale costo conta davvero nel tempo, oltre al canone mensile?", "Quali conseguenze produce la scelta tra cinque anni?"],
+  m: ["Costi fissi e variabili", "L'effetto lock-in", "Il pensiero di secondo ordine"],
+  sol: "Costi fissi e variabili: il canone per utente è un costo variabile e visibile, ma la migrazione è un costo futuro spesso molto più alto. Il confronto va fatto sul costo totale, incluse le ore di esportazione e i rischi di interruzione.\n\nL'effetto lock-in: quando cambiare costa troppo, il cliente resta anche se il prezzo sale o il servizio peggiora. Il pensiero di secondo ordine: il fornitore più economico è conveniente nel primo anno, ma dal quarto il potere contrattuale è passato a lui. La scelta più solida è valutare il costo di uscita prima di firmare, chiedere garanzie sull'esportazione dei dati e preferire il fornitore che lascia la porta aperta, anche se costa di più oggi."
+});
+CASI.push({
+  id: "c41", t: "La catena di panifici",
+  st: "Una catena di sette panifici in Emilia vuole crescere. Il fondatore propone di aprire un punto vendita a Milano, di vendere anche pasta fresca e di lanciare un'app di consegna. Ogni proposta ha sostenitori entusiasti. Una collaboratrice chiede: cosa vorranno i nostri clienti tra dieci anni, e cosa non cambierà mai? Il fondatore non ha una risposta chiara.",
+  q: ["Quali scelte rendono la strategia coerente, e quali la disperdono?", "Su cosa costruiresti la crescita dei prossimi cinque anni?"],
+  m: ["La strategia come insieme di scelte", "Ciò che non cambia", "La strategia dell'oceano blu"],
+  sol: "La strategia come insieme di scelte: una strategia è un insieme coerente di scelte su cosa fare e cosa non fare. Tre proposte diverse, senza un filo comune, non sono una strategia ma un elenco di desideri.\n\nCiò che non cambia: la domanda della collaboratrice cerca ciò che resterà vero per dieci anni, per esempio pane buono, vicinanza, prezzi giusti. Su quello si costruiscono le scelte. La strategia dell'oceano blu: invece di competere in un mercato affollato, si cerca uno spazio dove la concorrenza conta poco, per esempio un servizio di pane di qualità con ritiro e consegna programmati nel quartiere. La catena dovrebbe scegliere una sola direzione coerente con ciò che non cambia, e rinviare le altre."
+});
+CASI.push({
+  id: "c42", t: "Il sistema che sbaglia con una logica sensata",
+  st: "Una banca regionale usa un modello automatico per decidere quali richieste di prestito approvare. Il modello è accurato nei test, ma nell'ultimo anno ha respinto molte richieste di giovani che lavorano in settori nuovi. Il team scopre che il modello ha imparato che il codice postale di residenza è legato al rischio, anche se la causa vera è il reddito. Un funzionario si fida del sistema perché le risposte sembrano sempre motivate.",
+  q: ["Perché un modello con buoni risultati nei test può penalizzare alcune persone?", "Quale controllo aggiungeresti prima di usarlo di nuovo?"],
+  m: ["Correlazione e causalità", "L'effetto ELIZA", "Il paradosso dell'automazione"],
+  sol: "Correlazione e causalità: il modello ha trovato una correlazione utile nei dati storici, ma non una causa. Il codice postale è un indicatore indiretto di altre condizioni, e la correlazione si rompe quando cambiano le persone e i settori.\n\nL'effetto ELIZA: le persone attribuiscono comprensione a un sistema che produce risposte fluide, e così si fidano di spiegazioni solo apparenti. Il paradosso dell'automazione: con il modello, il funzionario controlla meno e conosce meno i casi difficili. Servono un controllo umano sui rifiuti, un'analisi dei gruppi colpiti e una verifica delle variabili legate al reddito, prima di riattivare il sistema."
+});
+CASI.push({
+  id: "c43", t: "Lo sport scelto dai genitori",
+  st: "Sara ha dodici anni e gioca a calcio da due stagioni con poco entusiasmo. Il padre, ex nuotatore, l'ha iscritta anche a un corso di nuoto agonistico, con allenamenti cinque giorni a settimana. Sara dice che le piacerebbe fare arrampicata, ma non osa parlarne. Il padre ripete che il nuoto le darà una disciplina che il calcio non le dà. La madre non è convinta, ma non sa come intervenire.",
+  q: ["Cosa sta comunicando il padre con le sue aspettative?", "Come aiuteresti Sara a scoprire cosa la appassiona davvero?"],
+  m: ["Imparare giocando", "L'effetto Pigmalione", "Coltivare la passione invece di seguirla"],
+  sol: "L'effetto Pigmalione: le aspettative degli adulti influenzano il comportamento dei ragazzi. Il padre vede in Sara una nuotatrice, e Sara si adegua per non deluderlo. La sua voce, che propone l'arrampicata, non trova spazio.\n\nImparare giocando: provare sport diversi con curiosità e poca pressione aiuta a scoprire cosa piace, senza trasformare ogni attività in un obbligo. Coltivare la passione invece di seguirla: l'interesse nasce dalla competenza e dal controllo che si costruiscono provando, non da una passione già chiara. La soluzione migliore è far provare l'arrampicata per un mese, lasciando a Sara la scelta, e riconoscere che la disciplina si costruisce anche in un'attività che le piace."
+});
+CASI.push({
+  id: "c44", t: "Cambiare vita a quarantacinque anni",
+  st: "Franco ha quarantacinque anni e lavora da vent'anni come contabile. Ha sempre sognato di aprire una piccola falegnameria. Un amico gli dice che dovrebbe seguire la sua passione e lasciare tutto. Un altro gli dice che un lavoro sicuro vale più di un sogno. Franco guarda gli annunci di chi ha cambiato strada a cinquant'anni e si sente in ritardo rispetto a loro.",
+  q: ["Quali domande aiuterebbero Franco a scegliere, oltre al sogno?", "Quale passo di prova faresti prima di decidere?"],
+  m: ["Ikigai: ragioni per vivere", "Coltivare la passione invece di seguirla", "Il pericolo di paragonarsi agli altri"],
+  sol: "Ikigai: ragioni per vivere: il modello invita a cercare l'intersezione tra ciò che si ama, ciò in cui si è bravi, ciò di cui il mondo ha bisogno e ciò per cui si può essere pagati. Franco può usarlo per capire cosa unisce la falegnameria alle sue competenze di contabile, per esempio la precisione e la gestione dei costi.\n\nColtivare la passione invece di seguirla: la passione spesso nasce dalla competenza e dal controllo che si costruiscono facendo, non prima di farlo. Il pericolo di paragonarsi agli altri: guardare chi ha cambiato strada e ha avuto successo crea un confronto distorto, perché non si vedono gli insuccessi. La decisione più utile è un passo di prova: un corso serale, qualche lavoro su commissione nel fine settimana e una scadenza per valutare i risultati prima di lasciare il lavoro attuale."
+});
+
 /* Atlante visivo, parte 1 di 3: [titolo del modello, forma, etichette].
    Forme: ciclo, flusso, scala, imbuto, piramide, matrice, bersaglio, contrasto, venn, centro,
    curva, linea, colonne, albero, triangolo, elenco, strati, formula, T, rete.
@@ -6743,7 +7077,7 @@ const BOOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke
 /* ---------- storage: everything stays in this browser, works without internet ---------- */
 const KEY = "zo-offline-v1";
 let S = { order: "essenziale", ritmo: 3, seed: 0, current: null, startedAt: {}, done: {}, quiz: {}, ex: {}, rev: {}, fc: {}, journal: [], nome: "",
-  prog: {}, rules: {}, day: {}, streak: {}, introSeen: false };
+  prog: {}, rules: {}, day: {}, streak: {}, pal: {}, introSeen: false };
 function load() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
@@ -6758,7 +7092,7 @@ function load() {
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -6846,6 +7180,7 @@ function route() {
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
   if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
   if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
+  if (h === "palestra") { view.name = h; setTab("biblioteca"); gymCase = null; return renderGym(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -6922,6 +7257,7 @@ function renderLibrary() {
     <h1>Biblioteca</h1>
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
     <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
+    <a class="atl-cta" href="#palestra">Palestra del ragionamento<span>${GYM_EX.length} esercizi di trasferimento e ${CASI.length} casi avanzati per usare i modelli</span></a>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
@@ -8112,6 +8448,129 @@ SIMS.push({
       + `<p class="small muted">Teal: capacità. Arancio: carico.</p>`;
   }
 });
+
+/* Palestra del ragionamento: 465 esercizi di trasferimento (il campo tr di data/17-plus.js, uno per modello)
+   e 44 casi avanzati inventati (data/18-casi-*.js) in cui servono più modelli insieme.
+   Nessun voto: prima rispondi con parole tue, poi confronti con il modello e con il suo uso. */
+const GYM_EX = shuffled(MODELS.filter((m) => PLUS_[m.title]?.tr), 2612);
+let gymTab = "ex", gymCase = null;
+
+/* Progressi in S.pal: i (posizione nell'ordine degli esercizi), ex (modelli segnati come capiti), cs (casi letti). */
+function palS() {
+  if (!S.pal || typeof S.pal !== "object") S.pal = {};
+  if (!S.pal.ex || typeof S.pal.ex !== "object") S.pal.ex = {};
+  if (!S.pal.cs || typeof S.pal.cs !== "object") S.pal.cs = {};
+  if (!Number.isInteger(S.pal.i) || S.pal.i < 0) S.pal.i = 0;
+  return S.pal;
+}
+const palOk = () => Object.keys(palS().ex).filter((k) => palS().ex[k]).length;
+
+/* Pagina della palestra: esercizi e casi, scelti con i pulsanti in alto. */
+function renderGym() {
+  setTop(backBtn());
+  bindBack();
+  palS();
+  app.innerHTML = `<div class="stack">
+    <h1>Palestra del ragionamento</h1>
+    <p class="muted">Qui usi i modelli su situazioni nuove. Prima prova a rispondere con parole tue, poi scopri il modello e come si applica.</p>
+    <div class="toggle" role="group" aria-label="Cosa esercitare">
+      <button data-gy="ex" aria-pressed="${gymTab === "ex"}">Esercizi · ${GYM_EX.length}</button>
+      <button data-gy="casi" aria-pressed="${gymTab === "casi"}">Casi · ${CASI.length}</button>
+    </div>
+    <div id="gymBody"></div>
+  </div>`;
+  const draw = () => (gymTab === "casi" ? drawCasi($("#gymBody")) : drawEx($("#gymBody")));
+  draw();
+  app.querySelectorAll("[data-gy]").forEach((b) => b.addEventListener("click", () => {
+    gymTab = b.dataset.gy; gymCase = null;
+    app.querySelectorAll("[data-gy]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw();
+  }));
+}
+
+/* Un esercizio alla volta: la situazione, una risposta libera (non salvata), poi il modello.
+   «Mostra» aggiorna solo la parte sotto, così la risposta scritta resta sullo schermo. */
+function drawEx(body) {
+  const p = palS(), n = GYM_EX.length;
+  if (p.i >= n) {
+    body.innerHTML = `<div class="stack">
+      <p>Hai fatto tutti i ${n} esercizi. Capiti: ${palOk()}.</p>
+      <p class="muted small">L'ordine è sempre lo stesso. I modelli segnati come capiti restano segnati.</p>
+      <div><button class="primary" id="gymAgain">Ricomincia da capo</button></div>
+    </div>`;
+    $("#gymAgain").addEventListener("click", () => { palS().i = 0; save(); renderGym(); });
+    return;
+  }
+  const m = GYM_EX[p.i];
+  body.innerHTML = `<article class="stack pal-ex">
+    <p class="small muted">Esercizio ${p.i + 1} di ${n} · capiti ${palOk()}</p>
+    <p class="pal-text">${esc(PLUS_[m.title].tr)}</p>
+    <label class="pal-ans">La tua risposta (facoltativa, non viene salvata)
+      <textarea id="gymAns" rows="4"></textarea></label>
+    <div id="gymBox"><button class="primary" id="gymShow">Mostra il modello</button></div>
+  </article>`;
+  $("#gymShow").addEventListener("click", () => {
+    $("#gymBox").innerHTML = `<div class="pal-sol stack">
+      <span class="eyebrow">Il modello</span>
+      <h3><a href="#m-${m.slug}">${esc(m.title)}</a></h3>
+      <p class="muted">${esc(m.tag)}</p>
+      <p>${esc(m.sp)}</p>
+      <div class="row">
+        <button class="primary" id="gymOk">L'ho capito</button>
+        <button class="ghost" id="gymNext">Non ancora, avanti</button>
+      </div>
+    </div>`;
+    $("#gymOk").addEventListener("click", () => { p.ex[m.slug] = true; p.i += 1; save(); renderGym(); });
+    $("#gymNext").addEventListener("click", () => { p.i += 1; save(); renderGym(); });
+  });
+}
+
+/* Elenco dei casi: titolo, modelli coinvolti e un segno per i casi già letti. */
+function drawCasi(body) {
+  if (gymCase) return drawCaso(body, gymCase);
+  const cs = palS().cs;
+  body.innerHTML = `<div class="stack">
+    <p class="small muted">Ogni caso è inventato ma verosimile. Leggilo, rispondi alle domande, poi confronta il tuo ragionamento con quello proposto.</p>
+    ${CASI.map((c) => `<button class="pal-case${cs[c.id] ? " read" : ""}" data-case="${c.id}">
+      <span class="pal-case-t">${esc(c.t)}</span>
+      <span class="small muted">${c.m.map((t) => esc(t)).join(" · ")}</span>
+      ${cs[c.id] ? `<span class="pill ok">letto</span>` : ""}
+    </button>`).join("")}
+  </div>`;
+  body.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", () => { gymCase = b.dataset.case; renderGym(); }));
+}
+
+/* Un caso: la situazione e le domande; il ragionamento compare solo quando lo chiedi. */
+function drawCaso(body, id) {
+  const c = CASI.find((x) => x.id === id);
+  if (!c) { gymCase = null; return drawCasi(body); }
+  body.innerHTML = `<article class="stack pal-caso">
+    <div class="row"><button class="ghost" id="gymBack">← Tutti i casi</button><span class="pill orange">Caso inventato</span></div>
+    <h2>${esc(c.t)}</h2>
+    <p class="pal-st">${esc(c.st)}</p>
+    <h3>Domande</h3>
+    <ol class="pal-q">${c.q.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+    <div id="gymSol"><button class="primary" id="gymReveal">Mostra come ragionare</button></div>
+  </article>`;
+  $("#gymBack").addEventListener("click", () => { gymCase = null; renderGym(); });
+  $("#gymReveal").addEventListener("click", () => {
+    palS().cs[c.id] = true; save();
+    const next = CASI[(CASI.indexOf(c) + 1) % CASI.length];
+    $("#gymSol").innerHTML = solHTML(c) + `<div class="row"><button class="ghost" id="gymNextCase">Caso successivo</button></div>`;
+    $("#gymNextCase").addEventListener("click", () => { gymCase = next.id; renderGym(); });
+  });
+}
+
+/* Il ragionamento di un caso: i modelli usati, con il link alla scheda, e i paragrafi della soluzione. */
+function solHTML(c) {
+  const ms = c.m.map((t) => BY_T[t]).filter(Boolean);
+  return `<div class="pal-sol stack">
+    <span class="eyebrow">Modelli usati</span>
+    <ul class="pal-models">${ms.map((m) => `<li><a href="#m-${m.slug}">${esc(m.title)}</a><span class="small muted"> · ${esc(m.tag)}</span></li>`).join("")}</ul>
+    <span class="eyebrow">Come ragionare</span>
+    ${c.sol.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}
+  </div>`;
+}
 
 /* ====================================================================
    La sessione di oggi: circa 10 minuti, una schermata alla volta.

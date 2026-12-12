@@ -10,6 +10,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Un solo file.** Tutta l'app sta in `zo.html`, che si apre in qualsiasi browser.
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
 - **Atlante visivo** (ZO 2): 84 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
+- **Palestra del ragionamento** (ZO 2): 465 esercizi di trasferimento e 44 casi avanzati, dalla Biblioteca. Vedi «Palestra del ragionamento» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -39,7 +40,8 @@ Lo script incolla in un unico file, in quest'ordine:
 4. `models.js`;
 5. `app.js`;
 6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
-7. `session.js`.
+7. `gym*.js` (la Palestra del ragionamento);
+8. `session.js`.
 
 Tutto finisce in un unico `<script>`. Per questo:
 - le variabili dichiarate in un file sono visibili negli altri;
@@ -62,6 +64,8 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/atlas-2.js` | Le altre forme (`DG.curva`, `DG.albero`, `DG.rete`, …) e `diagramSVG`, che disegna un diagramma. |
 | `zo-src/atlas-3.js` | La pagina Atlante visivo (`renderAtlas`), e il diagramma e il simulatore nella scheda del modello. |
 | `zo-src/sim-1.js`, `zo-src/sim-2.js` | `SIMS`: i 18 simulatori (comandi, testo e calcolo). |
+| `zo-src/data/18-casi-1.js` … `18-casi-4.js` | `CASI`: i 44 casi della Palestra del ragionamento (vedi più sotto). |
+| `zo-src/gym.js` | La Palestra del ragionamento (`renderGym`): esercizi, casi e i progressi in `S.pal`. |
 | `zo-src/build.py` | Lo script che genera `zo.html`. |
 | `zo-src/*.md` | Appunti sulle fonti dei modelli. Non servono per far funzionare l'app. |
 
@@ -104,7 +108,7 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 |---|---|
 | `st` | La storia da ricordare: 35–75 parole, italiano semplice. La mostrano la scheda, la lezione e l'indizio del ripasso. |
 | `ev` | Su cosa si basa: `m` matematica e logica, `s` scienza consolidata, `a` analogia dalla scienza, `r` ricerca solida, `d` ricerca discussa, `e` regola empirica, `p` strumento pratico, `f` saggezza e filosofia. Le frasi che spiegano ogni livello sono in `EV`, in `app.js`. |
-| `tr` | Un esercizio di trasferimento in un ambito nuovo. Per ora non è mostrato: servirà alla Palestra. |
+| `tr` | Un esercizio di trasferimento in un ambito nuovo. Lo mostra la Palestra del ragionamento, uno alla volta (vedi più sotto). |
 | `l` | Collegamenti con altri modelli: `s` si somiglia, `c` si combina, `o` fa da contrappeso. Valgono nei due sensi. Per ora non sono mostrati: serviranno al Reticolo. |
 
 **Regole per le storie:**
@@ -163,6 +167,31 @@ SIMS.push({
 - Il titolo in `DIAG` e in `m` deve essere quello esatto della scheda, altrimenti il diagramma o il simulatore non compare. L'`id` di ogni simulatore deve essere unico.
 - I numeri «84 diagrammi» e «18 simulatori» nelle pagine si aggiornano da soli.
 
+## Palestra del ragionamento (esercizi e casi)
+
+Si apre dalla Biblioteca (`#palestra`, `renderGym` in `zo-src/gym.js`). Ha due schede, scelte con i pulsanti in alto:
+
+- **Esercizi** (465): uno alla volta, nello stesso ordine ogni volta. Il testo è il campo `tr` di `PLUS` (`data/17-plus.js`). L'utente scrive una risposta libera, che non viene salvata; «Mostra il modello» rivela titolo, `tag` e `sp`; poi «L'ho capito» (segna il modello in `S.pal.ex`) o «Non ancora, avanti».
+- **Casi** (44): ogni caso è una voce in `zo-src/data/18-casi-1.js` … `18-casi-4.js`, con questa forma:
+
+```
+CASI.push({ id: "c45", t: "Titolo", st: "La situazione…", q: ["Domanda 1?", "Domanda 2?"], m: ["Titolo esatto di un modello", "Un altro"], sol: "Primo paragrafo.\n\nSecondo paragrafo." });
+```
+
+| Campo | Contenuto |
+|---|---|
+| `id` | Unico, per esempio `"c45"`. |
+| `t` | Il titolo del caso. |
+| `st` | La situazione, in tono narrativo: 55–90 parole circa, italiano semplice. |
+| `q` | Due o tre domande per chi legge. |
+| `m` | Da 2 a 4 titoli di modelli, **esatti** (come in `BY_T`). Un titolo sbagliato fa sparire il link. |
+| `sol` | Il ragionamento: due o più paragrafi separati da una riga vuota (`\n\n`). Mostra come si applicano i modelli, senza una sola risposta giusta. |
+
+**Regole:**
+- Ogni caso è **inventato**, e la pagina lo dichiara («Caso inventato»). Non attribuire situazioni a persone reali.
+- `S.pal` contiene `i` (esercizio in corso), `ex` (modelli segnati come capiti) e `cs` (casi letti). `pal` è nell'elenco di `normalize()`.
+- Le risposte scritte negli esercizi non vengono salvate.
+
 ## Dati salvati (da non rompere)
 
 - **Dove.** Tutto è nella chiave `localStorage` `"zo-offline-v1"`, nell'oggetto `S`.
@@ -183,6 +212,7 @@ SIMS.push({
 | `quiz`, `ex`, `fc`, `startedAt` | Quiz, esercizi, flashcard e date di inizio. |
 | `journal` | Il diario. |
 | `nome`, `introSeen` | Il nome dell'utente e se ha già visto la spiegazione iniziale. |
+| `pal` | Palestra del ragionamento: `i` (esercizio in corso), `ex` (modelli capiti), `cs` (casi letti). |
 
 **Le regole:**
 - Non rinominare la chiave e non cambiare il significato dei campi esistenti, altrimenti gli utenti perdono i progressi.
@@ -226,6 +256,7 @@ SIMS.push({
    - **Inizia**, fino alla fine della sessione;
    - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
    - Biblioteca → Atlante visivo: diagrammi e simulatori senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
+   - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 
 ## Prompt pronto da incollare in ChatGPT
