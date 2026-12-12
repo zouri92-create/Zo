@@ -206,6 +206,8 @@ function route() {
   if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
   if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
   if (h === "palestra") { view.name = h; setTab("biblioteca"); gymCase = null; return renderGym(); }
+  if (h === "reticolo") { view.name = h; setTab("biblioteca"); retPath = null; return renderReticolo(); }
+  if (h.startsWith("r-") && BY[h.slice(2)]) { view.name = "reticolo"; setTab("biblioteca"); retSel = h.slice(2); retTab = "legami"; retPath = null; return renderReticolo(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -283,6 +285,7 @@ function renderLibrary() {
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
     <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
     <a class="atl-cta" href="#palestra">Palestra del ragionamento<span>${GYM_EX.length} esercizi di trasferimento e ${CASI.length} casi avanzati per usare i modelli</span></a>
+    <a class="atl-cta" href="#reticolo">Reticolo mentale<span>${retFmt(RET_N)} collegamenti tra i modelli e ${PERCORSI.length} percorsi che attraversano più aree</span></a>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
@@ -394,6 +397,7 @@ function renderModel(m) {
     <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
     <div><button id="saveNote">Salva la nota</button></div></section>
   <section class="block"><h2>Altri modelli di quest'area</h2><div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div></section>
+  <section class="block"><h2>Come si collega</h2><p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div></section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
     ${!done && !isCur ? `<button id="pick">Studialo adesso</button>` : ""}

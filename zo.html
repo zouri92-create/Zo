@@ -1,5 +1,5 @@
-<title>ZO 2 Palestra</title>
-<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. La Palestra del ragionamento propone 465 esercizi di trasferimento e 44 casi avanzati inventati, da risolvere usando più modelli insieme. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
+<title>ZO 2 Reticolo</title>
+<meta name="claude:search" content="App offline in italiano per imparare e usare 465 modelli mentali. Ogni scheda ha una storia da ricordare, un'indicazione di quanto è solida la base scientifica e, per molti modelli, un diagramma. L'Atlante visivo raccoglie 84 diagrammi e 18 simulatori da muovere con i comandi. La Palestra del ragionamento propone 465 esercizi di trasferimento e 44 casi avanzati inventati, da risolvere usando più modelli insieme. Il Reticolo mentale mostra 1.022 collegamenti tra i modelli e 12 percorsi di sei passi che attraversano più aree. Sembra una guida tascabile: schede bianche, accenti verde petrolio e arancio, titoli con grazie e una barra di navigazione in basso.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
@@ -311,6 +311,16 @@ div.field { display: flex; flex-direction: column; gap: 8px }
 .pal-case:hover{border-color:var(--teal)}
 .pal-case.read{border-left-color:var(--teal)}
 .pal-case-t{font-weight:600;font-size:1.04rem;line-height:1.3}
+/* Reticolo mentale */
+.ret-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ret-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.25;text-align:left;cursor:pointer}
+.ret-chip:hover{border-color:var(--teal)}
+.ret-steps{margin:0;padding-left:1.4em;display:grid;gap:18px}
+.ret-steps p{margin:4px 0 0;line-height:1.55}
+.ret-steps li::marker{font-weight:700;color:var(--teal)}
+.ret-center h2{margin:2px 0 0}
+.ret-center p{margin:0}
+.ret-group h3{margin:0}
 </style>
 
 <div class="wrap">
@@ -6776,6 +6786,167 @@ CASI.push({
   sol: "Ikigai: ragioni per vivere: il modello invita a cercare l'intersezione tra ciò che si ama, ciò in cui si è bravi, ciò di cui il mondo ha bisogno e ciò per cui si può essere pagati. Franco può usarlo per capire cosa unisce la falegnameria alle sue competenze di contabile, per esempio la precisione e la gestione dei costi.\n\nColtivare la passione invece di seguirla: la passione spesso nasce dalla competenza e dal controllo che si costruiscono facendo, non prima di farlo. Il pericolo di paragonarsi agli altri: guardare chi ha cambiato strada e ha avuto successo crea un confronto distorto, perché non si vedono gli insuccessi. La decisione più utile è un passo di prova: un corso serale, qualche lavoro su commissione nel fine settimana e una scadenza per valutare i risultati prima di lasciare il lavoro attuale."
 });
 
+/* Reticolo mentale, percorsi (1 di 2): sei modelli di aree diverse, in ordine, con la ragione di ogni passo. */
+const PERCORSI = [];
+PERCORSI.push({
+  id: "p01", t: "Decidere con poche informazioni",
+  intro: "Quando non sai abbastanza, decidere bene vuol dire sapere quanto sai e quanto puoi perdere.",
+  fine: "Pensa all'ultima decisione importante che hai preso. Quale di questi passi hai saltato, e che cosa sarebbe cambiato se l'avessi fatto?",
+  s: [
+    { m: "Il cerchio di competenza", why: "Il primo passo è capire dove finisce ciò che sai davvero. Fuori da quel cerchio, ogni scelta è un'ipotesi." },
+    { m: "L'eccesso di fiducia", why: "Quando ci sentiamo sicuri, smettiamo di cercare alternative. Riconoscere questo rischio è il modo più rapido per fermarsi a riflettere." },
+    { m: "Il pensiero probabilistico", why: "Invece di chiedersi se una cosa accadrà, ci si chiede con quale probabilità. È il contrappeso naturale alla fiducia cieca." },
+    { m: "Rischio e incertezza", why: "Distinguere ciò che si può misurare da ciò che non si può misurare cambia il modo di decidere e quanto margine lasciare." },
+    { m: "Il valore atteso", why: "Moltiplicare ogni esito per la sua probabilità permette di confrontare opzioni diverse con un solo numero, senza fidarsi dell'istinto." },
+    { m: "Analisi costi-benefici", why: "Mettere in fila costi e benefici, anche quelli difficili da misurare, rende la scelta visibile e discutibile con gli altri." }
+  ]
+});
+PERCORSI.push({
+  id: "p02", t: "Il raro che conta di più",
+  intro: "Gli eventi rari e gravi pesano più di quanto sembri. Questo percorso mostra come proteggersi senza smettere di muoversi.",
+  fine: "Quale rischio raro, nel tuo lavoro o nella tua vita, non hai mai preso sul serio? Che margine potresti costruire già questa settimana?",
+  s: [
+    { m: "Il cigno nero", why: "Un evento raro e imprevisto può cambiare tutto. Non si può prevedere con precisione, ma si può preparare il terreno." },
+    { m: "Margine di sicurezza", why: "Lasciare spazio tra ciò che serve e ciò che si ha è il modo più semplice per assorbire un colpo senza cadere." },
+    { m: "L'antifragilità", why: "Alcuni sistemi non si limitano a resistere agli scossoni: ne ricavano forza. Il margine da solo non basta, serve anche imparare." },
+    { m: "Il modello del formaggio svizzero", why: "Ogni difesa ha dei buchi. Se ne mettono molte in fila, è raro che i buchi si allineino tutti nello stesso punto." },
+    { m: "Reazione a catena ed effetto domino", why: "Quando i buchi si allineano, un problema piccolo può diventare un disastro. Capire come si propaga è il passo successivo." },
+    { m: "Il pensiero di secondo ordine", why: "Prima di agire, chiedersi «e poi?», e ancora «e poi?», mostra le conseguenze che il primo effetto nasconde." }
+  ]
+});
+PERCORSI.push({
+  id: "p03", t: "Lo stesso schema in campi diversi",
+  intro: "Crescita, retroazione ed equilibrio compaiono in economia, biologia e tecnologia. Riconoscere lo schema permette di usare in un campo ciò che hai capito in un altro.",
+  fine: "Dove vedi oggi lo stesso schema di crescita o di cambiamento? Che cosa ti insegna, da un altro campo, su come va gestito?",
+  s: [
+    { m: "Crescita composta", why: "Un guadagno che si reinveste cresce più in fretta di quanto sembri. È lo schema più semplice da vedere, quello dei soldi." },
+    { m: "La legge di Moore", why: "Anche la tecnologia ha seguito per anni una crescita che si ripete a intervalli regolari: lo stesso schema, in un altro campo." },
+    { m: "Circuiti di retroazione", why: "Quando l'uscita torna in ingresso, il sistema si autoalimenta oppure si corregge. È il meccanismo che sta dietro entrambe le crescite." },
+    { m: "Equilibrio", why: "Ogni sistema con retroazione cerca un punto in cui le forze si compensano. Capire dove si trova l'equilibrio dice quanto il sistema è stabile." },
+    { m: "Selezione naturale ed estinzione", why: "In biologia ciò che cresce e ciò che scompare dipende da come ci si adatta. Chi resta è spesso chi cambia in tempo." },
+    { m: "Distruzione creatrice", why: "In economia le idee nuove sostituiscono quelle vecchie. È la stessa dinamica della selezione, applicata al mercato." }
+  ]
+});
+PERCORSI.push({
+  id: "p04", t: "Convincere senza manipolare",
+  intro: "Persuadere è legittimo quando chi ascolta può capire e decidere da solo. Qui si vede dove finisce la persuasione e dove comincia la manipolazione.",
+  fine: "Pensa a una volta in cui qualcuno ti ha convinto. Hai capito perché, oppure hai seguito la corrente?",
+  s: [
+    { m: "La retorica di Aristotele", why: "Credibilità, emozione e ragioni: persuadere bene richiede tutti e tre, non uno solo." },
+    { m: "Persuadere o costringere", why: "Il confine è chiaro: la persuasione lascia scegliere, la costrizione no. Ogni tecnica va valutata su questo punto." },
+    { m: "I sei principi di influenza di Cialdini", why: "Reciprocità, impegno, riprova sociale e altri ancora: meccanismi reali, che proprio per questo si possono usare male." },
+    { m: "Come veniamo truffati", why: "Gli stessi principi, usati contro di noi, diventano trappole. Riconoscerle è il primo passo per difendersi." },
+    { m: "Vendere è umano", why: "Chi vende bene aiuta l'altro a decidere senza spingerlo. È il modo onesto di usare la stessa conoscenza." },
+    { m: "Il prezzo come segnale di qualità", why: "Un prezzo alto può far pensare che il prodotto sia migliore. Anche questo è persuasione, e conviene saperlo." }
+  ]
+});
+PERCORSI.push({
+  id: "p05", t: "Lavorare insieme senza litigare",
+  intro: "Le squadre migliori non sono quelle senza conflitti, ma quelle in cui si può parlare senza paura.",
+  fine: "Nella tua squadra, dove si blocca di più: nella sicurezza di parlare, nella struttura o nel modo di dare riscontri?",
+  s: [
+    { m: "Sicurezza psicologica", why: "Senza la sicurezza di dire «non so» o «ho sbagliato», nessuna squadra impara. È la base di tutto il resto." },
+    { m: "Le cinque fasi di un gruppo", why: "Ogni gruppo attraversa fasi diverse. Conoscerle evita di scambiare un conflitto normale per un fallimento." },
+    { m: "Organizzazione gerarchica", why: "Le gerarchie servono a coordinare, ma hanno un costo: le informazioni salgono lentamente e si filtrano per strada." },
+    { m: "La microgestione uccide la cultura", why: "Quando chi comanda controlla ogni passo, le persone smettono di prendere iniziative. È il rischio di una struttura troppo stretta." },
+    { m: "Il modello SCARF", why: "Status, certezza, autonomia, relazione ed equità: se uno di questi è minacciato, la reazione arriva subito. Capirlo aiuta a non alzare la tensione." },
+    { m: "Dare un riscontro utile", why: "Un riscontro chiaro e concreto, sul comportamento e non sulla persona, mantiene la sicurezza e cambia le cose." }
+  ]
+});
+PERCORSI.push({
+  id: "p06", t: "Imparare davvero",
+  intro: "Imparare bene richiede metodo: richiamare, spiegare, verificare e accettare un po' di fatica.",
+  fine: "Quale abilità stai imparando adesso? Quale di questi passi useresti domani, e come verificheresti di aver capito?",
+  s: [
+    { m: "Recupero distribuito nel tempo", why: "Richiamare un'informazione a intervalli crescenti la fissa più che rileggerla. È la base degli altri metodi." },
+    { m: "Il sistema Leitner", why: "Un modo semplice e concreto di applicare il recupero distribuito: carte, scatole e date di ripasso." },
+    { m: "La tecnica di Feynman", why: "Spiegare un concetto con parole semplici mostra subito dove la comprensione è vuota." },
+    { m: "Le difficoltà desiderabili", why: "Un po' di fatica, se è quella giusta, fa imparare di più. Quella sbagliata, invece, non insegna nulla." },
+    { m: "Il metodo scientifico", why: "Trasformare un'idea in un'ipotesi che può essere smentita è il modo di verificare che la comprensione regga." },
+    { m: "Pensare come un biologo", why: "Osservare, confrontare e classificare senza dare nulla per scontato. È un modo di guardare che rende i ragionamenti più solidi." }
+  ]
+});
+
+/* Reticolo mentale, percorsi (2 di 2): sei modelli di aree diverse, in ordine, con la ragione di ogni passo. */
+PERCORSI.push({
+  id: "p07", t: "Abitudini che reggono",
+  intro: "Le abitudini durano quando il comportamento giusto è facile e quello sbagliato è più scomodo.",
+  fine: "Quale abitudine vuoi costruire questa settimana? Quale attrito potresti aggiungere a quella che vuoi lasciare?",
+  s: [
+    { m: "Il ciclo dell'abitudine", why: "Un segnale, un'azione, una ricompensa: capire il ciclo è il primo passo per cambiarlo." },
+    { m: "Abbinare un piacere a un impegno", why: "Legare un'azione utile a qualcosa che piace rende più facile ricominciare, giorno dopo giorno." },
+    { m: "Il patto di Ulisse", why: "Decidere in anticipo, quando si è lucidi, e rendere difficile tornare indietro. È il modo più solido di proteggersi." },
+    { m: "Lo sconto iperbolico", why: "Preferiamo il piacere di adesso anche quando sappiamo che costerà caro dopo. Per questo il patto serve." },
+    { m: "La forza di volontà", why: "La volontà non è una risorsa infinita. Contare solo su di essa è una strategia fragile." },
+    { m: "Attrito e viscosità", why: "Aggiungere attrito a ciò che vuoi evitare e toglierlo a ciò che vuoi fare: così la scelta giusta diventa quella facile." }
+  ]
+});
+PERCORSI.push({
+  id: "p08", t: "Meno, ma meglio",
+  intro: "Migliorare spesso significa togliere: eliminare il superfluo, scegliere poche cose importanti, semplificare.",
+  fine: "Che cosa potresti smettere di fare questa settimana, senza che nessuno se ne accorga?",
+  s: [
+    { m: "Principio di Pareto", why: "Pochi fattori spiegano gran parte dei risultati. Per questo conviene capire quali sono." },
+    { m: "L'essenzialismo", why: "Scegliere poche cose davvero importanti e dire di no al resto è l'uso quotidiano del principio di Pareto." },
+    { m: "La matrice di Eisenhower", why: "Distinguere ciò che è urgente da ciò che è importante aiuta a non farsi trascinare dalle emergenze." },
+    { m: "La lista delle cose da smettere di fare", why: "Una lista di ciò che non si fa più è spesso più utile di quella delle cose da fare." },
+    { m: "Migliorare togliendo", why: "Ogni cosa che si toglie rende il resto più chiaro. Il miglioramento non passa sempre dall'aggiunta." },
+    { m: "Le leggi della semplicità", why: "Ridurre, organizzare, risparmiare tempo, imparare: poche regole per progettare cose semplici e utili." }
+  ]
+});
+PERCORSI.push({
+  id: "p09", t: "Dal bisogno del cliente al prodotto",
+  intro: "Un prodotto funziona quando risolve un problema reale di qualcuno. Questo percorso parte dalle persone, non dall'idea.",
+  fine: "Quale lavoro reale vuole far fare a un prodotto il tuo cliente, e quale prova potresti fare questa settimana per verificarlo?",
+  s: [
+    { m: "Jobs To Be Done", why: "Le persone assumono un prodotto per fare un lavoro preciso. Il primo passo è capire quale." },
+    { m: "Personas: profili utili di utenti", why: "Profili concreti di persone reali aiutano a non progettare per un utente immaginario." },
+    { m: "La mappa dell'empatia", why: "Che cosa dice, pensa, fa e prova quella persona? Mettere tutto su una pagina rende visibili i bisogni nascosti." },
+    { m: "Lavorare a ritroso dal cliente", why: "Partire dal risultato che il cliente vuole e tornare indietro fino alle azioni necessarie." },
+    { m: "Test A/B e confronti controllati", why: "Una prova con due versioni dice che cosa funziona davvero, senza affidarsi alle opinioni." },
+    { m: "Mille sostenitori autentici", why: "Non serve un pubblico enorme. Serve un gruppo di persone che tornano e ne parlano: da lì nasce la crescita." }
+  ]
+});
+PERCORSI.push({
+  id: "p10", t: "Le fonti e la verità",
+  intro: "Ogni dato e ogni notizia può ingannare. Questo percorso insegna a verificare prima di credere.",
+  fine: "Quale notizia o dato hai condiviso di recente senza verificarlo? Come lo verificheresti oggi?",
+  s: [
+    { m: "Correlazione e causalità", why: "Due cose che accadono insieme non sono per forza collegate. Il primo controllo da fare è questo." },
+    { m: "La significatività statistica", why: "Un risultato può sembrare vero per caso. Chiedersi quanto è probabile che sia casuale è il passo successivo." },
+    { m: "Campionamento", why: "Chi è stato misurato? Un campione distorto produce risultati distorti, anche con calcoli perfetti." },
+    { m: "La legge di Goodhart", why: "Quando una misura diventa un obiettivo, smette di misurare bene. Anche i dati sono soggetti a questo effetto." },
+    { m: "La mappa non è il territorio", why: "Un grafico o un indicatore è una rappresentazione. Confonderla con la realtà è l'errore più comune." },
+    { m: "Le verità in competizione", why: "Ogni gruppo ha la sua verità, spesso vera in parte. Il lavoro è capire quale parte si confronta con quale." }
+  ]
+});
+PERCORSI.push({
+  id: "p11", t: "Dove mettere le energie",
+  intro: "Una strategia è un insieme di scelte coerenti: dove competere, con che cosa, e che cosa lasciare fuori.",
+  fine: "Dove stai mettendo più energie oggi? E quale scelta strategica hai rimandato?",
+  s: [
+    { m: "La strategia come insieme di scelte", why: "Strategia non è un elenco di buone idee: è decidere che cosa fare e, soprattutto, che cosa non fare." },
+    { m: "Le cinque forze di Porter", why: "Un settore è fatto di concorrenti, clienti, fornitori, sostituti e nuovi entranti. Capire la forza di ciascuno dice dove si può guadagnare." },
+    { m: "Monopolio e concorrenza", why: "Dove c'è poca concorrenza si guadagna di più, ma la concorrenza spinge a innovare. Capire quale dei due domina è il primo passo." },
+    { m: "Il fossato competitivo", why: "Un vantaggio difendibile nel tempo tiene lontani i concorrenti. Costruirlo richiede scelte coerenti tra loro." },
+    { m: "La matrice GE-McKinsey", why: "Mettere le attività in una griglia aiuta a decidere dove investire e dove ritirarsi." },
+    { m: "Il quadro Cynefin", why: "Non tutte le situazioni sono uguali: semplici, complicate, complesse, caotiche. Ogni tipo chiede un modo diverso di decidere." }
+  ]
+});
+PERCORSI.push({
+  id: "p12", t: "Una vita buona",
+  intro: "Tempo, lavoro e senso: scegliere come vivere è una questione di priorità, non solo di risultati.",
+  fine: "Quale di questi modelli ti sembra più vicino alla tua situazione attuale? Che cosa cambieresti per primo?",
+  s: [
+    { m: "Ikigai: ragioni per vivere", why: "Cercare il punto in cui si incontrano ciò che ami, ciò in cui sei bravo, ciò di cui il mondo ha bisogno e ciò per cui sei pagato." },
+    { m: "Piacere presente e significato futuro", why: "Scegliere il piacere di oggi o il significato di domani: la tensione è reale, e conviene riconoscerla." },
+    { m: "La ricerca di senso", why: "Il senso non si trova già pronto: si costruisce con scelte ripetute, anche piccole." },
+    { m: "Perché lavoriamo", why: "Il lavoro è un modo di guadagnarsi da vivere, ma anche di essere riconosciuti. Capire quale pesa di più aiuta a scegliere." },
+    { m: "Il bisogno di contare", why: "Il desiderio di essere riconosciuti guida le scelte più di quanto pensiamo, e a volte ci allontana da ciò che conta." },
+    { m: "La regola di Franklin", why: "Scrivere pro e contro, e pesarli, aiuta a non decidere solo con l'emozione del momento." }
+  ]
+});
+
 /* Atlante visivo, parte 1 di 3: [titolo del modello, forma, etichette].
    Forme: ciclo, flusso, scala, imbuto, piramide, matrice, bersaglio, contrasto, venn, centro,
    curva, linea, colonne, albero, triangolo, elenco, strati, formula, T, rete.
@@ -7181,6 +7352,8 @@ function route() {
   if (h === "sessione") { view.name = h; setTab("piano"); return renderSession(); }
   if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
   if (h === "palestra") { view.name = h; setTab("biblioteca"); gymCase = null; return renderGym(); }
+  if (h === "reticolo") { view.name = h; setTab("biblioteca"); retPath = null; return renderReticolo(); }
+  if (h.startsWith("r-") && BY[h.slice(2)]) { view.name = "reticolo"; setTab("biblioteca"); retSel = h.slice(2); retTab = "legami"; retPath = null; return renderReticolo(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -7258,6 +7431,7 @@ function renderLibrary() {
     <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
     <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
     <a class="atl-cta" href="#palestra">Palestra del ragionamento<span>${GYM_EX.length} esercizi di trasferimento e ${CASI.length} casi avanzati per usare i modelli</span></a>
+    <a class="atl-cta" href="#reticolo">Reticolo mentale<span>${retFmt(RET_N)} collegamenti tra i modelli e ${PERCORSI.length} percorsi che attraversano più aree</span></a>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
@@ -7369,6 +7543,7 @@ function renderModel(m) {
     <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
     <div><button id="saveNote">Salva la nota</button></div></section>
   <section class="block"><h2>Altri modelli di quest'area</h2><div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div></section>
+  <section class="block"><h2>Come si collega</h2><p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div></section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
     ${!done && !isCur ? `<button id="pick">Studialo adesso</button>` : ""}
@@ -8570,6 +8745,159 @@ function solHTML(c) {
     <span class="eyebrow">Come ragionare</span>
     ${c.sol.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("")}
   </div>`;
+}
+
+/* Reticolo mentale: i collegamenti tra i modelli (campo l di data/17-plus.js) e i percorsi (data/19-percorsi-*.js).
+   I collegamenti valgono nei due sensi: qui li uniamo in un'unica mappa, con la relazione di ogni coppia. */
+const RET_REL = {
+  s: { name: "Si somiglia a", help: "Funziona allo stesso modo, visto da un altro ambito.", step: "si somiglia alla tappa" },
+  c: { name: "Si combina con", help: "Insieme danno una risposta più forte.", step: "si combina con la tappa" },
+  o: { name: "Fa da contrappeso a", help: "Ti protegge dal suo errore, o lo bilancia.", step: "fa da contrappeso alla tappa" },
+};
+/* slug -> { slug vicino: Set di relazioni }. È simmetrica: se A è collegato a B, B è collegato ad A. */
+const RET = (() => {
+  const g = {};
+  const add = (a, b, r) => {
+    if (a === b) return;
+    if (!g[a]) g[a] = {};
+    if (!g[a][b]) g[a][b] = new Set();
+    g[a][b].add(r);
+  };
+  for (const m of MODELS) {
+    const links = (PLUS_[m.title] && PLUS_[m.title].l) || [];
+    for (const [t, r] of links) {
+      const o = BY_T[t];
+      if (!o) continue;
+      add(m.slug, o.slug, r);
+      add(o.slug, m.slug, r);
+    }
+  }
+  return g;
+})();
+const retDeg = (slug) => Object.keys(RET[slug] || {}).length;
+const RET_N = MODELS.reduce((n, m) => n + retDeg(m.slug), 0) / 2;
+const RET_HUB = MODELS.reduce((best, m) => (retDeg(m.slug) > retDeg(best.slug) ? m : best), MODELS[0]);
+const retFmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+let retSel = null, retTab = "percorsi", retPath = null, retQ = "";
+
+/* I legami di un modello, divisi per relazione (s, c, o), in ordine alfabetico. */
+function retGroups(slug) {
+  const out = { s: [], c: [], o: [] };
+  const nb = RET[slug] || {};
+  for (const other of Object.keys(nb)) for (const r of nb[other]) if (out[r]) out[r].push(BY[other]);
+  for (const r of Object.keys(out)) out[r].sort((a, b) => a.title.localeCompare(b.title, "it"));
+  return out;
+}
+
+/* Pagina del reticolo: percorsi e collegamenti, scelti con i pulsanti in alto. */
+function renderReticolo() {
+  setTop(backBtn());
+  bindBack();
+  if (!retSel || !BY[retSel]) retSel = (currentModel() || RET_HUB).slug;
+  app.innerHTML = `<div class="stack">
+    <h1>Reticolo mentale</h1>
+    <p class="muted">I modelli si somigliano, si combinano o si fanno da contrappeso. Qui segui questi legami, oppure i percorsi che attraversano più aree.</p>
+    <div class="toggle" role="group" aria-label="Cosa esplorare">
+      <button data-rt="percorsi" aria-pressed="${retTab === "percorsi"}">Percorsi · ${PERCORSI.length}</button>
+      <button data-rt="legami" aria-pressed="${retTab === "legami"}">Legami · ${retFmt(RET_N)}</button>
+    </div>
+    <div id="retBody"></div>
+  </div>`;
+  const draw = () => (retTab === "legami" ? drawLegami($("#retBody")) : drawPercorsi($("#retBody")));
+  draw();
+  app.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => {
+    retTab = b.dataset.rt; retPath = null;
+    app.querySelectorAll("[data-rt]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw();
+  }));
+}
+
+/* Le aree distinte toccate da un percorso. */
+const retAreas = (p) => [...new Set(p.s.map((x) => BY_T[x.m] && BY_T[x.m].cat).filter(Boolean))];
+
+/* L'elenco dei percorsi, con una riga per ciascuno. */
+function drawPercorsi(body) {
+  if (retPath) return drawPercorso(body, retPath);
+  body.innerHTML = `<div class="stack">
+    <p class="small muted">Ogni percorso mette in fila sei modelli di aree diverse, con la ragione di ogni passo.</p>
+    ${PERCORSI.map((p) => `<button class="pal-case ret-path" data-path="${p.id}">
+      <span class="pal-case-t">${esc(p.t)}</span>
+      <span class="small muted">${esc(p.intro)}</span>
+      <span class="small muted">${p.s.length} tappe · ${retAreas(p).length} aree</span>
+    </button>`).join("")}
+  </div>`;
+  body.querySelectorAll("[data-path]").forEach((b) => b.addEventListener("click", () => { retPath = b.dataset.path; renderReticolo(); }));
+}
+
+/* Un percorso: le tappe in ordine, ciascuna con la sua ragione e con i legami verso le altre tappe. */
+function drawPercorso(body, id) {
+  const p = PERCORSI.find((x) => x.id === id);
+  if (!p) { retPath = null; return drawPercorsi(body); }
+  body.innerHTML = `<article class="stack">
+    <div class="row"><button class="ghost" id="retBack">← Tutti i percorsi</button></div>
+    <h2>${esc(p.t)}</h2>
+    <p class="pal-st">${esc(p.intro)}</p>
+    <ol class="ret-steps">${p.s.map((x, i) => stepHTML(p, i)).join("")}</ol>
+    <div class="pal-sol stack"><span class="eyebrow">Domanda finale</span><p>${esc(p.fine)}</p></div>
+  </article>`;
+  $("#retBack").addEventListener("click", () => { retPath = null; renderReticolo(); });
+}
+
+/* Una tappa: il modello, la ragione del passo e i legami che ha con le altre tappe del percorso. */
+function stepHTML(p, i) {
+  const m = BY_T[p.s[i].m];
+  if (!m) return "";
+  const legami = [];
+  p.s.forEach((x, j) => {
+    const o = BY_T[x.m];
+    if (j === i || !o) return;
+    const rels = RET[m.slug] && RET[m.slug][o.slug];
+    if (rels) legami.push([...rels].map((r) => `${RET_REL[r].step} ${j + 1}`).join(" e "));
+  });
+  return `<li>
+    <a href="#m-${m.slug}"><strong>${esc(m.title)}</strong></a>
+    <span class="small muted"> · ${esc(CATS[m.cat])}</span>
+    <p>${esc(p.s[i].why)}</p>
+    ${legami.length ? `<p class="small muted">Legami nel percorso: ${legami.map((x) => esc(x)).join("; ")}</p>` : ""}
+  </li>`;
+}
+
+/* Collegamenti: un modello al centro, con i suoi legami divisi per relazione. Toccando un legame il centro si sposta. */
+function drawLegami(body) {
+  const m = BY[retSel];
+  const g = retGroups(m.slug);
+  const total = g.s.length + g.c.length + g.o.length;
+  body.innerHTML = `<div class="stack">
+    <p class="small muted">Ogni legame vale nei due sensi: se A si combina con B, anche B si combina con A.</p>
+    <input type="search" id="retSearch" placeholder="Cerca un modello" aria-label="Cerca un modello" value="${esc(retQ)}">
+    <div id="retHits"></div>
+    <article class="pal-sol stack ret-center">
+      <span class="eyebrow">${esc(CATS[m.cat])} · ${total} collegamenti</span>
+      <h2>${esc(m.title)}</h2>
+      <p class="muted">${esc(m.tag)}</p>
+      <div><a href="#m-${m.slug}">Apri la scheda →</a></div>
+    </article>
+    ${["s", "c", "o"].filter((r) => g[r].length).map((r) => `<section class="stack ret-group">
+      <h3>${RET_REL[r].name} · ${g[r].length}</h3>
+      <p class="small muted">${RET_REL[r].help}</p>
+      <div class="ret-chips">${g[r].map((x) => `<button class="ret-chip" data-slug="${x.slug}" title="${esc(x.tag)}">${esc(x.title)}</button>`).join("")}</div>
+    </section>`).join("")}
+  </div>`;
+  const pick = (slug) => { retSel = slug; retQ = ""; renderReticolo(); };
+  body.querySelectorAll("[data-slug]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.slug)));
+  const hits = $("#retHits");
+  const showHits = () => {
+    const q = slugify(retQ.trim());
+    if (!q) { hits.innerHTML = ""; return; }
+    const found = MODELS.filter((x) => slugify(x.title).includes(q)).slice(0, 8);
+    hits.innerHTML = found.length
+      ? `<div class="ret-chips">${found.map((x) => `<button class="ret-chip" data-slug="${x.slug}">${esc(x.title)}</button>`).join("")}</div>`
+      : `<p class="small muted">Nessun modello con questo nome.</p>`;
+    hits.querySelectorAll("[data-slug]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.slug)));
+  };
+  $("#retSearch").addEventListener("input", (e) => { retQ = e.target.value; showHits(); });
+  showHits();
 }
 
 /* ====================================================================

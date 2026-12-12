@@ -11,6 +11,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
 - **Atlante visivo** (ZO 2): 84 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
 - **Palestra del ragionamento** (ZO 2): 465 esercizi di trasferimento e 44 casi avanzati, dalla Biblioteca. Vedi «Palestra del ragionamento» più avanti.
+- **Reticolo mentale** (ZO 2): 1.022 collegamenti tra i modelli e 12 percorsi di sei passi, dalla Biblioteca. Vedi «Reticolo mentale e percorsi» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -30,7 +31,7 @@ Le altre sezioni (la barra in basso) sono: Oggi, Flashcard, Biblioteca, Progress
    ```
    python3 zo-src/build.py
    ```
-3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 1,6 MB).
+3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 1,7 MB).
 4. Consegna il nuovo `zo.html` aggiornato e anche i file di `zo-src/` che hai cambiato.
 
 Lo script incolla in un unico file, in quest'ordine:
@@ -41,7 +42,8 @@ Lo script incolla in un unico file, in quest'ordine:
 5. `app.js`;
 6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
 7. `gym*.js` (la Palestra del ragionamento);
-8. `session.js`.
+8. `reticolo*.js` (il Reticolo mentale);
+9. `session.js`.
 
 Tutto finisce in un unico `<script>`. Per questo:
 - le variabili dichiarate in un file sono visibili negli altri;
@@ -66,6 +68,8 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/sim-1.js`, `zo-src/sim-2.js` | `SIMS`: i 18 simulatori (comandi, testo e calcolo). |
 | `zo-src/data/18-casi-1.js` … `18-casi-4.js` | `CASI`: i 44 casi della Palestra del ragionamento (vedi più sotto). |
 | `zo-src/gym.js` | La Palestra del ragionamento (`renderGym`): esercizi, casi e i progressi in `S.pal`. |
+| `zo-src/data/19-percorsi-1.js`, `zo-src/data/19-percorsi-2.js` | `PERCORSI`: i 12 percorsi del Reticolo mentale, ognuno con 6 passi (vedi «Reticolo mentale e percorsi»). |
+| `zo-src/reticolo.js` | Il Reticolo mentale (`renderReticolo`): percorsi, collegamenti di ogni modello e ricerca. Costruisce `RET` dai collegamenti di `PLUS`. |
 | `zo-src/build.py` | Lo script che genera `zo.html`. |
 | `zo-src/*.md` | Appunti sulle fonti dei modelli. Non servono per far funzionare l'app. |
 
@@ -109,7 +113,7 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 | `st` | La storia da ricordare: 35–75 parole, italiano semplice. La mostrano la scheda, la lezione e l'indizio del ripasso. |
 | `ev` | Su cosa si basa: `m` matematica e logica, `s` scienza consolidata, `a` analogia dalla scienza, `r` ricerca solida, `d` ricerca discussa, `e` regola empirica, `p` strumento pratico, `f` saggezza e filosofia. Le frasi che spiegano ogni livello sono in `EV`, in `app.js`. |
 | `tr` | Un esercizio di trasferimento in un ambito nuovo. Lo mostra la Palestra del ragionamento, uno alla volta (vedi più sotto). |
-| `l` | Collegamenti con altri modelli: `s` si somiglia, `c` si combina, `o` fa da contrappeso. Valgono nei due sensi. Per ora non sono mostrati: serviranno al Reticolo. |
+| `l` | Collegamenti con altri modelli: `s` si somiglia, `c` si combina, `o` fa da contrappeso. Valgono nei due sensi. Sono mostrati nel Reticolo mentale (vedi più sotto). |
 
 **Regole per le storie:**
 - Fatti veri, con date e numeri controllati. Se un aneddoto è incerto, dillo («si racconta che…»).
@@ -192,6 +196,29 @@ CASI.push({ id: "c45", t: "Titolo", st: "La situazione…", q: ["Domanda 1?", "D
 - `S.pal` contiene `i` (esercizio in corso), `ex` (modelli segnati come capiti) e `cs` (casi letti). `pal` è nell'elenco di `normalize()`.
 - Le risposte scritte negli esercizi non vengono salvate.
 
+## Reticolo mentale e percorsi
+
+Si apre dalla Biblioteca (`#reticolo`) oppure dalla scheda di un modello: la sezione «Come si collega» porta a `#r-<slug>`. `renderReticolo` in `zo-src/reticolo.js` ha due schede, scelte con i pulsanti in alto:
+
+- **Percorsi** (12): sei modelli di aree diverse, in ordine, ciascuno con la ragione del passo. Ogni percorso ha un'introduzione e una domanda finale. Il testo è in `zo-src/data/19-percorsi-1.js` e `zo-src/data/19-percorsi-2.js`.
+- **Legami**: il modello al centro, con i suoi collegamenti raggruppati per relazione («Si somiglia a», «Si combina con», «Fa da contrappeso a»). Una ricerca trova un modello; toccando un collegamento il centro si sposta.
+
+I collegamenti vengono dal campo `l` di `PLUS` (vedi «Storie, basi e collegamenti»). Ogni collegamento compare due volte in `PLUS`, una per modello. `reticolo.js` li unisce all'avvio in `RET`, nei due sensi: se A è collegato a B, B è collegato ad A. Il numero che la pagina mostra è quello delle coppie. Il Reticolo non salva nessun dato.
+
+Formato di un percorso:
+
+```
+PERCORSI.push({
+  id: "p13", t: "Titolo del percorso", intro: "Una frase sul tema.", fine: "Una domanda finale.",
+  s: [{ m: "Titolo esatto di un modello", why: "Perché questo passo viene qui." }, …]
+});
+```
+
+**Regole:**
+- Ogni percorso ha **6 passi**, senza modelli ripetuti, e tocca **almeno 3 aree** diverse.
+- Ogni `m` è il **titolo esatto** di un modello (come in `BY_T`). Un titolo sbagliato fa sparire quel passo dalla pagina: controllalo nel browser (vedi «Come controllare che funzioni»).
+- Un passo può non avere legami con gli altri passi del suo percorso: in quel caso la riga «Legami nel percorso» non compare.
+
 ## Dati salvati (da non rompere)
 
 - **Dove.** Tutto è nella chiave `localStorage` `"zo-offline-v1"`, nell'oggetto `S`.
@@ -257,6 +284,7 @@ CASI.push({ id: "c45", t: "Titolo", st: "La situazione…", q: ["Domanda 1?", "D
    - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
    - Biblioteca → Atlante visivo: diagrammi e simulatori senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
    - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
+   - Biblioteca → Reticolo mentale: apri un percorso e controlla i sei passi; poi «Legami»: cerca «cerchio», apri un risultato e cambia centro con un collegamento.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 
 ## Prompt pronto da incollare in ChatGPT
