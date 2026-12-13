@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (5 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Equilibrio compositivo", "contrasto", ["Equilibrio: guida lo sguardo e dà ordine", "Squilibrio voluto: tensione e movimento", "vs"]]);
+DIAG.push(["Esecuzione e interpretazione", "flusso", ["Idea: è solo l'inizio", "Esecuzione: cura e dettagli", "Chi la riceve la interpreta"]]);
+DIAG.push(["Fare domande migliori", "flusso", ["Metti da parte l'ego", "Ascolta davvero, per capire", "Parti da ciò che ha appena detto", "Chiedi nel momento giusto"]]);
+DIAG.push(["Fare per primi il passo positivo", "ciclo", ["Tu fai il primo passo", "L'altro risponde con lo stesso tono", "Il clima positivo si rafforza"]]);
+DIAG.push(["Genere", "elenco", ["Fiaba: inizia con «C'era una volta»", "Mail formale: un saluto preciso", "Giallo: un mistero da risolvere", "Rispettare le regole: farsi capire", "Romperle: per sorprendere"]]);
+DIAG.push(["Generosi e approfittatori", "centro", ["Tre stili di interazione", "Prenditori: vogliono di più", "Pareggiatori: scambi equi", "Donatori: danno di più", "Donatori: sia in fondo che in cima"]]);
+DIAG.push(["Il cerchio d'oro", "bersaglio", ["Perché: lo scopo, la convinzione", "Come: il modo in cui lo fai", "Cosa: ciò che fai o vendi"]]);
+DIAG.push(["Il viaggio dell'eroe", "flusso", ["Chiamata a lasciare il mondo ordinario", "Prove, mentori, ostacoli sempre più duri", "Crisi e trasformazione", "Torna a casa con un dono"]]);
+DIAG.push(["Inquadratura", "contrasto", ["«Il 90% dei pazienti sopravvive»", "«Il 10% dei pazienti muore»", "Stessa informazione, reazioni diverse"]]);
+DIAG.push(["L'asimmetria delle sciocchezze", "scala", ["Inventarla: un minuto", "Verificarla: qualche ora", "Smentirla spiegando perché: ore"]]);
+DIAG.push(["L'effetto ELIZA", "flusso", ["Il programma riformula le tue frasi", "Ti sembra che ti capisca", "Gli attribuisci emozioni e intenzioni", "Anche se è solo un programma"]]);
+DIAG.push(["L'equazione della fiducia", "formula", ["Fiducia = (C + A + I) ÷ O", "C: credibilità, sai di cosa parli?", "A: affidabilità, fai ciò che dici?", "I: intimità, mi sento sicuro con te?", "O: orientamento a sé, pensi ai tuoi interessi"]]);
+DIAG.push(["La gerarchia del disaccordo", "elenco", ["Insulti e attacchi alla persona", "Rispondere al tono, non al contenuto", "Contraddire senza prove", "Controargomento con prove", "Confutare un errore preciso", "Confutare il punto centrale"]]);
+DIAG.push(["La spirale del silenzio", "ciclo", ["Pensi di essere in minoranza", "Taci per non sentirti isolato", "Il silenzio fa sembrare l'idea più rara", "Altri tacciono, e il silenzio cresce"]]);
+DIAG.push(["Le forme delle storie", "elenco", ["L'uomo nel buco: cade, esce migliore", "Ragazzo e ragazza: perde e ritrova", "Cenerentola: cade, poi sale altissimo", "Poche forme ricorrenti per molte storie"]]);
+DIAG.push(["Le leggi della stupidità umana", "matrice", ["Sprovveduto: aiuta gli altri, danneggia sé", "Intelligente: aiuta sé e gli altri", "Stupido: danneggia tutti, anche sé", "Bandito: aiuta sé, danneggia gli altri", "Su di sé: danno o vantaggio", "Sugli altri: danno o vantaggio"]]);
+DIAG.push(["Le regole di Carnegie per la vita in casa", "elenco", ["Non brontolare", "Non cercare di cambiare il partner", "Non criticare", "Apprezza sinceramente", "Presta attenzione alle piccole cose", "Sii cortese", "Informati sulla vita di coppia"]]);
+DIAG.push(["Le richieste di attenzione", "centro", ["Richiesta di attenzione", "Girarsi verso: interesse", "Girarsi via: ignorare", "Girarsi contro: irritazione"]]);
+DIAG.push(["Le verità in competizione", "contrasto", ["«La più grande del Paese»", "«In perdita da tre anni»", "Stesso fatto, verità diverse: impressioni opposte"]]);
+DIAG.push(["Leggere le emozioni degli altri", "centro", ["Emozioni riconosciute ovunque", "Gioia", "Tristezza", "Paura", "Rabbia", "Sorpresa e disgusto"]]);
+DIAG.push(["Melodia", "ciclo", ["Tema chiaro e semplice", "Torna in ogni parte del messaggio", "Dà coerenza: si ricorda"]]);
+DIAG.push(["Perché le cose si diffondono", "elenco", ["Valore sociale: fa fare bella figura", "Inneschi: spunti che richiamano l'idea", "Emozioni: quelle che attivano", "Visibilità pubblica", "Valore pratico: è utile", "Storie: viaggiano dentro i racconti"]]);
+DIAG.push(["Personaggio", "triangolo", ["Un desiderio che lo muove", "Limiti e ostacoli", "Cambia lungo la storia"]]);
+DIAG.push(["Persuadere o costringere", "contrasto", ["Persuadere: l'altro cambia idea liberamente", "Costringere: ottenere senza convincere", "Comprensione contro potere"]]);
+DIAG.push(["Pubblico", "centro", ["Chi ascolta", "Cosa sa già", "Cosa gli interessa", "Cosa teme", "Quanto tempo ha"]]);
+DIAG.push(["Quali critiche contano", "bersaglio", ["Chi sta nell'arena", "Rischia, sbaglia, riprova", "Il critico dalla tribuna non conta"]]);
+DIAG.push(["Rappresentazione", "imbuto", ["Tutta la realtà", "Ciò che viene inquadrato", "Ciò che si vede"]]);

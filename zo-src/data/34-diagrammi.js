@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (12 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["I tre filtri di Hardin", "triangolo", ["Filtro delle parole: cosa significano?", "Filtro dei numeri: quanto, quanti?", "Filtro ecologico: e poi, nel tempo?"]]);
+DIAG.push(["I tre livelli del sapere", "scala", ["Semplicità: non vedo sotto la superficie", "Complessità: sommerso dai dettagli", "Semplicità oltre la complessità"]]);
+DIAG.push(["Il diagramma a lisca di pesce", "centro", ["Il problema", "Persone e metodi", "Strumenti", "Materiali", "Ambiente", "Misure"]]);
+DIAG.push(["Il diritto di avere un'opinione", "contrasto", ["Opinione su tutto, condivisa subito", "Avere un'opinione richiede lavoro", "Conoscere i contrari meglio di chi li sostiene"]]);
+DIAG.push(["Il gorilla invisibile", "centro", ["Cecità da disattenzione", "Ci concentriamo sul compito", "Il gorilla attraversa la scena", "Circa metà non lo vede"]]);
+DIAG.push(["Il metodo scientifico", "ciclo", ["Osservi un fenomeno", "Formuli un'ipotesi", "Ricavi una previsione verificabile", "Fai un esperimento o raccogli dati", "Accetti o correggi l'ipotesi"]]);
+DIAG.push(["Il paradosso della scelta", "colonne", ["Poche opzioni: scegli e sei contento", "Troppe: rimandi e insoddisfazione"]]);
+DIAG.push(["Il pensiero in grigio", "linea", ["Bianco o nero: tutto o niente", "Grigio: più possibilità insieme", "Persone e idee hanno lati buoni e cattivi"]]);
+DIAG.push(["Il pensiero per principi primi", "piramide", ["Ripartire dai principi", "Scomponi nei fatti sicuramente veri", "Ricostruisci la soluzione da lì"]]);
+DIAG.push(["Il pensiero probabilistico", "contrasto", ["«Succederà» o «non succederà»", "«È probabile al 70%»", "Prepararsi a più scenari"]]);
+DIAG.push(["Il potere della situazione", "elenco", ["Parole, immagini, odori", "Le persone intorno a noi", "Le opzioni predefinite", "La stanchezza"]]);
+DIAG.push(["Il pregiudizio dell'ottimismo", "albero", ["Il cervello immagina un futuro positivo", "Vivrò più a lungo della media", "Il mio matrimonio durerà", "I miei figli saranno speciali"]]);
+DIAG.push(["Il primo pensiero raramente è il migliore", "scala", ["Primo pensiero: il più ovvio", "Continuare a ragionare", "Le idee migliori arrivano dopo"]]);
+DIAG.push(["Il rasoio di Hanlon", "contrasto", ["Cattiveria: la prima ipotesi che viene", "Distrazione, fretta, ignoranza: più probabili", "Ti risparmia rabbia e conflitti inutili"]]);
+DIAG.push(["Il realismo ingenuo", "elenco", ["Vedo le cose come sono", "Gli altri: male informati o di parte", "Conoscere i propri pregiudizi cambia poco"]]);
+DIAG.push(["Il reticolo di Munger", "rete", ["Psicologia", "Economia", "Fisica", "Biologia", "Matematica"]]);
+DIAG.push(["Il temperamento conta più del QI", "bersaglio", ["Temperamento: indispensabile", "QI: intelligenza ragionevole", "Evitare gli errori stupidi conta più"]]);
+DIAG.push(["L'allineamento", "contrasto", ["Allinearsi alla realtà: si va più lontano", "Ignorarla: il mondo ti darà una lezione", "Capire come funziona davvero il mondo"]]);
+DIAG.push(["L'eccesso di fiducia", "centro", ["Eccesso di fiducia", "Ci giudichiamo più bravi della media", "Diciamo «sicuri al 90%»", "Spesso abbiamo ragione molto meno"]]);
+DIAG.push(["L'effetto IKEA", "colonne", ["Fatto da noi: vale di più", "Identico, fatto da altri: vale meno"]]);
+DIAG.push(["L'effetto alone", "centro", ["Effetto alone", "Bello: anche intelligente e onesto", "Azienda famosa: competente in tutto", "Un difetto: peggiora tutto il resto"]]);
+DIAG.push(["L'effetto dotazione", "contrasto", ["Chi la possiede: chiede circa il doppio", "Chi non la possiede: offre molto meno", "Possederla la fa valere di più"]]);
+DIAG.push(["L'effetto verità illusoria", "ciclo", ["Senti un'affermazione", "Diventa familiare", "La familiarità sembra verità", "La ripeti: sembra ancora più vera"]]);
+DIAG.push(["L'esperimento mentale", "flusso", ["Immagina di cambiare una condizione", "Segui le conseguenze, passo dopo passo", "Esplora scenari impossibili o costosi", "Capisci cosa conta davvero"]]);
+DIAG.push(["L'euristica del picco e del finale", "triangolo", ["Come ricordiamo un'esperienza", "Il picco: il momento più intenso", "Il finale: come finisce"]]);
+DIAG.push(["L'illusione della messa a fuoco", "imbuto", ["Tutta la vita", "Ciò a cui pensi", "Il resto: dimenticato"]]);
+DIAG.push(["L'interprete del cervello", "centro", ["L'interprete", "Osserva ciò che facciamo", "Sente ciò che proviamo", "Inventa una storia coerente", "Anche senza sapere le vere cause"]]);

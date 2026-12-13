@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (2 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Il nome non è la conoscenza", "contrasto", ["Conoscere il nome: sapere come si chiama", "Conoscere la cosa: come vive e perché si comporta così", "vs"]]);
+DIAG.push(["Il paradosso di Stockdale", "venn", ["Fiducia: alla fine ce la farai", "Realtà: i fatti più brutali", "Insieme"]]);
+DIAG.push(["Il paragone", "contrasto", ["Leonardo: la superiorità della pittura", "Michelangelo: la difesa della scultura", "Il confronto diretto spinge a superarsi"]]);
+DIAG.push(["Il percorso verso la maestria", "flusso", ["Apprendistato: osservi e impari le basi", "Fase attiva: combini idee e provi strade tue", "Maestria: intuizione dall'esperienza"]]);
+DIAG.push(["Il pericolo di paragonarsi agli altri", "contrasto", ["Esterno: stipendi, case, successi altrui", "Interno: ciò che conta davvero per te", "Il confronto continuo crea insoddisfazione"]]);
+DIAG.push(["Il piano dei 18 minuti", "flusso", ["Mattina (5 min): il successo del giorno", "Ogni ora (1 min): come uso il tempo?", "Sera (5 min): cosa ho imparato?"]]);
+DIAG.push(["Il potere del pensiero negativo", "piramide", ["Approccio stoico", "Pensare a ciò che può andare male", "Accettare l'incertezza", "Smettere di inseguire la felicità a ogni costo"]]);
+DIAG.push(["Il potere della vulnerabilità", "contrasto", ["Vulnerabilità: mostrarsi per come si è", "Armatura: sembrare perfetti per non essere giudicati", "La vulnerabilità è necessaria, non debolezza"]]);
+DIAG.push(["Il punteggio interiore", "contrasto", ["Punteggio esteriore: fama, approvazione, apparenze", "Punteggio interiore: i tuoi standard", "vs"]]);
+DIAG.push(["Il quaderno delle idee", "centro", ["Il quaderno delle idee", "Citazioni", "Idee", "Osservazioni", "Frammenti di saggezza"]]);
+DIAG.push(["Il rendimento del fallimento", "flusso", ["Fallisci: il fallimento ha un costo", "Fai l'inventario: lezioni, contatti, dati", "Il prezzo pagato non va sprecato"]]);
+DIAG.push(["Il sistema in sei elementi di Munger", "elenco", ["Copri in modo ampio ciò che conta", "Esercitati fino alla padronanza", "Pensa in avanti e all'indietro", "Dai più tempo alle cose importanti", "Usa checklist obbligatorie", "Ripassa regolarmente"]]);
+DIAG.push(["Il te stesso futuro", "linea", ["Dieci anni fa: eri diverso", "Oggi: sei cambiato", "Il futuro: pensi di cambiare poco"]]);
+DIAG.push(["Il valore della solitudine", "contrasto", ["Solitudine dolorosa: dipende dalle percezioni", "Solitudine scelta: ricaricarsi, pensare, creare", "Il bisogno di stare soli è personale"]]);
+DIAG.push(["Imparare anche quando vinci", "flusso", ["Vinci: analizza anche la vittoria", "Cerca errori, fortuna e debolezze", "Non credere di sapere già"]]);
+DIAG.push(["Imparare giocando", "centro", ["Il gioco", "Impari provando", "Orsi che giocano: più longevi", "Aiuta a capire cosa è essenziale", "È essenziale in sé"]]);
+DIAG.push(["Kintsugi: il valore della riparazione", "centro", ["Kintsugi: le crepe diventano preziose", "Le crepe non si nascondono", "Vengono messe in evidenza", "Diventano parte della storia"]]);
+DIAG.push(["L'algoritmo di Feynman", "flusso", ["Scrivi il problema con chiarezza", "Pensaci con concentrazione totale", "Scrivi la soluzione e insegnala"]]);
+DIAG.push(["L'ammiccamento dell'attenzione", "linea", ["Prima immagine: la noti", "Per mezzo secondo: sei cieco", "Seconda: spesso non la noti"]]);
+DIAG.push(["L'autoefficacia", "centro", ["Autoefficacia: «so di farcela»", "Affronti sfide più difficili", "Ti impegni di più", "Resisti meglio ai fallimenti"]]);
+DIAG.push(["L'effetto Google sulla memoria", "centro", ["Sai che la ritroverai", "La ricordi meno bene", "Ricordi dove trovarla", "Internet come memoria esterna"]]);
+DIAG.push(["L'effetto Zeigarnik", "colonne", ["In sospeso: resta nella mente", "Completato: lo dimentichi"]]);
+DIAG.push(["L'effetto del dare consigli", "contrasto", ["Chi riceve un consiglio: lo deve seguire", "Chi lo dà: diventa più motivato e sicuro", "vs"]]);
+DIAG.push(["L'effetto gradiente dell'obiettivo", "linea", ["Lontano dal traguardo", "A metà strada", "Quasi arrivato: accelera"]]);
+DIAG.push(["L'ego è il nemico", "contrasto", ["Ego: «so già», smetti di imparare", "Apertura: impari da chiunque, come Gengis Khan", "vs"]]);
+DIAG.push(["L'esercizio fisico contro lo stress", "centro", ["Esercizio fisico", "Riduce lo stress", "Migliora il sonno", "Migliora l'umore", "Migliora la concentrazione"]]);
+DIAG.push(["L'essenzialismo", "imbuto", ["Tutto ciò che potresti fare", "Le poche cose essenziali", "Fatte bene"]]);

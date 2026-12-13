@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (14 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Satisficing: una scelta abbastanza buona", "contrasto", ["Massimizzare: cercare la migliore", "Satisficing: la prima che soddisfa i criteri", "Chi si accontenta è spesso più felice"]]);
+DIAG.push(["Tutto è ovvio dopo", "piramide", ["Il senno di poi", "Dopo il risultato, la storia sembra ovvia", "Si dimenticano i molti esiti possibili"]]);
+DIAG.push(["Vedere ciò che speriamo", "flusso", ["Desideriamo una cosa", "Idee in contrasto creano disagio", "Scegliamo ciò che ci fa stare meglio", "Diventiamo ciechi ai cambiamenti"]]);
+DIAG.push(["Algoritmi", "flusso", ["Un'attività ripetitiva", "La trasformi in passi chiari", "Meno energia mentale, meno errori", "Altri possono farla al posto tuo"]]);
+DIAG.push(["Avere la pelle in gioco", "contrasto", ["Decide ma non rischia nulla", "Decide e paga le conseguenze", "«Avere la pelle in gioco» (Taleb)"]]);
+DIAG.push(["Dinamiche caotiche", "linea", ["Piccola differenza iniziale", "Percorsi che divergono", "Risultati enormemente diversi"]]);
+DIAG.push(["Emergenza", "centro", ["Emergenza", "Un neurone non pensa", "Miliardi di neuroni sì", "Una formica non costruisce colonie", "Migliaia di formiche sì"]]);
+DIAG.push(["Giochi finiti e giochi infiniti", "colonne", ["Gioco finito: si gioca per vincere", "Gioco infinito: giocare e basta"]]);
+DIAG.push(["I problemi di coordinamento", "centro", ["Tutti starebbero meglio", "Cambiare da soli: si perde", "Guidare a destra o a sinistra", "Un formato comune", "Un'abitudine sociale"]]);
+DIAG.push(["Il pregiudizio dell'intervento", "triangolo", ["Il primo istinto: intervenire", "A volte: non fare nulla", "Togliere è spesso meglio"]]);
+DIAG.push(["Il riduzionismo", "flusso", ["Scomponi il problema nelle parti", "Studia ogni parte", "Ricomponi le parti", "Il tutto può avere proprietà nuove"]]);
+DIAG.push(["Intuizione esperta e procedure", "scala", ["Situazioni ordinate: le procedure bastano", "Situazioni complesse: servono schemi ed esperienza"]]);
+DIAG.push(["Irriducibilità", "centro", ["Il nucleo minimo, non riducibile", "Un pranzo in famiglia richiede tempo", "Una competenza richiede pratica", "Nessun riassunto la sostituisce"]]);
+DIAG.push(["L'effetto Peltzman", "flusso", ["Più protezioni: come le cinture", "Ci si sente più al sicuro", "Si guida in modo più rischioso", "Parte del beneficio si perde"]]);
+DIAG.push(["L'effetto osservatore", "colonne", ["Chi sa di essere osservato cambia", "Anche gli atomi si disturbano"]]);
+DIAG.push(["L'effetto panopticon", "centro", ["Il Panopticon", "Vede tutti, senza essere vista", "Non si sa mai se si è osservati", "Basta credere di poter essere visti"]]);
+DIAG.push(["La bolla dei filtri", "imbuto", ["Tutto ciò che esiste", "Ciò che ti viene personalizzato", "Ciò che conferma le tue idee"]]);
+DIAG.push(["La legge di Moore", "scala", ["Componenti dei chip: raddoppio", "Per decenni la previsione ha retto", "Crescita esponenziale: più veloce"]]);
+DIAG.push(["La legge di Zawinski", "ciclo", ["Ogni programma cerca di espandersi", "Finché sa leggere la posta", "Chi non ci riesce viene sostituito", "Diventa complicato, meno semplice"]]);
+DIAG.push(["Le finzioni condivise", "albero", ["Finzioni condivise", "Denaro e leggi", "Nazioni e aziende", "Diritti"]]);
+DIAG.push(["Le persone non sono pedine", "albero", ["Le persone non sono pedine", "Obiettivi propri", "Incentivi propri", "Volontà propria"]]);
+DIAG.push(["Le quattro leggi dell'ecologia", "elenco", ["Tutto è collegato a tutto", "Tutto deve andare da qualche parte", "La natura sa meglio di noi", "Non esistono pasti gratis"]]);
+DIAG.push(["Margine di sicurezza", "centro", ["Margine di sicurezza", "Più resistenza del previsto", "I calcoli possono sbagliare", "Spazio tra previsto e sostenibile"]]);
+DIAG.push(["Massa critica", "linea", ["Sotto la soglia: spinta continua", "Massa critica: la soglia", "Sopra: si alimenta da sola"]]);
+DIAG.push(["Pensare come un biologo", "venn", ["Fisico: leggi semplici", "Biologo: dettagli e storia", "Insieme: entrambi utili"]]);
+DIAG.push(["Regole semplici", "elenco", ["Poche indicazioni su misura", "Guida concreta, spazio al giudizio", "Meglio poche regole chiare di un manuale"]]);
+DIAG.push(["Scala", "scala", ["Dieci persone: funziona", "Mille persone: le regole cambiano", "Ricetta per 4 × 100: non basta"]]);

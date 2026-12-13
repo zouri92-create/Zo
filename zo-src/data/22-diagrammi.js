@@ -5,7 +5,7 @@ DIAG.push(["Caratteristiche e benefici", "flusso", ["Caratteristica: cosa è", "
 DIAG.push(["La piramide di Minto e SCQA", "piramide", ["Conclusione", "Ragione 1", "Ragione 2", "Ragione 3"]]);
 DIAG.push(["La finestra di Overton", "bersaglio", ["Politica attuale", "Popolare", "Accettabile", "Radicale", "Impensabile"]]);
 DIAG.push(["La regola del tre", "elenco", ["Veni, vidi, vici", "Libertà, uguaglianza, fraternità", "Sangue, sudore e lacrime"]]);
-DIAG.push(["ADKAR: accompagnare il cambiamento", "scala", ["Consapevolezza", "Desiderio", "Conoscenza", "Capacità", "Rinforzo"]]);
+DIAG.push(["ADKAR: accompagnare il cambiamento", "flusso", ["Consapevolezza: capire perché cambiare", "Desiderio: volerlo fare", "Conoscenza: sapere come", "Capacità: riuscire a farlo", "Rinforzo: mantenere il cambiamento"]]);
 DIAG.push(["Cerchio di preoccupazione e influenza", "bersaglio", ["Cerchio di influenza", "Cerchio di preoccupazione"]]);
 DIAG.push(["COM-B e cambiamento del comportamento", "centro", ["Comportamento", "Capacità", "Opportunità", "Motivazione"]]);
 DIAG.push(["Pratica deliberata", "ciclo", ["Obiettivo preciso sul punto debole", "Esercizio concentrato", "Riscontro immediato", "Correzione"]]);

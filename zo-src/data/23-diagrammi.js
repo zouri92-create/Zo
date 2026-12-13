@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (1 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Abbinare un piacere a un impegno", "flusso", ["Un'attività utile ma poco attraente", "Un piacere che ti attrae", "Fai l'attività solo con il piacere"]]);
+DIAG.push(["Apprendimento a doppio ciclo", "contrasto", ["Ciclo singolo: correggi l'azione", "Doppio ciclo: rivedi l'obiettivo e le convinzioni", "≠"]]);
+DIAG.push(["Aumentare la propria fortuna", "flusso", ["Non si può pianificare la fortuna", "Si può aumentare la probabilità di incontrarla", "Più occasioni, più fortuna"]]);
+DIAG.push(["Avere un allenatore", "flusso", ["Pratichi da solo: presto ti fermi", "Un allenatore vede ciò che tu non vedi", "Feedback mirato: si migliora ancora"]]);
+DIAG.push(["Che cosa? Quindi? E adesso?", "flusso", ["Che cosa? Descrivi ciò che è successo", "Quindi? Cosa significa, cosa hai imparato", "E adesso? Cosa farai di diverso"]]);
+DIAG.push(["Colpa e vergogna", "contrasto", ["Colpa: «ho fatto qualcosa di sbagliato»", "Vergogna: «io sono sbagliato»", "La colpa spinge a riparare; la vergogna blocca"]]);
+DIAG.push(["Coltivare la passione invece di seguirla", "ciclo", ["Ti dedichi a qualcosa", "Migliori e vedi risultati", "Nasce la passione"]]);
+DIAG.push(["Come misurerai la tua vita?", "elenco", ["Sarò felice nella carriera?", "Le relazioni daranno gioia?", "Vivrò con integrità?"]]);
+DIAG.push(["Come sbagliare bene", "ciclo", ["Sbagli e lo riconosci", "Esamini l'errore con curiosità", "Capisci cosa l'ha causato", "Impari qualcosa di nuovo, poi riprovi"]]);
+DIAG.push(["Cosa non è la meditazione", "elenco", ["Non è solo una tecnica di rilassamento", "Non è entrare in trance", "Non è fuggire dalla realtà", "Non è svuotare la mente", "Non è un modo per diventare speciali"]]);
+DIAG.push(["Di cosa preoccuparsi", "contrasto", ["Preoccupati di ciò che dipende da te: coraggio, efficienza", "Non preoccuparti di ciò che non controlli: opinioni, passato, futuro", "vs"]]);
+DIAG.push(["DiSSS: progettare l'apprendimento", "flusso", ["Decostruire: scomponi l'abilità", "Selezionare: il 20% che dà l'80%", "Sequenziare: l'ordine giusto", "Stakes: una posta in gioco concreta"]]);
+DIAG.push(["Discutere per imparare", "contrasto", ["Ascoltare un esperto: impari poco", "Risolvere, discutere, spiegare: impari molto", "vs"]]);
+DIAG.push(["Dolore più riflessione uguale progresso", "formula", ["Dolore + riflessione = progresso", "Dolore: un errore, una critica", "Riflessione: perché è successo?", "Progresso: cambi e migliori"]]);
+DIAG.push(["EAST: facilitare un comportamento", "centro", ["Il comportamento che vuoi", "Facile (Easy)", "Attraente (Attractive)", "Sociale (Social)", "Tempestivo (Timely)"]]);
+DIAG.push(["Esperienze più che oggetti", "contrasto", ["Oggetti: l'aspetto, la cucina bellissima", "Esperienze: il tragitto, la luce, i vicini", "vs"]]);
+DIAG.push(["Gestire l'energia, non solo il tempo", "centro", ["Gestire l'energia", "Fisica: sonno, cibo, movimento", "Emotiva: i sentimenti", "Mentale: concentrazione", "Spirituale: senso e scopo"]]);
+DIAG.push(["I due tipi di fallimento", "contrasto", ["Non provare mai: resti fermo e protetto", "Provare con audacia e fallire: impari molto", "Il fallimento mostra i limiti delle tue idee"]]);
+DIAG.push(["I quattro strumenti della disciplina", "elenco", ["Rimandare la gratificazione", "Assumersi la responsabilità", "Dedicarsi alla verità", "Trovare l'equilibrio"]]);
+DIAG.push(["I tre matrimoni", "triangolo", ["Con te stesso", "Con il lavoro", "Con le persone che ami"]]);
+DIAG.push(["I tre secchi della conoscenza", "elenco", ["Scienze naturali: come va il mondo", "Matematica: quantità e probabilità", "Storia: come si comportano le persone"]]);
+DIAG.push(["Ikigai: ragioni per vivere", "centro", ["Ikigai", "Ciò che ami", "Ciò in cui sei bravo", "Ciò che il mondo chiede", "Ciò per cui ti pagano"]]);
+DIAG.push(["Il bisogno di contare", "centro", ["Il bisogno di contare", "Sentirsi notati", "Sentirsi importanti", "Essere utili agli altri"]]);
+DIAG.push(["Il diario delle decisioni", "flusso", ["Prima: annota la decisione e le attese", "Poi: aspetta il risultato", "Dopo: confronta con ciò che è successo"]]);
+DIAG.push(["Il gioco interiore", "contrasto", ["Sé 1: la voce che giudica e comanda", "Sé 2: il corpo e l'inconscio, che sa imparare", "Il Sé 1 interferisce continuamente con il Sé 2"]]);
+DIAG.push(["Il metodo dei loci", "flusso", ["Scegli un luogo che conosci bene", "Metti un'immagine in ogni punto", "Percorrilo nello stesso ordine", "Richiama le cose ripassando i punti"]]);
+DIAG.push(["Il mito del multitasking", "contrasto", ["Automatiche: camminare e parlare insieme", "Che richiedono attenzione: calcolare e leggere", "Due attività di attenzione si ostacolano"]]);

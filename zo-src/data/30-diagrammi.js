@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (8 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Una persona chiaramente responsabile", "piramide", ["Un responsabile chiaro", "Un nome preciso per ogni compito", "«Tutti» responsabili: di fatto nessuno"]]);
+DIAG.push(["Attrito e viscosità", "centro", ["Piccoli ostacoli che si sommano", "Un passaggio in più", "Un modulo complicato", "Un oggetto lontano"]]);
+DIAG.push(["Energia di attivazione", "linea", ["Soglia: sforzo iniziale alto", "Spinta: si parte", "Poi procede da sola"]]);
+DIAG.push(["Inerzia", "colonne", ["Fermo: tende a restare fermo", "In movimento: tende a continuare"]]);
+DIAG.push(["Leghe", "venn", ["Rame", "Stagno", "Bronzo: più duro"]]);
+DIAG.push(["Leva", "centro", ["Piccolo sforzo, grande risultato", "Strumenti", "Competenze", "Relazioni", "Sistemi", "Denaro"]]);
+DIAG.push(["Reciprocità", "elenco", ["Gentilezza genera gentilezza", "Aggressività genera aggressività", "Come tratti gli altri, torna indietro", "Conviene fare il primo passo"]]);
+DIAG.push(["Velocità e direzione", "bersaglio", ["Obiettivo", "Occupato, ma lontano dal centro", "Controlla la direzione prima di accelerare"]]);
+DIAG.push(["Benchmarking: confrontare per imparare", "flusso", ["Confronta con i migliori", "Scopri perché ottengono di più", "Adatta l'idea al tuo contesto", "Idee utili anche da settori diversi"]]);
+DIAG.push(["Ciò che non cambia", "colonne", ["Cambierà: difficile da prevedere", "Non cambierà: prezzi bassi"]]);
+DIAG.push(["Conoscenza nella testa e nel mondo", "centro", ["Due luoghi della conoscenza", "Nella testa: ciò che ricordi e sai fare", "Nel mondo: etichette, indizi, vincoli", "Il design porta più conoscenza nel mondo"]]);
+DIAG.push(["Conquistare il centro", "bersaglio", ["Il centro della scacchiera", "Più mobilità e più case controllate", "Chi lo controlla ha più opzioni"]]);
+DIAG.push(["DIBB: dai dati a una prova", "flusso", ["Dati: cosa osserviamo", "Intuizione: cosa significano", "Convinzione: cosa crediamo che accadrà", "Scommessa: come lo verifichiamo"]]);
+DIAG.push(["Gli incentivi creano la cultura", "triangolo", ["Paga legata al risultato del gruppo", "Meno livelli gerarchici", "Stesso trattamento per tutti"]]);
+DIAG.push(["I dieci tipi di innovazione", "albero", ["Dieci tipi, tre aree", "Configurazione", "Offerta", "Esperienza"]]);
+DIAG.push(["I principi di progetto di Patil", "flusso", ["Data jujitsu: rendi facile il problema difficile", "Parti dal problema dell'utente", "Costruisci in piccolo e in fretta", "Usa le persone dove gli algoritmi non bastano"]]);
+DIAG.push(["Il metagioco", "contrasto", ["Giocare il gioco degli altri", "Metagioco: cambiare il gioco", "Trovare la strategia che gli altri non seguono"]]);
+DIAG.push(["Il paradosso del successo", "flusso", ["Chiarezza sullo scopo: arrivano i risultati", "Successo: reputazione e opportunità", "Richieste moltiplicate: ci si disperde", "Si perde la chiarezza che ha portato lì"]]);
+DIAG.push(["Il paradosso dell'automazione", "contrasto", ["Il sistema fa tutto: l'umano non interviene", "Quando va storto serve chi sa intervenire", "Più automazione, più competenze rare"]]);
+DIAG.push(["Il principio di Peter", "scala", ["Lavora bene: viene promosso", "Lavora bene ancora: promosso", "Livello di incompetenza: ci resta"]]);
+DIAG.push(["Il processo conta più dell'analisi", "scala", ["Quantità di analisi", "Qualità del processo: circa sei volte più importante"]]);
+DIAG.push(["Il processo di progettazione in cinque passi", "ciclo", ["Obiettivi chiari", "Individua i problemi, senza tollerarli", "Diagnostica le cause profonde", "Progetta un piano", "Porta a termine il piano"]]);
+DIAG.push(["Il prodotto minimo utile a imparare", "flusso", ["Una versione semplicissima del prodotto", "Persone reali la provano", "Raccogli informazioni vere", "È un esperimento, non una versione ridotta"]]);
+DIAG.push(["Il programma del creatore e del manager", "contrasto", ["Manager: fasce di un'ora, riunioni", "Creatore: mezze giornate intere", "Una riunione può distruggere un'intera sessione"]]);
+DIAG.push(["Imparare a dire di no", "centro", ["Imparare a dire no", "Dire sì è facilissimo", "Ci si concentra rinunciando", "Ogni sì è un no implicito", "Lasciare che altri decidano le priorità"]]);
+DIAG.push(["Jobs To Be Done", "flusso", ["Non chiedere chi è il cliente", "Chiedi quale lavoro vuole portare a termine", "Non compra il trapano: vuole il buco", "Il vero obiettivo: appendere un quadro"]]);
+DIAG.push(["L'effetto bikeshed", "scala", ["Centrale nucleare: pochi minuti", "Tettoia per le bici: ore di discussione"]]);

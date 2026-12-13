@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (3 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["L'illusione di Delboeuf", "contrasto", ["Accanto a un cerchio grande sembra più piccolo", "Accanto a un cerchio piccolo sembra più grande", "Piatti più grandi: ci serviamo di più"]]);
+DIAG.push(["L'impotenza appresa", "flusso", ["Subisci disagi che non puoi evitare", "Impari che non c'è nulla da fare", "Smetti di provare, anche quando potresti"]]);
+DIAG.push(["L'invidia come mappa", "flusso", ["Senti invidia: è scomoda", "Chiediti cosa ti indica che desideri", "Usala come mappa per avvicinarti"]]);
+DIAG.push(["La conoscenza che scade", "linea", ["Teorie del passato: spesso sbagliate", "Teorie di oggi: forse superate", "Domani: cambierà ancora"]]);
+DIAG.push(["La dieta dell'informazione", "imbuto", ["Tutta l'informazione che ti arriva", "Ciò che scegli di consumare", "Ciò che resta"]]);
+DIAG.push(["La fatica decisionale", "flusso", ["Molte scelte ogni giorno", "Dopo tante, la qualità cala", "Impulsività, rinvii, opzione comoda"]]);
+DIAG.push(["La forza di volontà", "contrasto", ["Resistere con forza: è faticoso", "Distrarsi e cambiare immagine: funziona meglio", "Chi aspetta ottiene in media risultati migliori"]]);
+DIAG.push(["La grinta", "centro", ["Grinta", "Passione per un obiettivo", "Perseveranza a lungo termine", "Resistere a fallimenti e noia", "Prevede il successo più del QI"]]);
+DIAG.push(["La legge di Parkinson", "contrasto", ["Una settimana: ci metti una settimana", "Un giorno: la finisci in un giorno", "Fissa scadenze più strette e ragionevoli"]]);
+DIAG.push(["La lista delle cose da smettere di fare", "albero", ["Due liste accanto", "Cose da fare: gli obiettivi", "Cose da smettere: gli impegni inutili"]]);
+DIAG.push(["La mente estesa", "centro", ["La mente estesa", "Quaderni e calendari", "Ambienti e gesti", "Conversazioni con altri", "Scrivere e muoversi"]]);
+DIAG.push(["La ricerca di senso", "centro", ["Trovare un senso", "Una persona da ritrovare", "Un'opera da finire", "Un ideale da seguire"]]);
+DIAG.push(["La tecnica per produrre idee", "flusso", ["Raccogli molti elementi e relazioni", "Lascia lavorare la mente", "Un'idea nuova è una nuova combinazione"]]);
+DIAG.push(["La velocità di pensiero è fissa", "contrasto", ["Forzare la velocità: decidi peggio", "Proteggere il tempo per pensare bene", "La velocità del pensiero non si forza"]]);
+DIAG.push(["La zona della curiosità", "flusso", ["Non sai nulla: nessuna curiosità", "Noti un vuoto: nasce la curiosità", "Lo colmi: la curiosità si spegne"]]);
+DIAG.push(["Lavorare a impulsi", "ciclo", ["Energia: lavori con concentrazione", "Pausa: recupero vero", "Nuova energia: si ricomincia"]]);
+DIAG.push(["Lavoro profondo", "contrasto", ["Lavoro profondo: concentrazione piena, valore", "Lavoro superficiale: email, messaggi, compiti semplici", "vs"]]);
+DIAG.push(["Le ambiguità dell'esperienza", "venn", ["Ciò che sembra: l'esperienza insegna", "Ciò che è: pochi casi, rumorosi, ambigui", "Lezioni sbagliate"]]);
+DIAG.push(["Le mini-abitudini", "scala", ["Inizi piccolo", "Costanza ogni giorno", "Poi spesso fai di più"]]);
+DIAG.push(["Le prime ore di una nuova abilità", "flusso", ["Osservi a lungo chi è bravo", "Ti formi un'immagine mentale chiara", "Solo poi inizi a praticare"]]);
+DIAG.push(["Le regole semplici per mangiare", "elenco", ["Cibo vero", "Non troppo", "Soprattutto vegetali"]]);
+DIAG.push(["Le tre discipline dello stoicismo", "triangolo", ["Giudizio: esamina ciò che pensi", "Desiderio: vuoi ciò che dipende da te", "Azione: agisci con giustizia"]]);
+DIAG.push(["Le tredici virtù di Franklin", "centro", ["Tredici virtù", "Temperanza, silenzio, ordine", "Risolutezza, frugalità, operosità", "Sincerità, giustizia, moderazione", "Pulizia, tranquillità, castità", "Umiltà"]]);
+DIAG.push(["Lo schema della procrastinazione", "ciclo", ["Un compito sgradevole o poco chiaro", "Lo rimandi: arriva il sollievo", "Il sollievo rinforza l'abitudine"]]);
+DIAG.push(["Mentalità attiva e mentalità passiva", "contrasto", ["Passiva: le cose mi accadono", "Attiva: cosa posso fare, anche ora?", "Non controlli tutto, ma controlli le tue risposte"]]);
+DIAG.push(["Motivazione intrinseca ed estrinseca", "contrasto", ["Intrinseca: la fai perché ti interessa", "Estrinseca: soldi, voti, premi, paura", "Autonomia, competenza e relazione la nutrono"]]);
+DIAG.push(["Non avere una sola vocazione", "centro", ["Persone multipotenziali", "Molti interessi", "Cambiano lavoro e passioni", "Spesso si sentono in colpa", "Hanno punti di forza preziosi"]]);

@@ -3,7 +3,7 @@ DIAG.push(["L'antifragilità", "curva", ["antifragile", "Fragile: si rompe", "Ro
 DIAG.push(["Selezione naturale ed estinzione", "ciclo", ["Variazione tra individui", "Chi si adatta sopravvive", "Si riproduce e trasmette i tratti", "Il ciclo continua"]]);
 DIAG.push(["Adattamento ed effetto Regina Rossa", "ciclo", ["Il predatore migliora", "La preda si difende meglio", "Il predatore si evolve ancora"]]);
 DIAG.push(["Nicchie", "venn", ["Nicchia A", "Nicchia B", "Concorrenza"]]);
-DIAG.push(["Le cinque fasi di un gruppo", "scala", ["Formazione", "Conflitto", "Regole", "Lavoro", "Chiusura"]]);
+DIAG.push(["Le cinque fasi di un gruppo", "flusso", ["Formazione: ci si conosce", "Conflitto: emergono le differenze", "Regole: si trovano le intese", "Lavoro: il gruppo rende", "Chiusura: il gruppo si scioglie"]]);
 DIAG.push(["Il modello SCARF", "centro", ["Bisogni sociali", "Status", "Certezza", "Autonomia", "Relazione", "Equità"]]);
 DIAG.push(["Incentivi", "flusso", ["Cosa viene premiato", "Cosa fanno le persone", "Il risultato che ottieni"]]);
 DIAG.push(["Compromessi", "contrasto", ["Ciò che scegli", "Ciò a cui rinunci", "vs"]]);

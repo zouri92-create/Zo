@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (10 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Restare flessibili invece di pianificare tutto", "contrasto", ["Piano rigido: non regge ai cambiamenti", "Flessibilità: decidi con le informazioni nuove", "Guidato da principi chiari"]]);
+DIAG.push(["Un brainstorming migliore", "elenco", ["Parlano in pochi, gli altri tacciono", "Ci si adegua alle prime idee", "Paura di essere giudicati", "Con piccoli cambiamenti funziona meglio"]]);
+DIAG.push(["Abilità e fortuna", "linea", ["Pura fortuna: la lotteria", "Nel mezzo: quasi tutto", "Pura abilità: 100 metri, scacchi"]]);
+DIAG.push(["Campionamento", "centro", ["Un campione affidabile", "Abbastanza grande", "Rappresentativo", "Non solo gli amici", "Da dove vengono i dati?"]]);
+DIAG.push(["Casualità", "colonne", ["Cerchiamo schemi e cause ovunque", "Il caso conta più di quanto ammettiamo"]]);
+DIAG.push(["Crescita composta", "scala", ["All'inizio: sembra lenta", "Poi: i guadagni generano guadagni", "Poi: accelera in modo sorprendente"]]);
+DIAG.push(["Diversificazione", "centro", ["Diversificare", "Risparmi", "Clienti", "Fonti di reddito", "Amicizie"]]);
+DIAG.push(["Effetti di rete", "ciclo", ["Più persone lo usano", "Diventa più utile per tutti", "Attira altri utenti", "Cambiare diventa difficile"]]);
+DIAG.push(["Equivalenza", "venn", ["Una strada", "Un'altra strada", "Stesso risultato"]]);
+DIAG.push(["Esplorare o sfruttare", "contrasto", ["Esplorare: nuove possibilità, ma ha un costo", "Sfruttare: risultati sicuri, ma rischia", "Scegli quando fare l'uno e quando l'altro"]]);
+DIAG.push(["I comandamenti dei superprevisori", "flusso", ["Scegli domande su cui ha senso prevedere", "Scomponi il problema in parti", "Parti dalla frequenza di casi simili", "Correggi e aggiorna a piccoli passi"]]);
+DIAG.push(["Il collo di bottiglia del rumore", "contrasto", ["Controlli ogni ora: vedi il rumore", "Controlli una volta l'anno: vedi la tendenza", "Più dati non significa decisioni migliori"]]);
+DIAG.push(["Il principio copernicano", "linea", ["Inizio: improbabile osservarlo", "Nel mezzo: il caso più probabile", "Fine: improbabile anche questa"]]);
+DIAG.push(["Il signor Mercato", "contrasto", ["Euforia: prezzi altissimi", "Depressione: svende", "Non sei obbligato ad accettare"]]);
+DIAG.push(["L'albero delle decisioni", "albero", ["Una decisione", "Opzione A: esiti e probabilità", "Opzione B: esiti e probabilità"]]);
+DIAG.push(["L'ottimismo verso gli eventi concatenati", "flusso", ["Il fornitore consegna", "Il permesso arriva", "Il collega finisce in tempo", "Insieme: molto meno probabile"]]);
+DIAG.push(["La matrice dei rischi", "matrice", ["Probabile ma lieve: attenzione o piano B", "Probabile e grave: affrontalo subito", "Improbabile e lieve: accettalo", "Improbabile ma grave: piano di riserva", "Quanto sarebbe grave", "Quanto è probabile"]]);
+DIAG.push(["La saggezza della folla", "centro", ["Saggezza della folla", "Circa 800 stime: media quasi perfetta", "Meglio di un singolo esperto", "Stretta sugli esperti: folle e algoritmi"]]);
+DIAG.push(["La scommessa di Pascal", "matrice", ["Credere, e Dio esiste: guadagni tutto", "Non credere, e Dio esiste: perdi tutto", "Credere, e Dio non esiste: perdi poco", "Non credere, e Dio non esiste: nulla", "Credere (sinistra), non credere (destra)", "Esiste (sopra), non esiste (sotto)"]]);
+DIAG.push(["La significatività statistica", "centro", ["Statisticamente significativo", "Improbabile che sia solo caso", "Non vuol dire grande o confermato", "72%: almeno uno studio sul cancro", "Studi insieme: effetti nulli"]]);
+DIAG.push(["Le storie alternative", "contrasto", ["Solo il risultato: lo ammiri", "Storie alternative: vedi una pessima decisione", "Su sei storie, in cinque sarebbe morto"]]);
+DIAG.push(["Massimi locali e globali", "linea", ["Cima locale: sembra la migliore", "Discesa: a volte serve per salire", "Cima più alta: più lontana"]]);
+DIAG.push(["Moltiplicare per zero", "formula", ["Ottimo × ottimo × zero = zero", "Un ottimo prodotto, ma un pessimo servizio", "Un grande talento, senza affidabilità", "Una casa bellissima con il tetto che perde", "Trova e correggi il tuo zero"]]);
+DIAG.push(["Ordine di grandezza", "scala", ["10", "100", "1.000", "1.000.000"]]);
+DIAG.push(["Perché le previsioni degli esperti falliscono", "contrasto", ["Ricci: una grande idea applicata a tutto", "Volpi: tante piccole cose, cambiano idea", "Chi dà risposte sicure ci attira"]]);
+DIAG.push(["Principio di Pareto", "scala", ["Il 20% delle cause", "Produce l'80% degli effetti"]]);
+DIAG.push(["Regressione verso la media", "centro", ["Regressione verso la media", "Dopo, il dato torna verso la media", "Non è cambiato nulla: è il caso", "Non dare meriti o colpe sbagliate"]]);

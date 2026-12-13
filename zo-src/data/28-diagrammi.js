@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (6 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Ritmo", "ciclo", ["Tensione: l'attenzione sale", "Pausa: l'attenzione si riposa", "Ritmo: varia il passo"]]);
+DIAG.push(["Rolestorming: pensare da un altro ruolo", "centro", ["Pensa dal ruolo di un altro", "Il cliente", "Il concorrente", "Un bambino", "Il tuo capo", "Un personaggio famoso"]]);
+DIAG.push(["Schiettezza accompagnata da cura", "matrice", ["Gentilezza vigliacca: lascia nell'errore", "Franchezza radicale: verità con cura", "Né cura né franchezza", "Aggressività: verità senza cura", "Franchezza", "Cura"]]);
+DIAG.push(["Scrivere chiaro per pensare chiaro", "flusso", ["Scrivi ciò che pensi", "Ti accorgi di ciò che è confuso", "Ordina: un'idea alla volta", "Frasi brevi e parole semplici"]]);
+DIAG.push(["Sottotesto", "piramide", ["Conta ciò che non si dice", "Un «va bene» detto a denti stretti", "Un silenzio", "Una domanda evitata"]]);
+DIAG.push(["Trama", "flusso", ["Qualcuno vuole qualcosa", "Incontra ostacoli", "Ogni scelta ha una conseguenza", "Il finale cambia qualcosa"]]);
+DIAG.push(["Vendere è umano", "triangolo", ["Sintonia: capire l'altro", "Resilienza: reggere i rifiuti", "Chiarezza: il problema in modo nuovo"]]);
+DIAG.push(["Analisi costi-benefici", "flusso", ["Elenca tutti i costi", "Elenca tutti i benefici", "Dai a ciascuno un peso", "Confronta e decidi"]]);
+DIAG.push(["BATNA e ZOPA", "flusso", ["BATNA: la tua alternativa migliore", "Più è forte, più tratti con calma", "ZOPA: lo spazio dell'accordo possibile", "Senza ZOPA, nessun accordo"]]);
+DIAG.push(["Bolle speculative", "flusso", ["Il prezzo sale: tutti credono salirà", "Altri entrano, attratti dai guadagni", "Finiscono i compratori", "La bolla scoppia"]]);
+DIAG.push(["Corrompere l'agente d'acquisto", "contrasto", ["Chi paga: il principale", "Chi decide: l'agente, con altri interessi", "≠"]]);
+DIAG.push(["Costi fissi e variabili", "colonne", ["Fissi: affitto, abbonamento, rata", "Variabili: benzina, materie prime"]]);
+DIAG.push(["Debito", "centro", ["Avere oggi, pagare domani", "Debito di denaro", "Debito di sonno", "Debito tecnico", "Promesse non mantenute"]]);
+DIAG.push(["Distruzione creatrice", "flusso", ["Le carrozze sono sostituite dalle auto", "Il nuovo nasce distruggendo il vecchio", "Lo streaming batte i negozi di dischi", "Opportunità nuove dalle ceneri"]]);
+DIAG.push(["Distruzione reciproca assicurata", "venn", ["Un contendente: può colpire", "L'altro: può colpire", "Nessuno attacca per primo"]]);
+DIAG.push(["Domanda e offerta", "venn", ["Domanda: quanto la vogliono", "Offerta: quanto ce n'è", "Prezzo: il punto d'incontro"]]);
+DIAG.push(["Efficienza", "contrasto", ["Efficienza: di più con meno risorse", "Resilienza: riserve per l'imprevisto", "Bilanciare entrambe"]]);
+DIAG.push(["Il consumo vistoso", "centro", ["Consumo vistoso", "Abiti costosi", "Case enormi", "Tempo libero esibito", "Beni di Veblen: più cari, più voluti"]]);
+DIAG.push(["Il dilemma del prigioniero", "matrice", ["Entrambi tacete: pena leggera", "Tu libero, l'altro pena pesante", "Tu pena pesante, l'altro libero", "Entrambi accusate: pena media", "Tu: tacere a sinistra, accusare a destra", "L'altro: tace in alto, accusa in basso"]]);
+DIAG.push(["Il fossato competitivo", "centro", ["Il fossato competitivo", "Vantaggio che i rivali non superano", "LEGO: licenze esclusive", "Star Wars e Harry Potter"]]);
+DIAG.push(["Il prezzo come segnale di qualità", "contrasto", ["Prezzo basso: sembra scadente", "Prezzo alto: sembra di qualità", "Dipende da quanto il cliente sa valutare"]]);
+DIAG.push(["Interdipendenza", "rete", ["Fabbrica", "Componenti", "Consegne", "Clienti"]]);
+DIAG.push(["L'effetto esca", "contrasto", ["Solo il modello economico: vende poco", "Con l'esca in vetrina: vendite quasi raddoppiate", "Effetto esca"]]);
+DIAG.push(["L'effetto lock-in", "centro", ["Restiamo: cambiare costa troppo", "Soldi", "Tempo per imparare", "Dati da trasferire", "Accessori incompatibili", "Relazioni da ricostruire"]]);
+DIAG.push(["L'inefficienza dei regali", "contrasto", ["Costo del regalo", "Valore per chi lo riceve", "Differenza: valore perso"]]);
+DIAG.push(["La matrice GE-McKinsey", "matrice", ["Attraente, ma debole: investi con cautela", "Attraente e forte: investi", "Debole in entrambi: riduci", "Forte, ma settore debole: mantieni", "Forza della tua posizione", "Attrattività del settore"]]);
+DIAG.push(["La mentalità della scarsità", "imbuto", ["Poco tempo, soldi o relazioni", "La mente guarda solo ciò che manca", "Tunnel: meno spazio per pianificare"]]);

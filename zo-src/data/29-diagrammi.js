@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (7 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["La strategia dell'oceano blu", "flusso", ["Oceano rosso: mercato affollato", "Elimina ciò che si dà per scontato", "Aggiungi ciò che nessuno offre", "Oceano blu: concorrenza irrilevante"]]);
+DIAG.push(["Legge di Gresham", "colonne", ["Moneta buona: la si conserva", "Moneta cattiva: la si spende"]]);
+DIAG.push(["Mille sostenitori autentici", "centro", ["Mille sostenitori autentici", "Comprano tutto ciò che fai", "1.000 × 100 € l'anno = 100.000 €", "Relazione profonda con pochi", "Non servono milioni di clienti"]]);
+DIAG.push(["Monopolio e concorrenza", "contrasto", ["Monopolio: alza prezzi, riduce qualità", "Concorrenza: ognuno deve migliorare", "Quanto potere hai come cliente?"]]);
+DIAG.push(["Ottimizzazione", "triangolo", ["Cosa vuoi ottimizzare?", "Tempo o costo", "Qualità o piacere"]]);
+DIAG.push(["Scarsità", "centro", ["Scarsità", "Tempo", "Soldi", "Attenzione", "Energia", "Ogni sì è un no a qualcos'altro"]]);
+DIAG.push(["Teoria dei giochi", "flusso", ["Cosa farà l'altro?", "Cosa sa e quali incentivi ha?", "Quale strategia funziona meglio?", "Considerando le scelte di tutti"]]);
+DIAG.push(["Autoconservazione", "centro", ["Proteggere se stessi prima di tutto", "Il budget di un ufficio", "Il ruolo di un dirigente", "La propria immagine", "Soluzioni che non minacciano gli altri"]]);
+DIAG.push(["Competizione", "contrasto", ["Spinge a migliorare", "Consuma energie e rovina i rapporti", "Chiediti: per cosa, e ne vale la pena?"]]);
+DIAG.push(["Conquistare la fiducia degli altri", "flusso", ["Metti da parte il tuo ego", "Ascolta più di quanto parli", "Fai domande sincere, senza giudicare", "Mostra che capisci le sue priorità"]]);
+DIAG.push(["Cooperazione", "venn", ["Da soli: risultati limitati", "Insieme: la torta cresce per tutti", "Risultati impossibili da soli"]]);
+DIAG.push(["Decisioni difensive", "flusso", ["Scegli la strada insolita", "Se va male: ti criticano", "Se va bene: nessuno se ne accorge", "Scegli l'opzione standard, più difendibile"]]);
+DIAG.push(["Ecosistema", "rete", ["Piante", "Insetti", "Uccelli", "Terreno", "Acqua"]]);
+DIAG.push(["I segnali costosi", "centro", ["Un segnale è credibile quando costa", "Soldi", "Tempo", "Fatica", "Rischio"]]);
+DIAG.push(["Il numero di Dunbar", "bersaglio", ["Circa 5: le persone più vicine", "Circa 15 e 50: amici e conoscenti", "Circa 150: relazioni stabili"]]);
+DIAG.push(["Il senso interiore del comando", "contrasto", ["Chi spegne gli incendi: premiato", "Chi li previene: ignorato", "Agire al primo segno di fumo"]]);
+DIAG.push(["L'effetto Benjamin Franklin", "flusso", ["Chiedi un favore al rivale", "Il rivale presta il libro raro", "Ti considera più gentile", "Diventa un amico"]]);
+DIAG.push(["L'effetto Pigmalione", "flusso", ["L'insegnante si aspetta molto", "Tratta l'alunno in modo diverso", "L'alunno risponde e migliora", "Le aspettative si avverano"]]);
+DIAG.push(["L'ignoranza pluralistica", "ciclo", ["Ognuno tace: si crede l'unico confuso", "Tutti annuiscono in pubblico", "Ognuno crede che gli altri abbiano capito", "La norma sopravvive e si ripete"]]);
+DIAG.push(["La competizione che spreca", "centro", ["Gara per la luce", "Ognuno cresce più alto", "Tutti spendono energia enorme", "Alla fine, stessa luce per tutti", "Accordarsi: starebbero meglio"]]);
+DIAG.push(["Le classifiche forzate", "scala", ["C: chi rende meno", "B: la maggioranza", "A: i migliori, rivali dei colleghi"]]);
+DIAG.push(["Minimizzazione del dispendio energetico", "imbuto", ["Tutte le opzioni", "La strada più breve e semplice", "L'opzione predefinita"]]);
+DIAG.push(["Organizzazione gerarchica", "piramide", ["Chi decide", "Chi coordina", "Chi esegue"]]);
+DIAG.push(["Promozioni e piccoli campioni", "scala", ["Periodo breve: si premia la fortuna", "Periodo più lungo: emerge il talento", "Più osservi a lungo, meno è caso"]]);
+DIAG.push(["Replicazione", "ciclo", ["Qualcosa funziona", "Viene copiato, con i suoi difetti", "Migliorarlo prima di copiarlo", "Crea cose facili da replicare"]]);
+DIAG.push(["Sicurezza psicologica", "contrasto", ["Gruppo sicuro: domande, errori, dissenso", "Gruppo che punisce: silenzio e idee tenute per sé", "Il fattore più importante per i team di successo"]]);
+DIAG.push(["Togliere l'ego dalle decisioni", "flusso", ["1. Organizza meglio?", "2. Tocca chi la deve attuare?", "3. Tocca anche me?"]]);

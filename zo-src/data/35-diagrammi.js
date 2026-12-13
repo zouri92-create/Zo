@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (13 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["La capacità negativa", "contrasto", ["Ricerca irritata di fatti e risposte", "Stare nel dubbio, senza fretta", "Accettare che alcune cose restino aperte"]]);
+DIAG.push(["La cecità indotta dagli obiettivi", "flusso", ["La vetta è vicina", "L'orario di rientro è passato", "Il tempo peggiora, ma si continua", "Il traguardo rende ciechi ai rischi"]]);
+DIAG.push(["La checklist Phoenix", "elenco", ["Cosa non sappiamo?", "Cosa sappiamo già?", "Qual è l'obiettivo?", "Abbiamo visto un problema simile?", "Possiamo dividerlo in parti?", "E se cambiamo una condizione?"]]);
+DIAG.push(["La fallacia dei costi sommersi", "centro", ["Costi sommersi: già spesi", "Tempo, soldi, fatica persi", "Conta solo il futuro", "«Ci ho messo tanto» non basta"]]);
+DIAG.push(["La fallacia della pianificazione", "colonne", ["Previsioni: sullo scenario migliore", "Simili: quasi sempre più lenti e costosi"]]);
+DIAG.push(["La fallacia narrativa", "centro", ["Fallacia narrativa", "Fatti trasformati in una storia", "Facile da ricordare", "Illusione di capire", "Inventa collegamenti inesistenti"]]);
+DIAG.push(["La matrice di Pugh", "flusso", ["Scegli un'opzione di riferimento", "Elenca i criteri importanti", "Confronta: migliore +, uguale 0, peggiore −", "Somma i segni e pesa i criteri"]]);
+DIAG.push(["La mente aperta", "triangolo", ["Mente aperta", "Puoi sbagliare: cerca il dissenso", "Indipendente e umile insieme"]]);
+DIAG.push(["La recinzione di Chesterton", "triangolo", ["La recinzione: una regola", "Riformatore: «togliamola»", "Saggio: scopri a cosa serve"]]);
+DIAG.push(["La regola d'oro di Darwin", "elenco", ["Annota subito i dati contrari", "Quelli contrari si dimenticano in fretta", "Munger: così Darwin ha avuto successo"]]);
+DIAG.push(["La regola di Franklin", "flusso", ["Dividi un foglio: pro e contro", "Per qualche giorno aggiungi le ragioni", "Dai a ciascuna un peso", "Cancella i pesi uguali sui due lati"]]);
+DIAG.push(["La relatività dell'errore", "colonne", ["Pensiero assoluto: giusto o sbagliato", "Non perfetto: ugualmente sbagliato"]]);
+DIAG.push(["La tendenza non è destino", "ciclo", ["Una tendenza dura finché", "Le condizioni cambiano", "Anche la tendenza cambia", "Spesso non ce ne accorgiamo in tempo"]]);
+DIAG.push(["Le 8 chiavi per decidere bene", "flusso", ["Problema: definirlo bene", "Obiettivi: chiarirli", "Alternative: cercarle", "Conseguenze: valutarle", "Compromessi: scegliere"]]);
+DIAG.push(["Le condizioni che ci rendono stupidi", "centro", ["Scartare un'informazione cruciale", "Fuori dalla routine", "In gruppo", "Davanti a un esperto, o da esperto", "Concentrati su un solo obiettivo", "Troppe info, stanchezza, fretta"]]);
+DIAG.push(["Le regole del pensiero critico", "elenco", ["Ogni convinzione è in parte una teoria", "Non condannare un giudizio: è diverso", "Leggi per pesare, non per credere", "Non mentire mai a te stesso"]]);
+DIAG.push(["Le scelte difficili", "venn", ["Lavoro sicuro", "Lavoro appassionante", "Alla pari"]]);
+DIAG.push(["Le semplicità non riconosciute", "centro", ["Semplicità non riconosciute", "Non sciogliere complessità intricate", "Vedere ciò che tutti hanno davanti", "Ciò che nessuno usa"]]);
+DIAG.push(["Lo sconto iperbolico", "scala", ["Ricompensa futura, più grande", "Ricompensa immediata, più sentita"]]);
+DIAG.push(["Migliorare togliendo", "piramide", ["Migliorare togliendo", "Di solito aggiungiamo: regole, oggetti", "Chiediti prima: cosa posso eliminare?", "Spesso togliere semplifica e costa meno"]]);
+DIAG.push(["Necessità e sufficienza", "venn", ["Necessaria: deve esserci", "Sufficiente: basta da sola", "Entrambe"]]);
+DIAG.push(["Non confondere i mezzi con i fini", "albero", ["Il fine: perché esistiamo", "Crescere, diversificare, modernizzare", "Solo mezzi: possono servire"]]);
+DIAG.push(["Non fidarti della tua memoria", "elenco", ["Labilità: dimentichiamo col tempo", "Distrazione: non registriamo", "Blocco: non riusciamo a recuperare", "Errata attribuzione: fonte sbagliata", "Suggestionabilità: ricordi suggeriti", "Distorsione: riscriviamo il passato", "Persistenza: non dimentichiamo il dolore"]]);
+DIAG.push(["Perché imbrogliamo un po'", "scala", ["Pochi imbrogliano molto", "Moltissimi imbrogliano un poco"]]);
+DIAG.push(["Perché, e se, come", "flusso", ["Perché? Capisci e metti in dubbio", "E se? Immagina possibilità nuove", "Come? Agisci e metti alla prova"]]);
+DIAG.push(["Riconoscere i ciarlatani", "contrasto", ["Chi è un vero esperto?", "Chi è un ciarlatano?", "Inversione: studia chi fallisce o inganna"]]);
+DIAG.push(["Ridurre il rimpianto futuro", "contrasto", ["Provare e fallire: rimpianto piccolo", "Non provarci: rimpianto grande", "Immagina di avere 80 anni"]]);

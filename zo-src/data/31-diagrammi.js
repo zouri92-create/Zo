@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (9 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["La mappa del percorso", "flusso", ["Scopre di avere un bisogno", "Cerca e sceglie il servizio", "Usa il servizio: dove si blocca?", "Per ogni passo: cosa fa, pensa, prova"]]);
+DIAG.push(["La mappa dell'empatia", "colonne", ["Cosa dice", "Cosa pensa", "Cosa fa", "Cosa prova"]]);
+DIAG.push(["La mentalità DevOps", "ciclo", ["Collaborare, non lavorare separati", "Automatizzare ciò che si ripete", "Rilasci piccoli e frequenti", "Misurare e correggere in fretta"]]);
+DIAG.push(["La microgestione uccide la cultura", "contrasto", ["Microgestione: nessuno pensa, tutti aspettano", "Fiducia: responsabilità e iniziativa", "Responsabilità: da peggiore a migliore"]]);
+DIAG.push(["La proposta di valore", "venn", ["Cliente: difficoltà e desideri", "Tu: prodotti e vantaggi", "Proposta di valore"]]);
+DIAG.push(["La regola di 3M sull'iniziativa", "contrasto", ["Controllo totale: danni più gravi", "Autorità e responsabilità: iniziativa", "Gli errori in buona fede pesano meno"]]);
+DIAG.push(["La scheda di valutazione bilanciata", "centro", ["Quattro prospettive", "Risultati economici", "Soddisfazione dei clienti", "Qualità dei processi interni", "Apprendimento e crescita"]]);
+DIAG.push(["La strategia come insieme di scelte", "ciclo", ["Aspirazione vincente", "Dove giocare", "Come vincere", "Capacità necessarie", "Sistemi di gestione"]]);
+DIAG.push(["La strategia è dove metti le risorse", "contrasto", ["Piani scritti: ciò che si dichiara", "Risorse: dove vanno davvero", "La vera strategia è dove le metti"]]);
+DIAG.push(["La tensione degli obiettivi ambiziosi", "flusso", ["Obiettivo molto ambizioso", "Legato a premi o punizioni", "Qualcuno falsa i numeri", "Nasconde problemi o rischia troppo"]]);
+DIAG.push(["Lavorare con persone eccellenti", "venn", ["Si stimolano a vicenda", "Si sfidano e si aiutano", "Scenius: genio di una scena"]]);
+DIAG.push(["Le checklist", "elenco", ["Sappiamo cosa fare, ma non lo facciamo", "Dimenticanza, fretta, troppa sicurezza", "Il mondo è troppo complesso da ricordare", "Una lista di controllo riduce gli errori"]]);
+DIAG.push(["Le leggi della semplicità", "elenco", ["Togli l'ovvio", "Aggiungi ciò che ha significato", "Riduci: togli con attenzione", "Organizza: l'ordine fa sembrare meno", "Risparmia tempo: sembra semplicità"]]);
+DIAG.push(["Le prestazioni non bastano per fare carriera", "piramide", ["Non basta fare bene", "Relazioni e visibilità", "Come ci presentiamo", "Costruire potere: regole non scritte"]]);
+DIAG.push(["Le prime decisioni contano di più", "scala", ["Inizio: decisioni a impatto massimo", "Metà progetto: cambiare costa di più", "Fine: ogni modifica costa e conta poco"]]);
+DIAG.push(["Le quattro P del marketing", "centro", ["Le quattro P del marketing", "Prodotto: cosa offri", "Prezzo: quanto costa", "Posto: dove e come si trova", "Promozione: come lo fai conoscere"]]);
+DIAG.push(["Le regole di Packard per lavorare insieme", "elenco", ["Pensa a ciò che l'altro sente e vuole", "Costruisci il suo senso di importanza", "Loda con sincerità", "Evita di «aggiustare» gli altri", "Cerca davvero di capire", "Sviluppa una vera fiducia negli altri", "Mantieni il senso dell'umorismo"]]);
+DIAG.push(["Le sette P delle riunioni", "elenco", ["Proposito: perché ci troviamo", "Prodotto: cosa avremo alla fine", "Persone: chi serve davvero", "Partecipazione: come coinvolgerle", "Problemi: cosa può andare storto", "Processo: la scaletta", "Pratici: luogo, orario, strumenti"]]);
+DIAG.push(["Le tre qualità da cercare in una persona", "scala", ["Energia", "Intelligenza", "Integrità: la più importante"]]);
+DIAG.push(["Mettere alla prova l'ipotesi più rischiosa", "bersaglio", ["L'ipotesi più rischiosa", "Se è sbagliata, il progetto crolla", "Verificala per prima, nel modo più economico"]]);
+DIAG.push(["Non mettere in ombra il capo", "contrasto", ["In fortuna o carattere: si accetta", "In intelligenza: quasi nessuno lo accetta", "Non mettere in ombra il tuo superiore"]]);
+DIAG.push(["Pensiero predefinito e costruzione di senso", "contrasto", ["Pensiero predefinito: ipotesi, dati, analisi", "Costruzione di senso: osservare da vicino", "Serve quando il mondo cambia in profondità"]]);
+DIAG.push(["Pensiero snello", "flusso", ["Definisci cosa vale per il cliente", "Elimina gli sprechi", "Fai scorrere il lavoro senza interruzioni", "Sprechi: attese, errori, scorte in eccesso"]]);
+DIAG.push(["Perché i colloqui di lavoro ingannano", "triangolo", ["Chi si presenta bene", "Chi ci somiglia", "Chi fa una buona prima impressione"]]);
+DIAG.push(["Perché lavoriamo", "colonne", ["Diretti: gioco, scopo, potenziale", "Indiretti: colpa, premi e punizioni"]]);
+DIAG.push(["Personas: profili utili di utenti", "albero", ["Una persona concreta", "Obiettivi e frustrazioni", "Abitudini", "Nome, età, situazione"]]);
+DIAG.push(["Prototipi", "flusso", ["Un'idea", "Prototipo: semplice ed economico", "Le persone lo provano e reagiscono", "Impari, e migliori l'idea"]]);

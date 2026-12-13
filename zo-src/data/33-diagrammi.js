@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (11 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Rendimenti decrescenti", "linea", ["Prima ora: vale molto", "Decima ora: vale molto meno", "Poi: sposta l'energia altrove"]]);
+DIAG.push(["Rischio e incertezza", "contrasto", ["Rischio: conosci le probabilità", "Incertezza: non conosci nemmeno le probabilità", "vs"]]);
+DIAG.push(["Superficie esposta", "centro", ["Superficie esposta", "Più occasioni", "Più rischi", "Dove aumentarla", "Dove ridurla"]]);
+DIAG.push(["Un anno sopravvalutato, dieci sottovalutati", "scala", ["Un anno: si sopravvaluta", "Dieci anni: si sottovaluta"]]);
+DIAG.push(["Aspettare per decidere meglio", "flusso", ["Quanto tempo ho davvero?", "Raccogli più informazioni", "Non reagire in fretta", "Decidi il più tardi possibile, in tempo"]]);
+DIAG.push(["Attenzione ai consigli di vita", "elenco", ["Non diventare schiavo dell'approvazione", "Cerca la dignità prima del successo", "Metti la pelle in gioco nelle tue idee", "Diffida di chi consiglia senza rischiare"]]);
+DIAG.push(["Chi sa e chi sembra sapere", "contrasto", ["Chi sa: competenza reale", "Chi sembra sapere: sicurezza, gergo, titoli", "Distinguerli è la sfida"]]);
+DIAG.push(["Come sbagliamo in un disaccordo", "flusso", ["Pensiamo: non ha le nostre informazioni", "Ce le ha? Allora è stupido", "Non è stupido? È in malafede", "Raramente: forse sbagliamo noi"]]);
+DIAG.push(["Come veniamo truffati", "flusso", ["Costruisce fiducia", "Racconta una storia credibile", "Offre un piccolo guadagno iniziale", "Poi chiede la posta grande"]]);
+DIAG.push(["Conoscenza vera e conoscenza da autista", "contrasto", ["Recitare a memoria: sembra sapere", "Capire davvero: rispondere alle domande", "Una domanda difficile separa i due"]]);
+DIAG.push(["Dare spazio a un cambiamento d'idea", "triangolo", ["Cambiare idea: una sconfitta", "Offri nuove informazioni, non attacchi", "Tratta il cambiamento come intelligenza"]]);
+DIAG.push(["Decisioni rapide e correggibili", "colonne", ["Porta a senso unico: serve riflessione", "Porta a doppio senso: decidi in fretta"]]);
+DIAG.push(["Essere e dover essere", "centro", ["Il mondo non è come dovrebbe essere", "Non è giusto", "Nessuno l'ha progettato", "Distorciamo i fatti per farli combaciare", "Accettarlo e agire di conseguenza"]]);
+DIAG.push(["Euristica dell'ancoraggio", "piramide", ["Il primo numero", "Il primo prezzo in trattativa", "Uno sconto barrato", "Una cifra detta per caso"]]);
+DIAG.push(["Euristica della conferma", "ciclo", ["Convinzione: è pigro", "Noti ogni suo ritardo", "Dimentichi i giorni buoni", "Confermi ciò che pensavi già"]]);
+DIAG.push(["Euristica della disponibilità", "colonne", ["Facile da ricordare: pare frequente", "Difficile da ricordare: pare raro"]]);
+DIAG.push(["Evitare le opinioni sciocche", "elenco", ["Osserva invece di discutere", "Se ti arrabbi, forse non hai ragioni", "Immagina chi la pensa al contrario", "Diffida delle idee che lusingano"]]);
+DIAG.push(["Falsificabilità", "linea", ["«Domani piove»: si può smentire", "«Prima o poi succede»: non dice nulla", "Un'idea utile dice cosa la smentirebbe"]]);
+DIAG.push(["Fissità funzionale", "albero", ["Vedere un oggetto solo come sempre", "Scatola: contenitore di puntine", "Scatola vuota: un supporto"]]);
+DIAG.push(["Framestorming: cambiare la domanda", "centro", ["Cambia la domanda", "Brainstorming: molte risposte", "Framestorming: molte domande", "Come formuli il problema"]]);
+DIAG.push(["Gli errori di ragionamento", "elenco", ["Attaccare la persona: ad hominem", "Deformare la tesi altrui: uomo di paglia", "Solo due opzioni: falso dilemma", "Vero perché lo dice un'autorità", "Conseguenze estreme: china scivolosa"]]);
+DIAG.push(["Gli strumenti di pensiero di Dennett", "flusso", ["Riformula la sua idea, meglio di lui", "Elenca i punti su cui sei d'accordo", "Di' cosa hai imparato da lui", "Solo dopo: la tua critica"]]);
+DIAG.push(["I due passi di Munger", "scala", ["Primo: fattori razionali, come interessi e numeri", "Secondo: influenze inconsce che ci spingono"]]);
+DIAG.push(["I due tipi di ignoranza", "colonne", ["Non sai di non sapere: pericolosa", "Sai di non sapere: ti spinge a cercare"]]);
+DIAG.push(["I modelli mentali", "centro", ["Un modello mentale", "Spiega come funziona qualcosa", "Li usiamo tutti, spesso senza saperlo", "Conoscerne molti: più angolazioni"]]);
+DIAG.push(["I punti ciechi etici", "contrasto", ["«Solo affari»: il lato etico scompare", "Riconoscere la dimensione etica della scelta", "Le persone normali spesso non se ne accorgono"]]);
+DIAG.push(["I quattro idoli della mente", "elenco", ["Tribù: errori comuni a tutti", "Caverna: errori personali", "Mercato: errori del linguaggio", "Teatro: teorie accettate per autorità"]]);

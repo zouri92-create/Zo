@@ -1,0 +1,28 @@
+/* Atlante visivo: diagrammi per gli altri modelli (4 di 15). Ogni riga è [titolo esatto, forma, etichette]. */
+DIAG.push(["Non farti usare dagli strumenti", "contrasto", ["Informazione: abbondante", "Attenzione: scarsa, e preziosa", "Molti strumenti digitali sono fatti per catturarla"]]);
+DIAG.push(["Padroneggiare i fondamentali", "piramide", ["Padroneggia i fondamentali", "Scomponi nei mattoni di base", "Studia posizioni semplici a fondo"]]);
+DIAG.push(["Pensare come una scatola nera", "flusso", ["Un errore accade", "Lo analizzi senza colpevoli", "Lo condividi: si impara, non si ripete"]]);
+DIAG.push(["Perché si smette di migliorare", "linea", ["Progressi rapidi all'inizio", "Poi rallentamento", "Stallo: il plateau"]]);
+DIAG.push(["Piacere presente e significato futuro", "matrice", ["Corsa al successo", "Ideale: piacere e beneficio insieme", "Rassegnazione", "Edonismo", "Piacere ora", "Beneficio futuro"]]);
+DIAG.push(["Punti di riferimento temporali", "flusso", ["Un confine: anno nuovo, trasloco", "Ti senti un nuovo inizio", "Inizi comportamenti nuovi"]]);
+DIAG.push(["Questa è l'acqua", "centro", ["Le cose più ovvie", "Non le vediamo", "Perché ci siamo immersi", "Sono spesso le più importanti"]]);
+DIAG.push(["Recupero distribuito nel tempo", "scala", ["Prova a ricordare, non rileggere", "Ripassa dopo poco", "Ripassa a intervalli crescenti"]]);
+DIAG.push(["Riflettere per imparare", "contrasto", ["Solo esercitarsi: si migliora di meno", "Riflettere su ciò che hai imparato: si migliora di più", "vs"]]);
+DIAG.push(["Riordinare con il metodo Kondo", "flusso", ["Riordina per categorie, non per stanze", "Tieni in mano ogni oggetto", "Ti dà gioia? Tienilo", "Non dà gioia? Ringrazia e lascia andare"]]);
+DIAG.push(["Sapere che e sapere come", "contrasto", ["Sapere che: fatti, regole, nozioni", "Sapere come: abilità pratiche, esperienza diretta", "vs"]]);
+DIAG.push(["Sbagliare apposta per imparare", "ciclo", ["Scegli una situazione sicura", "Sbaglia apposta, di proposito", "Scopri i limiti di ciò che fai", "Ti prepari agli ostacoli veri"]]);
+DIAG.push(["Sistemi e obiettivi", "colonne", ["Obiettivo: il risultato che vuoi", "Sistema: ciò che fai ogni giorno"]]);
+DIAG.push(["Smettere di leggere le notizie", "imbuto", ["Tutti i titoli del giorno", "Ciò che è rilevante per te", "Quasi nulla resta"]]);
+DIAG.push(["Un piccolo passo alla volta", "scala", ["Passi minuscoli", "Ripetuti ogni giorno", "Miglioramento continuo"]]);
+DIAG.push(["Vincere la Resistenza", "centro", ["La Resistenza", "Rimandi e distrazioni", "Dubbi e perfezionismo", "Scuse ragionevoli", "Blocca il lavoro che conta"]]);
+DIAG.push(["Vivere con 24 ore al giorno", "elenco", ["Ogni mattina: 24 ore nuove", "Uguali per tutti, non si accumulano", "La domanda: come le usi?"]]);
+DIAG.push(["Vivere in compartimenti di un giorno", "strati", ["Ieri: i rimpianti", "Oggi: il lavoro di oggi", "Domani: le ansie"]]);
+DIAG.push(["Zone di stabilità", "centro", ["Zone di stabilità", "Relazioni", "Abitudini", "Luoghi", "Valori"]]);
+DIAG.push(["Ambientazione", "contrasto", ["Una risata a una festa", "La stessa risata a un funerale", "Il contesto cambia il significato"]]);
+DIAG.push(["Architetti e giardinieri", "contrasto", ["Architetto: progetta tutta la storia prima", "Giardiniere: pianta un'idea e la fa crescere", "vs"]]);
+DIAG.push(["Architettura delle scelte", "centro", ["Architetto delle scelte", "Ordine delle opzioni", "Opzioni predefinite", "Facilità di accesso"]]);
+DIAG.push(["Ascoltare davvero", "centro", ["Ascoltare davvero", "Non per preparare la risposta", "Per capire, con curiosità", "Rinunciare alla falsa certezza", "Accettare di essere cambiati"]]);
+DIAG.push(["Combinare idee lontane", "venn", ["Pressa per il vino", "Caratteri mobili", "La stampa"]]);
+DIAG.push(["Comunicazione nonviolenta", "flusso", ["Osserva un fatto, senza giudicare", "Esprimi il sentimento che provi", "Indica il bisogno dietro il sentimento", "Fai una richiesta concreta"]]);
+DIAG.push(["Contrasto", "contrasto", ["Un punto rosso su un foglio bianco", "Una persona calma in una stanza agitata", "Ciò che è diverso dal contesto si nota"]]);
+DIAG.push(["Dare un riscontro utile", "elenco", ["Vago: non si capisce cosa cambiare", "Duro: ferisce e basta", "Tardivo: non serve più", "Assente: nessuno sa cosa migliorare"]]);

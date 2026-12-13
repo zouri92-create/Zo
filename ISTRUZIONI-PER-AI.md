@@ -9,7 +9,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Offline.** Funziona senza internet e senza account.
 - **Un solo file.** Tutta l'app sta in `zo.html`, che si apre in qualsiasi browser.
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
-- **Atlante visivo** (ZO 2): 84 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
+- **Atlante visivo** (ZO 2): 465 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
 - **Palestra del ragionamento** (ZO 2): 465 esercizi di trasferimento e 44 casi avanzati, dalla Biblioteca. Vedi «Palestra del ragionamento» più avanti.
 - **Reticolo mentale** (ZO 2): 1.022 collegamenti tra i modelli e 12 percorsi di sei passi, dalla Biblioteca. Vedi «Reticolo mentale e percorsi» più avanti.
 
@@ -61,7 +61,7 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/data/16-usi.js` | `USI`: a cosa serve ogni modello. Chiavi: `p` produttività, `r` problemi, `d` decidere, `l` lavoro, `b` attività e strategia, `s` soldi, `e` persone, `c` comunicare, `i` imparare e abitudini, `v` benessere, `k` pensiero critico, `m` capire il mondo. |
 | `zo-src/app.js` | Elenco dei modelli, dati salvati, percorso, ripasso, navigazione e le pagine Progressi, Biblioteca, Scheda del modello, Ripasso libero, Decisione, Flashcard, Diario, Opzioni. |
 | `zo-src/session.js` | La **sessione guidata**, la pagina **Oggi** (`renderPlan`), la pagina **Le mie regole**, la padronanza e l'avvio dell'app. |
-| `zo-src/data/20-diagrammi.js`, `21-diagrammi.js`, `22-diagrammi.js` | `DIAG`: i diagrammi dell'Atlante, uno per modello (vedi «Diagrammi e simulatori»). |
+| `zo-src/data/20-diagrammi.js` … `zo-src/data/37-diagrammi.js` | `DIAG`: i diagrammi dell'Atlante, uno per modello (vedi «Diagrammi e simulatori»). |
 | `zo-src/atlas-1.js` | Aiuti per il disegno (testo, scatole, frecce) e le forme più semplici (`DG.ciclo`, `DG.flusso`, …). |
 | `zo-src/atlas-2.js` | Le altre forme (`DG.curva`, `DG.albero`, `DG.rete`, …) e `diagramSVG`, che disegna un diagramma. |
 | `zo-src/atlas-3.js` | La pagina Atlante visivo (`renderAtlas`), e il diagramma e il simulatore nella scheda del modello. |
@@ -122,9 +122,9 @@ Ogni file chiama `LIB.push({...}, {...}, ...)`. Ogni scheda ha questi campi:
 
 ## Diagrammi e simulatori (Atlante visivo)
 
-Per molti modelli l'Atlante mostra un **diagramma** e un **simulatore**. Non sono obbligatori: un modello può averne uno, tutti e due o nessuno.
+Ogni modello ha un **diagramma** nell'Atlante; per molti c'è anche un **simulatore**. Il simulatore non è obbligatorio: un modello può averne uno o nessuno.
 
-**Diagramma.** Una riga in `zo-src/data/20-diagrammi.js` (o `21-`, `22-`):
+**Diagramma.** Una riga in uno dei file da `zo-src/data/20-diagrammi.js` a `zo-src/data/37-diagrammi.js`:
 ```
 DIAG.push(["Titolo esatto del modello", "forma", ["etichetta", "etichetta", "…"]]);
 ```
@@ -134,7 +134,7 @@ Le forme sono in `atlas-1.js` e `atlas-2.js`. Ecco come si leggono le etichette:
 |---|---|
 | `ciclo` | passi in tondo; il primo è evidenziato |
 | `flusso` | passi in sequenza: in riga fino a 3, a serpente con 4, in colonna da 5 |
-| `scala` | gradini: l'ultimo è il più alto |
+| `scala` | gradini: l'ultimo è il più alto; etichette brevi, una o due parole |
 | `imbuto` | livelli dal più largo al più stretto; il centrale è evidenziato |
 | `piramide` | il messaggio in cima, le ragioni sotto |
 | `matrice` | le 4 caselle (alto-sinistra, alto-destra, basso-sinistra, basso-destra), poi l'asse x e l'asse y |
@@ -169,7 +169,8 @@ SIMS.push({
 **Regole:**
 - `DIAG` e `SIMS` si leggono quando si apre una pagina, non all'avvio: l'ordine dei file non conta. Non usarli in variabili di primo livello in `app.js` o `models.js`.
 - Il titolo in `DIAG` e in `m` deve essere quello esatto della scheda, altrimenti il diagramma o il simulatore non compare. L'`id` di ogni simulatore deve essere unico.
-- I numeri «84 diagrammi» e «18 simulatori» nelle pagine si aggiornano da soli.
+- I numeri «465 diagrammi» e «18 simulatori» nelle pagine si aggiornano da soli.
+- Le etichette devono stare nei riquadri, anche a 390 px: in `piramide` e `colonne` al massimo due righe; in `centro` e `ciclo` al massimo tre; in `flusso` in colonna (da 5 passi) una riga, massimo 40 caratteri.
 
 ## Palestra del ragionamento (esercizi e casi)
 
@@ -282,7 +283,7 @@ PERCORSI.push({
    - la pagina Oggi;
    - **Inizia**, fino alla fine della sessione;
    - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
-   - Biblioteca → Atlante visivo: diagrammi e simulatori senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
+   - Biblioteca → Atlante visivo: il conteggio deve dire «465 diagrammi» e «18 simulatori», senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
    - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
    - Biblioteca → Reticolo mentale: apri un percorso e controlla i sei passi; poi «Legami»: cerca «cerchio», apri un risultato e cambia centro con un collegamento.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
