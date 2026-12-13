@@ -9,7 +9,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Offline.** Funziona senza internet e senza account.
 - **Un solo file.** Tutta l'app sta in `zo.html`, che si apre in qualsiasi browser.
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
-- **Atlante visivo** (ZO 2): 465 diagrammi e 18 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
+- **Atlante visivo** (ZO 2): 465 diagrammi e 66 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
 - **Palestra del ragionamento** (ZO 2): 465 esercizi di trasferimento e 44 casi avanzati, dalla Biblioteca. Vedi «Palestra del ragionamento» più avanti.
 - **Reticolo mentale** (ZO 2): 1.022 collegamenti tra i modelli e 12 percorsi di sei passi, dalla Biblioteca. Vedi «Reticolo mentale e percorsi» più avanti.
 
@@ -65,7 +65,7 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/atlas-1.js` | Aiuti per il disegno (testo, scatole, frecce) e le forme più semplici (`DG.ciclo`, `DG.flusso`, …). |
 | `zo-src/atlas-2.js` | Le altre forme (`DG.curva`, `DG.albero`, `DG.rete`, …) e `diagramSVG`, che disegna un diagramma. |
 | `zo-src/atlas-3.js` | La pagina Atlante visivo (`renderAtlas`), e il diagramma e il simulatore nella scheda del modello. |
-| `zo-src/sim-1.js`, `zo-src/sim-2.js` | `SIMS`: i 18 simulatori (comandi, testo e calcolo). |
+| `zo-src/sim-1.js` … `zo-src/sim-7.js` | `SIMS`: i 66 simulatori (comandi, testo e calcolo). Ogni file è una parte per tema, indicata nella prima riga del file. |
 | `zo-src/data/18-casi-1.js` … `18-casi-4.js` | `CASI`: i 44 casi della Palestra del ragionamento (vedi più sotto). |
 | `zo-src/gym.js` | La Palestra del ragionamento (`renderGym`): esercizi, casi e i progressi in `S.pal`. |
 | `zo-src/data/19-percorsi-1.js`, `zo-src/data/19-percorsi-2.js` | `PERCORSI`: i 12 percorsi del Reticolo mentale, ognuno con 6 passi (vedi «Reticolo mentale e percorsi»). |
@@ -153,7 +153,7 @@ Le forme sono in `atlas-1.js` e `atlas-2.js`. Ecco come si leggono le etichette:
 | `T` | la barra in alto (ampiezza), poi il gambo (profondità) |
 | `rete` | tutti gli elementi, ciascuno collegato agli altri |
 
-**Simulatore.** Una voce in `zo-src/sim-1.js` o `zo-src/sim-2.js`:
+**Simulatore.** Una voce in uno dei file da `zo-src/sim-1.js` a `zo-src/sim-7.js` (per tema, come indicato nella prima riga di ciascun file):
 ```
 SIMS.push({
   id: "nome-unico", m: "Titolo esatto del modello", t: "Titolo del simulatore",
@@ -169,7 +169,7 @@ SIMS.push({
 **Regole:**
 - `DIAG` e `SIMS` si leggono quando si apre una pagina, non all'avvio: l'ordine dei file non conta. Non usarli in variabili di primo livello in `app.js` o `models.js`.
 - Il titolo in `DIAG` e in `m` deve essere quello esatto della scheda, altrimenti il diagramma o il simulatore non compare. L'`id` di ogni simulatore deve essere unico.
-- I numeri «465 diagrammi» e «18 simulatori» nelle pagine si aggiornano da soli.
+- I numeri «465 diagrammi» e «66 simulatori» nelle pagine si aggiornano da soli.
 - Le etichette devono stare nei riquadri, anche a 390 px: in `piramide` e `colonne` al massimo due righe; in `centro` e `ciclo` al massimo tre; in `flusso` in colonna (da 5 passi) una riga, massimo 40 caratteri.
 
 ## Palestra del ragionamento (esercizi e casi)
@@ -283,7 +283,7 @@ PERCORSI.push({
    - la pagina Oggi;
    - **Inizia**, fino alla fine della sessione;
    - Biblioteca, una scheda (deve mostrare «La storia» e «Su cosa si basa»), Progressi, Le mie regole e Opzioni.
-   - Biblioteca → Atlante visivo: il conteggio deve dire «465 diagrammi» e «18 simulatori», senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
+   - Biblioteca → Atlante visivo: il conteggio deve dire «465 diagrammi» e «66 simulatori», senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
    - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
    - Biblioteca → Reticolo mentale: apri un percorso e controlla i sei passi; poi «Legami»: cerca «cerchio», apri un risultato e cambia centro con un collegamento.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.

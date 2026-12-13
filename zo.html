@@ -8742,8 +8742,8 @@ SIMS.push({
     for (let i = 0; i < N; i++) { const skill = gauss(R); people.push([skill + sd * gauss(R), skill + sd * gauss(R)]); }
     const top = [...people].sort((a, b) => b[0] - a[0]).slice(0, N / 10);
     const m1 = top.reduce((s, p) => s + p[0], 0) / top.length, m2 = top.reduce((s, p) => s + p[1], 0) / top.length;
-    return simBars([["Primo turno", m1 / 3, fmtN(m1, 2), ""], ["Secondo turno", Math.max(0, m2) / 3, fmtN(m2, 2), "o"]])
-      + `<p class="small">I migliori 10% al primo turno valgono in media ${fmtN(m1, 2)} punti; al secondo scendono a ${fmtN(m2, 2)}, verso la media (0).</p>`;
+    return simBars([["Primo turno", 1, fmtN(m1, 2), ""], ["Secondo turno", Math.max(0, m2) / m1, fmtN(m2, 2), "o"]])
+      + `<p class="small">I migliori 10% al primo turno valgono in media ${fmtN(m1, 2)} punti; al secondo scendono a ${fmtN(m2, 2)}, cioè il ${fmtP(Math.max(0, m2) / m1)} del primo, verso la media (0).</p>`;
   }
 });
 
@@ -8776,7 +8776,7 @@ const PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
 const STRAT = ["Collabori sempre", "Tradisci sempre", "Occhio per occhio"];
 SIMS.push({
   id: "prisoner", m: "Il dilemma del prigioniero", t: "Giocare più turni",
-  intro: "Ogni turno scegli se collaborare o tradire. Tradire rende di più nel singolo turno, ma se collaborate entrambi ottenete di più. Con più turni conta la reputazione.",
+  intro: "Ogni strategia decide la mossa a ogni turno: collaborare sempre, tradire sempre, oppure «occhio per occhio» (collabora al primo turno, poi ripete la mossa precedente dell'altro). Tradire rende di più nel singolo turno, ma se collaborate entrambi ottenete di più. Con più turni conta la reputazione.",
   ctl: [
     { k: "n", l: "Turni", min: 1, max: 50, step: 1, v: 10, fmt: (v) => v + "" },
     { k: "s", l: "Tu", min: 0, max: 2, step: 1, v: 2, fmt: (v) => STRAT[v] },
@@ -8839,7 +8839,7 @@ SIMS.push({
   intro: "Ogni titolo oscilla del 20% all'anno. Mescolarne di più riduce l'oscillazione del paniere, ma meno se i titoli si muovono insieme (correlazione alta).",
   ctl: [
     { k: "n", l: "Numero di titoli", min: 1, max: 30, step: 1, v: 1, fmt: (v) => v + "" },
-    { k: "c", l: "Quanto si muovono insieme", min: 0, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) }],
+    { k: "c", l: "Correlazione tra i titoli (0 = indipendenti, 1 = insieme)", min: 0, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) }],
   run: ({ n, c }) => {
     const sig = (N) => 20 * Math.sqrt((1 + (N - 1) * c / 100) / N), pts = [];
     for (let N = 1; N <= 30; N++) pts.push([N, sig(N)]);
@@ -8851,7 +8851,7 @@ SIMS.push({
 
 SIMS.push({
   id: "critical", m: "Massa critica", t: "Il passaparola", rand: true,
-  intro: "Ogni adottante contatta alcune persone e ogni contatto può convincerle. Se in media ne convince più di una, il fenomeno cresce da solo; altrimenti si spegne.",
+  intro: "Ogni adottante contatta alcune persone e ogni contatto può convincerle. Se in media ne convince più di una, il fenomeno cresce da solo; altrimenti cresce poco e si ferma.",
   ctl: [
     { k: "k", l: "Contatti per persona a ogni passo", min: 1, max: 10, step: 1, v: 3, fmt: (v) => v + "" },
     { k: "p", l: "Probabilità di convincere un contatto", min: 0, max: 100, step: 5, v: 15, fmt: (v) => v + "%" }],
@@ -8865,7 +8865,7 @@ SIMS.push({
       on = next; pts.push([t, on.size / N * 100]);
     }
     return simChart([{ pts, c: "c1" }], { x0: 0, x1: steps, y0: 0, y1: 100, xl: "passo 0", xr: "passo " + steps, alt: "Quota di adottanti nel tempo" })
-      + simStats([["Adottanti dopo " + steps + " passi", fmtN(on.size / N * 100) + "%"], ["Contatti × probabilità", fmtN(k * p / 100, 2)]]);
+      + simStats([["Adottanti dopo " + steps + " passi", fmtN(on.size / N * 100) + "%"], ["Nuovi convinti per adottante a ogni passo", fmtN(k * p / 100, 2)]]);
   }
 });
 
@@ -8873,22 +8873,31 @@ SIMS.push({
 
 SIMS.push({
   id: "thermostat", m: "Circuiti di retroazione", t: "Il termostato",
-  intro: "Un termostato misura la temperatura, la confronta con l'obiettivo e accende o spegne il riscaldamento. Se reagisce troppo forte o con ritardo, la temperatura oscilla invece di fermarsi.",
+  intro: "Un termostato misura la temperatura, la confronta con l'obiettivo e accende o spegne il riscaldamento. Se reagisce troppo forte o con ritardo, la temperatura oscilla invece di fermarsi, e può sfuggire di mano.",
   ctl: [
     { k: "g", l: "Forza della correzione", min: 5, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) },
     { k: "d", l: "Ritardo della misura (passi)", min: 0, max: 10, step: 1, v: 0, fmt: (v) => v + "" }],
   run: ({ g, d }) => {
     const goal = 20, steps = 60, k = g / 100, T = [15];
-    for (let t = 0; t < steps; t++) T.push(T[t] + k * (goal - T[Math.max(0, t - d)]));
-    const lo = Math.min(...T), hi = Math.max(...T, goal), tail = T.slice(-20), amp = Math.max(...tail) - Math.min(...tail);
-    return simChart([{ pts: T.map((y, t) => [t, y]), c: "c1" }], { x0: 0, x1: steps, y0: Math.floor(lo / 5) * 5, y1: Math.ceil(hi / 5) * 5, hline: goal, xl: "passo 0", xr: "passo " + steps, alt: "Temperatura nel tempo" })
-      + simStats([["Obiettivo", "20 °C"], ["Temperatura più alta", fmtN(Math.max(...T), 1) + " °C"], ["Oscillazione negli ultimi passi", fmtN(amp, 1) + " °C"]]);
+    let out = 0;
+    for (let t = 0; t < steps; t++) {
+      const next = T[t] + k * (goal - T[Math.max(0, t - d)]);
+      if (next < 0 || next > 40) { out = t + 1; break; }
+      T.push(next);
+    }
+    const tail = T.slice(-20), amp = Math.max(...tail) - Math.min(...tail);
+    const stats = out
+      ? [["Obiettivo", "20 °C"], ["Stato", "fuori controllo dal passo " + out], ["Limiti della stanza", "0–40 °C"]]
+      : [["Obiettivo", "20 °C"], ["Temperatura più alta", fmtN(Math.max(...T), 1) + " °C"], ["Oscillazione negli ultimi passi", fmtN(amp, 1) + " °C"]];
+    return simChart([{ pts: T.map((y, t) => [t, y]), c: "c1" }], { x0: 0, x1: steps, y0: 0, y1: 40, hline: goal, xl: "passo 0", xr: "passo " + steps, alt: "Temperatura nel tempo" })
+      + simStats(stats)
+      + (out ? `<p class="note">La correzione arriva quando non serve più e la temperatura esce dai limiti: nella realtà il riscaldamento si spegnerebbe o il sistema si guasterebbe.</p>` : "");
   }
 });
 
 SIMS.push({
   id: "forgetting", m: "Recupero distribuito nel tempo", t: "Studiare una volta o ripassare",
-  intro: "Dimenticare è normale: la memoria perde terreno in fretta. Ogni ripasso fatto quando stai per dimenticare rende il ricordo più durevole. Il modello è semplificato, ma la forma della curva è quella osservata da Ebbinghaus.",
+  intro: "Dimenticare è normale: la memoria perde terreno in fretta. Ogni ripasso fatto quando stai per dimenticare rende il ricordo più durevole. Il modello è semplificato e non riproduce con precisione i dati di Ebbinghaus, ma mostra lo stesso effetto.",
   ctl: [{ k: "n", l: "Giorni da guardare", min: 7, max: 60, step: 1, v: 30, fmt: (v) => v + " giorni" }],
   run: ({ n }) => {
     const reviews = [1, 3, 7, 14, 30].filter((d) => d <= n);
@@ -8901,15 +8910,15 @@ SIMS.push({
       }
       return pts;
     };
-    const once = curve([]), spaced = curve(reviews);
+    const once = curve([]), spaced = curve(reviews), avgOf = (pts) => pts.reduce((s, p) => s + p[1], 0) / pts.length;
     return simChart([{ pts: once, c: "c3" }, { pts: spaced, c: "c1" }], { x0: 0, x1: n, y0: 0, y1: 100, xl: "giorno 0", xr: "giorno " + n, alt: "Ricordo nel tempo, con o senza ripassi" })
-      + simStats([["Studio unico, dopo " + n + " giorni", fmtN(once[once.length - 1][1]) + "%"], ["Con i ripassi", fmtN(spaced[spaced.length - 1][1]) + "%"], ["Giorni dei ripassi", reviews.join(", ")]]);
+      + simStats([["Un solo studio: ricordo medio", fmtP(avgOf(once) / 100, 0)], ["Con i ripassi: ricordo medio", fmtP(avgOf(spaced) / 100, 0)], ["Giorni dei ripassi", reviews.join(", ")]]);
   }
 });
 
 SIMS.push({
   id: "arrhenius", m: "Energia di attivazione", t: "Quanto accelera il calore",
-  intro: "Molte reazioni hanno bisogno di una spinta iniziale: più è alta la barriera, più la temperatura fa la differenza. Con barriere comuni, salire di 10 °C raddoppia o triplica la velocità.",
+  intro: "Molte reazioni hanno bisogno di una spinta iniziale: più è alta la barriera, più la temperatura fa la differenza. Con barriere di 50–80 kJ/mol, comuni in molte reazioni, salire di 10 °C raddoppia o triplica la velocità.",
   ctl: [
     { k: "e", l: "Altezza della barriera", min: 20, max: 120, step: 5, v: 50, fmt: (v) => v + " kJ/mol" },
     { k: "t", l: "Temperatura", min: 0, max: 60, step: 1, v: 20, fmt: (v) => v + " °C" }],
@@ -8924,7 +8933,7 @@ SIMS.push({
 
 SIMS.push({
   id: "lever", m: "Leva", t: "Quanto solleva una leva",
-  intro: "Con una leva uno sforzo piccolo solleva un peso grande, se il braccio dello sforzo è più lungo di quello del carico. Il vantaggio è il rapporto tra i due bracci.",
+  intro: "In una leva ideale, senza attriti, uno sforzo piccolo solleva un peso grande, se il braccio dello sforzo è più lungo di quello del carico. Il vantaggio è il rapporto tra i due bracci.",
   ctl: [
     { k: "f", l: "Sforzo", min: 10, max: 500, step: 10, v: 100, fmt: (v) => v + " N" },
     { k: "a", l: "Braccio dello sforzo", min: 20, max: 300, step: 10, v: 150, fmt: (v) => v + " cm" },
@@ -8981,11 +8990,12 @@ SIMS.push({
   run: ({ p, r, q }) => {
     const i = r / 100 / 12;
     if (q <= p * i) return `<p class="note">Con questa rata non ripaghi mai il debito: ogni mese gli interessi superano quanto versi.</p>`;
-    const n = i ? -Math.log(1 - p * i / q) / Math.log(1 + i) : p / q, months = Math.ceil(n), total = q * months;
+    const n = i ? -Math.log(1 - p * i / q) / Math.log(1 + i) : p / q;
     const bal = (t) => i ? p * (1 + i) ** t - q * ((1 + i) ** t - 1) / i : p - q * t;
+    const full = Math.floor(n + 1e-9), rest = Math.max(0, bal(full)) * (1 + i), months = rest > 0.005 ? full + 1 : full, total = q * full + rest;
     const pts = []; for (let t = 0; t <= months; t++) pts.push([t, Math.max(0, bal(t))]);
     return simChart([{ pts, c: "c1" }], { x0: 0, x1: months, y0: 0, y1: p, xl: "mese 0", xr: "mese " + months, alt: "Debito residuo nel tempo" })
-      + simStats([["Mesi per restituire", fmtN(months)], ["Interessi pagati", fmtE(total - p)], ["Totale restituito (circa)", fmtE(total)]]);
+      + simStats([["Mesi per restituire", fmtN(months)], ["Interessi pagati", fmtE(total - p)], ["Totale restituito", fmtE(total)]]);
   }
 });
 
@@ -9032,6 +9042,1083 @@ SIMS.push({
     return simChart([{ pts: curve(C, sC), c: "c1" }, { pts: curve(L, sL), c: "c2" }], { x0: lo, x1: hi, y0: 0, y1: 100, xl: fmtN(lo), xr: fmtN(hi), alt: "Distribuzioni di carico e capacità" })
       + simStats([["Probabilità di cedimento", fmtP(pf, 2)], ["Margine tra le medie", fmtN(C - L)], ["Variabilità combinata", fmtN(sd, 1)]])
       + `<p class="small muted">Teal: capacità. Arancio: carico.</p>`;
+  }
+});
+
+/* Simulatori dell'Atlante, parte 3: probabilità e statistica. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "expected", m: "Il valore atteso", t: "Una scommessa conviene?", rand: true,
+  intro: "Puntando una somma, vinci con una certa probabilità e perdi la posta altrimenti. Il valore atteso è il guadagno medio a ogni giocata: se è positivo, la scommessa conviene nel lungo periodo, anche se una singola giocata può andare male.",
+  ctl: [
+    { k: "p", l: "Probabilità di vincere", min: 5, max: 95, step: 5, v: 40, fmt: (v) => v + "%" },
+    { k: "w", l: "Vincita", min: 10, max: 500, step: 10, v: 100, fmt: (v) => fmtE(v) },
+    { k: "l", l: "Posta persa", min: 10, max: 500, step: 10, v: 50, fmt: (v) => fmtE(v) }],
+  run: ({ p, w, l }, st) => {
+    const R = seeded(st.seed * 2654435 + 17), N = 300, q = p / 100, ev = q * w - (1 - q) * l;
+    const pts = [], all = [0, ev];
+    let tot = 0, wins = 0;
+    for (let i = 1; i <= N; i++) {
+      if (R() < q) { tot += w; wins++; } else tot -= l;
+      pts.push([i, tot / i]);
+      all.push(tot / i);
+    }
+    const y0 = Math.floor(Math.min(...all) / 10) * 10, y1 = Math.max(Math.ceil(Math.max(...all) / 10) * 10, y0 + 10);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: N, y0, y1, hline: ev, xl: "giocata 1", xr: "giocata " + N, alt: "Guadagno medio per giocata nel tempo" })
+      + simStats([["Valore atteso per giocata", fmtE(ev, 1)], ["Media delle " + N + " giocate", fmtE(tot / N, 1)], ["Giocate vinte", fmtP(wins / N, 0)]])
+      + `<p class="small muted">Linea tratteggiata: il valore atteso. Linea piena: il guadagno medio delle giocate simulate.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "crowd", m: "La saggezza della folla", t: "Quanto vale la media di molte stime?", rand: true,
+  intro: "Ognuno stima un numero e sbaglia in modo diverso, spesso in direzioni opposte: nella media gli errori si compensano. Ma se tutti hanno lo stesso pregiudizio, la folla sbaglia insieme.",
+  ctl: [
+    { k: "n", l: "Persone che stimano", min: 1, max: 500, step: 1, v: 50, fmt: (v) => fmtN(v) },
+    { k: "e", l: "Dispersione delle stime", min: 5, max: 100, step: 5, v: 40, fmt: (v) => v + "%" },
+    { k: "b", l: "Pregiudizio comune", min: 0, max: 30, step: 1, v: 0, fmt: (v) => v + "%" }],
+  run: ({ n, e, b }, st) => {
+    const R = seeded(st.seed * 48271 + 11), T = 1000, s = e / 100, bias = 1 + b / 100;
+    let indErr = 0, sum = 0;
+    for (let i = 0; i < n; i++) {
+      const g = T * bias * Math.exp(s * gauss(R) - s * s / 2);
+      indErr += Math.abs(g - T) / T;
+      sum += g;
+    }
+    indErr /= n;
+    const mean = sum / n, crowdErr = Math.abs(mean - T) / T;
+    return simBars([["Una persona, in media", Math.min(1, indErr), fmtP(indErr, 1), ""], ["La media del gruppo", Math.min(1, crowdErr), fmtP(crowdErr, 1), "o"]])
+      + simStats([["Valore vero", fmtN(T)], ["Stima media del gruppo", fmtN(mean)], ["Persone che stimano", fmtN(n)]])
+      + `<p class="small muted">L'errore è la distanza dal valore vero, in percentuale.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "abtest", m: "Test A/B e confronti controllati", t: "B è davvero meglio di A?", rand: true,
+  intro: "Due gruppi scelti a caso vedono due versioni: A è quella attuale, B ha una sola modifica. Se la differenza è grande rispetto alla variabilità del caso, probabilmente è reale. Con pochi visitatori anche una differenza vera può passare inosservata.",
+  ctl: [
+    { k: "a", l: "Quanti in A arrivano all'obiettivo", min: 1, max: 30, step: 1, v: 10, fmt: (v) => v + "%" },
+    { k: "l", l: "Miglioramento vero di B (relativo)", min: 0, max: 50, step: 5, v: 20, fmt: (v) => v + "%" },
+    { k: "n", l: "Visitatori per gruppo", min: 100, max: 20000, step: 100, v: 1000, fmt: (v) => fmtN(v) }],
+  run: ({ a, l, n }, st) => {
+    const R = seeded(st.seed * 9973 + 5), pA = a / 100, pB = Math.min(0.99, pA * (1 + l / 100));
+    let cA = 0, cB = 0;
+    for (let i = 0; i < n; i++) {
+      if (R() < pA) cA++;
+      if (R() < pB) cB++;
+    }
+    const rA = cA / n, rB = cB / n, pool = (cA + cB) / (2 * n);
+    const se = Math.sqrt(pool * (1 - pool) * 2 / n), z = se > 0 ? (rB - rA) / se : 0;
+    const seTrue = Math.sqrt(pA * (1 - pA) / n + pB * (1 - pB) / n);
+    const power = Phi(Math.abs(pB - pA) / seTrue - 1.96);
+    const mx = Math.max(rA, rB, 1e-9);
+    const esito = Math.abs(z) >= 1.96 ? (z > 0 ? "B è meglio di A" : "A è meglio di B") : "Non abbastanza prove";
+    return simBars([["Gruppo A", rA / mx, fmtP(rA, 1), ""], ["Gruppo B", rB / mx, fmtP(rB, 1), "o"]])
+      + simStats([["Differenza osservata", (rB >= rA ? "+" : "") + fmtN(100 * (rB - rA), 1) + " punti"], ["Esito del test", esito], ["Probabilità di trovare la differenza vera", fmtP(power, 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "multitest", m: "La significatività statistica", t: "Quanti falsi allarmi?", rand: true,
+  intro: "Un risultato è «significativo» quando, con una soglia del 5%, il caso lo produrrebbe solo raramente. Ma se fai molti confronti, per caso ne trovi quasi sempre qualcuno: con venti confronti, più di sei volte su dieci, anche se non c'è nessun effetto vero.",
+  ctl: [
+    { k: "k", l: "Confronti fatti", min: 1, max: 50, step: 1, v: 20, fmt: (v) => v + "" },
+    { k: "a", l: "Soglia di significatività", min: 1, max: 10, step: 1, v: 5, fmt: (v) => v + "%" }],
+  run: ({ k, a }, st) => {
+    const R = seeded(st.seed * 7907 + 1), al = a / 100, studies = 1000;
+    let hit = 0;
+    for (let s = 0; s < studies; s++) {
+      let any = false;
+      for (let j = 0; j < k; j++) if (R() < al) any = true;
+      if (any) hit++;
+    }
+    const pAny = 1 - (1 - al) ** k, pts = [];
+    for (let j = 1; j <= 50; j++) pts.push([j, 100 * (1 - (1 - al) ** j)]);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 50, y0: 0, y1: 100, xl: "1 confronto", xr: "50 confronti", alt: "Probabilità di almeno un falso allarme" })
+      + simBars([["Teoria: almeno un risultato «significativo»", pAny, fmtP(pAny), ""], ["Simulazione su 1.000 studi senza effetto", hit / studies, fmtP(hit / studies), "o"]]);
+  }
+});
+
+SIMS.push({
+  id: "blackswan", m: "Il cigno nero", t: "Quanto spesso capita l'evento estremo?",
+  intro: "Confronta due mondi. Nel primo le variazioni seguono una curva a campana: eventi molto grandi sono rarissimi. Nel secondo la coda è lunga: eventi enormi capitano molto più spesso. Scegli quanto è grande l'evento, misurato in variazioni tipiche.",
+  ctl: [
+    { k: "k", l: "Grandezza dell'evento (in variazioni tipiche)", min: 2, max: 10, step: 0.5, v: 4, fmt: (v) => fmtN(v, 1) },
+    { k: "a", l: "Coda lunga (α, più basso = coda più lunga)", min: 1.5, max: 4, step: 0.1, v: 3, fmt: (v) => fmtN(v, 1) }],
+  run: ({ k, a }) => {
+    const cN = 10000 * (1 - Phi(k)), cP = 10000 * Math.pow(k, -a), mx = Math.max(cN, cP, 1e-12);
+    return simBars([["Mondo a campana", cN / mx, fmtN(cN, 2), ""], ["Mondo con coda lunga", cP / mx, fmtN(cP, 1), "o"]])
+      + simStats([["Eventi così grandi su 10.000 (campana)", fmtN(cN, 2)], ["Eventi così grandi su 10.000 (coda lunga)", fmtN(cP, 1)]])
+      + `<p class="small muted">Confronto su 10.000 casi. Nel mondo a campana l'evento è quasi impossibile; con la coda lunga non lo è.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "lindy", m: "L'effetto Lindy", t: "Quanto resta da vivere?",
+  intro: "Per le cose che non deperiscono (libri, idee, tecnologie) la durata passata è un indicatore di quella futura: più a lungo sono durate, più a lungo probabilmente dureranno. Per le cose che deperiscono, invece, la vita che resta non dipende da quanto sono già durate.",
+  ctl: [
+    { k: "t", l: "Da quanti anni esiste", min: 1, max: 100, step: 1, v: 40, fmt: (v) => v + " anni" },
+    { k: "a", l: "Coda della durata (α)", min: 1.2, max: 4, step: 0.1, v: 2, fmt: (v) => fmtN(v, 1) }],
+  run: ({ t, a }) => {
+    const pts = [], dep = [];
+    for (let x = 1; x <= 100; x++) {
+      pts.push([x, x / (a - 1)]);
+      dep.push([x, 10]);
+    }
+    const y1 = Math.ceil(Math.max(100 / (a - 1), 10) / 10) * 10;
+    return simChart([{ pts, c: "c1" }, { pts: dep, c: "c3" }], { x0: 1, x1: 100, y0: 0, y1, xl: "1 anno", xr: "100 anni", alt: "Vita residua attesa in funzione dell'età" })
+      + simStats([["Vita residua attesa (idea o libro)", fmtN(t / (a - 1), 1) + " anni"], ["Vita residua di una cosa che deperisce", "10 anni"], ["Probabilità di durare altri 10 anni", fmtP(Math.pow(t / (t + 10), a))]])
+      + `<p class="small muted">Linea tratteggiata: una cosa che deperisce, con 10 anni attesi a ogni età.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "chain", m: "L'ottimismo verso gli eventi concatenati", t: "Quanto è probabile che tutto vada bene?",
+  intro: "Un progetto richiede che molti eventi vadano bene insieme. Ogni passo può sembrare sicuro, ma la probabilità che tutti vadano bene è il prodotto delle singole probabilità, e scende in fretta.",
+  ctl: [
+    { k: "k", l: "Passaggi che devono riuscire", min: 1, max: 15, step: 1, v: 6, fmt: (v) => v + "" },
+    { k: "p", l: "Probabilità di ciascun passaggio", min: 50, max: 99, step: 1, v: 90, fmt: (v) => v + "%" }],
+  run: ({ k, p }) => {
+    const q = p / 100, tot = Math.pow(q, k), pts = [];
+    for (let j = 0; j <= 15; j++) pts.push([j, 100 * Math.pow(q, j)]);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 15, y0: 0, y1: 100, xl: "0 passaggi", xr: "15 passaggi", alt: "Probabilità che tutti i passaggi riescano" })
+      + simStats([["Probabilità che tutto vada bene", fmtP(tot, 1)], ["Un solo passaggio", fmtP(q, 0)], ["Dieci passaggi al 90%", fmtP(Math.pow(0.9, 10), 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "coinstreak", m: "Casualità", t: "Serie di teste per caso", rand: true,
+  intro: "Lanciando una moneta cento volte, serie di sei teste (o sei croci) di fila capitano più di una volta su due. Il caso produce strisce che sembrano significative, ma non lo sono.",
+  ctl: [
+    { k: "n", l: "Lanci", min: 10, max: 500, step: 10, v: 100, fmt: (v) => fmtN(v) },
+    { k: "k", l: "Teste di fila da cercare", min: 2, max: 10, step: 1, v: 6, fmt: (v) => v + "" }],
+  run: ({ n, k }, st) => {
+    const R = seeded(st.seed * 15485863 + 7), seq = [];
+    let run = 0, best = 0;
+    for (let i = 0; i < n; i++) {
+      const h = R() < 0.5;
+      seq.push(h ? "T" : "C");
+      run = h ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    const pk = k > n ? 0 : Math.min(1, Math.max(0, 1 - Math.exp(-(n - k + 1) / Math.pow(2, k + 1))));
+    return `<p class="small" style="font-family:monospace;word-break:break-all;line-height:1.6">${seq.slice(0, 200).join("")}${n > 200 ? "…" : ""}</p>`
+      + `<p class="small muted">T = testa, C = croce (primi ${fmtN(Math.min(n, 200))} lanci).</p>`
+      + simStats([["Serie più lunga di teste", fmtN(best)], ["Probabilità (approssimata) di almeno " + k + " teste di fila", fmtP(pk)], ["Nella tua simulazione", best >= k ? "sì" : "no"]]);
+  }
+});
+
+SIMS.push({
+  id: "confound", m: "Correlazione e causalità", t: "Due cose insieme per colpa di una terza", rand: true,
+  intro: "Due grandezze possono muoversi insieme perché dipendono entrambe da una stessa causa, senza che una causi l'altra. Aumenta il peso della causa comune e guarda come cambia la correlazione tra A e B.",
+  ctl: [
+    { k: "w", l: "Peso della causa comune", min: 0, max: 100, step: 5, v: 70, fmt: (v) => v + "%" },
+    { k: "n", l: "Persone osservate", min: 50, max: 1000, step: 50, v: 300, fmt: (v) => fmtN(v) }],
+  run: ({ w, n }, st) => {
+    const R = seeded(st.seed * 999983 + 3), s = w / 100, e = Math.sqrt(1 - s * s), xs = [], ys = [];
+    for (let i = 0; i < n; i++) {
+      const z = gauss(R);
+      xs.push(s * z + e * gauss(R));
+      ys.push(s * z + e * gauss(R));
+    }
+    const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+    let sxy = 0, sxx = 0, syy = 0;
+    for (let i = 0; i < n; i++) {
+      const dx = xs[i] - mx, dy = ys[i] - my;
+      sxy += dx * dy;
+      sxx += dx * dx;
+      syy += dy * dy;
+    }
+    const r = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+    const dots = xs.map((x, i) => `<circle class="dot" cx="${(100 + 25 * x).toFixed(1)}" cy="${(100 - 25 * ys[i]).toFixed(1)}" r="2"/>`).join("");
+    return `<svg class="dg" viewBox="0 0 200 200" role="img" aria-label="Dispersione di A e B"><line class="fine" x1="20" y1="180" x2="190" y2="180"/><line class="fine" x1="20" y1="10" x2="20" y2="180"/>${dots}</svg>`
+      + `<p class="small muted">Ogni punto è una persona: in orizzontale A, in verticale B.</p>`
+      + simStats([["Correlazione osservata", fmtN(r, 2)], ["Correlazione teorica", fmtN(s * s, 2)], ["Causa diretta tra A e B", "nessuna"]]);
+  }
+});
+
+SIMS.push({
+  id: "diminishing", m: "Rendimenti decrescenti", t: "Quanto rende lo sforzo in più?",
+  intro: "All'inizio ogni ora di sforzo porta grandi risultati, ma oltre un certo punto ogni ora in più rende sempre meno. Qui il risultato cresce come una potenza dello sforzo: più l'esponente è basso, più i rendimenti calano in fretta.",
+  ctl: [
+    { k: "x", l: "Ore di sforzo", min: 1, max: 100, step: 1, v: 20, fmt: (v) => v + " h" },
+    { k: "a", l: "Forza dei rendimenti (esponente)", min: 0.2, max: 0.95, step: 0.05, v: 0.5, fmt: (v) => fmtN(v, 2) }],
+  run: ({ x, a }) => {
+    const pts = [];
+    for (let h = 0; h <= 100; h += 2) pts.push([h, Math.pow(h, a)]);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 100, y0: 0, y1: Math.ceil(Math.pow(100, a) / 5) * 5, xl: "0 h", xr: "100 h", alt: "Risultato in funzione dello sforzo" })
+      + simStats([["Risultato con " + x + " ore", fmtN(Math.pow(x, a), 1)], ["Guadagno dell'ora successiva", fmtN(a * Math.pow(x, a - 1), 2)], ["Con il doppio dello sforzo, il risultato è ×", fmtN(Math.pow(2, a), 2)]]);
+  }
+});
+
+/* Simulatori dell'Atlante, parte 4: economia, reti e decisioni. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "network", m: "Effetti di rete", t: "Quanto vale una rete?",
+  intro: "Un servizio con effetti di rete vale di più quanti più utenti ha. Con il modello di Metcalfe il valore cresce più in fretta degli utenti, perché aumentano i collegamenti possibili; con un modello più prudente cresce in proporzione agli utenti.",
+  ctl: [{ k: "n", l: "Utenti", min: 10, max: 1000, step: 10, v: 100, fmt: (v) => fmtN(v) }],
+  run: ({ n }) => {
+    const links = (u) => u * (u - 1) / 2, pts = [], lin = [];
+    for (let u = 0; u <= 1000; u += 10) {
+      pts.push([u, 100 * links(u) / links(1000)]);
+      lin.push([u, u / 10]);
+    }
+    return simChart([{ pts, c: "c1" }, { pts: lin, c: "c3" }], { x0: 0, x1: 1000, y0: 0, y1: 100, xl: "0 utenti", xr: "1.000 utenti", alt: "Valore della rete in funzione degli utenti" })
+      + simStats([["Collegamenti possibili", fmtN(links(n))], ["Con il doppio di utenti, i collegamenti crescono di ×", fmtN(links(2 * n) / links(n), 1)], ["Valore relativo (1.000 utenti = 100)", fmtN(100 * links(n) / links(1000), 1)]])
+      + `<p class="small muted">Curve in percentuale del valore con 1.000 utenti. Linea tratteggiata: valore proporzionale agli utenti.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "hillclimb", m: "Massimi locali e globali", t: "Salire la collina sbagliata",
+  intro: "Chi sale guardando solo il passo successivo si ferma sulla prima cima che trova, anche se un'altra è più alta. Il paesaggio ha due colline: cambia il punto di partenza e l'ampiezza del passo, e guarda dove arriva chi sale.",
+  ctl: [
+    { k: "s", l: "Punto di partenza", min: 0, max: 100, step: 1, v: 30, fmt: (v) => v + "" },
+    { k: "p", l: "Ampiezza del passo", min: 1, max: 10, step: 1, v: 3, fmt: (v) => v + "" }],
+  run: ({ s, p }) => {
+    const f = (x) => 60 * Math.exp(-Math.pow((x - 25) / 12, 2)) + 100 * Math.exp(-Math.pow((x - 75) / 12, 2));
+    const path = [s];
+    let x = s;
+    for (let it = 0; it < 300; it++) {
+      const left = Math.max(0, x - p), right = Math.min(100, x + p);
+      const best = f(left) >= f(right) ? left : right;
+      if (f(best) <= f(x)) break;
+      x = best;
+      path.push(x);
+    }
+    const pts = [];
+    for (let u = 0; u <= 100; u += 1) pts.push([u, f(u)]);
+    const base = simChart([{ pts, c: "c1" }], { x0: 0, x1: 100, y0: 0, y1: 100, xl: "0", xr: "100", alt: "Paesaggio con una cima bassa e una alta" });
+    const marks = path.map((u) => `<circle class="dot2" cx="${(44 + u * 3.08).toFixed(1)}" cy="${(146 - f(u) * 1.32).toFixed(1)}" r="3"/>`).join("");
+    return base.replace("</svg>", marks + "</svg>")
+      + simStats([["Punto di arrivo", fmtN(x)], ["Altezza raggiunta", fmtN(f(x))], ["È arrivato alla cima più alta?", f(x) >= 95 ? "sì" : "no, si è fermato prima"]]);
+  }
+});
+
+SIMS.push({
+  id: "monopoly", m: "Monopolio e concorrenza", t: "Quante aziende ci sono?",
+  intro: "Con un solo venditore il prezzo è alto; con molti concorrenti scende verso il costo di produzione. Il modello è semplificato: ogni azienda sceglie quanto produrre sapendo che le altre fanno lo stesso.",
+  ctl: [
+    { k: "n", l: "Aziende", min: 1, max: 10, step: 1, v: 1, fmt: (v) => v + "" },
+    { k: "c", l: "Costo di produzione per pezzo", min: 0, max: 50, step: 1, v: 20, fmt: (v) => fmtE(v) },
+    { k: "a", l: "Prezzo massimo che i clienti pagano", min: 50, max: 150, step: 5, v: 100, fmt: (v) => fmtE(v) }],
+  run: ({ n, c, a }) => {
+    const q = (a - c) / (n + 1), Q = n * q, P = a - Q, profit = (P - c) * q, pts = [], cost = [];
+    for (let j = 1; j <= 10; j++) {
+      const qj = (a - c) / (j + 1);
+      pts.push([j, a - j * qj]);
+      cost.push([j, c]);
+    }
+    return simChart([{ pts, c: "c1" }, { pts: cost, c: "c3" }], { x0: 1, x1: 10, y0: 0, y1: Math.ceil(a / 10) * 10, xl: "1 azienda", xr: "10 aziende", alt: "Prezzo al variare del numero di aziende" })
+      + simStats([["Prezzo di mercato", fmtE(P, 1)], ["Profitto di ogni azienda", fmtE(profit, 1)], ["Pezzi venduti in tutto", fmtN(Q, 1)]])
+      + `<p class="small muted">Teal: prezzo. Tratteggiata: costo di produzione.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "optimum", m: "Ottimizzazione", t: "Il prezzo che guadagna di più",
+  intro: "Alzare il prezzo fa guadagnare di più a pezzo, ma fa vendere di meno. Il guadagno è massimo dove queste due forze si bilanciano: il prezzo migliore non è né il più basso né il più alto.",
+  ctl: [
+    { k: "a", l: "Clienti a prezzo zero", min: 100, max: 1000, step: 50, v: 500, fmt: (v) => fmtN(v) },
+    { k: "b", l: "Clienti persi per ogni euro in più", min: 1, max: 20, step: 1, v: 10, fmt: (v) => v + "" },
+    { k: "c", l: "Costo per pezzo", min: 0, max: 100, step: 1, v: 20, fmt: (v) => fmtE(v) },
+    { k: "p", l: "Prezzo che scegli", min: 0, max: 200, step: 1, v: 40, fmt: (v) => fmtE(v) }],
+  run: ({ a, b, c, p }) => {
+    if (a - b * c <= 0) return `<p class="note">Con questi numeri non si guadagna a nessun prezzo: ogni pezzo costa più di quanto i clienti sono disposti a spendere.</p>`;
+    const Q = (pr) => Math.max(0, a - b * pr), gain = (pr) => (pr - c) * Q(pr);
+    const pstar = (a / b + c) / 2, best = gain(pstar), xmax = Math.ceil(a / b);
+    const pts = [];
+    let lo = 0, hi = 0;
+    for (let j = 0; j <= 60; j++) {
+      const pr = xmax * j / 60, g = gain(pr);
+      pts.push([pr, g]);
+      lo = Math.min(lo, g);
+      hi = Math.max(hi, g);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: xmax, y0: Math.floor(lo / 100) * 100, y1: Math.ceil(hi / 100) * 100, hline: 0, xl: "0 €", xr: fmtN(xmax) + " €", alt: "Guadagno al variare del prezzo" })
+      + simStats([["Prezzo migliore", fmtE(pstar, 1)], ["Guadagno massimo", fmtE(best, 0)], ["Pezzi venduti al prezzo migliore", fmtN(Q(pstar), 1)], ["Guadagno al prezzo che scegli", fmtE(gain(p), 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "externality", m: "Esternalità", t: "Chi paga l'inquinamento?",
+  intro: "Una fabbrica decide quanto produrre guardando i suoi costi, e il danno che fa agli altri non lo paga. Una tassa pari al danno per unità fa scegliere la produzione giusta per tutta la società. Per semplicità il prezzo di vendita è fisso a 100 €.",
+  ctl: [
+    { k: "c", l: "Costo che cresce con la produzione", min: 0.5, max: 3, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) },
+    { k: "d", l: "Danno per unità agli altri", min: 0, max: 80, step: 1, v: 40, fmt: (v) => fmtE(v) },
+    { k: "t", l: "Tassa per unità", min: 0, max: 80, step: 1, v: 0, fmt: (v) => fmtE(v) }],
+  run: ({ c, d, t }) => {
+    const price = 100, qf = (price - t) / c, qs = Math.max(0, (price - d) / c), mx = Math.max(qf, qs, 1e-9);
+    const unpaid = Math.max(0, d - t) * qf, diff = qf - qs;
+    return simBars([["Produzione della fabbrica", qf / mx, fmtN(qf, 1), ""], ["Produzione giusta per la società", qs / mx, fmtN(qs, 1), "o"]])
+      + simStats([["Danno agli altri non compensato", fmtE(unpaid)], ["Differenza rispetto al giusto", (diff >= 0 ? "+" : "") + fmtN(diff, 1)]])
+      + `<p class="small muted">Il danno per unità non entra nei costi della fabbrica: la tassa lo fa entrare.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "option", m: "Preservare l'opzionalità", t: "Meglio tenere più strade aperte?", rand: true,
+  intro: "Quando il futuro è incerto, avere più opzioni aperte conta: puoi scegliere la migliore quando i risultati sono noti. Ogni opzione ha un esito incerto; vedi quanto guadagni scegliendo la migliore tra quelle che tieni aperte.",
+  ctl: [
+    { k: "k", l: "Opzioni tenute aperte", min: 1, max: 30, step: 1, v: 3, fmt: (v) => v + "" },
+    { k: "s", l: "Incertezza di ciascuna opzione", min: 5, max: 100, step: 5, v: 40, fmt: (v) => v + "%" }],
+  run: ({ k, s }, st) => {
+    const bestAvg = (kk, trials, seed) => {
+      const R = seeded(seed);
+      let sum = 0;
+      for (let i = 0; i < trials; i++) {
+        let best = -Infinity;
+        for (let j = 0; j < kk; j++) best = Math.max(best, 100 + s * gauss(R));
+        sum += best;
+      }
+      return sum / trials;
+    };
+    const sd = st.seed * 1299709 + 19, avg = bestAvg(k, 800, sd), pts = [];
+    for (let kk = 1; kk <= 30; kk++) pts.push([kk, bestAvg(kk, 800, sd)]);
+    const top = Math.max(...pts.map((p) => p[1]), 100);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 30, y0: 90, y1: Math.ceil(top / 10) * 10, hline: 100, xl: "1 opzione", xr: "30 opzioni", alt: "Risultato medio scegliendo la migliore tra le opzioni aperte" })
+      + simStats([["Valore medio con una sola opzione", fmtN(100)], ["Valore medio scegliendo la migliore tra " + k, fmtN(avg, 1)], ["Vantaggio rispetto a una sola opzione", "+" + fmtN(avg - 100, 1)]]);
+  }
+});
+
+SIMS.push({
+  id: "fans", m: "Mille sostenitori autentici", t: "Quanti fan ti bastano?",
+  intro: "Per vivere del tuo lavoro creativo non servono milioni di clienti: bastano alcune migliaia di persone davvero affezionate. Scegli quanto vuoi guadagnare e quanto spende ognuna in un anno.",
+  ctl: [
+    { k: "r", l: "Guadagno annuo che ti serve", min: 10000, max: 100000, step: 1000, v: 36000, fmt: (v) => fmtE(v) },
+    { k: "s", l: "Spesa annua di ogni sostenitore", min: 20, max: 1000, step: 10, v: 120, fmt: (v) => fmtE(v) },
+    { k: "c", l: "Costi di produzione (in % dei ricavi)", min: 0, max: 80, step: 5, v: 30, fmt: (v) => v + "%" }],
+  run: ({ r, s, c }) => {
+    const net = s * (1 - c / 100), need = Math.ceil(r / net), mx = Math.max(need, 1000);
+    return simBars([["Sostenitori che ti servono", need / mx, fmtN(need), ""], ["Mille sostenitori autentici", 1000 / mx, "1.000", "o"]])
+      + simStats([["Guadagno netto per sostenitore", fmtE(net, 0)], ["Ricavo lordo ogni anno", fmtE(need * s)]]);
+  }
+});
+
+SIMS.push({
+  id: "cba", m: "Analisi costi-benefici", t: "Ne vale la pena?",
+  intro: "Un investimento costa subito e rende negli anni. Per confrontare il futuro con il presente, ogni beneficio futuro vale un po' meno: il tasso di sconto dice quanto. Se il valore dei benefici supera il costo, conviene.",
+  ctl: [
+    { k: "c", l: "Costo iniziale", min: 1000, max: 100000, step: 1000, v: 20000, fmt: (v) => fmtE(v) },
+    { k: "b", l: "Beneficio ogni anno", min: 500, max: 30000, step: 500, v: 6000, fmt: (v) => fmtE(v) },
+    { k: "n", l: "Anni", min: 1, max: 30, step: 1, v: 5, fmt: (v) => v + " anni" },
+    { k: "r", l: "Tasso di sconto", min: 0, max: 15, step: 0.5, v: 4, fmt: (v) => fmtN(v, 1) + "%" }],
+  run: ({ c, b, n, r }) => {
+    const i = r / 100, pts = [[0, -c]];
+    let pv = 0, cum = -c;
+    for (let t = 1; t <= n; t++) {
+      const d = b / Math.pow(1 + i, t);
+      pv += d;
+      cum += d;
+      pts.push([t, cum]);
+    }
+    const vals = pts.map((p) => p[1]).concat([0]), lo = Math.min(...vals), hi = Math.max(...vals);
+    const y0 = Math.floor(lo / 1000) * 1000, y1 = Math.max(Math.ceil(hi / 1000) * 1000, y0 + 1000);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: n, y0, y1, hline: 0, xl: "oggi", xr: "anno " + n, alt: "Guadagno netto attualizzato nel tempo" })
+      + simStats([["Valore attuale dei benefici", fmtE(pv)], ["Guadagno netto", fmtE(pv - c)], ["Rapporto benefici/costi", "×" + fmtN(pv / c, 2)]]);
+  }
+});
+
+SIMS.push({
+  id: "zopa", m: "BATNA e ZOPA", t: "Dove si incontrano?",
+  intro: "Compratore e venditore hanno un prezzo limite, oltre il quale preferiscono non trattare: lo spazio tra i due limiti è la ZOPA, dove un accordo conviene a entrambi. Dentro quello spazio, il prezzo finale dipende da quanto è forte la tua alternativa.",
+  ctl: [
+    { k: "b", l: "Massimo che il compratore pagherebbe", min: 50, max: 200, step: 5, v: 120, fmt: (v) => fmtE(v) },
+    { k: "s", l: "Minimo che il venditore accetta", min: 30, max: 180, step: 5, v: 80, fmt: (v) => fmtE(v) },
+    { k: "x", l: "Forza del compratore nella trattativa", min: 0, max: 100, step: 5, v: 50, fmt: (v) => v + "%" }],
+  run: ({ b, s, x }) => {
+    if (b < s) return `<p class="note">Non c'è ZOPA: il massimo del compratore è sotto il minimo del venditore. Nessun accordo conviene a entrambi.</p>`;
+    const price = b - (x / 100) * (b - s), X = (v) => 20 + (v / 200) * 360;
+    const svg = `<svg class="dg" viewBox="0 0 400 70" role="img" aria-label="Zona di possibile accordo">`
+      + `<line class="ln" x1="20" y1="40" x2="380" y2="40"/>`
+      + `<rect class="t-acc" x="${X(s).toFixed(1)}" y="26" width="${(X(b) - X(s)).toFixed(1)}" height="28" rx="6"/>`
+      + `<circle class="dot2" cx="${X(price).toFixed(1)}" cy="40" r="6"/>`
+      + `<text class="sm" text-anchor="middle" x="${X(s).toFixed(1)}" y="18">${fmtN(s)} €</text>`
+      + `<text class="sm" text-anchor="middle" x="${X(b).toFixed(1)}" y="18">${fmtN(b)} €</text></svg>`;
+    return svg + simStats([["ZOPA", fmtE(s) + " – " + fmtE(b)], ["Prezzo probabile", fmtE(price)], ["Guadagno del compratore", fmtE(b - price)], ["Guadagno del venditore", fmtE(price - s)]]);
+  }
+});
+
+SIMS.push({
+  id: "tullock", m: "La competizione che spreca", t: "Quanto si spende per vincere?",
+  intro: "Quando un premio va a uno solo tra molti concorrenti, e più si spende più si hanno possibilità di vincere, ognuno spende per superare gli altri. Il premio va a uno solo, ma tutti hanno speso: lo spreco cresce con il numero di concorrenti.",
+  ctl: [
+    { k: "n", l: "Concorrenti", min: 2, max: 50, step: 1, v: 5, fmt: (v) => v + "" },
+    { k: "v", l: "Valore del premio", min: 100, max: 10000, step: 100, v: 1000, fmt: (v) => fmtE(v) }],
+  run: ({ n, v }) => {
+    const each = v * (n - 1) / (n * n), total = n * each, pts = [];
+    for (let j = 2; j <= 50; j++) pts.push([j, v * (j - 1) / j]);
+    return simChart([{ pts, c: "c1" }], { x0: 2, x1: 50, y0: 0, y1: v, hline: v, xl: "2 concorrenti", xr: "50 concorrenti", alt: "Spesa totale per il premio al crescere dei concorrenti" })
+      + simStats([["Spesa di ciascuno", fmtE(each)], ["Spesa totale", fmtE(total)], ["Quota del premio bruciata", fmtP((n - 1) / n)]]);
+  }
+});
+
+/* Simulatori dell'Atlante, parte 5: sistemi, dinamiche ed ecosistemi. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "swiss", m: "Il modello del formaggio svizzero", t: "Quante barriere servono?", rand: true,
+  intro: "Ogni barriera di sicurezza ha dei buchi, come una fetta di formaggio. Un errore attraversa tutto solo quando i buchi di tutte le barriere sono allineati. Con più barriere l'allineamento diventa molto più raro, anche se ogni barriera è piena di buchi.",
+  ctl: [
+    { k: "l", l: "Barriere sovrapposte", min: 1, max: 10, step: 1, v: 4, fmt: (v) => v + "" },
+    { k: "p", l: "Buchi in ogni barriera", min: 5, max: 50, step: 5, v: 20, fmt: (v) => v + "%" }],
+  run: ({ l, p }, st) => {
+    const f = p / 100, R = seeded(st.seed * 7919 + 3), trials = 4000;
+    let hits = 0;
+    for (let t = 0; t < trials; t++) {
+      let all = true;
+      for (let j = 0; j < l; j++) {
+        if (R() >= f) { all = false; break; }
+      }
+      if (all) hits++;
+    }
+    const pts = [];
+    for (let j = 1; j <= 10; j++) pts.push([j, 100 * Math.pow(f, j)]);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 10, y0: 0, y1: Math.max(5, Math.ceil(100 * f)), xl: "1 barriera", xr: "10 barriere", alt: "Probabilità che un errore attraversi tutte le barriere" })
+      + simStats([["Probabilità con " + (l === 1 ? "una barriera" : l + " barriere") + " (calcolo)", fmtP(Math.pow(f, l), 3)], ["Quota che passa in " + fmtN(trials) + " prove simulate", fmtP(hits / trials, 3)], ["Ogni barriera in più divide il rischio per", "×" + fmtN(1 / f, 1)]]);
+  }
+});
+
+SIMS.push({
+  id: "domino", m: "Reazione a catena ed effetto domino", t: "Quante tessere cadono?", rand: true,
+  intro: "Spingi la prima tessera di una fila. Ognuna fa cadere la successiva solo con una certa probabilità: se la catena si spezza, le tessere dopo restano in piedi. Più la fila è lunga, più è improbabile che cada tutta.",
+  ctl: [
+    { k: "n", l: "Tessere in fila", min: 5, max: 60, step: 1, v: 20, fmt: (v) => v + "" },
+    { k: "p", l: "Probabilità che una tessera faccia cadere la successiva", min: 50, max: 100, step: 1, v: 90, fmt: (v) => v + "%" }],
+  run: ({ n, p }, st) => {
+    const q = p / 100, R = seeded(st.seed * 104729 + 11), trials = 2000;
+    let sum = 0;
+    for (let t = 0; t < trials; t++) {
+      let k = 1;
+      while (k < n && R() < q) k++;
+      sum += k;
+    }
+    const pts = [];
+    for (let j = 1; j <= n; j++) pts.push([j, 100 * Math.pow(q, j - 1)]);
+    const ev = q === 1 ? n : (1 - Math.pow(q, n)) / (1 - q);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: n, y0: 0, y1: 100, xl: "1 tessera", xr: n + " tessere", alt: "Probabilità che la caduta raggiunga almeno ogni tessera" })
+      + simStats([["Tessere cadute in media (calcolo)", fmtN(ev, 1)], ["Tessere cadute in media (" + fmtN(trials) + " prove)", fmtN(sum / trials, 1)], ["Probabilità che cada tutta la fila", fmtP(Math.pow(q, n - 1), 2)]]);
+  }
+});
+
+SIMS.push({
+  id: "moore", m: "La legge di Moore", t: "Quanto cresce un raddoppio regolare?",
+  intro: "Quando una quantità raddoppia a intervalli regolari, per molto tempo la crescita sembra lenta, poi diventa enorme. Il grafico mostra come la stessa regola produca risultati molto diversi a seconda di quanto tempo passa.",
+  ctl: [
+    { k: "t", l: "Anni", min: 2, max: 30, step: 1, v: 20, fmt: (v) => v + " anni" },
+    { k: "d", l: "Anni per raddoppiare", min: 1, max: 4, step: 0.5, v: 2, fmt: (v) => fmtN(v, 1) + " anni" }],
+  run: ({ t, d }) => {
+    const top = Math.pow(2, t / d), pts = [];
+    for (let j = 0; j <= 60; j++) {
+      const x = t * j / 60;
+      pts.push([x, Math.pow(2, x / d)]);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: t, y0: 0, y1: top, xl: "oggi", xr: "tra " + t + " anni", alt: "Crescita a raddoppi regolari nel tempo" })
+      + simStats([["Raddoppi nel periodo", fmtN(t / d, 1)], ["Crescita totale", "×" + fmtN(top, 0)], ["Crescita fino a metà periodo", "×" + fmtN(Math.pow(2, t / (2 * d)), 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "goodhart", m: "La legge di Goodhart", t: "Il numero sale, il valore scende?",
+  intro: "Quando una misura diventa un obiettivo, chi lavora trova il modo di farla salire anche senza migliorare ciò che la misura doveva indicare. Il grafico mostra la misura, che sale sempre, e il valore reale, che cresce solo finché la misura è un buon riflesso di ciò che conta.",
+  ctl: [
+    { k: "x", l: "Impegno sulla misura", min: 0, max: 100, step: 5, v: 60, fmt: (v) => v + "%" },
+    { k: "g", l: "Quanto il gioco danneggia il valore reale", min: 0, max: 2, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) }],
+  run: ({ x, g }) => {
+    const V = (u) => u - g * u * u / 100;
+    const best = g > 0 ? Math.min(100, 50 / g) : 100;
+    const meas = [], real = [];
+    for (let u = 0; u <= 100; u += 2) {
+      meas.push([u, u]);
+      real.push([u, V(u)]);
+    }
+    const lo = Math.min(0, V(100));
+    return simChart([{ pts: meas, c: "c3" }, { pts: real, c: "c1" }], { x0: 0, x1: 100, y0: Math.floor(lo / 10) * 10, y1: 100, hline: 0, xl: "0%", xr: "100%", alt: "Misura e valore reale al crescere dell'impegno" })
+      + simStats([["Misura raggiunta", fmtN(x, 0) + " su 100"], ["Valore reale", fmtN(V(x), 1)], ["Impegno che dà il valore reale più alto", fmtN(best, 0) + "%"], ["Valore reale più alto", fmtN(V(best), 1)]])
+      + `<p class="small muted">Tratteggiata: la misura. Teal: il valore reale.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "equilibrium", m: "Equilibrio", t: "Torna al centro o se ne va?",
+  intro: "Un sistema in equilibrio stabile, se lo spostiamo, cerca di tornare al suo punto di riposo. Se invece la forza spinge via dal centro, lo spostamento cresce. Regola la forza e l'attrito e guarda cosa succede dopo lo spostamento iniziale.",
+  ctl: [
+    { k: "x", l: "Spostamento iniziale", min: 0.2, max: 3, step: 0.1, v: 1, fmt: (v) => fmtN(v, 1) },
+    { k: "s", l: "Forza che riporta al centro (negativa = spinge via)", min: -1, max: 1, step: 0.1, v: 0.5, fmt: (v) => fmtN(v, 1) },
+    { k: "g", l: "Attrito", min: 0, max: 1, step: 0.05, v: 0.2, fmt: (v) => fmtN(v, 2) }],
+  run: ({ x, s, g }) => {
+    const dt = 0.02, steps = 1500, pts = [];
+    let p = x, v = 0;
+    for (let i = 0; i <= steps; i++) {
+      if (i % 10 === 0) pts.push([i * dt, Math.max(-3, Math.min(3, p))]);
+      if (Math.abs(p) > 1e3) break;
+      const acc = -s * p - g * v;
+      v += acc * dt;
+      p += v * dt;
+    }
+    let esito;
+    if (Math.abs(p) > 3) esito = "si allontana dal centro";
+    else if (Math.abs(p) < 0.05 && Math.abs(v) < 0.05) esito = "tornato al centro";
+    else if (Math.abs(v) < 0.05) esito = "fermo lontano dal centro";
+    else esito = "ancora in movimento";
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 30, y0: -3, y1: 3, hline: 0, xl: "0 s", xr: "30 s", alt: "Posizione nel tempo dopo uno spostamento" })
+      + simStats([["Posizione dopo 30 secondi", Math.abs(p) > 1e3 ? "più di 1.000" : fmtN(p, 2)], ["Esito", esito]]);
+  }
+});
+
+SIMS.push({
+  id: "bottleneck", m: "Colli di bottiglia", t: "Dove si ferma la catena?",
+  intro: "In un processo a più fasi, la velocità è decisa dalla fase più lenta. Potenziare le altre non serve a nulla: il collo di bottiglia si sposta solo quando lo allarghi, e allora compare quello successivo.",
+  ctl: [
+    { k: "a", l: "Taglio: pezzi all'ora", min: 10, max: 100, step: 5, v: 70, fmt: (v) => v + "" },
+    { k: "b", l: "Cucitura: pezzi all'ora", min: 10, max: 100, step: 5, v: 45, fmt: (v) => v + "" },
+    { k: "c", l: "Controllo: pezzi all'ora", min: 10, max: 100, step: 5, v: 60, fmt: (v) => v + "" },
+    { k: "x", l: "Potenziamento del collo di bottiglia", min: 0, max: 100, step: 5, v: 30, fmt: (v) => "+" + v + "%" }],
+  run: ({ a, b, c, x }) => {
+    const names = ["Taglio", "Cucitura", "Controllo"], caps = [a, b, c];
+    const idx = caps.indexOf(Math.min(...caps));
+    const after = caps.slice();
+    after[idx] = caps[idx] * (1 + x / 100);
+    const newMin = Math.min(...after), newIdx = after.indexOf(newMin);
+    const next = newIdx === idx ? "ancora " + names[idx] : names[newIdx];
+    return simBars(caps.map((v, i) => [names[i], v / 100, fmtN(v) + " pezzi/ora", i === idx ? "o" : ""]))
+      + simStats([["Ritmo del processo", fmtN(caps[idx]) + " pezzi/ora"], ["Collo di bottiglia", names[idx]], ["Ritmo dopo il potenziamento", fmtN(newMin, 0) + " pezzi/ora"], ["Nuovo collo di bottiglia", next]]);
+  }
+});
+
+SIMS.push({
+  id: "scale", m: "Scala", t: "Più persone, più produzione?",
+  intro: "Quando un gruppo cresce, aumentano anche i collegamenti da tenere in ordine: riunioni, passaggi di consegne, richieste. Il tempo speso a coordinarsi cresce più in fretta delle persone, così la produzione totale arriva a un massimo e poi cala.",
+  ctl: [
+    { k: "n", l: "Persone nel gruppo", min: 1, max: 200, step: 1, v: 20, fmt: (v) => v + "" },
+    { k: "m", l: "Minuti di coordinamento per ogni collegamento a settimana", min: 1, max: 60, step: 1, v: 10, fmt: (v) => v + " min" }],
+  run: ({ n, m }) => {
+    const WEEK = 2400, share = (k) => Math.max(0, 1 - m * (k - 1) / WEEK);
+    const total = (k) => k * share(k);
+    const pts = [];
+    let best = 1;
+    for (let k = 1; k <= 200; k++) {
+      pts.push([k, total(k)]);
+      if (total(k) > total(best)) best = k;
+    }
+    const top = Math.max(...pts.map((p) => p[1]), 1);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 200, y0: 0, y1: Math.ceil(top / 10) * 10, xl: "1 persona", xr: "200 persone", alt: "Produzione totale del gruppo al crescere delle persone" })
+      + simStats([["Produzione di ogni persona", fmtP(share(n), 0)], ["Produzione totale (in persone-equivalenti)", fmtN(total(n), 1)], ["Gruppo che produce di più", fmtN(best) + " persone"]]);
+  }
+});
+
+SIMS.push({
+  id: "ecosystem", m: "Ecosistema", t: "Prede e predatori si inseguono?",
+  intro: "In un ecosistema semplice, le prede crescono e i predatori aumentano quando le prede sono abbondanti. Più predatori mangiano più prede, che diminuiscono, e a quel punto anche i predatori calano: il sistema oscilla. Il modello di Lotka e Volterra mostra questo ciclo.",
+  ctl: [
+    { k: "a", l: "Crescita delle prede", min: 0.1, max: 1, step: 0.05, v: 0.5, fmt: (v) => fmtN(v, 2) },
+    { k: "b", l: "Incontri prede-predatori", min: 0.005, max: 0.05, step: 0.001, v: 0.02, fmt: (v) => fmtN(v, 3) },
+    { k: "d", l: "Mortalità dei predatori", min: 0.1, max: 1, step: 0.05, v: 0.4, fmt: (v) => fmtN(v, 2) },
+    { k: "x0", l: "Prede all'inizio", min: 5, max: 200, step: 5, v: 50, fmt: (v) => v + "" },
+    { k: "y0", l: "Predatori all'inizio", min: 1, max: 60, step: 1, v: 10, fmt: (v) => v + "" }],
+  run: ({ a, b, d, x0, y0 }) => {
+    const f = (x, y) => [a * x - b * x * y, b * x * y - d * y];
+    const dt = 0.05, steps = 4000, px = [], py = [];
+    let x = x0, y = y0, mx = x0, my = y0, mnx = x0, mny = y0;
+    for (let i = 0; i <= steps; i++) {
+      if (i % 20 === 0) {
+        px.push([i * dt, x]);
+        py.push([i * dt, y]);
+      }
+      const k1 = f(x, y);
+      const k2 = f(x + dt / 2 * k1[0], y + dt / 2 * k1[1]);
+      const k3 = f(x + dt / 2 * k2[0], y + dt / 2 * k2[1]);
+      const k4 = f(x + dt * k3[0], y + dt * k3[1]);
+      x = Math.max(0, x + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]));
+      y = Math.max(0, y + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]));
+      mx = Math.max(mx, x);
+      my = Math.max(my, y);
+      mnx = Math.min(mnx, x);
+      mny = Math.min(mny, y);
+    }
+    const top = Math.max(mx, my, 10);
+    const esito = Math.min(mnx, mny) < 1 ? "una specie scende quasi a zero" : "le due specie oscillano";
+    return simChart([{ pts: px, c: "c1" }, { pts: py, c: "c2" }], { x0: 0, x1: steps * dt, y0: 0, y1: Math.ceil(top / 10) * 10, xl: "0", xr: fmtN(steps * dt, 0), alt: "Prede e predatori nel tempo" })
+      + simStats([["Equilibrio delle prede", fmtN(d / b, 0)], ["Equilibrio dei predatori", fmtN(a / b, 0)], ["Massimo delle prede", fmtN(mx, 0)], ["Massimo dei predatori", fmtN(my, 0)], ["Esito alla fine", esito]])
+      + `<p class="small muted">Teal: prede. Arancio: predatori. Il tempo è in unità arbitrarie.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "competition", m: "Competizione", t: "Chi resta in campo?",
+  intro: "Due specie che usano le stesse risorse si fanno concorrenza. Ogni individuo pesa sull'altra specie più o meno che sulla propria. Se ognuna pesa meno su se stessa, possono convivere; altrimenti una delle due prevale.",
+  ctl: [
+    { k: "a", l: "Peso della specie 2 sulla specie 1", min: 0, max: 2, step: 0.05, v: 0.6, fmt: (v) => fmtN(v, 2) },
+    { k: "b", l: "Peso della specie 1 sulla specie 2", min: 0, max: 2, step: 0.05, v: 0.7, fmt: (v) => fmtN(v, 2) }],
+  run: ({ a, b }) => {
+    const K = 100, r1 = 0.5, r2 = 0.4, dt = 0.1, steps = 1000, p1 = [], p2 = [];
+    const f = (x, y) => [r1 * x * (1 - (x + a * y) / K), r2 * y * (1 - (y + b * x) / K)];
+    let n1 = 10, n2 = 10, top = K;
+    for (let i = 0; i <= steps; i++) {
+      if (i % 10 === 0) {
+        p1.push([i * dt, n1]);
+        p2.push([i * dt, n2]);
+      }
+      const k1 = f(n1, n2);
+      const k2 = f(n1 + dt / 2 * k1[0], n2 + dt / 2 * k1[1]);
+      const k3 = f(n1 + dt / 2 * k2[0], n2 + dt / 2 * k2[1]);
+      const k4 = f(n1 + dt * k3[0], n2 + dt * k3[1]);
+      n1 = Math.max(0, n1 + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]));
+      n2 = Math.max(0, n2 + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]));
+      top = Math.max(top, n1, n2);
+    }
+    let esito;
+    if (a < 1 && b < 1) esito = "convivono";
+    else if (a < 1) esito = "vince la specie 1";
+    else if (b < 1) esito = "vince la specie 2";
+    else esito = "dipende dalle condizioni di partenza";
+    const coex = a < 1 && b < 1 ? "1: " + fmtN(K * (1 - a) / (1 - a * b), 0) + ", 2: " + fmtN(K * (1 - b) / (1 - a * b), 0) : "non c'è convivenza stabile";
+    return simChart([{ pts: p1, c: "c1" }, { pts: p2, c: "c2" }], { x0: 0, x1: steps * dt, y0: 0, y1: Math.ceil(top / 10) * 10, xl: "0", xr: fmtN(steps * dt, 0), alt: "Due specie che competono nel tempo" })
+      + simBars([["Specie 1 alla fine", n1 / K, fmtN(n1, 0), ""], ["Specie 2 alla fine", n2 / K, fmtN(n2, 0), "o"]])
+      + simStats([["Esito", esito], ["Convivenza prevista dalla teoria", coex]]);
+  }
+});
+
+SIMS.push({
+  id: "friction", m: "Attrito e viscosità", t: "Quante ore ti rubano i piccoli attriti?",
+  intro: "Un grande ostacolo si nota e si affronta. I piccoli attriti, invece, sembrano innocui: una notifica, un passaggio in più, un modulo da ricompilare. Ripetuti ogni giorno si sommano, e a fine anno possono pesare più di un grande ostacolo.",
+  ctl: [
+    { k: "n", l: "Piccoli attriti al giorno", min: 1, max: 50, step: 1, v: 10, fmt: (v) => v + "" },
+    { k: "s", l: "Minuti persi per ognuno", min: 1, max: 15, step: 1, v: 2, fmt: (v) => v + " min" },
+    { k: "b", l: "Grande ostacolo (ore, una volta sola)", min: 1, max: 40, step: 1, v: 8, fmt: (v) => v + " h" }],
+  run: ({ n, s, b }) => {
+    const yearH = n * s * 365 / 60, top = Math.max(yearH, b);
+    return simBars([["Piccoli attriti in un anno", yearH / top, fmtN(yearH, 0) + " ore", ""], ["Grande ostacolo", b / top, fmtN(b, 0) + " ore", "o"]])
+      + simStats([["Ore perse in un anno con i piccoli attriti", fmtN(yearH, 0)], ["Grandi ostacoli equivalenti", fmtN(yearH / b, 1)]])
+      + `<p class="small muted">Ipotesi: gli attriti si ripetono ogni giorno dell'anno.</p>`;
+  }
+});
+
+/* Simulatori dell'Atlante, parte 6: fisica, decisioni, apprendimento e abitudini. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "inertia", m: "Inerzia", t: "Quanto spazio serve per fermarsi?",
+  intro: "Un corpo in movimento tende a continuare a muoversi. Se nessuno lo spinge, a fermarlo sono solo gli attriti: più il corpo è pesante, più a lungo continua. Regola la massa e l'attrito e guarda quanta strada fa prima di fermarsi.",
+  ctl: [
+    { k: "m", l: "Massa", min: 100, max: 3000, step: 100, v: 1500, fmt: (v) => fmtN(v) + " kg" },
+    { k: "v", l: "Velocità iniziale", min: 5, max: 40, step: 1, v: 25, fmt: (v) => v + " m/s" },
+    { k: "k", l: "Attrito", min: 20, max: 400, step: 10, v: 150, fmt: (v) => v + " kg/s" }],
+  run: ({ m, v, k }) => {
+    const tau = m / k, dist = m * v / k, pts = [];
+    for (let j = 0; j <= 60; j++) {
+      const t = 5 * tau * j / 60;
+      pts.push([t, v * Math.exp(-t / tau)]);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 5 * tau, y0: 0, y1: v, xl: "0 s", xr: fmtN(5 * tau, 0) + " s", alt: "Velocità che cala nel tempo senza spinta" })
+      + simStats([["Strada percorsa fino a fermarsi", fmtN(dist, 0) + " m"], ["Tempo per perdere quasi tutta la velocità", fmtN(3 * tau, 0) + " s"]]);
+  }
+});
+
+SIMS.push({
+  id: "catalysis", m: "Catalizzatori", t: "Quanto accelera il catalizzatore?",
+  intro: "Un catalizzatore apre una strada alternativa con una barriera più bassa: la reazione avviene molto più spesso, e il catalizzatore alla fine resta com'era. La velocità dipende in modo esponenziale dalla barriera, quindi anche un piccolo abbassamento produce un effetto enorme.",
+  ctl: [
+    { k: "e", l: "Barriera senza catalizzatore (kJ/mol)", min: 40, max: 120, step: 5, v: 80, fmt: (v) => v + "" },
+    { k: "r", l: "Riduzione della barriera con il catalizzatore", min: 0, max: 90, step: 5, v: 50, fmt: (v) => v + "%" },
+    { k: "t", l: "Temperatura", min: 0, max: 100, step: 5, v: 25, fmt: (v) => v + " °C" }],
+  run: ({ e, r, t }) => {
+    const R = 8.314, ratio = (tc) => Math.exp(e * (r / 100) * 1000 / (R * (273.15 + tc)));
+    const pts = [];
+    for (let tc = 0; tc <= 100; tc += 5) pts.push([tc, Math.log10(ratio(tc))]);
+    const top = Math.max(...pts.map((p) => p[1]), 1);
+    const here = ratio(t);
+    const txt = here < 1e4 ? "×" + fmtN(here, 1) : "circa ×10^" + fmtN(Math.log10(here), 1);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 100, y0: 0, y1: Math.ceil(top), xl: "0 °C", xr: "100 °C", alt: "Accelerazione con il catalizzatore al variare della temperatura" })
+      + simStats([["Quante volte più veloce, con il catalizzatore", txt], ["Barriera con il catalizzatore (kJ/mol)", fmtN(e * (1 - r / 100), 0)]])
+      + `<p class="small muted">Il grafico è in scala logaritmica: sull'asse verticale ogni unità è una potenza di dieci.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "worstday", m: "Vali quanto il tuo giorno peggiore", t: "Chi è davvero affidabile?", rand: true,
+  intro: "Due persone o prodotti possono avere la stessa media e comportarsi in modo molto diverso nei giorni storti. Guardare solo i buoni giorni premia chi è bravo per caso; il giorno peggiore dice quanto ci si può fidare.",
+  ctl: [
+    { k: "ma", l: "A: rendimento medio", min: 60, max: 100, step: 1, v: 90, fmt: (v) => v + "" },
+    { k: "sa", l: "A: variabilità", min: 0, max: 30, step: 1, v: 20, fmt: (v) => v + "" },
+    { k: "mb", l: "B: rendimento medio", min: 60, max: 100, step: 1, v: 80, fmt: (v) => v + "" },
+    { k: "sb", l: "B: variabilità", min: 0, max: 30, step: 1, v: 3, fmt: (v) => v + "" }],
+  run: ({ ma, sa, mb, sb }, st) => {
+    const R = seeded(st.seed * 2654435 + 17), D = 365;
+    const simulate = (mu, sd) => {
+      let sum = 0, worst = Infinity;
+      for (let d = 0; d < D; d++) {
+        const x = Math.max(0, Math.min(100, mu + sd * gauss(R)));
+        sum += x;
+        worst = Math.min(worst, x);
+      }
+      return { avg: sum / D, worst };
+    };
+    const A = simulate(ma, sa), B = simulate(mb, sb);
+    const byAvg = A.avg >= B.avg ? "A" : "B", bySafe = A.worst >= B.worst ? "A" : "B";
+    return simBars([["A: media dell'anno", A.avg / 100, fmtN(A.avg, 1), ""], ["B: media dell'anno", B.avg / 100, fmtN(B.avg, 1), ""], ["A: giorno peggiore", A.worst / 100, fmtN(A.worst, 1), "o"], ["B: giorno peggiore", B.worst / 100, fmtN(B.worst, 1), "o"]])
+      + simStats([["Chi sembra migliore guardando la media", byAvg], ["Chi regge meglio il giorno peggiore", bySafe]]);
+  }
+});
+
+SIMS.push({
+  id: "hyperbolic", m: "Lo sconto iperbolico", t: "Subito o di più dopo?",
+  intro: "Il valore di una ricompensa futura scende in modo iperbolico: cala molto nei primi giorni e poi quasi non cala più. Per questo, da lontano, preferiamo la ricompensa più grande; ma quando la scelta diventa immediata, preferiamo quella che arriva subito.",
+  ctl: [
+    { k: "S", l: "Premio piccolo", min: 10, max: 200, step: 5, v: 50, fmt: (v) => fmtE(v) },
+    { k: "L", l: "Premio grande", min: 20, max: 300, step: 5, v: 100, fmt: (v) => fmtE(v) },
+    { k: "D", l: "Giorni tra i due premi", min: 1, max: 365, step: 1, v: 30, fmt: (v) => v + " giorni" },
+    { k: "k", l: "Ripidità dello sconto (per giorno)", min: 0.005, max: 0.2, step: 0.005, v: 0.05, fmt: (v) => fmtN(v, 3) }],
+  run: ({ S, L, D, k }) => {
+    const VS = (x) => S / (1 + k * x), VL = (x) => L / (1 + k * (x + D));
+    const xmax = Math.max(60, 2 * D), a = [], b = [];
+    for (let j = 0; j <= 60; j++) {
+      const x = xmax * j / 60;
+      a.push([x, VS(x)]);
+      b.push([x, VL(x)]);
+    }
+    const now = S * (1 + k * D) > L;
+    const cross = L > S && now ? (S * (1 + k * D) - L) / (k * (L - S)) : null;
+    return simChart([{ pts: a, c: "c2" }, { pts: b, c: "c1" }], { x0: 0, x1: xmax, y0: 0, y1: Math.ceil(Math.max(S, L) / 10) * 10, xl: "subito", xr: fmtN(xmax, 0) + " giorni", alt: "Valore di due premi in base alla distanza nel tempo" })
+      + simStats([["Oggi preferisci", now ? "il premio piccolo" : "il premio grande"], ["Cambio di preferenza", cross !== null ? "quando il piccolo dista più di " + fmtN(cross, 0) + " giorni" : (now ? "non avviene: scegli sempre il piccolo" : "non avviene: scegli sempre il grande")]])
+      + `<p class="small muted">Arancio: premio piccolo. Teal: premio grande. Il punto in cui le curve si incrociano è il cambio di preferenza.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "leitner", m: "Il sistema Leitner", t: "Quante carte arrivano in fondo?", rand: true,
+  intro: "Ogni carta sta in uno dei cinque cassetti. Una risposta giusta la sposta nel cassetto successivo, quindi la ripassi meno spesso; un errore la rimanda al primo, da ripassare ogni giorno. Così ripassi di più ciò che non sai ancora.",
+  ctl: [
+    { k: "p", l: "Probabilità di rispondere bene", min: 30, max: 99, step: 1, v: 70, fmt: (v) => v + "%" },
+    { k: "D", l: "Giorni di studio", min: 10, max: 120, step: 5, v: 60, fmt: (v) => v + " giorni" }],
+  run: ({ p, D }, st) => {
+    const R = seeded(st.seed * 9973 + 1), N = 100, q = p / 100;
+    const box = new Array(N).fill(1);
+    let reviews = 0, right = 0;
+    for (let day = 1; day <= D; day++) {
+      for (let i = 0; i < N; i++) {
+        const every = Math.pow(2, box[i] - 1);
+        if (day % every !== 0) continue;
+        reviews++;
+        if (R() < q) {
+          right++;
+          box[i] = Math.min(5, box[i] + 1);
+        } else {
+          box[i] = 1;
+        }
+      }
+    }
+    const count = [0, 0, 0, 0, 0, 0];
+    box.forEach((b) => { count[b]++; });
+    const bars = [1, 2, 3, 4, 5].map((b) => ["Cassetto " + b, count[b] / N, fmtN(count[b]) + " carte", b === 5 ? "o" : ""]);
+    return simBars(bars)
+      + simStats([["Ripassi fatti in tutto", fmtN(reviews / N, 1) + " per carta"], ["Risposte giuste", fmtP(reviews ? right / reviews : 0, 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "learning", m: "Le prime ore di una nuova abilità", t: "Quanto migliora la pratica?",
+  intro: "All'inizio ogni tentativo porta un grande miglioramento; poi, anche con molta pratica, il progresso rallenta. Il tempo per un compito cala in modo regolare, sempre più piano, come mostra una legge di potenza. Per questo i primi tentativi valgono più di tutti.",
+  ctl: [
+    { k: "b", l: "Velocità di apprendimento", min: 0.1, max: 1, step: 0.05, v: 0.4, fmt: (v) => fmtN(v, 2) },
+    { k: "n", l: "Tentativi", min: 5, max: 200, step: 5, v: 50, fmt: (v) => v + "" }],
+  run: ({ b, n }) => {
+    const T = (j) => 10 * Math.pow(j, -b), pts = [];
+    let total = 0;
+    for (let j = 1; j <= n; j++) {
+      total += T(j);
+      pts.push([j, T(j)]);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: n, y0: 0, y1: 10, xl: "1° tentativo", xr: n + "° tentativo", alt: "Minuti per tentativo al crescere della pratica" })
+      + simStats([["Minuti al primo tentativo", fmtN(T(1), 1)], ["Minuti all'ultimo tentativo", fmtN(T(n), 1)], ["Tempo totale speso", fmtN(total, 0) + " min"]]);
+  }
+});
+
+SIMS.push({
+  id: "minihabits", m: "Le mini-abitudini", t: "Grande e a sprazzi, o piccolo ma costante?",
+  intro: "Un obiettivo grande richiede energia, e nei giorni stanchi lo salti. Un obiettivo piccolo si fa quasi sempre e tiene viva l'abitudine. Confronta le pagine lette in un mese: il grande rende di più finché lo mantieni, ma se un giorno mancato ti fa mollare, il piccolo può vincere.",
+  ctl: [
+    { k: "s", l: "Obiettivo grande (pagine al giorno)", min: 5, max: 50, step: 1, v: 30, fmt: (v) => v + "" },
+    { k: "ps", l: "Probabilità di farlo in un giorno qualsiasi", min: 5, max: 100, step: 5, v: 40, fmt: (v) => v + "%" },
+    { k: "qb", l: "Probabilità di mollare dopo un giorno mancato", min: 0, max: 100, step: 5, v: 40, fmt: (v) => v + "%" },
+    { k: "g", l: "Obiettivo piccolo (pagine al giorno)", min: 1, max: 10, step: 1, v: 2, fmt: (v) => v + "" },
+    { k: "pg", l: "Probabilità di farlo in un giorno qualsiasi (piccolo)", min: 5, max: 100, step: 5, v: 95, fmt: (v) => v + "%" }],
+  run: ({ s, ps, qb, g, pg }) => {
+    const D = 30, quitSmall = 0.02;
+    const plan = (size, p, quit) => {
+      const pts = [[0, 0]];
+      let alive = 1, total = 0;
+      for (let t = 1; t <= D; t++) {
+        total += alive * p * size;
+        alive *= 1 - (1 - p) * quit;
+        pts.push([t, total]);
+      }
+      return { total, pts };
+    };
+    const big = plan(s, ps / 100, qb / 100), small = plan(g, pg / 100, quitSmall);
+    const top = Math.max(big.total, small.total, 1);
+    return simChart([{ pts: big.pts, c: "c2" }, { pts: small.pts, c: "c1" }], { x0: 0, x1: D, y0: 0, y1: Math.ceil(top / 10) * 10, xl: "giorno 0", xr: "giorno 30", alt: "Pagine lette in un mese con i due approcci" })
+      + simStats([["Obiettivo grande: pagine nel mese (in media)", fmtN(big.total, 0)], ["Obiettivo piccolo: pagine nel mese (in media)", fmtN(small.total, 0)], ["Chi rende di più", big.total >= small.total ? "l'obiettivo grande" : "l'obiettivo piccolo"]])
+      + `<p class="small muted">Arancio: obiettivo grande. Teal: obiettivo piccolo, che si abbandona nel 2% dei casi dopo un giorno mancato.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "habitloop", m: "Il ciclo dell'abitudine", t: "Quanto ci vuole a diventare automatico?",
+  intro: "Ogni volta che ripeti un comportamento in un contesto stabile, il collegamento tra segnale e routine si rafforza. Se salti dei giorni, si indebolisce un po'. Il modello mostra quanto serve, in media, perché un gesto diventi automatico.",
+  ctl: [
+    { k: "a", l: "Forza di ogni ripetizione", min: 0.02, max: 0.3, step: 0.01, v: 0.1, fmt: (v) => fmtN(v, 2) },
+    { k: "r", l: "Giorni in cui lo ripeti", min: 30, max: 100, step: 5, v: 80, fmt: (v) => v + "%" },
+    { k: "D", l: "Giorni", min: 10, max: 180, step: 5, v: 90, fmt: (v) => v + "" }],
+  run: ({ a, r, D }) => {
+    const q = r / 100, pts = [[0, 0]];
+    let h = 0, reach = null;
+    for (let t = 1; t <= D; t++) {
+      h = h + q * a * (1 - h) - (1 - q) * a * 0.5 * h;
+      pts.push([t, 100 * h]);
+      if (reach === null && h >= 0.8) reach = t;
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: D, y0: 0, y1: 100, hline: 80, xl: "giorno 0", xr: "giorno " + D, alt: "Forza dell'abitudine nel tempo" })
+      + simStats([["Forza dell'abitudine alla fine", fmtP(h, 0)], ["Giorni per arrivare all'80%", reach !== null ? fmtN(reach, 0) : "non ci arriva"]])
+      + `<p class="small muted">La linea orizzontale segna l'80%: il punto in cui il gesto diventa quasi automatico.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "lossaversion", m: "Avversione alla perdita", t: "Accetteresti una scommessa 50 e 50?",
+  intro: "Perdere pesa psicologicamente più di quanto pesi guadagnare la stessa cifra. Per questo spesso rifiutiamo scommesse equilibrate: serve un guadagno molto più grande della perdita possibile per farci accettare il rischio.",
+  ctl: [
+    { k: "G", l: "Guadagno possibile", min: 10, max: 500, step: 10, v: 100, fmt: (v) => fmtE(v) },
+    { k: "L", l: "Perdita possibile", min: 10, max: 500, step: 10, v: 100, fmt: (v) => fmtE(v) },
+    { k: "la", l: "Peso della perdita (λ)", min: 1, max: 3, step: 0.05, v: 2.25, fmt: (v) => fmtN(v, 2) }],
+  run: ({ G, L, la }) => {
+    const e = 0.88;
+    const val = (x) => x >= 0 ? Math.pow(x, e) : -la * Math.pow(-x, e);
+    const pts = [];
+    for (let j = 0; j <= 80; j++) {
+      const x = -L + (G + L) * j / 80;
+      pts.push([x, val(x)]);
+    }
+    const ys = pts.map((p) => p[1]);
+    const bet = 0.5 * Math.pow(G, e) - 0.5 * la * Math.pow(L, e);
+    const minGain = L * Math.pow(la, 1 / e);
+    return simChart([{ pts, c: "c1" }], { x0: -L, x1: G, y0: Math.floor(Math.min(...ys) / 10) * 10, y1: Math.ceil(Math.max(...ys) / 10) * 10, hline: 0, xl: "−" + fmtE(L), xr: "+" + fmtE(G), alt: "Valore soggettivo di guadagni e perdite" })
+      + simStats([["Valore soggettivo della scommessa 50/50", fmtN(bet, 1)], ["Accetti la scommessa?", bet >= 0 ? "sì" : "no"], ["Guadagno minimo per accettarla", fmtE(minGain, 0)]]);
+  }
+});
+
+SIMS.push({
+  id: "peakend", m: "L'euristica del picco e del finale", t: "Quanto conta come finisce?",
+  intro: "Ricordiamo un'esperienza soprattutto per il suo momento più intenso e per come finisce, non per la sua durata. Una tortura più lunga che finisce con un dolore più lieve può essere ricordata meglio di una più breve che finisce male.",
+  ctl: [
+    { k: "d", l: "Minuti di dolore crescente", min: 1, max: 30, step: 1, v: 10, fmt: (v) => v + " min" },
+    { k: "e", l: "Minuti finali più leggeri", min: 0, max: 30, step: 1, v: 0, fmt: (v) => v + " min" }],
+  run: ({ d, e }) => {
+    const peak = 8, endP = e > 0 ? 2 : peak;
+    const real = (5.5 * d + 2 * e) / (d + e);
+    const remembered = (peak + endP) / 2;
+    const pts = [[0, 3], [d, peak]];
+    if (e > 0) pts.push([d, endP], [d + e, endP]);
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: d + e, y0: 0, y1: 10, xl: "inizio", xr: (d + e) + " min", alt: "Livello di dolore nel tempo" })
+      + simStats([["Dolore vissuto in media (0–10)", fmtN(real, 1)], ["Dolore ricordato (0–10)", fmtN(remembered, 1)], ["Durata totale", (d + e) + " min"]])
+      + `<p class="small muted">Il ricordo tiene conto del momento più intenso (8) e del finale, non della durata.</p>`;
+  }
+});
+
+/* Simulatori dell'Atlante, parte 7: giudizio, decisioni sociali e organizzazione. Stessi aiuti di sim-1.js. */
+
+SIMS.push({
+  id: "anchoring", m: "Euristica dell'ancoraggio", t: "Il primo numero conta davvero?", rand: true,
+  intro: "Quando stimiamo un valore, il primo numero che sentiamo fa da ancora: le nostre stime si spostano verso di lui, anche se è casuale. Qui 200 persone stimano lo stesso valore dopo aver visto un'ancora diversa.",
+  ctl: [
+    { k: "a", l: "Numero che vedono prima (ancora)", min: 100, max: 5000, step: 100, v: 2000, fmt: (v) => fmtE(v) },
+    { k: "w", l: "Quanto pesa l'ancora nella stima", min: 0, max: 90, step: 5, v: 40, fmt: (v) => v + "%" },
+    { k: "s", l: "Variabilità dei giudizi", min: 0, max: 60, step: 5, v: 30, fmt: (v) => v + "%" }],
+  run: ({ a, w, s }, st) => {
+    const T = 1000, R = seeded(st.seed * 6151 + 29), N = 200, wt = w / 100, sd = s / 100;
+    const est = [];
+    for (let i = 0; i < N; i++) {
+      est.push(Math.exp((1 - wt) * Math.log(T) + wt * Math.log(a) + sd * gauss(R)));
+    }
+    est.sort((x, y) => x - y);
+    const med = est[Math.floor(N / 2)], top = Math.max(T, a, med);
+    const pct = Math.round((med / T - 1) * 100) || 0;
+    return simBars([["Valore vero", T / top, fmtE(T), ""], ["Ancora", a / top, fmtE(a), ""], ["Stima mediana", med / top, fmtE(med, 0), "o"]])
+      + simStats([["Stima mediana delle persone", fmtE(med, 0)], ["Scostamento dal valore vero", (pct > 0 ? "+" : "") + fmtN(pct, 0) + "%"]]);
+  }
+});
+
+SIMS.push({
+  id: "satisficing", m: "Satisficing: una scelta abbastanza buona", t: "Quando smettere di cercare?", rand: true,
+  intro: "Puoi cercare l'opzione perfetta, oppure fermarti alla prima che supera la soglia che ti basta. Chi si accontenta spende molto meno tempo, e spesso ottiene un risultato quasi uguale a quello di chi cerca in eterno.",
+  ctl: [
+    { k: "n", l: "Opzioni disponibili", min: 5, max: 200, step: 5, v: 50, fmt: (v) => v + "" },
+    { k: "a", l: "Soglia che ti basta (su 100)", min: 50, max: 99, step: 1, v: 80, fmt: (v) => v + "" }],
+  run: ({ n, a }, st) => {
+    const R = seeded(st.seed * 8191 + 7), trials = 2000;
+    let satSum = 0, satLook = 0, optSum = 0;
+    for (let t = 0; t < trials; t++) {
+      const qs = [];
+      for (let i = 0; i < n; i++) qs.push(R() * 100);
+      let chosen = null, looked = 0;
+      for (let i = 0; i < n; i++) {
+        looked++;
+        if (qs[i] >= a) {
+          chosen = qs[i];
+          break;
+        }
+      }
+      if (chosen === null) chosen = Math.max(...qs);
+      satSum += chosen;
+      satLook += looked;
+      optSum += Math.max(...qs);
+    }
+    const sat = satSum / trials, opt = optSum / trials, look = satLook / trials;
+    return simBars([["Qualità con la soglia", sat / 100, fmtN(sat, 1), ""], ["Qualità con la migliore", opt / 100, fmtN(opt, 1), "o"]])
+      + simStats([["Opzioni esaminate con la soglia", fmtN(look, 1) + " su " + fmtN(n)], ["Opzioni esaminate da chi cerca la migliore", fmtN(n)]]);
+  }
+});
+
+SIMS.push({
+  id: "planning", m: "La fallacia della pianificazione", t: "Quanto ci mette davvero?",
+  intro: "Quando pianifichiamo immaginiamo lo scenario migliore e sottovalutiamo i ritardi, come capita a quasi tutti i progetti. Il grafico mostra come la probabilità di rispettare i tempi dipenda da quanto è stato sottostimato il lavoro e dal margine che hai messo.",
+  ctl: [
+    { k: "m", l: "Ritardo tipico rispetto al piano", min: 1, max: 2, step: 0.05, v: 1.4, fmt: (v) => "×" + fmtN(v, 2) },
+    { k: "b", l: "Margine aggiunto al piano", min: 0, max: 100, step: 5, v: 0, fmt: (v) => "+" + v + "%" }],
+  run: ({ m, b }) => {
+    const plan = 10, sig = 0.3, target = plan * (1 + b / 100), typical = plan * m;
+    const prob = Phi((Math.log(target) - Math.log(typical)) / sig);
+    const q90 = typical * Math.exp(1.2816 * sig);
+    const pts = [];
+    for (let j = 0; j <= 50; j++) {
+      const mg = j * 2;
+      pts.push([mg, 100 * Phi((Math.log(plan * (1 + mg / 100)) - Math.log(typical)) / sig)]);
+    }
+    return simChart([{ pts, c: "c1" }], { x0: 0, x1: 100, y0: 0, y1: 100, xl: "0% di margine", xr: "100% di margine", alt: "Probabilità di rispettare i tempi al crescere del margine" })
+      + simStats([["Probabilità di finire in tempo", fmtP(prob, 0)], ["Durata tipica reale", fmtN(typical, 1) + " settimane"], ["Tempo per essere sicuri al 90%", fmtN(q90, 1) + " settimane"]])
+      + `<p class="small muted">Piano: 10 settimane. Il ritardo segue una distribuzione con dispersione moderata.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "silence", m: "La spirale del silenzio", t: "Chi parla e chi tace?", rand: true,
+  intro: "Chi pensa di essere in minoranza tende a tacere, e così la maggioranza sembra ancora più forte. Ognuno guarda chi parla intorno a sé e decide se esprimersi. Il grafico mostra come l'opinione visibile si allontani da quella reale.",
+  ctl: [
+    { k: "p", l: "Quanti la pensano come la minoranza", min: 10, max: 50, step: 5, v: 30, fmt: (v) => v + "%" },
+    { k: "c", l: "Coraggio medio di esprimersi", min: 10, max: 100, step: 5, v: 60, fmt: (v) => v + "%" }],
+  run: ({ p, c }, st) => {
+    const R = seeded(st.seed * 4099 + 13), N = 200, rounds = 15, S = 10, cour = c / 100;
+    const op = [];
+    for (let i = 0; i < N; i++) op.push(R() < p / 100 ? 0 : 1);
+    const realMin = op.filter((o) => o === 0).length / N;
+    let spk = new Array(N).fill(-1);
+    const pts = [];
+    let visLast = 0, silentLast = 0;
+    for (let r = 1; r <= rounds; r++) {
+      const next = new Array(N).fill(-1);
+      for (let i = 0; i < N; i++) {
+        let same = 0, seen = 0;
+        for (let j = 0; j < S; j++) {
+          const q = Math.floor(R() * N);
+          if (spk[q] >= 0) {
+            seen++;
+            if (spk[q] === op[i]) same++;
+          }
+        }
+        const support = (same + 1) / (seen + 2);
+        next[i] = R() < cour * support ? op[i] : -1;
+      }
+      spk = next;
+      const spoken = spk.filter((o) => o >= 0).length, minority = spk.filter((o) => o === 0).length;
+      visLast = spoken ? minority / spoken : 0;
+      silentLast = N - spoken;
+      pts.push([r, 100 * visLast]);
+    }
+    return simChart([{ pts, c: "c1" }, { pts: [[1, 100 * realMin], [rounds, 100 * realMin]], c: "c3" }], { x0: 1, x1: rounds, y0: 0, y1: 100, xl: "1° giro", xr: rounds + " giri", alt: "Quota di minoranza visibile nei giri di conversazione" })
+      + simStats([["Minoranza nella realtà", fmtP(realMin, 0)], ["Minoranza visibile nell'ultimo giro", fmtP(visLast, 0)], ["Persone che tacciono nell'ultimo giro", fmtP(silentLast / N, 0)]])
+      + `<p class="small muted">Tratteggiata: la minoranza reale. Teal: la minoranza visibile in ogni giro.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "diffusion", m: "Perché le cose si diffondono", t: "Quante persone raggiunge un'idea?",
+  intro: "Un contenuto si diffonde se ogni persona che lo riceve lo passa ad abbastanza altre. Quante persone ne contagia una dipende da quante ne incontra, da quanto è facile che lo condivida e da quanto a lungo lo fa. Il modello è semplificato, come un'epidemia.",
+  ctl: [
+    { k: "c", l: "Persone con cui si entra in contatto al giorno", min: 1, max: 20, step: 1, v: 5, fmt: (v) => v + "" },
+    { k: "p", l: "Probabilità di passarlo a ognuna", min: 1, max: 30, step: 1, v: 5, fmt: (v) => v + "%" },
+    { k: "D", l: "Giorni in cui la persona lo condivide", min: 1, max: 30, step: 1, v: 7, fmt: (v) => v + " giorni" }],
+  run: ({ c, p, D }) => {
+    const N = 1000, beta = c * p / 100, gamma = 1 / D, dt = 0.1, steps = 1200;
+    let S = N - 5, I = 5, Rr = 0, peak = I, peakDay = 0;
+    const pi = [], pr = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i * dt;
+      if (i % 10 === 0) {
+        pi.push([t, I]);
+        pr.push([t, Rr]);
+      }
+      if (I > peak) {
+        peak = I;
+        peakDay = t;
+      }
+      const newInf = beta * S * I / N * dt, rec = gamma * I * dt;
+      S = Math.max(0, S - newInf);
+      I = Math.max(0, I + newInf - rec);
+      Rr += rec;
+    }
+    const R0 = beta * D;
+    return simChart([{ pts: pi, c: "c2" }, { pts: pr, c: "c1" }], { x0: 0, x1: 120, y0: 0, y1: N, xl: "giorno 0", xr: "giorno 120", alt: "Persone attive e già raggiunte nel tempo" })
+      + simStats([["Quante persone passa ognuno (R0)", fmtN(R0, 2)], ["Picco di persone attive nello stesso momento", fmtN(peak, 0)], ["Giorno del picco", fmtN(peakDay, 0)], ["Persone raggiunte in tutto", fmtN(Rr + I, 0)]])
+      + `<p class="small muted">Arancio: persone che lo stanno condividendo. Teal: persone che hanno smesso. Su 1.000 persone.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "checklist", m: "Le checklist", t: "Quanti errori eviti con una lista?",
+  intro: "Anche chi sa fare bene il proprio lavoro dimentica un passo ogni tanto. Una checklist breve non sostituisce la competenza, ma riduce la probabilità di errore su ogni passo. Su molti passaggi, anche un piccolo errore per passo fa fallire una parte consistente dei compiti.",
+  ctl: [
+    { k: "n", l: "Passaggi del compito", min: 5, max: 50, step: 1, v: 20, fmt: (v) => v + "" },
+    { k: "e", l: "Errore per ogni passaggio", min: 0.5, max: 10, step: 0.5, v: 2, fmt: (v) => fmtN(v, 1) + "%" },
+    { k: "r", l: "Errori evitati con la checklist", min: 0, max: 90, step: 5, v: 60, fmt: (v) => v + "%" }],
+  run: ({ n, e, r }) => {
+    const q = e / 100, q2 = q * (1 - r / 100);
+    const ok1 = Math.pow(1 - q, n), ok2 = Math.pow(1 - q2, n);
+    const pts1 = [], pts2 = [];
+    for (let j = 1; j <= 50; j++) {
+      pts1.push([j, 100 * Math.pow(1 - q, j)]);
+      pts2.push([j, 100 * Math.pow(1 - q2, j)]);
+    }
+    return simChart([{ pts: pts1, c: "c3" }, { pts: pts2, c: "c1" }], { x0: 1, x1: 50, y0: 0, y1: 100, xl: "1 passaggio", xr: "50 passaggi", alt: "Probabilità di completare il compito senza errori" })
+      + simStats([["Compiti senza errori, senza checklist", fmtP(ok1, 0)], ["Compiti senza errori, con la checklist", fmtP(ok2, 0)], ["Compiti sbagliati in meno su 100", fmtN(100 * (ok2 - ok1), 0)]])
+      + `<p class="small muted">Tratteggiata: senza checklist. Teal: con la checklist.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "trust", m: "L'equazione della fiducia", t: "Quanto ti fidi di chi ti aiuta?",
+  intro: "La fiducia cresce con la competenza, la coerenza e la vicinanza, e cala quando chi parla pensa soprattutto a sé. Nell'equazione proposta da Maister, Green e Galford il denominatore è l'autoreferenzialità: anche una grande competenza crolla se a contare è solo chi parla.",
+  ctl: [
+    { k: "c", l: "Credibilità (sa di cosa parla)", min: 1, max: 10, step: 1, v: 8, fmt: (v) => v + "" },
+    { k: "r", l: "Affidabilità (fa ciò che dice)", min: 1, max: 10, step: 1, v: 7, fmt: (v) => v + "" },
+    { k: "ii", l: "Intimità (ti senti al sicuro)", min: 1, max: 10, step: 1, v: 6, fmt: (v) => v + "" },
+    { k: "s", l: "Autoreferenzialità (parla soprattutto di sé)", min: 1, max: 10, step: 1, v: 3, fmt: (v) => v + "" }],
+  run: ({ c, r, ii, s }) => {
+    const t = (c + r + ii) / s;
+    return simBars([["Credibilità", c / 10, fmtN(c, 0) + "/10", ""], ["Affidabilità", r / 10, fmtN(r, 0) + "/10", ""], ["Intimità", ii / 10, fmtN(ii, 0) + "/10", ""], ["Autoreferenzialità", s / 10, fmtN(s, 0) + "/10", "o"]])
+      + simStats([["Indice di fiducia", fmtN(t, 1)], ["Con autoreferenzialità 1, l'indice sarebbe", fmtN(c + r + ii, 1)]])
+      + `<p class="small muted">Fiducia = (credibilità + affidabilità + intimità) ÷ autoreferenzialità.</p>`;
+  }
+});
+
+SIMS.push({
+  id: "kanban", m: "Kanban: rendere visibile il lavoro", t: "Quanto aspetta un compito?",
+  intro: "Quando si tengono aperti troppi compiti insieme, ognuno impiega più tempo a essere completato: il lavoro si accumula e nulla finisce. Con un limite sui compiti in corso, ognuno esce prima. È la legge di Little: tempo = compiti aperti ÷ ritmo di completamento.",
+  ctl: [
+    { k: "L", l: "Compiti aperti insieme", min: 1, max: 30, step: 1, v: 8, fmt: (v) => v + "" },
+    { k: "r", l: "Compiti completati a settimana", min: 1, max: 20, step: 1, v: 4, fmt: (v) => v + "" }],
+  run: ({ L, r }) => {
+    const W = (k) => k / r, pts = [];
+    for (let k = 1; k <= 30; k++) pts.push([k, W(k)]);
+    return simChart([{ pts, c: "c1" }], { x0: 1, x1: 30, y0: 0, y1: Math.ceil(W(30) / 2) * 2, xl: "1 compito", xr: "30 compiti aperti", alt: "Settimane per completare un compito al crescere dei compiti aperti" })
+      + simStats([["Tempo per completare un compito", fmtN(W(L), 1) + " settimane"], ["Con il doppio dei compiti aperti", fmtN(W(2 * L), 1) + " settimane"], ["Con un limite di 3 compiti aperti", fmtN(W(3), 1) + " settimane"]]);
   }
 });
 

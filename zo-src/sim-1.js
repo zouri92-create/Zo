@@ -45,8 +45,8 @@ SIMS.push({
     for (let i = 0; i < N; i++) { const skill = gauss(R); people.push([skill + sd * gauss(R), skill + sd * gauss(R)]); }
     const top = [...people].sort((a, b) => b[0] - a[0]).slice(0, N / 10);
     const m1 = top.reduce((s, p) => s + p[0], 0) / top.length, m2 = top.reduce((s, p) => s + p[1], 0) / top.length;
-    return simBars([["Primo turno", m1 / 3, fmtN(m1, 2), ""], ["Secondo turno", Math.max(0, m2) / 3, fmtN(m2, 2), "o"]])
-      + `<p class="small">I migliori 10% al primo turno valgono in media ${fmtN(m1, 2)} punti; al secondo scendono a ${fmtN(m2, 2)}, verso la media (0).</p>`;
+    return simBars([["Primo turno", 1, fmtN(m1, 2), ""], ["Secondo turno", Math.max(0, m2) / m1, fmtN(m2, 2), "o"]])
+      + `<p class="small">I migliori 10% al primo turno valgono in media ${fmtN(m1, 2)} punti; al secondo scendono a ${fmtN(m2, 2)}, cioè il ${fmtP(Math.max(0, m2) / m1)} del primo, verso la media (0).</p>`;
   }
 });
 
@@ -79,7 +79,7 @@ const PAY = { CC: [3, 3], CD: [0, 5], DC: [5, 0], DD: [1, 1] };
 const STRAT = ["Collabori sempre", "Tradisci sempre", "Occhio per occhio"];
 SIMS.push({
   id: "prisoner", m: "Il dilemma del prigioniero", t: "Giocare più turni",
-  intro: "Ogni turno scegli se collaborare o tradire. Tradire rende di più nel singolo turno, ma se collaborate entrambi ottenete di più. Con più turni conta la reputazione.",
+  intro: "Ogni strategia decide la mossa a ogni turno: collaborare sempre, tradire sempre, oppure «occhio per occhio» (collabora al primo turno, poi ripete la mossa precedente dell'altro). Tradire rende di più nel singolo turno, ma se collaborate entrambi ottenete di più. Con più turni conta la reputazione.",
   ctl: [
     { k: "n", l: "Turni", min: 1, max: 50, step: 1, v: 10, fmt: (v) => v + "" },
     { k: "s", l: "Tu", min: 0, max: 2, step: 1, v: 2, fmt: (v) => STRAT[v] },
@@ -142,7 +142,7 @@ SIMS.push({
   intro: "Ogni titolo oscilla del 20% all'anno. Mescolarne di più riduce l'oscillazione del paniere, ma meno se i titoli si muovono insieme (correlazione alta).",
   ctl: [
     { k: "n", l: "Numero di titoli", min: 1, max: 30, step: 1, v: 1, fmt: (v) => v + "" },
-    { k: "c", l: "Quanto si muovono insieme", min: 0, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) }],
+    { k: "c", l: "Correlazione tra i titoli (0 = indipendenti, 1 = insieme)", min: 0, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) }],
   run: ({ n, c }) => {
     const sig = (N) => 20 * Math.sqrt((1 + (N - 1) * c / 100) / N), pts = [];
     for (let N = 1; N <= 30; N++) pts.push([N, sig(N)]);
@@ -154,7 +154,7 @@ SIMS.push({
 
 SIMS.push({
   id: "critical", m: "Massa critica", t: "Il passaparola", rand: true,
-  intro: "Ogni adottante contatta alcune persone e ogni contatto può convincerle. Se in media ne convince più di una, il fenomeno cresce da solo; altrimenti si spegne.",
+  intro: "Ogni adottante contatta alcune persone e ogni contatto può convincerle. Se in media ne convince più di una, il fenomeno cresce da solo; altrimenti cresce poco e si ferma.",
   ctl: [
     { k: "k", l: "Contatti per persona a ogni passo", min: 1, max: 10, step: 1, v: 3, fmt: (v) => v + "" },
     { k: "p", l: "Probabilità di convincere un contatto", min: 0, max: 100, step: 5, v: 15, fmt: (v) => v + "%" }],
@@ -168,6 +168,6 @@ SIMS.push({
       on = next; pts.push([t, on.size / N * 100]);
     }
     return simChart([{ pts, c: "c1" }], { x0: 0, x1: steps, y0: 0, y1: 100, xl: "passo 0", xr: "passo " + steps, alt: "Quota di adottanti nel tempo" })
-      + simStats([["Adottanti dopo " + steps + " passi", fmtN(on.size / N * 100) + "%"], ["Contatti × probabilità", fmtN(k * p / 100, 2)]]);
+      + simStats([["Adottanti dopo " + steps + " passi", fmtN(on.size / N * 100) + "%"], ["Nuovi convinti per adottante a ogni passo", fmtN(k * p / 100, 2)]]);
   }
 });

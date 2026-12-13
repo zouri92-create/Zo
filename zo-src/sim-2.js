@@ -2,22 +2,31 @@
 
 SIMS.push({
   id: "thermostat", m: "Circuiti di retroazione", t: "Il termostato",
-  intro: "Un termostato misura la temperatura, la confronta con l'obiettivo e accende o spegne il riscaldamento. Se reagisce troppo forte o con ritardo, la temperatura oscilla invece di fermarsi.",
+  intro: "Un termostato misura la temperatura, la confronta con l'obiettivo e accende o spegne il riscaldamento. Se reagisce troppo forte o con ritardo, la temperatura oscilla invece di fermarsi, e può sfuggire di mano.",
   ctl: [
     { k: "g", l: "Forza della correzione", min: 5, max: 100, step: 5, v: 20, fmt: (v) => fmtN(v / 100, 2) },
     { k: "d", l: "Ritardo della misura (passi)", min: 0, max: 10, step: 1, v: 0, fmt: (v) => v + "" }],
   run: ({ g, d }) => {
     const goal = 20, steps = 60, k = g / 100, T = [15];
-    for (let t = 0; t < steps; t++) T.push(T[t] + k * (goal - T[Math.max(0, t - d)]));
-    const lo = Math.min(...T), hi = Math.max(...T, goal), tail = T.slice(-20), amp = Math.max(...tail) - Math.min(...tail);
-    return simChart([{ pts: T.map((y, t) => [t, y]), c: "c1" }], { x0: 0, x1: steps, y0: Math.floor(lo / 5) * 5, y1: Math.ceil(hi / 5) * 5, hline: goal, xl: "passo 0", xr: "passo " + steps, alt: "Temperatura nel tempo" })
-      + simStats([["Obiettivo", "20 °C"], ["Temperatura più alta", fmtN(Math.max(...T), 1) + " °C"], ["Oscillazione negli ultimi passi", fmtN(amp, 1) + " °C"]]);
+    let out = 0;
+    for (let t = 0; t < steps; t++) {
+      const next = T[t] + k * (goal - T[Math.max(0, t - d)]);
+      if (next < 0 || next > 40) { out = t + 1; break; }
+      T.push(next);
+    }
+    const tail = T.slice(-20), amp = Math.max(...tail) - Math.min(...tail);
+    const stats = out
+      ? [["Obiettivo", "20 °C"], ["Stato", "fuori controllo dal passo " + out], ["Limiti della stanza", "0–40 °C"]]
+      : [["Obiettivo", "20 °C"], ["Temperatura più alta", fmtN(Math.max(...T), 1) + " °C"], ["Oscillazione negli ultimi passi", fmtN(amp, 1) + " °C"]];
+    return simChart([{ pts: T.map((y, t) => [t, y]), c: "c1" }], { x0: 0, x1: steps, y0: 0, y1: 40, hline: goal, xl: "passo 0", xr: "passo " + steps, alt: "Temperatura nel tempo" })
+      + simStats(stats)
+      + (out ? `<p class="note">La correzione arriva quando non serve più e la temperatura esce dai limiti: nella realtà il riscaldamento si spegnerebbe o il sistema si guasterebbe.</p>` : "");
   }
 });
 
 SIMS.push({
   id: "forgetting", m: "Recupero distribuito nel tempo", t: "Studiare una volta o ripassare",
-  intro: "Dimenticare è normale: la memoria perde terreno in fretta. Ogni ripasso fatto quando stai per dimenticare rende il ricordo più durevole. Il modello è semplificato, ma la forma della curva è quella osservata da Ebbinghaus.",
+  intro: "Dimenticare è normale: la memoria perde terreno in fretta. Ogni ripasso fatto quando stai per dimenticare rende il ricordo più durevole. Il modello è semplificato e non riproduce con precisione i dati di Ebbinghaus, ma mostra lo stesso effetto.",
   ctl: [{ k: "n", l: "Giorni da guardare", min: 7, max: 60, step: 1, v: 30, fmt: (v) => v + " giorni" }],
   run: ({ n }) => {
     const reviews = [1, 3, 7, 14, 30].filter((d) => d <= n);
@@ -30,15 +39,15 @@ SIMS.push({
       }
       return pts;
     };
-    const once = curve([]), spaced = curve(reviews);
+    const once = curve([]), spaced = curve(reviews), avgOf = (pts) => pts.reduce((s, p) => s + p[1], 0) / pts.length;
     return simChart([{ pts: once, c: "c3" }, { pts: spaced, c: "c1" }], { x0: 0, x1: n, y0: 0, y1: 100, xl: "giorno 0", xr: "giorno " + n, alt: "Ricordo nel tempo, con o senza ripassi" })
-      + simStats([["Studio unico, dopo " + n + " giorni", fmtN(once[once.length - 1][1]) + "%"], ["Con i ripassi", fmtN(spaced[spaced.length - 1][1]) + "%"], ["Giorni dei ripassi", reviews.join(", ")]]);
+      + simStats([["Un solo studio: ricordo medio", fmtP(avgOf(once) / 100, 0)], ["Con i ripassi: ricordo medio", fmtP(avgOf(spaced) / 100, 0)], ["Giorni dei ripassi", reviews.join(", ")]]);
   }
 });
 
 SIMS.push({
   id: "arrhenius", m: "Energia di attivazione", t: "Quanto accelera il calore",
-  intro: "Molte reazioni hanno bisogno di una spinta iniziale: più è alta la barriera, più la temperatura fa la differenza. Con barriere comuni, salire di 10 °C raddoppia o triplica la velocità.",
+  intro: "Molte reazioni hanno bisogno di una spinta iniziale: più è alta la barriera, più la temperatura fa la differenza. Con barriere di 50–80 kJ/mol, comuni in molte reazioni, salire di 10 °C raddoppia o triplica la velocità.",
   ctl: [
     { k: "e", l: "Altezza della barriera", min: 20, max: 120, step: 5, v: 50, fmt: (v) => v + " kJ/mol" },
     { k: "t", l: "Temperatura", min: 0, max: 60, step: 1, v: 20, fmt: (v) => v + " °C" }],
@@ -53,7 +62,7 @@ SIMS.push({
 
 SIMS.push({
   id: "lever", m: "Leva", t: "Quanto solleva una leva",
-  intro: "Con una leva uno sforzo piccolo solleva un peso grande, se il braccio dello sforzo è più lungo di quello del carico. Il vantaggio è il rapporto tra i due bracci.",
+  intro: "In una leva ideale, senza attriti, uno sforzo piccolo solleva un peso grande, se il braccio dello sforzo è più lungo di quello del carico. Il vantaggio è il rapporto tra i due bracci.",
   ctl: [
     { k: "f", l: "Sforzo", min: 10, max: 500, step: 10, v: 100, fmt: (v) => v + " N" },
     { k: "a", l: "Braccio dello sforzo", min: 20, max: 300, step: 10, v: 150, fmt: (v) => v + " cm" },
@@ -110,11 +119,12 @@ SIMS.push({
   run: ({ p, r, q }) => {
     const i = r / 100 / 12;
     if (q <= p * i) return `<p class="note">Con questa rata non ripaghi mai il debito: ogni mese gli interessi superano quanto versi.</p>`;
-    const n = i ? -Math.log(1 - p * i / q) / Math.log(1 + i) : p / q, months = Math.ceil(n), total = q * months;
+    const n = i ? -Math.log(1 - p * i / q) / Math.log(1 + i) : p / q;
     const bal = (t) => i ? p * (1 + i) ** t - q * ((1 + i) ** t - 1) / i : p - q * t;
+    const full = Math.floor(n + 1e-9), rest = Math.max(0, bal(full)) * (1 + i), months = rest > 0.005 ? full + 1 : full, total = q * full + rest;
     const pts = []; for (let t = 0; t <= months; t++) pts.push([t, Math.max(0, bal(t))]);
     return simChart([{ pts, c: "c1" }], { x0: 0, x1: months, y0: 0, y1: p, xl: "mese 0", xr: "mese " + months, alt: "Debito residuo nel tempo" })
-      + simStats([["Mesi per restituire", fmtN(months)], ["Interessi pagati", fmtE(total - p)], ["Totale restituito (circa)", fmtE(total)]]);
+      + simStats([["Mesi per restituire", fmtN(months)], ["Interessi pagati", fmtE(total - p)], ["Totale restituito", fmtE(total)]]);
   }
 });
 
