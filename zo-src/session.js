@@ -274,7 +274,7 @@ function renderPlan() {
       <div><button id="introOk">Ho capito, cominciamo</button></div></div>` : "";
 
   const todo = m || nrev ? `<div class="hero">
-      <span class="eyebrow">La tua sessione di oggi · circa ${mins} minuti</span>
+      <span class="eyebrow">La tua sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
       ${m ? `<h1>${esc(m.title)}</h1><p>${esc(m.tag)}</p>` : `<h1>Ripasso di oggi</h1><p>Hai completato il percorso: tieni vivi i modelli con il ripasso.</p>`}
       <ol class="plan">
         ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}

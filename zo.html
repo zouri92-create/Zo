@@ -689,7 +689,7 @@ qz:[["Qual è un rischio delle gerarchie?",["Troppa velocità","Le cattive notiz
 sp:"Le persone tendono a fare ciò per cui vengono premiate e a evitare ciò per cui vengono punite. Se vuoi capire un comportamento, guarda gli incentivi. Se vuoi cambiarlo, cambia gli incentivi. Per esempio, un venditore pagato a provvigione tende a spingere il prodotto che gli rende di più, anche se non è il migliore per te. Gli incentivi spiegano molte scelte che sembrano irrazionali.",
 ap:["Un'azienda che premia le ore in ufficio ottiene ore in ufficio, non risultati. Un sistema che premia il numero di chiamate al cliente produce chiamate brevi e insoddisfatte. Gli incentivi non sono solo soldi: contano anche l'approvazione, lo status, il tempo libero, il modo di evitare un problema. Chi vuole capire una scelta deve chiedersi cosa ci guadagna chi la compie.","Gli incentivi producono spesso effetti inattesi, perché le persone si concentrano su ciò che viene misurato, anche a scapito dello scopo vero. Prima di creare un premio o una regola, chiediti come potrebbe essere aggirata. E quando ricevi un consiglio, chiediti che incentivi ha chi te lo dà: il suo guadagno potrebbe non coincidere con il tuo."],
 ri:[["Comportamenti «strani»","Qualcuno agisce in modo che ti sembra irrazionale."],["Consigli interessati","Chi ti consiglia guadagna dalla tua scelta."],["Regole aggirate","Le persone rispettano la lettera ma non lo spirito."]],
-es:[["Soldi","Un consulente ti propone un investimento. Gli chiedi come viene pagato: prende una commissione alta proprio su quel prodotto."],["Famiglia","Paghi il figlio per ogni libro letto: legge libri sempre più corti. Cambi premio: una gita per ogni ora di lettura con te."]],
+es:[["Soldi","Un consulente ti propone un investimento. Chiedi come viene pagato: prende una commissione alta proprio su quel prodotto."],["Famiglia","Paghi il figlio per ogni libro letto: legge libri sempre più corti. Cambi premio: una gita per ogni ora di lettura con te."]],
 ex:["Pensa a un comportamento che ti irrita in qualcuno e chiediti quali incentivi lo spingono.","Prima di seguire un consiglio importante, scrivi cosa guadagna chi te lo dà.","Analizza un incentivo che usi (con figli, colleghi, te stesso): come potrebbe essere aggirato?"],
 q:["Cosa viene premiato qui, davvero?","Che interesse ha chi mi dà questo consiglio?","Come potrebbe essere aggirata questa regola?"],
 er:"Pensare solo agli incentivi economici e dimenticare quelli sociali ed emotivi.",
@@ -7930,6 +7930,7 @@ function renderModel(m) {
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
   const eyebrow = isCur ? `In corso · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
   const notesN = S.journal.filter((e) => e.slug === m.slug).length;
+  const noteLabel = (n) => (n ? ` · ${n} ${n === 1 ? "nota" : "note"}` : "");
   const ex = S.ex[m.slug] || [false, false, false];
   const siblings = MODELS.filter((x) => x.cat === m.cat && x !== m);
   const pos = siblings.findIndex((x) => x.n > m.n); const related = [...siblings.slice(pos < 0 ? 0 : pos), ...siblings].slice(0, 3);
@@ -7962,7 +7963,7 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
-    ${fold(`Diario di questo modello${notesN ? ` · ${notesN} ${notesN === 1 ? "nota" : "note"}` : ""}`, `<div class="stack" id="entries"></div>
+    ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}
     ${fold("Altri modelli di quest'area", `<div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div>`)}
@@ -7991,6 +7992,7 @@ function renderModel(m) {
   });
   const drawEntries = () => {
     const list = S.journal.filter((e) => e.slug === m.slug).slice().reverse();
+    $("#notesCount").textContent = noteLabel(list.length);
     $("#entries").innerHTML = list.length ? list.map(entryHTML).join("") : `<p class="small muted">Ancora nessuna nota per questo modello.</p>`;
     bindEntryDelete(drawEntries);
   };
@@ -10689,7 +10691,7 @@ function renderPlan() {
       <div><button id="introOk">Ho capito, cominciamo</button></div></div>` : "";
 
   const todo = m || nrev ? `<div class="hero">
-      <span class="eyebrow">La tua sessione di oggi · circa ${mins} minuti</span>
+      <span class="eyebrow">La tua sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
       ${m ? `<h1>${esc(m.title)}</h1><p>${esc(m.tag)}</p>` : `<h1>Ripasso di oggi</h1><p>Hai completato il percorso: tieni vivi i modelli con il ripasso.</p>`}
       <ol class="plan">
         ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}

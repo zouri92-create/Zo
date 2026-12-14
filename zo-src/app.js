@@ -367,6 +367,7 @@ function renderModel(m) {
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
   const eyebrow = isCur ? `In corso · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
   const notesN = S.journal.filter((e) => e.slug === m.slug).length;
+  const noteLabel = (n) => (n ? ` · ${n} ${n === 1 ? "nota" : "note"}` : "");
   const ex = S.ex[m.slug] || [false, false, false];
   const siblings = MODELS.filter((x) => x.cat === m.cat && x !== m);
   const pos = siblings.findIndex((x) => x.n > m.n); const related = [...siblings.slice(pos < 0 ? 0 : pos), ...siblings].slice(0, 3);
@@ -399,7 +400,7 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
-    ${fold(`Diario di questo modello${notesN ? ` · ${notesN} ${notesN === 1 ? "nota" : "note"}` : ""}`, `<div class="stack" id="entries"></div>
+    ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}
     ${fold("Altri modelli di quest'area", `<div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div>`)}
@@ -428,6 +429,7 @@ function renderModel(m) {
   });
   const drawEntries = () => {
     const list = S.journal.filter((e) => e.slug === m.slug).slice().reverse();
+    $("#notesCount").textContent = noteLabel(list.length);
     $("#entries").innerHTML = list.length ? list.map(entryHTML).join("") : `<p class="small muted">Ancora nessuna nota per questo modello.</p>`;
     bindEntryDelete(drawEntries);
   };
