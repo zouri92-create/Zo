@@ -234,7 +234,7 @@ function finishSession() {
   const ds = dayState(); ds.done = true; ds.sessions = (ds.sessions | 0) + 1; bumpStreak(); save();
   SES.over = true;
   const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
-  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#c9531d"];
+  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#aa4719"];
   app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % 5]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
   <div class="player">
     <div class="pbar"><i style="width:100%"></i></div>

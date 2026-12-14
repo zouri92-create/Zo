@@ -766,12 +766,12 @@ function renderSettings() {
     <h2>Copia di sicurezza</h2>
     <p class="muted">Per spostare i progressi su un altro dispositivo: copia il codice, poi incollalo qui sull'altro dispositivo.</p>
     <div class="row"><button id="exportBtn">Copia i miei dati</button></div>
-    <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:.8rem"></textarea>
+    <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:1rem"></textarea>
     <div class="row"><button id="importBtn">Carica i dati incollati</button></div>
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -794,7 +794,7 @@ function renderSettings() {
   $("#reset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
-    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
+    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; S.pal = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
 }
 

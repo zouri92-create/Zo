@@ -14,7 +14,7 @@
   --line: #d5dfdd;
   --teal: #0f4c4a;
   --teal-soft: #dcece9;
-  --orange: #c9531d;
+  --orange: #aa4719;
   --orange-soft: #fbe5d8;
   --ok: #2c7a45;
   --bad: #b23a2e;
@@ -125,7 +125,7 @@ nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--pape
 .idea { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; font-size: 1.15rem; line-height: 1.5 }
 .toggle { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px }
 .toggle button { border: 0; background: transparent; justify-content: center }
-.toggle button[aria-pressed="true"] { background: var(--orange); color: #fff }
+.toggle button[aria-pressed="true"] { background: var(--orange); color: var(--paper) }
 .prose { display: flex; flex-direction: column; gap: 12px; font-size: 1.05rem; max-width: 65ch }
 .prose h3 { margin-top: 6px }
 .prose ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px }
@@ -8323,12 +8323,12 @@ function renderSettings() {
     <h2>Copia di sicurezza</h2>
     <p class="muted">Per spostare i progressi su un altro dispositivo: copia il codice, poi incollalo qui sull'altro dispositivo.</p>
     <div class="row"><button id="exportBtn">Copia i miei dati</button></div>
-    <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:.8rem"></textarea>
+    <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:1rem"></textarea>
     <div class="row"><button id="importBtn">Carica i dati incollati</button></div>
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -8351,7 +8351,7 @@ function renderSettings() {
   $("#reset").addEventListener("click", () => {
     $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
-    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
+    $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; S.pal = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
 }
 
@@ -10634,7 +10634,7 @@ function finishSession() {
   const ds = dayState(); ds.done = true; ds.sessions = (ds.sessions | 0) + 1; bumpStreak(); save();
   SES.over = true;
   const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
-  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#c9531d"];
+  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#aa4719"];
   app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % 5]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
   <div class="player">
     <div class="pbar"><i style="width:100%"></i></div>
