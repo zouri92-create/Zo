@@ -199,7 +199,7 @@ function bindBack() { $("#back")?.addEventListener("click", () => history.length
 function route() {
   const h = (location.hash || "#piano").slice(1);
   window.scrollTo(0, 0); document.body.classList.toggle("focus", h === "sessione");
-  if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "settimana" : "biblioteca"); return renderModel(BY[view.slug]); }
+  if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "piano" : "biblioteca"); return renderModel(BY[view.slug]); }
   if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
   if (h === "decisione") { view.name = h; setTab("piano"); return renderDecision(); }
@@ -223,11 +223,11 @@ function route() {
 function renderProgress() {
   setTop();
   const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue(); const ms = mastery();
-  const next = planOrder().filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
+  const plan = planOrder(); const next = plan.filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
   const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
   app.innerHTML = `<div class="stack">
     <h1>Progressi</h1>
-    <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>
+    <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>${done ? "" : `<div class="row"><a class="btn primary" href="#piano">Inizia da Oggi</a><span class="small muted">Basta la sessione di oggi: circa 10 minuti.</span></div>`}
   </div>
   <section class="block" style="margin-top:14px">
     <h2>Padronanza</h2>
@@ -253,7 +253,7 @@ function renderProgress() {
     <div class="row"><a class="btn${due.length ? " primary" : ""}" href="#ripasso">${due.length ? "Inizia il ripasso" : "Allenamento libero"}</a>
       <a class="btn" href="#diario">Il mio diario · ${S.journal.length}</a></div>
   </section>
-  ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `${weekLabel(done + 1 + i)} · ${SHORT[x.cat]}`)).join("")}</div></section>` : ""}
+  ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `Percorso ${plan.indexOf(x) + 1} di ${plan.length} · ${SHORT[x.cat]}`)).join("")}</div></section>` : ""}
   <section class="block"><h2>Per area</h2>
     <div class="cats">${Object.keys(CATS).map((c) => bar([esc(CATS[c]), MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length])).join("")}</div>
   </section>`;
@@ -272,7 +272,7 @@ function itemHTML(m, eyebrow) {
     <span class="eyebrow">${esc(eyebrow || CATS[m.cat])}</span>
     <h3>${esc(m.title)}</h3>
     <p>${esc(m.tag)}</p>
-    <span class="meta">${BOOK}Scheda del modello ${pills}</span>
+    <span class="meta">${pills}</span>
   </a>`;
 }
 
@@ -282,11 +282,14 @@ function renderLibrary() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
-    <p class="muted">${MODELS.length} schede complete, con esercizi, domande e quiz. Funzionano anche senza internet.</p>
-    <a class="atl-cta" href="#atlante">Atlante visivo<span>${DIAG.length} diagrammi e ${SIMS.length} simulatori per vedere e provare i modelli</span></a>
-    <a class="atl-cta" href="#palestra">Palestra del ragionamento<span>${GYM_EX.length} esercizi di trasferimento e ${CASI.length} casi avanzati per usare i modelli</span></a>
-    <a class="atl-cta" href="#reticolo">Reticolo mentale<span>${retFmt(RET_N)} collegamenti tra i modelli e ${PERCORSI.length} percorsi che attraversano più aree</span></a>
+    <p class="muted">${MODELS.length} modelli, ognuno con idea, esempi, esercizi e quiz. Funzionano anche senza internet.</p>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
+    <div class="tools" role="group" aria-label="Strumenti">
+      <a class="btn small" href="#atlante">Atlante visivo · ${DIAG.length}</a>
+      <a class="btn small" href="#palestra">Palestra · ${GYM_EX.length}</a>
+      <a class="btn small" href="#reticolo">Reticolo · ${retFmt(RET_N)}</a>
+    </div>
+    <p class="small muted">Atlante: diagrammi e simulatori. Palestra: esercizi e casi. Reticolo: i collegamenti tra i modelli.</p>
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
       <button data-uso="" aria-pressed="${!filter.uso}">Tutti · ${MODELS.length}</button>
@@ -353,13 +356,17 @@ function bindQuiz(items, onDone) {
   });
 }
 
+/* Sezione pieghevole: il titolo resta visibile, il contenuto si apre al tocco. */
+const fold = (title, body, open = false) => `<details class="fold"${open ? " open" : ""}><summary><h2>${title}</h2></summary><div class="fold-body">${body}</div></details>`;
+
 function renderModel(m) {
   const isCur = currentModel()?.slug === m.slug; const done = !!S.done[m.slug];
   setTop(backBtn(),
     `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--teal);color:var(--paper);border-color:var(--teal)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
   bindBack();
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
-  const eyebrow = isCur ? `${weekLabel(doneCount())} · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
+  const eyebrow = isCur ? `In corso · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
+  const notesN = S.journal.filter((e) => e.slug === m.slug).length;
   const ex = S.ex[m.slug] || [false, false, false];
   const siblings = MODELS.filter((x) => x.cat === m.cat && x !== m);
   const pos = siblings.findIndex((x) => x.n > m.n); const related = [...siblings.slice(pos < 0 ? 0 : pos), ...siblings].slice(0, 3);
@@ -378,26 +385,26 @@ function renderModel(m) {
     <div class="idea">${esc(m.tag)}</div>
     ${atlasFigHTML(m)}<div class="prose" id="reading"></div>${atlasSimHTML(m)}
   </div>
-  <section class="block" style="margin-top:18px"><h2>Come riconoscerlo</h2><div>${m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div></section>
-  <section class="block"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
+  <section class="block" style="margin-top:18px"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
   <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Fanne uno ogni due giorni." : "Fanne uno al giorno; se non li finisci, continua anche dopo aver completato il modello."} Spunta quelli che hai fatto.</p>
     <div class="ex-list">${m.ex.map((t, i) => `<label for="ex${i}" class="${ex[i] ? "done" : ""}"><input type="checkbox" id="ex${i}" data-ex="${i}" ${ex[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div></section>
-  <section class="block"><h2>Domande da farti quando decidi</h2><div class="prose"><ul>${m.q.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
-    <h3 style="margin-top:8px">L'errore da evitare</h3><p class="muted">${esc(m.er)}</p></section>
-  <section class="block" id="apply"><h2>Applicalo a una tua situazione</h2>
-    <p class="muted">Scrivi una decisione o un problema reale e rispondi alle domande del modello. La scheda finisce nel tuo diario.</p>
-    <div class="sheet">
-      <label class="field" for="wsSit">La situazione<textarea id="wsSit" placeholder="Es. Devo decidere se accettare un lavoro che paga di più ma è lontano da casa."></textarea></label>
-      ${m.q.map((d, i) => `<label class="field" for="wsQ${i}">${esc(d)}<textarea id="wsQ${i}" style="min-height:70px"></textarea></label>`).join("")}
-      <label class="field" for="wsAct">Cosa farò, in concreto<textarea id="wsAct" style="min-height:70px" placeholder="Il primo passo e quando lo faccio"></textarea></label>
-      <div><button class="primary" id="wsSave">Salva nel diario</button></div>
-    </div></section>
-  <section class="block"><h2>Verifica veloce</h2>${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p></section>
-  <section class="block"><h2>Diario di questo modello</h2><div class="stack" id="entries"></div>
-    <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
-    <div><button id="saveNote">Salva la nota</button></div></section>
-  <section class="block"><h2>Altri modelli di quest'area</h2><div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div></section>
-  <section class="block"><h2>Come si collega</h2><p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div></section>
+  <section class="block folds">
+    ${fold(`Come riconoscerlo · ${m.ri.length} segnali`, m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join(""))}
+    ${fold("Domande da farti quando decidi", `<div class="prose"><ul>${m.q.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div><h3 style="margin-top:8px">L'errore da evitare</h3><p class="muted">${esc(m.er)}</p>`)}
+    ${fold("Applicalo a una tua situazione", `<p class="muted">Scrivi una decisione o un problema reale e rispondi alle domande del modello. La scheda finisce nel tuo diario.</p>
+      <div class="sheet">
+        <label class="field" for="wsSit">La situazione<textarea id="wsSit" placeholder="Es. Devo decidere se accettare un lavoro che paga di più ma è lontano da casa."></textarea></label>
+        ${m.q.map((d, i) => `<label class="field" for="wsQ${i}">${esc(d)}<textarea id="wsQ${i}" style="min-height:70px"></textarea></label>`).join("")}
+        <label class="field" for="wsAct">Cosa farò, in concreto<textarea id="wsAct" style="min-height:70px" placeholder="Il primo passo e quando lo faccio"></textarea></label>
+        <div><button class="primary" id="wsSave">Salva nel diario</button></div>
+      </div>`)}
+    ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
+    ${fold(`Diario di questo modello${notesN ? ` · ${notesN} ${notesN === 1 ? "nota" : "note"}` : ""}`, `<div class="stack" id="entries"></div>
+      <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
+      <div><button id="saveNote">Salva la nota</button></div>`)}
+    ${fold("Altri modelli di quest'area", `<div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div>`)}
+    ${fold("Come si collega", `<p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div>`)}
+  </section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
     ${!done && !isCur ? `<button id="pick">Studialo adesso</button>` : ""}
@@ -640,7 +647,7 @@ function renderFlash() {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}</span>
     <h1>Flashcard</h1>
-    <p class="muted">Un modello su cui riflettere tutto il giorno e ${FC_PER_DAY} carte per un ripasso veloce. Domani cambiano.</p>
+    <p class="muted">Un modello da tenere in mente oggi e ${FC_PER_DAY} carte per un ripasso veloce. Il ripasso programmato è in Oggi.</p>
   </div>
   <section class="block" style="margin-top:14px">
     <div class="hero">
@@ -749,7 +756,7 @@ function renderSettings() {
          ["lista", "Nell'ordine dell'elenco", "Dal ragionamento alla narrazione, un'area dopo l'altra."],
          ["categorie", "Alternando le aree", "Ogni settimana un'area diversa, per collegare idee lontane."],
          ["casuale", "In ordine casuale", "Un ordine mescolato una volta e poi fisso."]].map(([v, t, d]) =>
-        `<label for="ord-${v}"><input type="radio" name="ord" id="ord-${v}" value="${v}" ${S.order === v ? "checked" : ""}><span><strong>${t}</strong><span class="muted small">${d}</span></span></label>`).join("")}
+        `<label for="ord-${v}"><input type="radio" name="ord" id="ord-${v}" value="${v}" ${S.order === v ? "checked" : ""}><span><strong>${t}</strong>${v === "essenziale" ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
     <p class="small muted">Cambiare ordine non tocca i modelli completati né quello in corso. I ${lvCount("r")} modelli rari non entrano nel percorso: li incontri nelle flashcard e puoi studiarli quando vuoi dalla Biblioteca.</p>
   </section>
@@ -758,16 +765,18 @@ function renderSettings() {
     <div class="radios">
       ${[[1, "1 modello a settimana", "7 giorni per ogni modello. Il più tranquillo."],
          [2, "2 modelli a settimana", "Circa 4 giorni per ogni modello."],
-         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 15–20 minuti al giorno. Gli essenziali in circa 10 settimane."]].map(([v, t, d]) =>
-        `<label for="rit-${v}"><input type="radio" name="rit" id="rit-${v}" value="${v}" ${S.ritmo === v ? "checked" : ""}><span><strong>${t}</strong><span class="muted small">${d}</span></span></label>`).join("")}
+         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 10 minuti al giorno. Gli essenziali in circa 10 settimane."]].map(([v, t, d]) =>
+        `<label for="rit-${v}"><input type="radio" name="rit" id="rit-${v}" value="${v}" ${S.ritmo === v ? "checked" : ""}><span><strong>${t}</strong>${v === 3 ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
   </section>
   <section class="block">
-    <h2>Copia di sicurezza</h2>
-    <p class="muted">Per spostare i progressi su un altro dispositivo: copia il codice, poi incollalo qui sull'altro dispositivo.</p>
+    <details class="fold"><summary><h2>Usa ZO su un altro dispositivo</h2></summary><div class="fold-body">
+    <p class="muted">I progressi restano in questo browser. Per portarli altrove: premi «Copia i miei dati», poi sull'altro dispositivo apri Opzioni, incolla il codice qui sotto e premi «Carica i dati incollati».</p>
+    <p class="small muted">Ogni copia di ZO (per esempio ogni link o file diverso) salva i progressi per conto suo: se ne apri una diversa, i progressi non compaiono finché non carichi il codice.</p>
     <div class="row"><button id="exportBtn">Copia i miei dati</button></div>
     <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:1rem"></textarea>
     <div class="row"><button id="importBtn">Carica i dati incollati</button></div>
+    </div></details>
   </section>
   <section class="block">
     <h2>Ricomincia</h2>

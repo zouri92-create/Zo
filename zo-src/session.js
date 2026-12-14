@@ -147,7 +147,7 @@ function deeperStep(tag, m) {
   } };
 }
 function applyStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, once: true, run(el, next) {
     const ask = S.rules[m.slug]?.ask || m.q[0];
     el.innerHTML = `<h2>Usalo su una cosa vera</h2>
       <p class="muted">Pensa a una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
@@ -224,10 +224,14 @@ function renderSession() {
 function drawStep() {
   window.scrollTo(0, 0);
   const s = SES.steps[SES.idx]; if (!s) return finishSession();
+  /* Indietro: solo verso passi che si possono ripetere senza effetti (niente ripassi già valutati, niente diario già salvato). */
+  const prev = SES.steps[SES.idx - 1];
+  const back = prev && !prev.once && prev.tag !== "Ripasso" ? `<button class="ghost small" id="prevStep">← Indietro</button>` : "";
   app.innerHTML = `<div class="player">
     <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${SES.steps.length}" aria-valuenow="${SES.idx}"><i style="width:${Math.round(SES.idx / SES.steps.length * 100)}%"></i></div>
-    <span class="eyebrow" style="color:var(--muted)">${esc(s.tag)} · ${SES.idx + 1} di ${SES.steps.length}</span>
+    <div class="step-top"><span>${back}</span><span class="eyebrow" style="color:var(--muted)">${esc(s.tag)} · ${SES.idx + 1} di ${SES.steps.length}</span></div>
     <div class="stage" id="stage"></div></div>`;
+  $("#prevStep")?.addEventListener("click", () => { SES.idx--; drawStep(); });
   s.run($("#stage"), () => { SES.idx++; drawStep(); });
 }
 function finishSession() {
@@ -257,7 +261,7 @@ function renderPlan() {
   const mins = nrev + (kind === "lezione" ? 8 : kind === "pratica" ? 6 : 4);
   const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
   const resume = SES && !SES.over && SES.date === today() && SES.idx > 0;
-  const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
+  const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · Essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
   const intro = !S.introSeen ? `<div class="sheet intro">
       <span class="eyebrow">Come funziona ZO</span>
       <h2>10 minuti al giorno, un modello alla volta</h2>
@@ -276,8 +280,8 @@ function renderPlan() {
         ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}
         ${m ? `<li><strong>${KIND[kind]}</strong> · ${KIND_DESC[kind]}</li><li><strong>Missione</strong> · da fare nella giornata</li>` : ""}
       </ol>
-      ${m ? `<div class="days" aria-label="Passo ${step} di ${tot}">${Array.from({ length: tot }, (_, k) => `<i class="${k < step ? "on" : ""}"></i>`).join("")}</div>
-      <p class="small">Passo ${step} di ${tot} per questo modello${ess}</p>` : ""}
+      ${m ? `<div class="days" aria-label="Giorno ${step} di ${tot}">${Array.from({ length: tot }, (_, k) => `<i class="${k < step ? "on" : ""}"></i>`).join("")}</div>
+      <p class="small">Giorno ${step} di ${tot} su questo modello${ess}</p>` : ""}
       <button class="big" id="start">${resume ? "Riprendi da dove eri" : "Inizia"}</button>
     </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
       <p>Oggi niente da ripassare. Continua con le flashcard; i modelli rari li trovi nella Biblioteca.</p></div>`;
