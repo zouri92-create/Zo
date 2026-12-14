@@ -117,7 +117,7 @@ function load() {
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -207,6 +207,9 @@ function route() {
   if (h === "atlante") { view.name = h; setTab("biblioteca"); return renderAtlas(); }
   if (h === "palestra") { view.name = h; setTab("biblioteca"); gymCase = null; return renderGym(); }
   if (h === "reticolo") { view.name = h; setTab("biblioteca"); retPath = null; return renderReticolo(); }
+  if (h === "percorso") { view.name = h; setTab("piano"); return renderPercorso(); }
+  if (h === "feynman" || h.startsWith("fey-")) { view.name = "feynman"; setTab("biblioteca"); return renderFeynman(h.startsWith("fey-") ? h.slice(4) : ""); }
+  if (h === "tutor" || h.startsWith("tut-")) { view.name = "tutor"; setTab("biblioteca"); return renderTutor(h.startsWith("tut-") ? h.slice(4) : ""); }
   if (h.startsWith("r-") && BY[h.slice(2)]) { view.name = "reticolo"; setTab("biblioteca"); retSel = h.slice(2); retTab = "legami"; retPath = null; return renderReticolo(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
@@ -288,8 +291,11 @@ function renderLibrary() {
       <a class="btn small" href="#atlante">Atlante visivo · ${DIAG.length}</a>
       <a class="btn small" href="#palestra">Palestra · ${GYM_EX.length}</a>
       <a class="btn small" href="#reticolo">Reticolo · ${retFmt(RET_N)}</a>
+      <a class="btn small" href="#feynman">Laboratorio Feynman</a>
+      <a class="btn small" href="#tutor">Tutor socratico</a>
+      <a class="btn small" href="#percorso">Per chi parte da zero</a>
     </div>
-    <p class="small muted">Atlante: diagrammi e simulatori. Palestra: esercizi e casi. Reticolo: i collegamenti tra i modelli.</p>
+    <p class="small muted">Atlante: diagrammi e simulatori. Palestra: esercizi e casi. Reticolo: i collegamenti tra i modelli. Laboratorio Feynman e Tutor socratico: spiegare e farsi interrogare.</p>
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
       <button data-uso="" aria-pressed="${!filter.uso}">Tutti · ${MODELS.length}</button>
@@ -400,6 +406,7 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
+    ${fold("Mettilo alla prova", `<p class="small muted">Due modi per capirlo davvero: spiegarlo con parole tue, o farti interrogare passo passo.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
     ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}

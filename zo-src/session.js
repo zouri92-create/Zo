@@ -301,6 +301,7 @@ function renderPlan() {
     ${S.nome || st ? `<div class="row" style="justify-content:space-between">${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : "<span></span>"}
       ${st ? `<span class="streak" title="Giorni di fila con la sessione fatta">${FLAME} ${st} ${st === 1 ? "giorno" : "giorni"}</span>` : ""}</div>` : ""}
     ${intro}
+    ${!intro && noProgress() ? `<a class="sheet" href="#percorso" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">Prima volta?</span><p><strong>Segui il percorso per chi parte da zero</strong>: sette modelli, uno alla volta, nell'ordine già pronto.</p></a>` : ""}
     ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
         <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
   </div>
