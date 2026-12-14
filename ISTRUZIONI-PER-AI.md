@@ -11,7 +11,10 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
 - **Atlante visivo** (ZO 2): 465 diagrammi e 66 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
 - **Palestra del ragionamento** (ZO 2): 465 esercizi di trasferimento e 44 casi avanzati, dalla Biblioteca. Vedi «Palestra del ragionamento» più avanti.
-- **Reticolo mentale** (ZO 2): 1.022 collegamenti tra i modelli e 12 percorsi di sei passi, dalla Biblioteca. Vedi «Reticolo mentale e percorsi» più avanti.
+- **Reticolo mentale** (ZO 2): 1.040 collegamenti tra i modelli e 12 percorsi di sei passi, dalla Biblioteca. Vedi «Reticolo mentale e percorsi» più avanti.
+- **Laboratorio Feynman** (ZO 2, `gym-laboratori.js`): da ogni modello, «Mettilo alla prova» apre la spiegazione scritta con parole proprie e una lista di controlli. Vedi «Laboratori e percorso iniziale» più avanti.
+- **Tutor socratico** (ZO 2): domande una alla volta, senza risposte date; modalità «Con un'altra chat (ChatGPT)» con testo da copiare. Vedi «Laboratori e percorso iniziale» più avanti.
+- **Percorso per chi parte da zero** (ZO 2, `#percorso`): sette giorni con i primi sette modelli essenziali. Vedi «Laboratori e percorso iniziale» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -41,7 +44,7 @@ Lo script incolla in un unico file, in quest'ordine:
 4. `models.js`;
 5. `app.js`;
 6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
-7. `gym*.js` (la Palestra del ragionamento);
+7. `gym*.js` (la Palestra del ragionamento, il Laboratorio Feynman e il Tutor socratico);
 8. `reticolo*.js` (il Reticolo mentale);
 9. `session.js`.
 
@@ -190,7 +193,7 @@ CASI.push({ id: "c45", t: "Titolo", st: "La situazione…", q: ["Domanda 1?", "D
 | `st` | La situazione, in tono narrativo: 55–90 parole circa, italiano semplice. |
 | `q` | Due o tre domande per chi legge. |
 | `m` | Da 2 a 4 titoli di modelli, **esatti** (come in `BY_T`). Un titolo sbagliato fa sparire il link. |
-| `sol` | Il ragionamento: due o più paragrafi separati da una riga vuota (`\n\n`). Mostra come si applicano i modelli, senza una sola risposta giusta. |
+| `sol` | Lo svolgimento passo per passo, con i numeri: almeno cinque paragrafi separati da una riga vuota (`\n\n`). Ogni paragrafo è un passo («Passo 1 – …»), l'ultimo è la «Conclusione». Mostra come si applicano i modelli e i calcoli, senza una sola risposta giusta. |
 
 **Regole:**
 - Ogni caso è **inventato**, e la pagina lo dichiara («Caso inventato»). Non attribuire situazioni a persone reali.
@@ -220,6 +223,14 @@ PERCORSI.push({
 - Ogni `m` è il **titolo esatto** di un modello (come in `BY_T`). Un titolo sbagliato fa sparire quel passo dalla pagina: controllalo nel browser (vedi «Come controllare che funzioni»).
 - Un passo può non avere legami con gli altri passi del suo percorso: in quel caso la riga «Legami nel percorso» non compare.
 
+## Laboratori e percorso iniziale
+
+Tutto è in `zo-src/gym-laboratori.js`, offline.
+
+- **Laboratorio Feynman** (`#feynman` per scegliere il modello, `#fey-<slug>` per aprirlo; `renderFeynman`): spiegazione scritta per un modello, più i controlli (`FEY_CHECKS`). Salva in `S.fey[slug]`.
+- **Tutor socratico** (`#tutor`, `#tut-<slug>`; `renderTutor`, `drawTutor`): una domanda alla volta, costruite dai campi del modello (`tutorQuestions`); nessuna risposta è data. A fine dialogo il riepilogo va nel diario come nota. La modalità «Con un'altra chat (ChatGPT)» prepara il testo da copiare (`tutorPrompt`), senza chiamate esterne.
+- **Percorso iniziale** (`#percorso`; `renderPercorso`): i primi sette modelli di `ESSENTIAL`, uno al giorno (`PERCORSO_GIORNI = 7`). La home lo propone finché non c'è progresso (`noProgress()`).
+
 ## Dati salvati (da non rompere)
 
 - **Dove.** Tutto è nella chiave `localStorage` `"zo-offline-v1"`, nell'oggetto `S`.
@@ -241,6 +252,7 @@ PERCORSI.push({
 | `journal` | Il diario. |
 | `nome`, `introSeen` | Il nome dell'utente e se ha già visto la spiegazione iniziale. |
 | `pal` | Palestra del ragionamento: `i` (esercizio in corso), `ex` (modelli capiti), `cs` (casi letti). |
+| `fey` | Laboratorio Feynman: la spiegazione scritta per modello e i controlli spuntati (`checks`). |
 
 **Le regole:**
 - Non rinominare la chiave e non cambiare il significato dei campi esistenti, altrimenti gli utenti perdono i progressi.
@@ -267,7 +279,7 @@ PERCORSI.push({
    - Mantieni lo stile esistente: JavaScript semplice, funzioni `renderXxx()` che scrivono l'HTML in `app.innerHTML`.
    - Scrivi in `esc(...)` ogni testo che viene dai dati o dall'utente.
 6. **Pagine nuove.**
-   - Ogni pagina ha un indirizzo con `#` (per esempio `#regole`), gestito in `route()`.
+   - Ogni pagina ha un indirizzo con `#` (per esempio `#regole`, `#percorso`, `#fey-<slug>`, `#tut-<slug>`), gestito in `route()`.
    - Per aggiungere una pagina, aggiungi un caso in `route()` e una funzione `renderNuovaPagina()`.
 7. **Non toccare il metodo di studio senza motivo.** Richiamo a memoria, ripasso a intervalli, regola «quando… mi chiedo…» e missione sono la parte che fa funzionare l'apprendimento.
 
