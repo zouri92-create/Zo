@@ -21,7 +21,7 @@ function renderGym() {
   palS();
   app.innerHTML = `<div class="stack">
     <h1>Palestra del ragionamento</h1>
-    <p class="muted">Qui usi i modelli su situazioni nuove. Prima prova a rispondere con parole tue, poi scopri il modello e come si applica.</p>
+    <p class="muted">Situazioni nuove: rispondi con parole tue, poi scopri il modello.</p>
     <div class="toggle" role="group" aria-label="Cosa esercitare">
       <button data-gy="ex" aria-pressed="${gymTab === "ex"}">Esercizi · ${GYM_EX.length}</button>
       <button data-gy="casi" aria-pressed="${gymTab === "casi"}">Casi · ${CASI.length}</button>
@@ -59,7 +59,7 @@ function drawEx(body) {
     <div id="gymBox"><button class="primary" id="gymShow">Mostra il modello</button></div>
   </article>`;
   $("#gymShow").addEventListener("click", () => {
-    $("#gymBox").innerHTML = `<div class="pal-sol stack">
+    $("#gymBox").innerHTML = `<div class="pal-sol stack ${tone(m)}">
       <span class="eyebrow">Il modello</span>
       <h3><a href="#m-${m.slug}">${esc(m.title)}</a></h3>
       <p class="muted">${esc(m.tag)}</p>

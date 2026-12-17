@@ -44,6 +44,9 @@ const sysHour = () => new Date().getHours();
 
 /* ---------- contenuti ---------- */
 const SYS_AREE = ["Salute", "Mente", "Lavoro", "Soldi", "Relazioni", "Ordine", "Altro"];
+/* Il colore di ogni area (le classi c-… sono in head.html). */
+const SYS_TONE = { Salute: "c-green", Mente: "c-violet", Lavoro: "c-blue", Soldi: "c-amber", Relazioni: "c-pink", Ordine: "c-teal", Altro: "c-gray" };
+const sysTone = (a) => SYS_TONE[a] || "c-gray";
 const SYS_AUTO = {
   mattino: "Si segna da solo quando salvi il check del mattino.",
   revisione: "Si segna da solo quando salvi la revisione della settimana.",
@@ -178,12 +181,12 @@ function sysDayBtn(x, d, t0) {
 }
 function sysCard(x, mon, t0) {
   const n = sysCount(x, mon), tg = sysTarget(x, mon);
-  return `<article class="sys-card">
+  return `<article class="sys-card ${sysTone(x.area)}">
     <div class="sys-head"><div><strong>${esc(x.cosa)}</strong><span class="small muted">${esc([x.quando, sysVolte(x.volte)].filter(Boolean).join(" · "))}</span></div>
       <span class="sys-n" data-n="${x.id}" title="Fatto ${n} volte su ${tg}">${n}/${tg}</span></div>
     <div class="sys-week" role="group" aria-label="${esc(x.cosa)}: i giorni della settimana">${sysWeekDays(mon).map((d) => sysDayBtn(x, d, t0)).join("")}</div>
     ${mon === sysMonday(t0) ? sysWarn(x, t0) : ""}
-    <div class="row" style="justify-content:space-between"><span class="pill">${esc(x.area)}${x.on ? "" : " · in pausa"}</span><a class="small" href="#sis-${x.id}">Modifica</a></div>
+    <div class="row" style="justify-content:space-between"><span class="pill tone">${esc(x.area)}${x.on ? "" : " · in pausa"}</span><a class="small" href="#sis-${x.id}">Modifica</a></div>
   </article>`;
 }
 /* Tocca un giorno: segna o togli. Dopo il ridisegno il fuoco torna sullo stesso pulsante. */
@@ -202,15 +205,15 @@ function sysMattinoCard() {
   const r = sysObj(s.mattino[t0]) ? s.mattino[t0] : null;
   if (r && r.fatto) {
     const riga = (k, l) => (String(r[k] || "").trim() ? `<p class="small"><strong>${l}</strong> ${esc(r[k])}</p>` : "");
-    return `<div class="sheet sys-conta">
+    return `<div class="sheet sys-conta c-amber">
       <div class="row" style="justify-content:space-between"><span class="eyebrow">Oggi conta</span><a class="small" href="#mattino">Modifica</a></div>
       ${String(r.cose || "").trim() ? `<p class="sys-cose">${esc(r.cose)}</p>` : ""}
       ${riga("passo", "Primo passo:")}${riga("blocco", "Lavoro profondo:")}${riga("no", "Dico di no a:")}
     </div>`;
   }
   if (sysHour() >= SYS_MATTINO_FINO) return "";
-  return `<a class="sheet sys-cta" href="#mattino"><span class="eyebrow">Check del mattino · 5 minuti</span>
-    <p><strong>Prima di cominciare, scegli cosa conta oggi.</strong> Dieci domande da dieci modelli, poche risposte brevi.</p></a>`;
+  return `<a class="sheet sys-cta tone c-amber" href="#mattino"><span class="eyebrow">Check del mattino · 5 minuti</span>
+    <p><strong>Scegli cosa conta oggi</strong>, prima di cominciare.</p></a>`;
 }
 function sysTodayCard() {
   const s = sysRec(); const t0 = today(); const mon = sysMonday(t0);
@@ -221,7 +224,7 @@ function sysTodayCard() {
     <div class="sys-today">${act.map((x) => {
       const n = sysCount(x, mon), tg = sysTarget(x, mon);
       const sub = [x.quando, x.volte < 7 ? `${n} su ${tg} questa settimana${n >= tg ? ", obiettivo raggiunto" : ""}` : ""].filter(Boolean).join(" · ");
-      return `<button type="button" data-sys="${x.id}" data-day="${t0}" aria-pressed="${sysDone(x.id, t0)}"><i aria-hidden="true"></i><span><strong>${esc(x.cosa)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>${sysWarn(x, t0)}`;
+      return `<button type="button" class="${sysTone(x.area)}" data-sys="${x.id}" data-day="${t0}" aria-pressed="${sysDone(x.id, t0)}"><i aria-hidden="true"></i><span><strong>${esc(x.cosa)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>${sysWarn(x, t0)}`;
     }).join("")}</div>
     <a class="small" href="#sistemi">La settimana dei tuoi sistemi</a>
   </div>`;
@@ -229,10 +232,10 @@ function sysTodayCard() {
 function sysRevCard() {
   const s = sysRec(); const t0 = today(); const cur = sysMonday(t0); const prev = sysPlus(cur, -7); const wd = sysWd(t0);
   if (!s.list.some((x) => x.on)) return "";
-  const card = (eb, txt) => `<a class="sheet sys-cta" href="#revisione"><span class="eyebrow">${eb}</span><p>${txt}</p></a>`;
-  if (wd === 6 && !sysSaved(cur)) return card("Domenica · 30 minuti", "<strong>Revisione della settimana.</strong> Conta i giorni fatti, guarda cosa ha funzionato e scegli una sola cosa da cambiare.");
+  const card = (eb, txt) => `<a class="sheet sys-cta tone c-violet" href="#revisione"><span class="eyebrow">${eb}</span><p>${txt}</p></a>`;
+  if (wd === 6 && !sysSaved(cur)) return card("Domenica · 30 minuti", "<strong>Revisione della settimana.</strong> Conta, guarda cosa ha funzionato, cambia una cosa.");
   if (wd <= 2 && !sysSaved(prev) && s.list.some((x) => x.creato <= sysPlus(prev, 6)))
-    return card("Revisione · 30 minuti", "<strong>La revisione della settimana scorsa non è ancora fatta.</strong> Bastano 30 minuti: conta, guarda cosa ha funzionato, cambia una cosa sola.");
+    return card("Revisione · 30 minuti", "<strong>La revisione della settimana scorsa non è ancora fatta.</strong>");
   return "";
 }
 const sysActiveCount = () => sysRec().list.filter((x) => x.on).length;
@@ -243,7 +246,7 @@ function sysProgressHTML() {
   return `<section class="block">
     <h2>Sistemi</h2>
     <p class="muted">${n ? `Questa settimana: ${st.tot} su ${st.max}, il ${st.pct}%.${nrev ? ` Revisioni salvate: ${nrev}.` : ""}`
-      : "Azioni piccole da ripetere ogni settimana, con il check del mattino e la revisione della domenica."}</p>
+      : "Azioni piccole da ripetere ogni settimana."}</p>
     <div class="row"><a class="btn" href="#sistemi">I miei sistemi${n ? ` · ${n}` : ""}</a><a class="btn" href="#revisione">Revisione settimanale</a></div>
   </section>`;
 }
@@ -255,21 +258,19 @@ function renderSistemi() {
   const act = s.list.filter((x) => x.on); const paused = s.list.filter((x) => !x.on);
   const st = sysStats(mon); const last = sysSavedWeeks().pop(); const lr = last && s.rev[last];
   app.innerHTML = `<div class="stack">
-    <span class="eyebrow">Crescere un po' ogni settimana</span>
     <h1>I miei sistemi</h1>
-    <p class="muted">Un sistema è un'azione piccola che ripeti in un momento preciso, per esempio subito dopo il caffè. L'obiettivo dice dove vuoi arrivare; il sistema è quello che fai ogni giorno per arrivarci.</p>
-    <p class="small">Il modello: ${sysLink("Sistemi e obiettivi")}</p>
-    <div class="links-row"><a class="btn" href="#mattino">Check del mattino</a><a class="btn" href="#revisione">Revisione</a></div>
+    <p class="muted">Azioni piccole, in un momento preciso, ogni settimana. Il modello: ${sysLink("Sistemi e obiettivi")}.</p>
+    <div class="tile-grid"><a class="tile c-amber" href="#mattino"><strong>Check del mattino</strong><small>5 minuti</small></a><a class="tile c-violet" href="#revisione"><strong>Revisione</strong><small>30 minuti, la domenica</small></a></div>
     ${lr ? `<p class="small muted">Ultima revisione: ${sysRange(last)}, ${lr.tot | 0} su ${lr.max | 0}.</p>` : ""}
   </div>
   ${act.length ? `<section class="block" style="margin-top:14px">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h2>Questa settimana</h2><span class="muted" id="sysTot">${st.tot} su ${st.max}</span></div>
-    <p class="small muted">${sysCap(sysRange(mon))}. Tocca un giorno quando l'hai fatto; puoi segnare anche i giorni passati.</p>
+    <p class="small muted">${sysCap(sysRange(mon))}. Tocca un giorno quando l'hai fatto.</p>
     ${act.map((x) => sysCard(x, mon, t0)).join("")}
     ${act.length < SYS_MAX ? `<a class="btn" href="#sis-nuovo" style="justify-content:center">Aggiungi un sistema</a>` : `<p class="small muted">Hai ${SYS_MAX} sistemi attivi, il massimo: mettine uno in pausa prima di aggiungerne un altro.</p>`}
   </section>` : `<section class="block" style="margin-top:14px"><div class="sheet">
     <span class="eyebrow">Comincia da tre</span>
-    <p>Scegli tre aree della tua vita, per esempio salute, lavoro e relazioni. Per ognuna, un'azione piccola con un momento preciso. Tre sistemi seguiti ogni settimana valgono più di dieci abbandonati dopo pochi giorni.</p>
+    <p>Tre aree della tua vita, per esempio salute, lavoro e relazioni: per ognuna, un'azione piccola con un momento preciso.</p>
     <div><a class="btn primary" href="#sis-nuovo">Aggiungi il primo sistema</a></div>
   </div></section>`}
   <section class="block folds">
@@ -301,33 +302,31 @@ function renderSisForm(id) {
   const nAct = s.list.filter((x) => x.on).length; const pieno = nuovo && nAct >= SYS_MAX;
   const autoNote = (a) => (a ? esc(SYS_AUTO[a]) : "");
   app.innerHTML = `<div class="stack">
-    <span class="eyebrow">${nuovo ? "Nuovo sistema" : "I miei sistemi"}</span>
     <h1>${nuovo ? "Aggiungi un sistema" : "Modifica il sistema"}</h1>
     ${x0 ? `<h2 class="sys-name">${esc(x0.cosa)}</h2>` : ""}
-    <p class="muted">Un buon sistema è piccolo, ha un momento preciso e si controlla con un sì o con un no: l'ho fatto oppure no.</p>
+    <p class="muted">Piccolo, con un momento preciso, e si controlla con un sì o con un no.</p>
     ${pieno ? `<p class="note">Hai già ${SYS_MAX} sistemi attivi, il massimo. Mettine uno in pausa prima di aggiungerne un altro.</p>`
       : nuovo && nAct >= 3 ? `<p class="note">Hai già ${nAct} sistemi attivi. Aggiungine un altro solo se quelli che hai vanno quasi da soli: pochi sistemi fatti bene valgono più di molti fatti a metà.</p>` : ""}
   </div>
   ${nuovo && !pieno ? `<section class="block" style="margin-top:14px">
     <h2>Idee per cominciare</h2>
-    <p class="small muted">Tocca un'idea per riempire il modulo, poi adattala alla tua giornata.</p>
-    <div class="sys-ideas">${SYS_IDEE.map((k, i) => `<button type="button" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
+    <p class="small muted">Tocca un'idea, poi adattala alla tua giornata.</p>
+    <div class="sys-ideas">${SYS_IDEE.map((k, i) => `<button type="button" class="${sysTone(k.area)}" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
   </section>` : ""}
   ${pieno ? "" : `<section class="block" id="sisForm">
-    <div class="field"><span>Area</span><div class="chips wrap sys-pick" id="sisArea">${SYS_AREE.map((a) => `<button type="button" data-area="${a}" aria-pressed="${f.area === a}">${a}</button>`).join("")}</div></div>
+    <div class="field"><span>Area</span><div class="chips wrap sys-pick" id="sisArea">${SYS_AREE.map((a) => `<button type="button" class="tc ${sysTone(a)}" data-area="${a}" aria-pressed="${f.area === a}">${a}</button>`).join("")}</div></div>
     <label class="field">Cosa fai<input type="text" id="sisCosa" maxlength="120" value="${esc(f.cosa)}" placeholder="Per esempio: 20 minuti di lettura"></label>
     <label class="field">Quando, o subito dopo cosa<input type="text" id="sisQuando" maxlength="120" value="${esc(f.quando)}" placeholder="Per esempio: dopo cena, prima del telefono"></label>
     <div class="field"><span id="sisVolteL">Quante volte a settimana</span><div class="sys-volte" id="sisVolte" role="group" aria-labelledby="sisVolteL">${[1, 2, 3, 4, 5, 6, 7].map((v) => `<button type="button" data-v="${v}" aria-pressed="${f.volte === v}">${v}</button>`).join("")}</div>
       <span class="small muted" id="sisVolteTxt">${sysCap(sysVolte(f.volte))}</span></div>
     <label class="field">La versione da due minuti, per i giorni difficili<input type="text" id="sisMini" maxlength="120" value="${esc(f.mini)}" placeholder="Per esempio: leggo una pagina"></label>
-    <label class="field">Perché lo fai<input type="text" id="sisPerche" maxlength="160" value="${esc(f.perche)}" placeholder="Per esempio: imparare qualcosa ogni giorno"></label>
     <p class="small muted" id="sisAuto"${f.auto ? "" : " hidden"}>${autoNote(f.auto)}</p>
     <p class="sys-err" id="sisErr" role="alert" hidden></p>
     <div class="row"><button class="primary" id="sisSave">${nuovo ? "Aggiungi il sistema" : "Salva"}</button><button id="sisCancel">Annulla</button></div>
   </section>`}
   ${x0 ? `<section class="block">
     <h2>Pausa o elimina</h2>
-    <p class="small muted">In pausa il sistema esce da Oggi, ma i giorni segnati restano. Se lo elimini, si cancellano anche i giorni segnati; le revisioni salvate tengono i loro numeri.</p>
+    <p class="small muted">In pausa esce da Oggi, ma i giorni segnati restano. Se lo elimini, si cancellano anche i giorni segnati.</p>
     <div class="row" id="sisDelRow"><button id="sisPause">${x0.on ? "Metti in pausa" : "Riattiva"}</button><button id="sisDel">Elimina</button></div>
   </section>` : ""}`;
   if (pieno) return;
@@ -338,7 +337,7 @@ function renderSisForm(id) {
   app.querySelectorAll("[data-idea]").forEach((b) => b.addEventListener("click", () => {
     const k = SYS_IDEE[Number(b.dataset.idea)];
     f.area = k.area; f.auto = k.auto || ""; volte(k.volte);
-    $("#sisCosa").value = k.cosa; $("#sisQuando").value = k.quando; $("#sisMini").value = k.mini; $("#sisPerche").value = k.perche;
+    $("#sisCosa").value = k.cosa; $("#sisQuando").value = k.quando; $("#sisMini").value = k.mini; f.perche = k.perche;
     press($("#sisArea"), "area", f.area);
     $("#sisAuto").hidden = !f.auto; $("#sisAuto").textContent = f.auto ? SYS_AUTO[f.auto] : "";
     $("#sisErr").hidden = true;
@@ -348,7 +347,7 @@ function renderSisForm(id) {
   $("#sisSave").addEventListener("click", () => {
     const cosa = $("#sisCosa").value.trim();
     if (!cosa) { const e = $("#sisErr"); e.textContent = "Scrivi cosa fai: un'azione piccola e concreta."; e.hidden = false; $("#sisCosa").focus(); return; }
-    const vals = { area: f.area || "Altro", cosa, quando: $("#sisQuando").value.trim(), mini: $("#sisMini").value.trim(), perche: $("#sisPerche").value.trim(), volte: f.volte };
+    const vals = { area: f.area || "Altro", cosa, quando: $("#sisQuando").value.trim(), mini: $("#sisMini").value.trim(), perche: f.perche || "", volte: f.volte };
     if (x0) { Object.assign(x0, vals); sysFix(x0); sysResnap(sysMonday(today())); save(); toast("Sistema salvato"); }
     else {
       const x = sysFix({ id: sysNewId(), ...vals, on: true, creato: today(), ...(f.auto ? { auto: f.auto } : {}) });
@@ -387,9 +386,8 @@ function renderMattino() {
     ? `<textarea data-m="${k}" maxlength="600" placeholder="${ph}">${esc(r[k])}</textarea>`
     : `<input type="text" data-m="${k}" maxlength="200" placeholder="${ph}" value="${esc(r[k])}">`}</label>`;
   app.innerHTML = `<div class="stack">
-    <span class="eyebrow">5 minuti, prima di cominciare</span>
     <h1>Check del mattino</h1>
-    <p class="muted">${sysCap(sysLong(t0))}. Leggi le domande con calma e scrivi solo quello che serve. Ogni domanda viene da un modello: toccalo per ripassarlo.</p>
+    <p class="muted">${sysCap(sysLong(t0))} · 5 minuti. Scrivi solo quello che serve.</p>
     ${ieri && String(ieri.cose || "").trim() ? `<div class="note"><strong>Ieri avevi scelto:</strong> <span class="sys-cose">${esc(ieri.cose)}</span><br><span class="small">Se qualcosa è rimasto a metà, decidi se riportarlo a oggi.</span></div>` : ""}
   </div>
   <section class="block sys-step" style="margin-top:14px">
@@ -465,12 +463,11 @@ function renderRevisione(reset) {
   const hist = sysSavedWeeks().reverse();
   const area = (k, label, ph) => `<textarea data-f="${k}" maxlength="3000" aria-label="${label}" placeholder="${ph}">${esc(r0[k])}</textarea>`;
   app.innerHTML = `<div class="stack">
-    <span class="eyebrow">30 minuti, una volta a settimana</span>
     <h1>Revisione della settimana</h1>
     <div class="toggle" role="group" aria-label="Settimana da rivedere">
       <button type="button" data-w="${prev}" aria-pressed="${mon === prev}">Settimana scorsa</button>
       <button type="button" data-w="${cur}" aria-pressed="${mon === cur}">Questa settimana</button></div>
-    <p class="muted">${sysCap(sysRange(mon))}.${r0.data ? ` Revisione salvata ${sysOn(r0.data)}.` : " Fai i cinque passi in ordine: i tempi sono indicativi."}</p>
+    <p class="muted">${sysCap(sysRange(mon))} · 30 minuti.${r0.data ? ` Revisione salvata ${sysOn(r0.data)}.` : ""}</p>
   </div>
   <section class="block sys-step" style="margin-top:14px">
     <h2>1. Conta <span class="sys-min">5 minuti</span></h2>
@@ -483,7 +480,7 @@ function renderRevisione(reset) {
   </section>
   <section class="block sys-step">
     <h2>2. Cosa ha funzionato <span class="sys-min">5 minuti</span></h2>
-    <p>Quale piccola parte di quello che hai fatto ha portato quasi tutto il risultato? Tienila, e falla più spesso.</p>
+    <p>Quale piccola parte ha portato quasi tutto il risultato? Tienila, e falla più spesso.</p>
     <span class="small">${sysLink("Principio di Pareto")}</span>
     ${area("bene", "Cosa ha funzionato", "Per esempio: allenarmi subito dopo il lavoro, senza passare da casa")}
   </section>
@@ -496,7 +493,7 @@ function renderRevisione(reset) {
   </section>
   <section class="block sys-step">
     <h2>4. Cambia una sola cosa <span class="sys-min">5 minuti</span></h2>
-    <p>Una modifica sola, così la settimana dopo sai se ha funzionato. Per esempio: sposta l'orario, rimpicciolisci l'azione, prepara la sera prima quello che serve.</p>
+    <p>Una modifica sola, così sai se ha funzionato. Per esempio: sposta l'orario o rimpicciolisci l'azione.</p>
     <span class="small">${sysLink("Test A/B e confronti controllati")}</span>
     <input type="text" data-f="cambio" maxlength="300" aria-label="La modifica da provare" placeholder="Per esempio: la corsa alle 7 invece che alle 19" value="${esc(r0.cambio)}">
     ${worst ? `<a class="small" href="#sis-${worst.x.id}">Modifica il sistema «${esc(worst.x.cosa)}»</a>` : ""}
@@ -517,7 +514,7 @@ function renderRevisione(reset) {
   </section>
   <section class="block">
     <button class="primary big" id="revSave">${r0.data ? "Aggiorna la revisione" : "Salva la revisione"}</button>
-    <p class="small muted">Salva i numeri della settimana e le tue risposte: li ritrovi nello storico qui sotto.</p>
+    <p class="small muted">Numeri e risposte restano nello storico qui sotto.</p>
   </section>
   ${hist.length ? `<section class="block"><h2>Le tue settimane</h2><div class="sys-hist">${hist.slice(0, 26).map(sysHistRow).join("")}</div></section>` : ""}`;
   const rec = () => (sysObj(s.rev[mon]) ? s.rev[mon] : (s.rev[mon] = {}));

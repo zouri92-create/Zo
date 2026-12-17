@@ -57,7 +57,7 @@ Tutto finisce in un unico `<script>`. Per questo:
 
 | File | Cosa contiene |
 |---|---|
-| `zo-src/head.html` | Titolo, **tutto il CSS** (colori chiari e scuri come variabili in `:root`), intestazione e barra di navigazione in basso. |
+| `zo-src/head.html` | Titolo, **tutto il CSS** (colori chiari e scuri come variabili in `:root`, più le classi `c-…` con un colore per area e per sezione), intestazione e barra di navigazione in basso. |
 | `zo-src/models.js` | Le 9 aree (`CATS`, `SHORT`) e i primi 87 modelli (`RAW`: area, titolo, frase breve). |
 | `zo-src/data/*.js` | Il **contenuto** di ogni scheda (vedi il formato più sotto). |
 | `zo-src/data/15-livelli.js` | `LIVELLI`: quali titoli sono di uso frequente e quali rari. Tutti gli altri sono «meno frequenti». |
@@ -288,7 +288,10 @@ Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dat
    - Larghezza minima 360–400 px, nessuno scorrimento orizzontale.
    - Pulsanti grandi.
 4. **Colori.**
-   - Usa le variabili CSS già presenti (`--teal`, `--orange`, `--ink`, `--muted`, `--paper`, `--line`…).
+   - Design semplice: pagina bianca, testo e pulsanti neri (nel tema scuro il contrario). I colori servono solo a distinguere le cose.
+   - Ogni area ha un colore (`TONE` in `app.js`: Ragionamento blu, Fisica rosso, Evoluzione verde, Sistemi verde acqua, Quantità viola, Economia ambra, Comunicazione rosa, Lavoro indaco, Apprendimento arancio). Ogni sezione ha il suo (`PAGE_TONE` in `app.js`, gli stessi colori dei riquadri di Oggi e della Biblioteca), e anche ogni area dei sistemi (`SYS_TONE` in `gym-sistemi.js`).
+   - Per colorare un elemento aggiungi una classe `c-blue`, `c-green`, `c-orange`, `c-violet`, `c-pink`, `c-amber`, `c-teal`, `c-red`, `c-indigo` o `c-gray`; per il colore dell'area di un modello usa `tone(m)`. Le regole CSS dentro quell'elemento usano `--c` (colore pieno, con il testo bianco sopra), `--cs` (fondo tenue), `--ci` (testo sul fondo tenue) e `--ct` (testo, bordi e barre colorati sulla pagina). La pagina intera prende un colore con `setTone(...)`, che `route()` rimette a ogni cambio di pagina.
+   - Per il resto usa le variabili già presenti: `--ink`, `--muted`, `--paper`, `--soft`, `--line`, `--teal` (oggi è il nero dei pulsanti principali), `--orange`.
    - Controlla che tutto si legga sia in modalità chiara sia in modalità scura.
 5. **Codice.**
    - Mantieni lo stile esistente: JavaScript semplice, funzioni `renderXxx()` che scrivono l'HTML in `app.innerHTML`.

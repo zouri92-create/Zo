@@ -9,11 +9,6 @@
    ==================================================================== */
 const REV_MAX = 5;
 const KIND = { lezione: "Lezione", pratica: "Pratica", allenamento: "Allenamento" };
-const KIND_DESC = {
-  lezione: "una storia da ricordare, l'idea, come riconoscerla e la tua regola",
-  pratica: "la richiami a memoria, vai più a fondo e la usi su un caso tuo",
-  allenamento: "la richiami, la riconosci in situazioni nuove",
-};
 const sessionsDone = (m) => S.prog[m.slug] | 0;
 const kindOf = (m) => ["lezione", "pratica"][sessionsDone(m)] || "allenamento";
 const isLast = (m) => sessionsDone(m) + 1 >= span();
@@ -49,7 +44,7 @@ const actions = (label, hidden) => `<div class="actions" id="actions"${hidden ? 
 function go(next, before) { $("#go").onclick = () => { if (before && before() === false) return; next(); }; }
 
 function quizStep(tag, m, q, i, title, intro, onAnswer) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     const items = [{ m, q, i }];
     el.innerHTML = `<h2>${esc(title)}</h2>${intro ? `<p class="muted">${esc(intro)}</p>` : ""}${quizHTML(items, "")}${actions("Avanti", true)}`;
     bindQuiz(items, (ok) => { onAnswer?.(ok === 1); $("#actions").hidden = false; $("#actions").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
@@ -58,14 +53,14 @@ function quizStep(tag, m, q, i, title, intro, onAnswer) {
 }
 function whichStep(tag, m, k, onAnswer) {
   const ws = whichQuestions(m); const w = ws[k % ws.length];
-  return quizStep(tag, m, w.q, w.i, "Quale modello?", "Una situazione reale: scegli il modello che ti aiuta.", onAnswer);
+  return quizStep(tag, m, w.q, w.i, "Quale modello?", "Scegli il modello che ti aiuta.", onAnswer);
 }
 /* Richiamo a memoria: prima provi a ricordare, poi controlli. */
 function recallStep(tag, m, onRate) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     const r = S.rules[m.slug] || {};
     el.innerHTML = `<div class="recall"><span class="eyebrow">Ricordi?</span><h1>${esc(m.title)}</h1>
-        <p class="muted">Cosa dice questo modello? Dillo a mente, con parole tue e un esempio. Poi controlla.</p></div>
+        <p class="muted">Cosa dice questo modello? Dillo a mente, con un esempio. Poi controlla.</p></div>
       ${m.st ? `<div class="stack" id="hintBox"><button class="ghost small" id="hint" style="align-self:center">Non ti viene? Un indizio: la sua storia</button></div>` : ""}
       <div id="ans" class="stack" hidden>
         <div class="motto"><span class="eyebrow">L'idea</span><p>${esc(m.tag)}</p></div>
@@ -82,33 +77,33 @@ function recallStep(tag, m, onRate) {
 }
 /* Una storia vera (o una leggenda dichiarata come tale) prima della definizione: il concreto si ricorda meglio dell'astratto. */
 function storyStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<span class="eyebrow">Una storia per ricordarlo</span><h1>${esc(m.title)}</h1>
       <div class="story"><p>${esc(m.st)}</p></div>
-      <p class="hint">Le storie restano in mente più delle definizioni. Quando ripenserai a questo modello, parti dalla storia: l'idea verrà dietro.</p>${actions("Avanti")}`;
+      <p class="hint">Quando ripensi a questo modello, parti dalla storia: l'idea viene dietro.</p>${actions("Avanti")}`;
     go(next);
   } };
 }
 function ideaStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<span class="eyebrow">${esc(CATS[m.cat])}</span><h1>${esc(m.title)}</h1>
       <div class="motto"><span class="eyebrow">La frase da ricordare</span><p>${esc(m.tag)}</p></div>
       <p class="lead">${esc(m.sp)}</p>
-      <p class="hint">Ripeti la frase ad alta voce, una volta. Dirla con la tua voce aiuta a fissarla.</p>${actions("Ho capito")}`;
+      <p class="hint">Ripeti la frase ad alta voce, una volta.</p>${actions("Ho capito")}`;
     go(next);
   } };
 }
 function examplesStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<h2>Ti è mai capitato?</h2>
       <div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div>
       <label class="field" for="mine">Un esempio tuo, anche piccolo (facoltativo)<textarea id="mine" style="min-height:76px" placeholder="Mi è successo quando…">${esc(S.rules[m.slug]?.es || "")}</textarea></label>
-      <p class="hint">Collegare un'idea a un tuo ricordo è il modo più forte per non dimenticarla. Te lo mostrerò nei ripassi.</p>${actions("Avanti")}`;
+      <p class="hint">Un ricordo tuo è il modo migliore per non dimenticarla. Lo ritrovi nei ripassi.</p>${actions("Avanti")}`;
     go(next, () => { const t = $("#mine").value.trim().slice(0, 1000); if (t) { rule(m).es = t; save(); } });
   } };
 }
 function signalsStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<h2>Come lo riconosci</h2>
       <p class="muted">Tre segnali che ti dicono: «qui mi serve questo modello».</p>
       <div class="signals">${m.ri.map(([a, b], i) => `<article><b>${i + 1}</b><div><strong>${esc(a)}</strong><p class="muted">${esc(b)}</p></div></article>`).join("")}</div>
@@ -118,11 +113,11 @@ function signalsStep(tag, m) {
 }
 /* La regola «quando… mi chiedo…»: il ponte tra sapere una cosa e usarla davvero. */
 function ruleStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     const r = rule(m); let when = r.when || m.ri[0][0]; let ask = r.ask || m.q[0];
     const own = !m.ri.some(([a]) => a === when);
     el.innerHTML = `<h2>La tua regola</h2>
-      <p class="muted">Decidi adesso quando userai questo modello. Chi stabilisce in anticipo «quando succede X, faccio Y» lo applica molto più spesso.</p>
+      <p class="muted">Decidi adesso quando lo userai: così lo applichi davvero.</p>
       <div class="field"><span>Quando noto…</span>
         <div class="pick" id="pWhen">${m.ri.map(([a]) => `<button data-v="${esc(a)}" aria-pressed="${a === when}">${esc(a)}</button>`).join("")}</div>
         <input type="text" id="whenOwn" aria-label="Oppure scrivi tu la situazione" placeholder="…oppure scrivi tu la situazione" value="${own ? esc(when) : ""}"></div>
@@ -139,7 +134,7 @@ function ruleStep(tag, m) {
   } };
 }
 function deeperStep(tag, m) {
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<h2>Più a fondo</h2>
       <div class="prose"><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p></div>
       ${evHTML(m)}${actions("Avanti")}`;
@@ -147,10 +142,10 @@ function deeperStep(tag, m) {
   } };
 }
 function applyStep(tag, m) {
-  return { tag, once: true, run(el, next) {
+  return { tag, m, once: true, run(el, next) {
     const ask = S.rules[m.slug]?.ask || m.q[0];
     el.innerHTML = `<h2>Usalo su una cosa vera</h2>
-      <p class="muted">Pensa a una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
+      <p class="muted">Una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
       <label class="field" for="apSit">La situazione<textarea id="apSit" style="min-height:76px" placeholder="Es. Devo decidere se…"></textarea></label>
       <label class="field" for="apAns">${esc(ask)}<textarea id="apAns" style="min-height:76px"></textarea></label>
       <label class="field" for="apAct">Quindi farò…<input type="text" id="apAct" placeholder="Il primo passo, e quando"></label>
@@ -166,12 +161,12 @@ function applyStep(tag, m) {
 }
 function missionStep(tag, m) {
   const i = sessionsDone(m) % 3; const last = isLast(m);
-  return { tag, run(el, next) {
+  return { tag, m, run(el, next) {
     el.innerHTML = `<span class="eyebrow">Da portare con te oggi</span><h2>${esc(m.title)}</h2>
       <div class="motto"><p>${esc(m.tag)}</p></div>
       ${ruleHTML(m)}
       <div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(m.ex[i])}</p></div>
-      <p class="hint">Stasera ZO ti chiederà com'è andata.${last ? " Con questo passo il modello è completo: da domani entra nel ripasso, che te lo riproporrà dopo 1, 3, 7, 14, 30 e 60 giorni." : ""}</p>
+      <p class="hint">Stasera ZO ti chiede com'è andata.${last ? " Il modello è completo: da domani entra nel ripasso." : ""}</p>
       ${actions("Accetto la missione")}`;
     go(next, () => {
       const ds = dayState(); ds.missions.push({ slug: m.slug, i }); ds.sera = null;
@@ -184,7 +179,7 @@ function missionStep(tag, m) {
 function lessonSteps(m) {
   const T = "Lezione";
   return [
-    quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Non hai ancora letto niente: rispondi d'istinto. Provare prima, anche sbagliando, fa ricordare meglio la risposta giusta."),
+    quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Rispondi d'istinto: anche se sbagli, poi ricordi meglio."),
     ...(m.st ? [storyStep(T, m)] : []), ideaStep(T, m), examplesStep(T, m), signalsStep(T, m),
     quizStep(T, m, m.qz[1], 1, "Verifica", "Una domanda per vedere se l'idea è chiara."),
     ruleStep(T, m), missionStep(T, m),
@@ -227,6 +222,7 @@ function drawStep() {
   /* Indietro: solo verso passi che si possono ripetere senza effetti (niente ripassi già valutati, niente diario già salvato). */
   const prev = SES.steps[SES.idx - 1];
   const back = prev && !prev.once && prev.tag !== "Ripasso" ? `<button class="ghost small" id="prevStep">← Indietro</button>` : "";
+  setTone(tone(s.m));
   app.innerHTML = `<div class="player">
     <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${SES.steps.length}" aria-valuenow="${SES.idx}"><i style="width:${Math.round(SES.idx / SES.steps.length * 100)}%"></i></div>
     <div class="step-top"><span>${back}</span><span class="eyebrow" style="color:var(--muted)">${esc(s.tag)} · ${SES.idx + 1} di ${SES.steps.length}</span></div>
@@ -239,15 +235,15 @@ function finishSession() {
   sysAuto("zo"); /* il sistema «La sessione di ZO», se c'è, si segna da solo */
   SES.over = true;
   const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
-  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#aa4719"];
-  app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % 5]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
+  const colors = ["#1d4ed8", "#15803d", "#f97316", "#6d28d9", "#db2777", "#f59e0b", "#0d9488"];
+  app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % colors.length]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
   <div class="player">
     <div class="pbar"><i style="width:100%"></i></div>
     <div class="recall"><span class="eyebrow">Sessione completata</span><h1>Fatto per oggi</h1>
       <p class="streak-big">${n} ${n === 1 ? "giorno" : "giorni"} di fila</p>
       <p class="muted">${SES.nrev ? `Hai ripassato ${SES.nrev} ${SES.nrev === 1 ? "modello" : "modelli"}. ` : ""}${SES.m ? `${KIND[SES.kind]} di «${esc(SES.m.title)}» fatta.` : ""}</p></div>
     ${mm ? `<div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(mm.ex[mis.i])}</p></div>` : ""}
-    <p class="hint">Domani ti aspetta la prossima sessione. Ripassare un po' ogni giorno funziona molto più che tanto in un giorno solo.</p>
+    <p class="hint">Domani la prossima. Un po' ogni giorno funziona più di tanto in un giorno solo.</p>
     <div class="actions"><a class="btn primary big" href="#piano">Torna a Oggi</a></div>
   </div>`;
 }
@@ -262,29 +258,27 @@ function renderPlan() {
   const mins = nrev + (kind === "lezione" ? 8 : kind === "pratica" ? 6 : 4);
   const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
   const resume = SES && !SES.over && SES.date === today() && SES.idx > 0;
+  const nRules = Object.values(S.rules).filter((r) => r.when).length; const nSys = sysActiveCount();
   const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · Essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
   const intro = !S.introSeen ? `<div class="sheet intro">
       <span class="eyebrow">Come funziona ZO</span>
       <h2>10 minuti al giorno, un modello alla volta</h2>
       <ol class="how">
-        <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti, prima di guardare la risposta. È così che restano in testa.</li>
-        <li><strong>Impari.</strong> Un modello nuovo in pochi passi: indovini, leggi una storia che lo fa ricordare, capisci l'idea, impari a riconoscerla e scrivi la tua regola.</li>
-        <li><strong>Lo usi.</strong> Ogni sessione finisce con una missione da fare nella giornata. La sera mi dici com'è andata.</li>
+        <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti.</li>
+        <li><strong>Impari.</strong> Un modello nuovo, in pochi passi.</li>
+        <li><strong>Lo usi.</strong> Una missione da fare nella giornata.</li>
       </ol>
-      <p class="small muted">Ogni modello ha una lezione e una pratica, poi torna nel ripasso dopo 1, 3, 7, 14, 30 e 60 giorni.</p>
+      <p class="small muted">Poi ogni modello torna nel ripasso, a intervalli sempre più lunghi.</p>
       <div><button id="introOk">Ho capito, cominciamo</button></div></div>` : "";
 
-  const todo = m || nrev ? `<div class="hero">
-      <span class="eyebrow">La tua sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
+  const todo = m || nrev ? `<div class="hero ${m ? tone(m) : "c-violet"}">
+      <span class="eyebrow">Sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
       ${m ? `<h1>${esc(m.title)}</h1><p>${esc(m.tag)}</p>` : `<h1>Ripasso di oggi</h1><p>Hai completato il percorso: tieni vivi i modelli con il ripasso.</p>`}
-      <ol class="plan">
-        ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}
-        ${m ? `<li><strong>${KIND[kind]}</strong> · ${KIND_DESC[kind]}</li><li><strong>Missione</strong> · da fare nella giornata</li>` : ""}
-      </ol>
+      <p class="hero-steps">${[nrev ? `Ripasso di ${nrev} ${nrev === 1 ? "modello" : "modelli"}` : "", m ? KIND[kind] : "", m ? "Missione" : ""].filter(Boolean).join(" → ")}</p>
       ${m ? `<div class="days" aria-label="Giorno ${step} di ${tot}">${Array.from({ length: tot }, (_, k) => `<i class="${k < step ? "on" : ""}"></i>`).join("")}</div>
       <p class="small">Giorno ${step} di ${tot} su questo modello${ess}</p>` : ""}
       <button class="big" id="start">${resume ? "Riprendi da dove eri" : "Inizia"}</button>
-    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
+    </div>` : `<div class="hero c-green"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
       <p>Oggi niente da ripassare. Continua con le flashcard; i modelli rari li trovi nella Biblioteca.</p></div>`;
 
   const sera = mm ? `<div class="sheet">
@@ -302,17 +296,19 @@ function renderPlan() {
     ${S.nome || st ? `<div class="row" style="justify-content:space-between">${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : "<span></span>"}
       ${st ? `<span class="streak" title="Giorni di fila con la sessione fatta">${FLAME} ${st} ${st === 1 ? "giorno" : "giorni"}</span>` : ""}</div>` : ""}
     ${intro}
-    ${!intro && noProgress() ? `<a class="sheet" href="#percorso" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">Prima volta?</span><p><strong>Segui il percorso per chi parte da zero</strong>: sette modelli, uno alla volta, nell'ordine già pronto.</p></a>` : ""}
+    ${!intro && noProgress() ? `<a class="tile c-green" href="#percorso"><strong>Prima volta? Parti da zero</strong><small>Sette modelli, uno alla volta, già in ordine.</small></a>` : ""}
     ${intro ? "" : sysMattinoCard()}
-    ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
+    ${ds.done ? `<div class="hero c-green"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
         <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
     ${intro ? "" : sysTodayCard() + sysRevCard()}
   </div>
   <section class="block" style="margin-top:18px">
     ${ds.done && m ? `<button id="more" style="justify-content:center">Hai ancora tempo? ${KIND[kind]}: ${esc(m.title)}</button>` : ""}
-    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
-    <a class="btn" href="#regole" style="justify-content:center">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a>
-    <a class="btn" href="#sistemi" style="justify-content:center">I miei sistemi${sysActiveCount() ? ` · ${sysActiveCount()}` : ""}</a>
+    <div class="tile-grid three">
+      <a class="tile c-blue" href="#decisione"><strong>Decisione</strong><small>Quali modelli usare</small></a>
+      <a class="tile c-amber" href="#regole"><strong>Regole</strong><small>${nRules ? `${nRules} ${nRules === 1 ? "scritta" : "scritte"}` : "Il tuo manuale"}</small></a>
+      <a class="tile c-green" href="#sistemi"><strong>Sistemi</strong><small>${nSys ? `${nSys} ${nSys === 1 ? "attivo" : "attivi"}` : "Ogni settimana"}</small></a>
+    </div>
   </section>`;
   $("#introOk")?.addEventListener("click", () => { S.introSeen = true; save(); renderPlan(); });
   sysBind(renderPlan);
@@ -333,10 +329,10 @@ const FLAME = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColo
 function renderRules() {
   setTop(backBtn()); bindBack();
   const list = Object.entries(S.rules).filter(([s, r]) => BY[s] && r.when).sort((a, b) => (b[1].data || "").localeCompare(a[1].data || ""));
-  app.innerHTML = `<div class="stack"><span class="eyebrow">Il tuo manuale</span><h1>Le mie regole</h1>
-    <p class="muted">${list.length ? `${list.length === 1 ? "La regola che hai scritto" : `Le ${list.length} regole che hai scritto`}. Rileggile prima di una decisione importante: sono il tuo manuale personale per pensare meglio.`
-      : "Qui raccogli le regole «quando… mi chiedo…» che scrivi alla fine di ogni lezione. Diventeranno il tuo manuale personale."}</p>
-    <div class="stack">${list.map(([s, r]) => `<a class="rule" href="#m-${s}"><span class="eyebrow">${esc(BY[s].title)}</span><p>${esc(ruleText(r))}</p>${r.es ? `<p class="small muted">Il tuo esempio: ${esc(r.es)}</p>` : ""}</a>`).join("")}</div></div>`;
+  app.innerHTML = `<div class="stack"><h1>Le mie regole</h1>
+    <p class="muted">${list.length ? `${list.length === 1 ? "La regola che hai scritto" : `Le ${list.length} regole che hai scritto`}. Rileggile prima di una decisione importante.`
+      : "Qui raccogli le regole «quando… mi chiedo…» che scrivi alla fine di ogni lezione."}</p>
+    <div class="stack">${list.map(([s, r]) => `<a class="rule ${tone(BY[s])}" href="#m-${s}"><span class="eyebrow">${esc(BY[s].title)}</span><p>${esc(ruleText(r))}</p>${r.es ? `<p class="small muted">Il tuo esempio: ${esc(r.es)}</p>` : ""}</a>`).join("")}</div></div>`;
 }
 
 /* ---------- Padronanza: quando un modello è davvero tuo ---------- */

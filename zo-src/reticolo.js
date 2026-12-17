@@ -48,7 +48,7 @@ function renderReticolo() {
   if (!retSel || !BY[retSel]) retSel = (currentModel() || RET_HUB).slug;
   app.innerHTML = `<div class="stack">
     <h1>Reticolo mentale</h1>
-    <p class="muted">I modelli si somigliano, si combinano o si fanno da contrappeso. Qui segui questi legami, oppure i percorsi che attraversano più aree.</p>
+    <p class="muted">Come i modelli si collegano tra loro.</p>
     <div class="toggle" role="group" aria-label="Cosa esplorare">
       <button data-rt="percorsi" aria-pressed="${retTab === "percorsi"}">Percorsi · ${PERCORSI.length}</button>
       <button data-rt="legami" aria-pressed="${retTab === "legami"}">Legami · ${retFmt(RET_N)}</button>
@@ -123,7 +123,7 @@ function drawLegami(body) {
     <p class="small muted">Ogni legame vale nei due sensi: se A si combina con B, anche B si combina con A.</p>
     <input type="search" id="retSearch" placeholder="Cerca un modello" aria-label="Cerca un modello" value="${esc(retQ)}">
     <div id="retHits"></div>
-    <article class="pal-sol stack ret-center">
+    <article class="pal-sol stack ret-center ${tone(m)}">
       <span class="eyebrow">${esc(CATS[m.cat])} · ${total} collegamenti</span>
       <h2>${esc(m.title)}</h2>
       <p class="muted">${esc(m.tag)}</p>

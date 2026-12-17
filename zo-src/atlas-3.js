@@ -7,7 +7,7 @@ let atlTab = "dia";
 /* Scheda di un simulatore: comandi, testo e uno spazio per il risultato (riempito da mountSim). */
 function simCard(s) {
   const m = BY_T[s.m];
-  return `<article class="sim" data-sim="${s.id}">
+  return `<article class="sim ${tone(m)}" data-sim="${s.id}">
     <div class="sim-head"><h3>${esc(s.t)}</h3>${m ? `<a class="small" href="#m-${m.slug}">${esc(s.m)}</a>` : ""}</div>
     <p class="small muted">${esc(s.intro)}</p>
     <div class="sim-ctl">${s.ctl.map((c) => `<label class="sim-row"><span>${esc(c.l)}: <output data-o="${c.k}">${esc(c.fmt(c.v))}</output></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}"></label>`).join("")}</div>
@@ -38,7 +38,7 @@ function renderAtlas() {
   bindBack();
   app.innerHTML = `<div class="stack">
     <h1>Atlante visivo</h1>
-    <p class="muted">${DIAG.length} diagrammi e ${SIMS.length} simulatori. Ogni diagramma mostra la forma di un modello; ogni simulatore ti fa muovere i numeri per vedere cosa cambia.</p>
+    <p class="muted">Diagrammi per vedere i modelli, simulatori per provarli.</p>
     <div class="toggle" role="group" aria-label="Cosa vedere">
       <button data-at="dia" aria-pressed="${atlTab === "dia"}">Diagrammi · ${DIAG.length}</button>
       <button data-at="sim" aria-pressed="${atlTab === "sim"}">Simulatori · ${SIMS.length}</button>
@@ -53,7 +53,7 @@ function renderAtlas() {
     } else {
       body.innerHTML = `<div class="atl-grid">${DIAG.map((d) => {
         const m = BY_T[d[0]];
-        return m ? `<a class="atl-card" href="#m-${m.slug}"><div class="fig-atl">${diagramSVG(d)}</div><h3>${esc(d[0])}</h3><p class="small muted">${esc(CATS[m.cat] || "")}</p></a>` : "";
+        return m ? `<a class="atl-card ${tone(m)}" href="#m-${m.slug}"><div class="fig-atl">${diagramSVG(d)}</div><h3>${esc(d[0])}</h3><p class="small muted">${esc(CATS[m.cat] || "")}</p></a>` : "";
       }).join("")}</div>`;
     }
   };
@@ -68,7 +68,7 @@ function renderAtlas() {
 /* Nella scheda di un modello: il diagramma prima del testo, il simulatore dopo. */
 function atlasFigHTML(m) {
   const d = diagFor(m.title);
-  return d ? `<figure class="atl-fig"><div class="fig-atl">${diagramSVG(d)}</div><figcaption class="small muted">Diagramma, dall'Atlante visivo</figcaption></figure>` : "";
+  return d ? `<figure class="atl-fig"><div class="fig-atl">${diagramSVG(d)}</div></figure>` : "";
 }
 function atlasSimHTML(m) {
   const s = simFor(m.title);

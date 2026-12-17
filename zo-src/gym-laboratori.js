@@ -19,7 +19,7 @@ function renderPercorso() {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">Per chi parte da zero</span>
     <h1>La prima settimana</h1>
-    <p class="muted">Sette modelli, uno alla volta, nell'ordine del piano. Ogni modello si chiude in qualche giorno, con poche sessioni da dieci minuti. Non devi ricordare tutto: devi usare ogni idea almeno una volta.</p>
+    <p class="muted">Sette modelli, uno alla volta. Non devi ricordare tutto: usa ogni idea almeno una volta.</p>
     <p class="small">Completati: ${nDone} su ${days.length}</p>
     <ol class="plan">${days.map((m, i) => `<li><a href="#m-${m.slug}"><strong>${i + 1}. ${esc(m.title)}</strong></a>${S.done[m.slug] ? ` <span class="pill">fatto</span>` : ""}<br><span class="small muted">${esc(m.tag)}</span></li>`).join("")}</ol>
     <div class="sheet">
@@ -59,9 +59,8 @@ function renderFeynman(slug) {
   const m = slug && BY[slug];
   if (!m) {
     app.innerHTML = `<div class="stack">
-      <span class="eyebrow">Laboratorio</span>
       <h1>Laboratorio Feynman</h1>
-      <p class="muted">Il metodo di Feynman: spiega un'idea con parole tue, come a qualcuno che non ne ha mai sentito parlare. Dove la spiegazione si inceppa c'è quello che non hai ancora capito.</p>
+      <p class="muted">Spiega un'idea con parole tue, come a chi non ne sa niente. Dove ti inceppi, c'è quello che non hai ancora capito.</p>
       ${labPicker("fey", "")}
       <p class="small muted">Oppure parti da uno di questi modelli essenziali:</p>
       <div class="links">${ESSENTIAL.slice(0, 6).map((x) => `<a class="btn" href="#fey-${x.slug}">${esc(x.title)}</a>`).join("")}</div>
@@ -145,9 +144,8 @@ function renderTutor(slug) {
   const m = slug && BY[slug];
   if (!m) {
     app.innerHTML = `<div class="stack">
-      <span class="eyebrow">Laboratorio</span>
       <h1>Tutor socratico</h1>
-      <p class="muted">Il tutor non ti dà la risposta: ti fa domande, una alla volta, sul modello che scegli. Funziona senza internet. Puoi anche preparare lo stesso percorso in un'altra chat.</p>
+      <p class="muted">Non ti dà la risposta: ti fa domande, una alla volta. Funziona senza internet.</p>
       ${labPicker("tut", "")}
       <p class="small muted">Oppure parti da uno di questi modelli essenziali:</p>
       <div class="links">${ESSENTIAL.slice(0, 6).map((x) => `<a class="btn" href="#tut-${x.slug}">${esc(x.title)}</a>`).join("")}</div>
