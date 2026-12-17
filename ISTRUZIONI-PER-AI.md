@@ -15,6 +15,7 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Laboratorio Feynman** (ZO 2, `gym-laboratori.js`): da ogni modello, «Mettilo alla prova» apre la spiegazione scritta con parole proprie e una lista di controlli. Vedi «Laboratori e percorso iniziale» più avanti.
 - **Tutor socratico** (ZO 2): domande una alla volta, senza risposte date; modalità «Con un'altra chat (ChatGPT)» con testo da copiare. Vedi «Laboratori e percorso iniziale» più avanti.
 - **Percorso per chi parte da zero** (ZO 2, `#percorso`): sette giorni con i primi sette modelli essenziali. Vedi «Laboratori e percorso iniziale» più avanti.
+- **Sistemi** (ZO 2, `gym-sistemi.js`, `#sistemi`): sistemi personali con la griglia della settimana, il check del mattino e la revisione settimanale con lo storico dei numeri. Vedi «Sistemi, check del mattino e revisione settimanale» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -34,7 +35,7 @@ Le altre sezioni (la barra in basso) sono: Oggi, Flashcard, Biblioteca, Progress
    ```
    python3 zo-src/build.py
    ```
-3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 1,7 MB).
+3. Lo script scrive il nuovo `zo.html` nella cartella principale e ne stampa la dimensione (circa 2,1 MB).
 4. Consegna il nuovo `zo.html` aggiornato e anche i file di `zo-src/` che hai cambiato.
 
 Lo script incolla in un unico file, in quest'ordine:
@@ -44,7 +45,7 @@ Lo script incolla in un unico file, in quest'ordine:
 4. `models.js`;
 5. `app.js`;
 6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
-7. `gym*.js` (la Palestra del ragionamento, il Laboratorio Feynman e il Tutor socratico);
+7. `gym*.js` (la Palestra del ragionamento, il Laboratorio Feynman, il Tutor socratico e i Sistemi);
 8. `reticolo*.js` (il Reticolo mentale);
 9. `session.js`.
 
@@ -71,6 +72,8 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/sim-1.js` … `zo-src/sim-7.js` | `SIMS`: i 66 simulatori (comandi, testo e calcolo). Ogni file è una parte per tema, indicata nella prima riga del file. |
 | `zo-src/data/18-casi-1.js` … `18-casi-4.js` | `CASI`: i 44 casi della Palestra del ragionamento (vedi più sotto). |
 | `zo-src/gym.js` | La Palestra del ragionamento (`renderGym`): esercizi, casi e i progressi in `S.pal`. |
+| `zo-src/gym-laboratori.js` | Il percorso per chi parte da zero, il Laboratorio Feynman e il Tutor socratico (vedi «Laboratori e percorso iniziale»). |
+| `zo-src/gym-sistemi.js` | I Sistemi, il check del mattino e la revisione settimanale, salvati in `S.sys` (vedi «Sistemi, check del mattino e revisione settimanale»). |
 | `zo-src/data/19-percorsi-1.js`, `zo-src/data/19-percorsi-2.js` | `PERCORSI`: i 12 percorsi del Reticolo mentale, ognuno con 6 passi (vedi «Reticolo mentale e percorsi»). |
 | `zo-src/reticolo.js` | Il Reticolo mentale (`renderReticolo`): percorsi, collegamenti di ogni modello e ricerca. Costruisce `RET` dai collegamenti di `PLUS`. |
 | `zo-src/build.py` | Lo script che genera `zo.html`. |
@@ -231,6 +234,17 @@ Tutto è in `zo-src/gym-laboratori.js`, offline.
 - **Tutor socratico** (`#tutor`, `#tut-<slug>`; `renderTutor`, `drawTutor`): una domanda alla volta, costruite dai campi del modello (`tutorQuestions`); nessuna risposta è data. A fine dialogo il riepilogo va nel diario come nota. La modalità «Con un'altra chat (ChatGPT)» prepara il testo da copiare (`tutorPrompt`), senza chiamate esterne.
 - **Percorso iniziale** (`#percorso`; `renderPercorso`): i primi sette modelli di `ESSENTIAL`, uno al giorno (`PERCORSO_GIORNI = 7`). La home lo propone finché non c'è progresso (`noProgress()`).
 
+## Sistemi, check del mattino e revisione settimanale
+
+Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dati salvati»): `sysRec()` li ripara se mancano o sono rovinati, ed è chiamata da `normalize()`.
+
+- **I miei sistemi** (`#sistemi`; `renderSistemi`): un sistema è un'azione piccola con un momento preciso (`cosa`, `quando`), quante volte a settimana (`volte`, da 1 a 7), una versione da due minuti per i giorni difficili (`mini`) e il perché (`perche`). Sulla griglia della settimana, da lunedì a domenica, si tocca un giorno per segnarlo (`sysToggle`); i giorni futuri e quelli prima della creazione (`creato`) non si possono segnare. Se un sistema quotidiano è saltato ieri, compare l'avviso «Mai saltare due volte di fila» (`sysWarn`). Al massimo `SYS_MAX = 10` sistemi attivi; quelli in pausa (`on: false`) escono da Oggi ma tengono i giorni segnati.
+- **Aggiungi o modifica** (`#sis-nuovo`, `#sis-<id>`; `renderSisForm`): 12 idee pronte (`SYS_IDEE`), due per area. Tre idee si segnano da sole (`auto`): «Il check del mattino» quando si salva il check, «La revisione della settimana» quando si salva la revisione, «La sessione di ZO» alla fine della sessione guidata (`sysAuto`, chiamata anche da `finishSession` in `session.js`). Eliminare un sistema cancella i suoi giorni segnati; le revisioni salvate tengono i loro numeri.
+- **Check del mattino** (`#mattino`; `renderMattino`): dieci domande in quattro passi (`SYS_MATTINO`), ognuna con il collegamento al suo modello, e quattro campi: le cose che contano, a cosa dico di no, il blocco di lavoro profondo, il primo passo. I campi si salvano mentre si scrive; «Salva il check» li segna come fatti e Oggi li mostra nella scheda «Oggi conta». Il promemoria in Oggi compare fino alle 15 (`SYS_MATTINO_FINO`) e si può nascondere (`nascondi`). Si tengono gli ultimi 90 giorni.
+- **Revisione settimanale** (`#revisione`; `renderRevisione`): cinque passi (conta, cosa ha funzionato, cosa si è inceppato, cambia una sola cosa, prepara la settimana), un blocco mensile aperto nella prima revisione del mese e lo storico (`sysHistRow`). Si sceglie tra la settimana scorsa e questa; da lunedì a mercoledì si apre la scorsa, se non è ancora fatta. Il sistema «saltato più spesso» tiene conto dei giorni già passati (`sysGap`). «Salva la revisione» fotografa i numeri (`sysSnap`); se poi si segna un giorno di quella settimana, la foto si aggiorna da sola. Se la revisione precedente aveva una modifica decisa, la nuova chiede se ha funzionato (`esito`).
+- **In Oggi e in Progressi** (`sysMattinoCard`, `sysTodayCard`, `sysRevCard`, chiamate da `renderPlan`; `sysProgressHTML`, chiamata da `renderProgress`): il check del mattino oppure «Oggi conta», i sistemi di oggi da segnare, il promemoria della revisione la domenica (o da lunedì a mercoledì, se manca quella della settimana scorsa), la sezione «Sistemi» in Progressi.
+- **Date**: settimane da lunedì a domenica, con date locali e non UTC (`sysDate`, `sysIso`, `sysPlus`, `sysMonday`). I testi scrivono «dall'8», «l'11» e «1°» (`sysPrep`, `sysRange`).
+
 ## Dati salvati (da non rompere)
 
 - **Dove.** Tutto è nella chiave `localStorage` `"zo-offline-v1"`, nell'oggetto `S`.
@@ -253,6 +267,7 @@ Tutto è in `zo-src/gym-laboratori.js`, offline.
 | `nome`, `introSeen` | Il nome dell'utente e se ha già visto la spiegazione iniziale. |
 | `pal` | Palestra del ragionamento: `i` (esercizio in corso), `ex` (modelli capiti), `cs` (casi letti). |
 | `fey` | Laboratorio Feynman: la spiegazione scritta per modello e i controlli spuntati (`checks`). |
+| `sys` | Sistemi: `list` (i sistemi, con `id`, `area`, `cosa`, `quando`, `mini`, `perche`, `volte`, `on`, `creato`, `auto`), `log` (giorno → sistemi fatti), `mattino` (giorno → risposte del check del mattino), `rev` (lunedì della settimana → revisione con `conti`, `tot`, `max`, le risposte e la `data` del salvataggio), `nascondi`. «Azzera i progressi» non lo tocca. |
 
 **Le regole:**
 - Non rinominare la chiave e non cambiare il significato dei campi esistenti, altrimenti gli utenti perdono i progressi.
@@ -279,7 +294,7 @@ Tutto è in `zo-src/gym-laboratori.js`, offline.
    - Mantieni lo stile esistente: JavaScript semplice, funzioni `renderXxx()` che scrivono l'HTML in `app.innerHTML`.
    - Scrivi in `esc(...)` ogni testo che viene dai dati o dall'utente.
 6. **Pagine nuove.**
-   - Ogni pagina ha un indirizzo con `#` (per esempio `#regole`, `#percorso`, `#fey-<slug>`, `#tut-<slug>`), gestito in `route()`.
+   - Ogni pagina ha un indirizzo con `#` (per esempio `#regole`, `#percorso`, `#sistemi`, `#fey-<slug>`, `#tut-<slug>`, `#sis-<id>`), gestito in `route()`.
    - Per aggiungere una pagina, aggiungi un caso in `route()` e una funzione `renderNuovaPagina()`.
 7. **Non toccare il metodo di studio senza motivo.** Richiamo a memoria, ripasso a intervalli, regola «quando… mi chiedo…» e missione sono la parte che fa funzionare l'apprendimento.
 
@@ -298,6 +313,7 @@ Tutto è in `zo-src/gym-laboratori.js`, offline.
    - Biblioteca → Atlante visivo: il conteggio deve dire «465 diagrammi» e «66 simulatori», senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
    - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
    - Biblioteca → Reticolo mentale: apri un percorso e controlla i sei passi; poi «Legami»: cerca «cerchio», apri un risultato e cambia centro con un collegamento.
+   - Oggi → «I miei sistemi»: aggiungi un sistema da un'idea e segna un giorno sulla griglia; apri il check del mattino e salvalo (in Oggi compare «Oggi conta»); poi apri la revisione, salvala e controlla che compaia nello storico.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 
 ## Prompt pronto da incollare in ChatGPT

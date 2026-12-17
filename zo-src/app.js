@@ -117,7 +117,8 @@ function load() {
 function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
-  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey", "sys"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  sysRec(); /* sistemi, check del mattino e revisioni: gym-sistemi.js */
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -212,6 +213,10 @@ function route() {
   if (h === "tutor" || h.startsWith("tut-")) { view.name = "tutor"; setTab("biblioteca"); return renderTutor(h.startsWith("tut-") ? h.slice(4) : ""); }
   if (h.startsWith("r-") && BY[h.slice(2)]) { view.name = "reticolo"; setTab("biblioteca"); retSel = h.slice(2); retTab = "legami"; retPath = null; return renderReticolo(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
+  if (h === "sistemi") { view.name = h; setTab("piano"); return renderSistemi(); }
+  if (h.startsWith("sis-")) { view.name = "sistemi"; setTab("piano"); return renderSisForm(h.slice(4)); }
+  if (h === "mattino") { view.name = h; setTab("piano"); return renderMattino(); }
+  if (h === "revisione") { view.name = h; setTab("piano"); return renderRevisione(true); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
   if (name === "piano") return renderPlan();
@@ -240,6 +245,7 @@ function renderProgress() {
     <p class="small muted">Un modello è davvero tuo quando lo ricordi anche a settimane di distanza e l'hai usato almeno una volta nella vita vera.</p>
     <div class="row"><a class="btn" href="#regole">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a></div>
   </section>
+  ${sysProgressHTML()}
   <section class="block">
     <h2>Percorso</h2>
     <div class="cats">${[["Essenziali", ESSENTIAL.length, ESSENTIAL.filter((x) => S.done[x.slug]).length],
@@ -789,7 +795,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario e le tue regole restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario, le tue regole e i tuoi sistemi restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });

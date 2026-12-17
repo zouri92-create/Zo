@@ -236,6 +236,7 @@ function drawStep() {
 }
 function finishSession() {
   const ds = dayState(); ds.done = true; ds.sessions = (ds.sessions | 0) + 1; bumpStreak(); save();
+  sysAuto("zo"); /* il sistema «La sessione di ZO», se c'è, si segna da solo */
   SES.over = true;
   const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
   const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#aa4719"];
@@ -302,15 +303,19 @@ function renderPlan() {
       ${st ? `<span class="streak" title="Giorni di fila con la sessione fatta">${FLAME} ${st} ${st === 1 ? "giorno" : "giorni"}</span>` : ""}</div>` : ""}
     ${intro}
     ${!intro && noProgress() ? `<a class="sheet" href="#percorso" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">Prima volta?</span><p><strong>Segui il percorso per chi parte da zero</strong>: sette modelli, uno alla volta, nell'ordine già pronto.</p></a>` : ""}
+    ${intro ? "" : sysMattinoCard()}
     ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
         <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
+    ${intro ? "" : sysTodayCard() + sysRevCard()}
   </div>
   <section class="block" style="margin-top:18px">
     ${ds.done && m ? `<button id="more" style="justify-content:center">Hai ancora tempo? ${KIND[kind]}: ${esc(m.title)}</button>` : ""}
     <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
     <a class="btn" href="#regole" style="justify-content:center">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a>
+    <a class="btn" href="#sistemi" style="justify-content:center">I miei sistemi${sysActiveCount() ? ` · ${sysActiveCount()}` : ""}</a>
   </section>`;
   $("#introOk")?.addEventListener("click", () => { S.introSeen = true; save(); renderPlan(); });
+  sysBind(renderPlan);
   $("#start")?.addEventListener("click", () => { if (!S.introSeen) { S.introSeen = true; save(); } location.hash = "sessione"; });
   $("#more")?.addEventListener("click", () => { SES = null; location.hash = "sessione"; });
   $("#seraSi")?.addEventListener("click", () => { $("#seraBtns").hidden = true; $("#seraBox").hidden = false; $("#seraTxt").focus(); });
