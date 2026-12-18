@@ -219,6 +219,7 @@ function renderSession() {
   if (!SES.steps.length) { location.hash = "piano"; return; }
   setTop(`<button class="iconbtn ghost" id="close" aria-label="Chiudi e torna a Oggi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $("#close").onclick = () => { location.hash = "piano"; };
+  $("#topRight").innerHTML = aiTopBtn(); /* il tutor AI anche durante la sessione */
   drawStep();
 }
 function drawStep() {
@@ -306,7 +307,7 @@ function renderPlan() {
     ${intro ? "" : sysMattinoCard()}
     ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
         <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
-    ${intro ? "" : sysTodayCard() + sysSeraCard() + sysRevCard()}
+    ${intro ? "" : objCard() + sysTodayCard() + sysSeraCard() + sysRevCard()}
   </div>
   <section class="block" style="margin-top:18px">
     ${ds.done && m ? `<button id="more" style="justify-content:center">Hai ancora tempo? ${KIND[kind]}: ${esc(m.title)}</button>` : ""}

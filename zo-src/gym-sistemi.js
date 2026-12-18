@@ -3,7 +3,9 @@
    1. Check del mattino (#mattino): dieci domande da dieci modelli, in quattro passi,
       e poche risposte brevi che restano visibili in Oggi.
    2. I miei sistemi (#sistemi, #sis-nuovo, #sis-<id>): azioni piccole con un momento
-      preciso, segnate giorno per giorno sulla griglia della settimana.
+      preciso, segnate giorno per giorno sulla griglia della settimana. Ogni sistema ha
+      un'area; le prime cinque portano ai quattro obiettivi di #obiettivi (obiettivi.js).
+      #sis-nuovo~<obiettivo> apre il modulo con l'area già scelta.
    3. Check della sera (#sera): obiettivi contro sistemi. Ogni giorno, per ogni sistema,
       due domande: l'hai fatto? Ti sta avvicinando all'obiettivo? Poi tre domande
       sulla giornata. Dalle risposte degli ultimi 7 giorni esce lo stato di ogni sistema
@@ -55,7 +57,9 @@ const sysLow = (t) => (/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t) ? t.charAt(0).toLowerCase
 const sysHour = () => new Date().getHours();
 
 /* ---------- contenuti ---------- */
-const SYS_AREE = ["Salute", "Mente", "Lavoro", "Soldi", "Relazioni", "Ordine", "Altro"];
+/* Le prime cinque aree portano ai quattro obiettivi principali (OBJ in obiettivi.js).
+   «Mente» si chiama ora «Conoscenza»: sysFix rinomina i sistemi scritti prima. */
+const SYS_AREE = ["Salute", "Soldi", "Lavoro", "Conoscenza", "Sbagliare meno", "Relazioni", "Ordine", "Altro"];
 const SYS_AUTO = {
   mattino: "Si segna da solo quando salvi il check del mattino.",
   revisione: "Si segna da solo quando salvi la revisione della settimana.",
@@ -69,17 +73,19 @@ const SYS_SERA_IERI_FINO = 12; /* fino a mezzogiorno si può recuperare quello d
 const SYS_IDEE = [
   { area: "Salute", obiettivo: "Più energia e meno stress", cosa: "30 minuti di movimento", quando: "Subito dopo il lavoro", mini: "Mi cambio e cammino per cinque minuti", volte: 5 },
   { area: "Salute", obiettivo: "Dormire bene e svegliarmi con energia", cosa: "A letto sempre alla stessa ora", quando: "Alle 23, con il telefono fuori dalla camera", mini: "Spengo gli schermi alle 23", volte: 7 },
-  { area: "Mente", obiettivo: "Leggere 20 libri quest'anno", cosa: "20 minuti di lettura", quando: "Dopo cena, prima del telefono", mini: "Leggo una pagina", volte: 7 },
-  { area: "Mente", obiettivo: "Usare i modelli mentali nelle decisioni vere", cosa: "La sessione di ZO", quando: "Con il caffè del mattino", mini: "Ripasso una flashcard", volte: 7, auto: "zo" },
-  { area: "Lavoro", obiettivo: "Finire ogni giorno la cosa più importante", cosa: "Il check del mattino", quando: "Prima di aprire la posta", mini: "Scrivo la cosa più importante di oggi", volte: 5, auto: "mattino" },
-  { area: "Lavoro", obiettivo: "Portare a termine i progetti importanti", cosa: "Un blocco di lavoro profondo", quando: "La prima ora di lavoro, con le notifiche spente", mini: "25 minuti senza notifiche", volte: 5 },
   { area: "Soldi", obiettivo: "Spendere meno di quanto guadagno", cosa: "Controllo delle spese", quando: "La domenica, durante la revisione", mini: "Guardo il saldo e le tre spese più grandi", volte: 1 },
   { area: "Soldi", obiettivo: "Mettere da parte qualcosa ogni mese", cosa: "Annoto le spese del giorno", quando: "La sera, prima di cena", mini: "Controllo l'ultimo movimento sul conto", volte: 7 },
+  { area: "Soldi", obiettivo: "Far crescere le entrate quest'anno", cosa: "Un'ora sulla cosa che può far crescere le entrate", quando: "Due mattine a settimana, prima di tutto il resto", mini: "Scrivo un'idea per guadagnare di più e il primo passo", volte: 2 },
+  { area: "Lavoro", obiettivo: "Finire ogni giorno la cosa più importante", cosa: "Il check del mattino", quando: "Prima di aprire la posta", mini: "Scrivo la cosa più importante di oggi", volte: 5, auto: "mattino" },
+  { area: "Lavoro", obiettivo: "Portare a termine i progetti importanti", cosa: "Un blocco di lavoro profondo", quando: "La prima ora di lavoro, con le notifiche spente", mini: "25 minuti senza notifiche", volte: 5 },
+  { area: "Conoscenza", obiettivo: "Leggere 20 libri quest'anno", cosa: "20 minuti di lettura", quando: "Dopo cena, prima del telefono", mini: "Leggo una pagina", volte: 7 },
+  { area: "Conoscenza", obiettivo: "Usare i modelli mentali nelle decisioni vere", cosa: "La sessione di ZO", quando: "Con il caffè del mattino", mini: "Ripasso una flashcard", volte: 7, auto: "zo" },
+  { area: "Sbagliare meno", obiettivo: "Meno errori nelle scelte importanti", cosa: "Scrivo la decisione nel diario prima di prenderla", quando: "Quando una scelta costa più di un giorno di lavoro", mini: "Una riga: cosa scelgo e cosa potrebbe andare storto", volte: 1 },
+  { area: "Sbagliare meno", obiettivo: "Correggere la rotta ogni settimana", cosa: "La revisione della settimana", quando: "La domenica, 30 minuti", mini: "Conto i giorni fatti e scelgo una modifica", volte: 1, auto: "revisione" },
+  { area: "Sbagliare meno", obiettivo: "Capire ogni giorno se i sistemi mi portano dove voglio", cosa: "Il check della sera", quando: "Prima di andare a letto", mini: "Rispondo solo a «l'hai fatto?»", volte: 7, auto: "sera" },
   { area: "Relazioni", obiettivo: "Rapporti più stretti con le persone importanti", cosa: "Un messaggio o una chiamata a una persona importante", quando: "Nella pausa pranzo", mini: "Un messaggio di una riga", volte: 5 },
   { area: "Relazioni", obiettivo: "Più tempo con le persone a cui tengo", cosa: "Un incontro con amici o famiglia", quando: "Nel fine settimana, fissato già il lunedì", mini: "Una chiamata di dieci minuti", volte: 1 },
   { area: "Ordine", obiettivo: "Partire ogni mattina senza confusione", cosa: "Dieci minuti per sistemare casa e agenda", quando: "La sera, dopo cena", mini: "Sistemo una cosa sola", volte: 7 },
-  { area: "Ordine", obiettivo: "Correggere la rotta ogni settimana", cosa: "La revisione della settimana", quando: "La domenica, 30 minuti", mini: "Conto i giorni fatti e scelgo una modifica", volte: 1, auto: "revisione" },
-  { area: "Ordine", obiettivo: "Capire ogni giorno se i sistemi mi portano dove voglio", cosa: "Il check della sera", quando: "Prima di andare a letto", mini: "Rispondo solo a «l'hai fatto?»", volte: 7, auto: "sera" },
 ];
 /* Il check del mattino: dieci domande, ognuna da un modello. */
 const SYS_MATTINO = [
@@ -117,6 +123,7 @@ function sysFix(x) {
   x.id = String(x.id ?? "").replace(/[^a-z0-9]/gi, "").slice(0, 24) || sysNewId();
   for (const k of ["area", "cosa", "quando", "mini", "perche"]) x[k] = String(x[k] ?? "").slice(0, 200);
   x.obiettivo = String(x.obiettivo ?? x.perche).slice(0, 200); /* i sistemi scritti prima partono dal loro «perché» */
+  if (x.area === "Mente") x.area = "Conoscenza";
   if (!SYS_AREE.includes(x.area)) x.area = "Altro";
   x.volte = Math.min(7, Math.max(1, Math.round(Number(x.volte)) || 7));
   x.on = x.on !== false;
@@ -364,7 +371,7 @@ function renderSistemi() {
     <h1>I miei sistemi</h1>
     <p class="muted">L'obiettivo dice dove vuoi arrivare; il sistema è quello che fai ogni giorno per arrivarci: un'azione piccola, in un momento preciso. Ogni sera, il check della sera controlla tutti e due: l'hai fatto? Ti sta avvicinando all'obiettivo?</p>
     <p class="small">Il modello: ${sysLink("Sistemi e obiettivi")}</p>
-    <div class="links-row"><a class="btn" href="#mattino">Check del mattino</a><a class="btn" href="#sera">Check della sera</a><a class="btn" href="#revisione">Revisione</a></div>
+    <div class="links-row"><a class="btn" href="#obiettivi">I miei obiettivi</a><a class="btn" href="#mattino">Check del mattino</a><a class="btn" href="#sera">Check della sera</a><a class="btn" href="#revisione">Revisione</a></div>
     ${lr ? `<p class="small muted">Ultima revisione: ${sysRange(last)}, ${lr.tot | 0} su ${lr.max | 0}.</p>` : ""}
   </div>
   ${act.length ? `<section class="block" style="margin-top:14px">
@@ -374,7 +381,7 @@ function renderSistemi() {
     ${act.length < SYS_MAX ? `<a class="btn" href="#sis-nuovo" style="justify-content:center">Aggiungi un sistema</a>` : `<p class="small muted">Hai ${SYS_MAX} sistemi attivi, il massimo: mettine uno in pausa prima di aggiungerne un altro.</p>`}
   </section>` : `<section class="block" style="margin-top:14px"><div class="sheet">
     <span class="eyebrow">Comincia da tre</span>
-    <p>Scegli tre aree della tua vita, per esempio salute, lavoro e relazioni. Per ognuna, un obiettivo e un'azione piccola con un momento preciso. Tre sistemi seguiti ogni settimana valgono più di dieci abbandonati dopo pochi giorni.</p>
+    <p>Scegli tre aree della tua vita, per esempio salute, soldi e conoscenza, come i tuoi obiettivi. Per ognuna, un obiettivo e un'azione piccola con un momento preciso. Tre sistemi seguiti ogni settimana valgono più di dieci abbandonati dopo pochi giorni.</p>
     <div><a class="btn primary" href="#sis-nuovo">Aggiungi il primo sistema</a></div>
   </div></section>`}
   <section class="block folds">
@@ -400,10 +407,15 @@ function renderSistemi() {
 /* ---------- Aggiungi o modifica un sistema ---------- */
 function renderSisForm(id) {
   setTop(backBtn()); bindBack();
+  /* #sis-nuovo~salute: aperto da I miei obiettivi, con l'area scelta e le idee di quell'obiettivo in cima */
+  const pre = String(id).startsWith("nuovo~") ? objByKey(String(id).slice(6)) : null;
+  if (pre) id = "nuovo";
   const s = sysRec(); const nuovo = id === "nuovo";
   const x0 = nuovo ? null : s.list.find((x) => x.id === id);
   if (!nuovo && !x0) { location.replace("#sistemi"); return; }
-  const f = x0 ? { ...x0 } : { area: "", obiettivo: "", cosa: "", quando: "", mini: "", volte: 7 };
+  const f = x0 ? { ...x0 } : { area: pre ? pre.aree[0] : "", obiettivo: pre ? objTraguardo(pre) : "", cosa: "", quando: "", mini: "", volte: 7 };
+  const idee = SYS_IDEE.map((k, i) => ({ k, i }));
+  if (pre) idee.sort((a, b) => (pre.aree.includes(b.k.area) - pre.aree.includes(a.k.area)) || a.i - b.i);
   const nAct = s.list.filter((x) => x.on).length; const pieno = nuovo && nAct >= SYS_MAX;
   const autoNote = (a) => (a ? esc(SYS_AUTO[a]) : "");
   app.innerHTML = `<div class="stack">
@@ -417,7 +429,7 @@ function renderSisForm(id) {
   ${nuovo && !pieno ? `<section class="block" style="margin-top:14px">
     <h2>Idee per cominciare</h2>
     <p class="small muted">Tocca un'idea per riempire il modulo, poi adattala alla tua giornata.</p>
-    <div class="sys-ideas">${SYS_IDEE.map((k, i) => `<button type="button" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
+    <div class="sys-ideas">${idee.map(({ k, i }) => `<button type="button" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
   </section>` : ""}
   ${pieno ? "" : `<section class="block" id="sisForm">
     <div class="field"><span>Area</span><div class="chips wrap sys-pick" id="sisArea">${SYS_AREE.map((a) => `<button type="button" data-area="${a}" aria-pressed="${f.area === a}">${a}</button>`).join("")}</div></div>
@@ -726,6 +738,7 @@ function renderRevisione(reset) {
   </section>
   <section class="block sys-step">
     <h2>5. Prepara la settimana <span class="sys-min">5 minuti</span></h2>
+    ${objRevHTML()}
     <label class="field">Le tre cose importanti ${mon === cur ? "della prossima settimana" : "di questa settimana"}${area("tre", "Le tre cose importanti", "Una per riga")}</label>
     <label class="field">Cosa potrebbe farmi saltare i sistemi, e come lo evito?<input type="text" data-f="rischio" maxlength="300" placeholder="Per esempio: cena fuori, corsa al mattino" value="${esc(r0.rischio)}"></label>
     <span class="small">${sysLink("L'inversione")}</span>

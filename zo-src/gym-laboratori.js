@@ -169,7 +169,7 @@ function drawTutor(m0) {
   if (mode === "chatgpt") {
     body = `<p class="muted">Copia questo testo in un'altra chat. Lì il tutor ti farà domande, mentre ZO resta il riferimento per il confronto finale.</p>
       <label class="field" for="tutPrompt">Testo da copiare<textarea id="tutPrompt" readonly style="min-height:200px">${esc(tutorPrompt(m))}</textarea></label>
-      <div class="row"><button class="primary" id="tutCopy">Copia il testo</button></div>`;
+      <div class="row"><button class="primary" id="tutCopy">Copia il testo</button><button type="button" data-ai data-ai-send data-ai-ask="${esc(tutorPrompt(m))}">Fallo qui con il tutor AI</button></div>`;
   } else {
     const qs = tutorQuestions(m);
     if (tutSes.step < qs.length) {

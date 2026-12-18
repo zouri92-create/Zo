@@ -6,7 +6,7 @@ Va letto per intero prima di toccare qualsiasi file.
 ## Cos'è ZO
 
 ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede in tutto.
-- **Offline.** Funziona senza internet e senza account.
+- **Offline.** Funziona senza internet e senza account. L'unica eccezione è il tutor AI, che risponde solo quando l'app è aperta come artifact su claude.ai; altrove prepara un testo da copiare in una chat.
 - **Un solo file.** Tutta l'app sta in `zo.html`, che si apre in qualsiasi browser.
 - **Dati salvati nel browser.** I progressi restano nel `localStorage`.
 - **Atlante visivo** (ZO 2): 465 diagrammi e 66 simulatori, in Biblioteca e nelle schede dei modelli. Vedi «Diagrammi e simulatori» più avanti.
@@ -16,6 +16,8 @@ ZO è un'app in italiano per imparare e usare i **modelli mentali**: 465 schede 
 - **Tutor socratico** (ZO 2): domande una alla volta, senza risposte date; modalità «Con un'altra chat (ChatGPT)» con testo da copiare. Vedi «Laboratori e percorso iniziale» più avanti.
 - **Percorso per chi parte da zero** (ZO 2, `#percorso`): sette giorni con i primi sette modelli essenziali. Vedi «Laboratori e percorso iniziale» più avanti.
 - **Sistemi** (ZO 2, `gym-sistemi.js`, `#sistemi`): sistemi personali con il loro obiettivo e la griglia della settimana, il check del mattino, il check della sera (obiettivi contro sistemi) e la revisione settimanale con lo storico dei numeri. Vedi «Sistemi, check del mattino e revisione settimanale» più avanti.
+- **I miei obiettivi** (`obiettivi.js`, `#obiettivi`): i quattro obiettivi principali (Salute, Soldi, Conoscenza, Sbagliare meno), ognuno con il suo traguardo, i suoi sistemi e sei modelli. Vedi «I miei obiettivi» più avanti.
+- **Tutor AI** (`tutor.js`): una chat per qualsiasi domanda sull'app, sui modelli e sui propri obiettivi. Vedi «Tutor AI» più avanti.
 
 Il cuore dell'app è la **sessione guidata di oggi**: circa 10 minuti, una schermata alla volta.
 1. **Ripasso.** Si richiamano a memoria i modelli già visti, a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
@@ -47,7 +49,9 @@ Lo script incolla in un unico file, in quest'ordine:
 6. `atlas-*.js` e `sim-*.js` (l'Atlante visivo);
 7. `gym*.js` (la Palestra del ragionamento, il Laboratorio Feynman, il Tutor socratico e i Sistemi);
 8. `reticolo*.js` (il Reticolo mentale);
-9. `session.js`.
+9. `obiettivi*.js` (I miei obiettivi);
+10. `tutor*.js` (il Tutor AI);
+11. `session.js`.
 
 Tutto finisce in un unico `<script>`. Per questo:
 - le variabili dichiarate in un file sono visibili negli altri;
@@ -76,6 +80,8 @@ Tutto finisce in un unico `<script>`. Per questo:
 | `zo-src/gym-sistemi.js` | I Sistemi, il check del mattino, il check della sera e la revisione settimanale, salvati in `S.sys` (vedi «Sistemi, check del mattino e revisione settimanale»). |
 | `zo-src/data/19-percorsi-1.js`, `zo-src/data/19-percorsi-2.js` | `PERCORSI`: i 12 percorsi del Reticolo mentale, ognuno con 6 passi (vedi «Reticolo mentale e percorsi»). |
 | `zo-src/reticolo.js` | Il Reticolo mentale (`renderReticolo`): percorsi, collegamenti di ogni modello e ricerca. Costruisce `RET` dai collegamenti di `PLUS`. |
+| `zo-src/obiettivi.js` | I quattro obiettivi principali (`OBJ`), la pagina `#obiettivi`, la scheda in Oggi e i traguardi nella revisione, salvati in `S.obj` (vedi «I miei obiettivi»). |
+| `zo-src/tutor.js` | Il Tutor AI: il pulsante, il pannello della chat, il contesto mandato a Claude e le proposte (vedi «Tutor AI»). |
 | `zo-src/build.py` | Lo script che genera `zo.html`. |
 | `zo-src/*.md` | Appunti sulle fonti dei modelli. Non servono per far funzionare l'app. |
 
@@ -239,12 +245,33 @@ Tutto è in `zo-src/gym-laboratori.js`, offline.
 Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dati salvati»): `sysRec()` li ripara se mancano o sono rovinati, ed è chiamata da `normalize()`.
 
 - **I miei sistemi** (`#sistemi`; `renderSistemi`): un sistema ha un obiettivo, cioè il risultato che si vuole (`obiettivo`), e un'azione piccola con un momento preciso (`cosa`, `quando`), quante volte a settimana (`volte`, da 1 a 7) e una versione da due minuti per i giorni difficili (`mini`). Il vecchio campo «Perché lo fai» (`perche`) non si mostra più: per i sistemi scritti prima fa da obiettivo iniziale (`sysFix`). Nella scheda di ogni sistema ci sono l'obiettivo, la griglia, sotto la griglia la linea delle risposte della sera (`sysVersoRow`: verde ti avvicina, arancio così così, rosso no) e lo stato (`sysDiag`). Sulla griglia della settimana, da lunedì a domenica, si tocca un giorno per segnarlo (`sysToggle`); i giorni futuri e quelli prima della creazione (`creato`) non si possono segnare. Se un sistema quotidiano è saltato ieri, compare l'avviso «Mai saltare due volte di fila» (`sysWarn`). Al massimo `SYS_MAX = 10` sistemi attivi; quelli in pausa (`on: false`) escono da Oggi ma tengono i giorni segnati.
-- **Aggiungi o modifica** (`#sis-nuovo`, `#sis-<id>`; `renderSisForm`): 13 idee pronte (`SYS_IDEE`), ognuna con il suo obiettivo. Quattro idee si segnano da sole (`auto`): «Il check del mattino» quando si salva il check, «Il check della sera» quando si salva quello della sera (e non viene chiesto nel check stesso), «La revisione della settimana» quando si salva la revisione, «La sessione di ZO» alla fine della sessione guidata (`sysAuto`, chiamata anche da `finishSession` in `session.js`). Eliminare un sistema cancella i suoi giorni segnati; le revisioni salvate tengono i loro numeri.
+- **Aree** (`SYS_AREE`): Salute, Soldi, Lavoro, Conoscenza, Sbagliare meno, Relazioni, Ordine, Altro. Le prime cinque portano ai quattro obiettivi principali (Soldi e Lavoro vanno entrambe a «Soldi»). La vecchia area «Mente» diventa «Conoscenza» (`sysFix`).
+- **Aggiungi o modifica** (`#sis-nuovo`, `#sis-<id>`; `renderSisForm`): 15 idee pronte (`SYS_IDEE`), ognuna con il suo obiettivo. `#sis-nuovo~<obiettivo>` (per esempio `#sis-nuovo~soldi`, da «I miei obiettivi») apre il modulo con l'area già scelta, l'obiettivo preso dal traguardo e le idee di quell'obiettivo in cima. Quattro idee si segnano da sole (`auto`): «Il check del mattino» quando si salva il check, «Il check della sera» quando si salva quello della sera (e non viene chiesto nel check stesso), «La revisione della settimana» quando si salva la revisione, «La sessione di ZO» alla fine della sessione guidata (`sysAuto`, chiamata anche da `finishSession` in `session.js`). Eliminare un sistema cancella i suoi giorni segnati; le revisioni salvate tengono i loro numeri.
 - **Check del mattino** (`#mattino`; `renderMattino`): dieci domande in quattro passi (`SYS_MATTINO`), ognuna con il collegamento al suo modello, e quattro campi: le cose che contano, a cosa dico di no, il blocco di lavoro profondo, il primo passo. I campi si salvano mentre si scrive; «Salva il check» li segna come fatti e Oggi li mostra nella scheda «Oggi conta». Il promemoria in Oggi compare fino alle 15 (`SYS_MATTINO_FINO`) e si può nascondere (`nascondi`). Si tengono gli ultimi 90 giorni. Se la sera prima si è decisa una modifica, compare in alto.
 - **Check della sera** (`#sera`; `renderSera`): obiettivi contro sistemi, ogni giorno. Per ogni sistema (`sysSeraList`) due domande: «l'hai fatto?» (Sì, Versione da 2 minuti, No, e «Non toccava» per chi non è quotidiano: `SYS_FATTO`) e «ti sta avvicinando all'obiettivo?» (Sì, Così così, No: `SYS_VERSO`). Poi tre domande sulla giornata con il loro modello (`SYS_SERA_DOM`: Pareto, I cinque perché, Test A/B). «Fatto» ha una sola fonte, `log`: la risposta lo aggiorna (`sysFatto` legge entrambi). Se un sistema non ha obiettivo, il campo per scriverlo compare lì. Per salvare servono le due risposte di ogni sistema. Lo stato (`sysDiag`) guarda gli ultimi 7 giorni, solo quelli di cui si sa qualcosa: non lo fai (almeno due «no», e meno della metà delle volte previste) → «Da rendere più facile»; lo fai ma non ti avvicina (tre «no» di fila, o almeno due «no» e non meno dei «sì») → «Da cambiare»; almeno due «sì» e più dei «no» → «Funziona»; altrimenti «Da guardare». Si apre su oggi; fino a mezzogiorno (`SYS_SERA_IERI_FINO`) su ieri, se ieri sera mancava. In Oggi il promemoria compare dalle 17 (`SYS_SERA_DA`), o la mattina per quello di ieri, e si può nascondere (`nascondiSera`); dopo il salvataggio c'è il riepilogo con i sistemi da cambiare e la modifica per domani, che il giorno dopo ricompare nei sistemi di oggi e nel check del mattino. Si tengono gli ultimi 120 giorni.
 - **Revisione settimanale** (`#revisione`; `renderRevisione`): cinque passi (conta, cosa ha funzionato, cosa si è inceppato, cambia una sola cosa, prepara la settimana), un blocco mensile aperto nella prima revisione del mese e lo storico (`sysHistRow`). Riprende le risposte delle sere: quanti check della sera sono stati fatti, cosa ha funzionato e cosa ha frenato giorno per giorno («Dalle tue sere»), e i sistemi che «lo fai, ma non ti avvicina». Si sceglie tra la settimana scorsa e questa; da lunedì a mercoledì si apre la scorsa, se non è ancora fatta. Il sistema «saltato più spesso» tiene conto dei giorni già passati (`sysGap`). «Salva la revisione» fotografa i numeri (`sysSnap`); se poi si segna un giorno di quella settimana, la foto si aggiorna da sola. Se la revisione precedente aveva una modifica decisa, la nuova chiede se ha funzionato (`esito`).
 - **In Oggi e in Progressi** (`sysMattinoCard`, `sysTodayCard`, `sysSeraCard`, `sysRevCard`, chiamate da `renderPlan`; `sysProgressHTML`, chiamata da `renderProgress`): il check del mattino oppure «Oggi conta», i sistemi di oggi da segnare, il check della sera oppure il suo riepilogo, il promemoria della revisione la domenica (o da lunedì a mercoledì, se manca quella della settimana scorsa), la sezione «Sistemi» in Progressi.
 - **Date**: settimane da lunedì a domenica, con date locali e non UTC (`sysDate`, `sysIso`, `sysPlus`, `sysMonday`). I testi scrivono «dall'8», «l'11» e «1°» (`sysPrep`, `sysRange`).
+
+## I miei obiettivi
+
+Tutto è in `zo-src/obiettivi.js`, offline. I traguardi sono in `S.obj`: `objRec()` li ripara ed è chiamata da `normalize()`.
+
+- **I quattro obiettivi** (`OBJ`): `salute` (Stare in salute, area Salute), `soldi` (Fare più soldi, aree Soldi e Lavoro), `conoscenza` (Conoscenza con i modelli mentali, area Conoscenza), `decisioni` (Sbagliare meno, area Sbagliare meno). Ognuno ha una frase sul perché conta, un esempio di traguardo e sei modelli (titoli esatti: se un titolo cambia, aggiornalo anche qui).
+- **La pagina** (`#obiettivi`; `renderObiettivi`): per ogni obiettivo il traguardo scritto con parole proprie (al massimo 200 caratteri, salvato mentre si scrive; svuotato, si cancella), i sistemi attivi delle sue aree con lo stato e i conti della settimana, «Aggiungi un sistema» (`#sis-nuovo~<obiettivo>`), «Chiedi al tutor» e i sei modelli. In fondo come si scrive un buon traguardo e obiettivi contro sistemi.
+- **Lo stato di un obiettivo** (`objStato`): il peggiore tra quelli dei suoi sistemi (da cambiare, poi da rendere più facile, poi funziona, poi da guardare); «vuoto» se non ha sistemi.
+- **In Oggi** (`objCard`, chiamata da `renderPlan` dopo la sessione): i quattro obiettivi con il traguardo e un colore per lo stato. **Nella revisione** (`objRevHTML`, nel quinto passo): i traguardi da rileggere.
+
+## Tutor AI
+
+Tutto è in `zo-src/tutor.js`. Il pulsante è in basso a destra; durante la sessione è in alto a destra (`aiTopBtn`). Ogni elemento con `data-ai` apre il pannello; con `data-ai-ask` porta una domanda e con `data-ai-send` la manda subito (in Oggi, nelle schede dei modelli, in «I miei obiettivi» e nel Tutor socratico).
+
+- **Chi risponde.** Quando ZO è aperto come artifact su claude.ai e l'artifact dichiara la capacità `sample` (`capabilities: {sample: {}}`), risponde Claude con l'account claude.ai di chi usa l'app: `await window.claude.use("sample")`. La prima domanda fa comparire la richiesta di permesso. Non servono chiavi e non ci sono costi oltre al piano Claude di chi usa l'app. Senza `window.claude` (il file aperto dal browser) o con il permesso negato, il tutor passa alla **modalità copia**: prepara un testo con la domanda e tutto il contesto, da incollare in una chat.
+- **Cosa riceve Claude a ogni domanda** (`aiInput`): un primo turno con le regole (`aiRules`: italiano semplice, il «tu», risposte brevi, nessuna forma al maschile o al femminile per chi scrive, consigli concreti, prudenza su salute e soldi), la mappa dell'app (`aiMappa`), l'elenco dei 465 titoli (`aiIndex`), i dati di chi usa l'app (`aiUserCtx`: nome, progressi, traguardi, sistemi con stato e conti, ultimo check della sera, ultime tre note del diario) e la pagina aperta (`aiPageCtx`: per una scheda tutta la scheda, altrimenti il testo visibile). Poi gli ultimi `AI_SEND = 12` messaggi. In tutto circa 20 KB, ben sotto il limite di 256 KiB.
+- **Strumenti** (solo se `sample.limits()` li offre): `leggi_modello` (la scheda completa di un modello), `proponi_sistema` e `proponi_traguardo`. Le proposte compaiono come schede con un pulsante e **si salvano solo se si preme** (`aiApply`, che rispetta `SYS_MAX`). Con gli strumenti l'opzione `cache` si omette; senza, è `cache: false`.
+- **Risposte sicure** (`aiMd`): tutto passa da `esc()`; poi si riconoscono solo paragrafi, elenchi, `**grassetto**` e `[[Nome]]`, che diventa un link a un modello o a una pagina di ZO. Mai link esterni, mai HTML della risposta.
+- **Errori**: si fermano con «Ferma»; `not_granted` e gli altri errori permanenti passano alla modalità copia; `rate_limited`, `refused` e simili rimettono la domanda nel campo; `upstream_error` tiene il pezzo arrivato e offre «Riprova». Il tutor non riprova mai da solo.
+- **Conversazione**: nel `localStorage`, chiave `"zo-tutor-v1"` (al massimo `AI_KEEP = 40` messaggi), separata dai dati di `S`. «Nuova» la cancella.
 
 ## Dati salvati (da non rompere)
 
@@ -268,6 +295,7 @@ Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dat
 | `nome`, `introSeen` | Il nome dell'utente e se ha già visto la spiegazione iniziale. |
 | `pal` | Palestra del ragionamento: `i` (esercizio in corso), `ex` (modelli capiti), `cs` (casi letti). |
 | `fey` | Laboratorio Feynman: la spiegazione scritta per modello e i controlli spuntati (`checks`). |
+| `obj` | I traguardi dei quattro obiettivi: `salute`, `soldi`, `conoscenza`, `decisioni` → `{t, ora}` (testo e data). «Azzera i progressi» non lo tocca. |
 | `sys` | Sistemi: `list` (i sistemi, con `id`, `area`, `obiettivo`, `cosa`, `quando`, `mini`, `perche`, `volte`, `on`, `creato`, `auto`), `log` (giorno → sistemi fatti), `mattino` (giorno → risposte del check del mattino), `sera` (giorno → check della sera: `r` con `f` e `v` per ogni sistema, `bene`, `blocco`, `domani`, `fatto`, `ora`), `rev` (lunedì della settimana → revisione con `conti`, `tot`, `max`, le risposte e la `data` del salvataggio), `nascondi`, `nascondiSera`. «Azzera i progressi» non lo tocca. |
 
 **Le regole:**
@@ -285,6 +313,7 @@ Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dat
 2. **Deve restare offline e in un solo file.**
    - Niente librerie esterne, niente chiamate a internet, niente account.
    - L'unica cosa esterna è il font di Google; se manca, l'app funziona lo stesso.
+   - Il tutor AI usa Claude solo attraverso `window.claude` quando l'app è un artifact su claude.ai; fuori da lì deve restare la modalità copia, senza chiamate a internet.
 3. **Deve funzionare sul telefono.**
    - Larghezza minima 360–400 px, nessuno scorrimento orizzontale.
    - Pulsanti grandi.
@@ -316,6 +345,8 @@ Tutto è in `zo-src/gym-sistemi.js`, offline. I dati sono in `S.sys` (vedi «Dat
    - Biblioteca → Atlante visivo: il conteggio deve dire «465 diagrammi» e «66 simulatori», senza errori. Apri una scheda con simulatore (per esempio «Crescita composta») e muovi i cursori al minimo e al massimo: non deve comparire NaN, Infinity o undefined.
    - Biblioteca → Palestra del ragionamento: un esercizio, «Mostra il modello», «L'ho capito» (il contatore sale e resta dopo un ricaricamento). Poi Casi: apri un caso, «Mostra come ragionare», e prova un link ai modelli.
    - Biblioteca → Reticolo mentale: apri un percorso e controlla i sei passi; poi «Legami»: cerca «cerchio», apri un risultato e cambia centro con un collegamento.
+   - Oggi → la scheda «I miei obiettivi»: scrivi un traguardo, ricarica e controlla che resti; «Aggiungi un sistema» deve aprire il modulo con l'area già scelta e, dopo il salvataggio, il sistema compare sotto il suo obiettivo.
+   - Il pulsante del tutor (in basso a destra): senza claude.ai deve dire «Copia per la chat» e preparare un testo con la domanda, i traguardi e la pagina aperta.
    - Oggi → «I miei sistemi»: aggiungi un sistema da un'idea e segna un giorno sulla griglia; apri il check del mattino e salvalo (in Oggi compare «Oggi conta»); apri il check della sera, rispondi per ogni sistema e salvalo (in Oggi compare il riepilogo); poi apri la revisione, salvala e controlla che compaia nello storico.
 4. Apri la console del browser: non devono esserci errori, tranne quello del font se sei offline.
 

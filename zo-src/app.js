@@ -119,6 +119,7 @@ function normalize() {
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
   for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey", "sys"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
   sysRec(); /* sistemi, check del mattino e della sera, revisioni: gym-sistemi.js */
+  objRec(); /* i quattro obiettivi principali: obiettivi.js */
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -213,6 +214,7 @@ function route() {
   if (h === "tutor" || h.startsWith("tut-")) { view.name = "tutor"; setTab("biblioteca"); return renderTutor(h.startsWith("tut-") ? h.slice(4) : ""); }
   if (h.startsWith("r-") && BY[h.slice(2)]) { view.name = "reticolo"; setTab("biblioteca"); retSel = h.slice(2); retTab = "legami"; retPath = null; return renderReticolo(); }
   if (h === "regole") { view.name = h; setTab("progressi"); return renderRules(); }
+  if (h === "obiettivi") { view.name = h; setTab("piano"); return renderObiettivi(); }
   if (h === "sistemi") { view.name = h; setTab("piano"); return renderSistemi(); }
   if (h.startsWith("sis-")) { view.name = "sistemi"; setTab("piano"); return renderSisForm(h.slice(4)); }
   if (h === "mattino") { view.name = h; setTab("piano"); return renderMattino(); }
@@ -413,7 +415,7 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
-    ${fold("Mettilo alla prova", `<p class="small muted">Due modi per capirlo davvero: spiegarlo con parole tue, o farti interrogare passo passo.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
+    ${fold("Mettilo alla prova", `<p class="small muted">Due modi per capirlo davvero: spiegarlo con parole tue, o farti interrogare passo passo.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a><button type="button" class="btn" data-ai data-ai-send data-ai-ask="${esc(`Spiegami «${m.title}» in modo semplice, con un esempio preso dalla mia vita e dai miei obiettivi.`)}">Chiedi al tutor AI</button></div>`)}
     ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}
@@ -796,7 +798,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario, le tue regole e i tuoi sistemi restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario, le tue regole, i tuoi obiettivi e i tuoi sistemi restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -817,7 +819,7 @@ function renderSettings() {
     } catch { toast("Il codice non è valido. Copialo di nuovo per intero."); }
   });
   $("#reset").addEventListener("click", () => {
-    $("#resetRow").innerHTML = `<span>Sei sicuro?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
+    $("#resetRow").innerHTML = `<span>Confermi?</span><button class="primary" id="resetYes" style="background:var(--bad);border-color:var(--bad)">Sì, azzera</button><button id="resetNo">Annulla</button>`;
     $("#resetNo").onclick = renderSettings;
     $("#resetYes").onclick = () => { S.done = {}; S.quiz = {}; S.ex = {}; S.rev = {}; S.fc = {}; S.current = null; S.startedAt = {}; S.prog = {}; S.day = {}; S.streak = {}; S.pal = {}; save(); toast("Progressi azzerati"); location.hash = "piano"; };
   });
