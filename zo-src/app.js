@@ -83,13 +83,6 @@ const DECISIONS = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
-/* Un colore per area (le classi c-… sono in head.html): scheda, sessione e voci della Biblioteca prendono il colore dell'area del modello. */
-const TONE = { rag: "c-blue", fis: "c-red", evo: "c-green", sis: "c-teal", qua: "c-violet", eco: "c-amber", com: "c-pink", lav: "c-indigo", app: "c-orange" };
-const tone = (m) => (m && TONE[m.cat]) || "";
-/* Il colore di ogni sezione, lo stesso dei suoi riquadri in Oggi e in Biblioteca. route() lo rimette a ogni pagina. */
-const PAGE_TONE = { decisione: "c-blue", atlante: "c-blue", palestra: "c-orange", reticolo: "c-teal", percorso: "c-green", feynman: "c-violet",
-  tutor: "c-pink", regole: "c-amber", sistemi: "c-green", mattino: "c-amber", revisione: "c-violet" };
-const setTone = (c) => { app.className = c || ""; };
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const daysSince = (d) => d ? Math.max(0, Math.floor((Date.now() - new Date(d + "T00:00:00").getTime()) / 86400000)) : 0;
@@ -125,7 +118,7 @@ function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
   for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey", "sys"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
-  sysRec(); /* sistemi, check del mattino e revisioni: gym-sistemi.js */
+  sysRec(); /* sistemi, check del mattino e della sera, revisioni: gym-sistemi.js */
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -207,8 +200,6 @@ function bindBack() { $("#back")?.addEventListener("click", () => history.length
 function route() {
   const h = (location.hash || "#piano").slice(1);
   window.scrollTo(0, 0); document.body.classList.toggle("focus", h === "sessione");
-  const sez = h.startsWith("fey-") ? "feynman" : h.startsWith("tut-") ? "tutor" : h.startsWith("r-") ? "reticolo" : h.startsWith("sis-") ? "sistemi" : h;
-  setTone(PAGE_TONE[sez]);
   if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "piano" : "biblioteca"); return renderModel(BY[view.slug]); }
   if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
@@ -225,6 +216,7 @@ function route() {
   if (h === "sistemi") { view.name = h; setTab("piano"); return renderSistemi(); }
   if (h.startsWith("sis-")) { view.name = "sistemi"; setTab("piano"); return renderSisForm(h.slice(4)); }
   if (h === "mattino") { view.name = h; setTab("piano"); return renderMattino(); }
+  if (h === "sera") { view.name = h; setTab("piano"); return renderSera(true); }
   if (h === "revisione") { view.name = h; setTab("piano"); return renderRevisione(true); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -241,16 +233,17 @@ function renderProgress() {
   setTop();
   const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue(); const ms = mastery();
   const plan = planOrder(); const next = plan.filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
-  const bar = ([l, tot, d, c = ""]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar ${c}"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
+  const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
   app.innerHTML = `<div class="stack">
     <h1>Progressi</h1>
-    <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>${done ? "" : `<div class="row"><a class="btn primary" href="#piano">Inizia da Oggi</a><span class="small muted">Bastano 10 minuti.</span></div>`}
+    <p class="muted">Hai completato ${done} ${done === 1 ? "modello" : "modelli"} su ${MODELS.length}.</p>${done ? "" : `<div class="row"><a class="btn primary" href="#piano">Inizia da Oggi</a><span class="small muted">Basta la sessione di oggi: circa 10 minuti.</span></div>`}
   </div>
   <section class="block" style="margin-top:14px">
     <h2>Padronanza</h2>
-    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta", "c-blue"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila", "c-violet"],
-      ["Usati nella vita", ms.used, "missione o caso reale", "c-green"], ["Padroneggiati", ms.mastered, "ricordati e usati", "c-amber"]].map(([l, n, d, c]) =>
-      `<div class="${c}"><strong>${n}</strong><span>${l}</span><small>${d}</small></div>`).join("")}</div>
+    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila"],
+      ["Usati nella vita", ms.used, "missione o caso reale"], ["Padroneggiati", ms.mastered, "ricordati e usati"]].map(([l, n, d]) =>
+      `<div><strong>${n}</strong><span>${l}</span><small class="muted">${d}</small></div>`).join("")}</div>
+    <p class="small muted">Un modello è davvero tuo quando lo ricordi anche a settimane di distanza e l'hai usato almeno una volta nella vita vera.</p>
     <div class="row"><a class="btn" href="#regole">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a></div>
   </section>
   ${sysProgressHTML()}
@@ -260,7 +253,7 @@ function renderProgress() {
       ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
       ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
       ["Visti nelle flashcard", MODELS.length, Object.keys(S.fc.visti || {}).filter((k) => BY[k]).length]].map(bar).join("")}</div>
-    <p class="small muted">Prima gli essenziali, poi i frequenti, poi i meno frequenti. I ${lvCount("r")} rari li trovi nelle flashcard.</p>
+    <p class="small muted">Nel piano studi a fondo gli essenziali, poi i frequenti, poi i meno frequenti. I ${lvCount("r")} rari li incontri nelle flashcard.</p>
   </section>
   <section class="block">
     <h2>Ripasso</h2>
@@ -272,7 +265,7 @@ function renderProgress() {
   </section>
   ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `Percorso ${plan.indexOf(x) + 1} di ${plan.length} · ${SHORT[x.cat]}`)).join("")}</div></section>` : ""}
   <section class="block"><h2>Per area</h2>
-    <div class="cats">${Object.keys(CATS).map((c) => bar([`<i class="cdot ${TONE[c]}"></i>${esc(CATS[c])}`, MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length, TONE[c]])).join("")}</div>
+    <div class="cats">${Object.keys(CATS).map((c) => bar([esc(CATS[c]), MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length])).join("")}</div>
   </section>`;
 }
 
@@ -285,7 +278,7 @@ function itemHTML(m, eyebrow) {
     e ? `<span class="pill">Esercizi ${e}/3</span>` : "",
     q ? `<span class="pill">Quiz ${q.score}/${q.total}</span>` : "",
   ].join("");
-  return `<a class="item ${tone(m)}" href="#m-${m.slug}">
+  return `<a class="item" href="#m-${m.slug}">
     <span class="eyebrow">${esc(eyebrow || CATS[m.cat])}</span>
     <h3>${esc(m.title)}</h3>
     <p>${esc(m.tag)}</p>
@@ -299,16 +292,17 @@ function renderLibrary() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
-    <p class="muted">${MODELS.length} modelli, anche senza internet.</p>
+    <p class="muted">${MODELS.length} modelli, ognuno con idea, esempi, esercizi e quiz. Funzionano anche senza internet.</p>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <div class="tools" role="group" aria-label="Strumenti">
-      <a class="tile c-blue" href="#atlante"><strong>Atlante visivo</strong><small>${DIAG.length} diagrammi</small></a>
-      <a class="tile c-orange" href="#palestra"><strong>Palestra</strong><small>${GYM_EX.length} esercizi</small></a>
-      <a class="tile c-teal" href="#reticolo"><strong>Reticolo</strong><small>${retFmt(RET_N)} legami</small></a>
-      <a class="tile c-violet" href="#feynman"><strong>Feynman</strong><small>Spiegalo con parole tue</small></a>
-      <a class="tile c-pink" href="#tutor"><strong>Tutor</strong><small>Ti fa domande</small></a>
-      <a class="tile c-green" href="#percorso"><strong>Parti da zero</strong><small>La prima settimana</small></a>
+      <a class="btn small" href="#atlante">Atlante visivo · ${DIAG.length}</a>
+      <a class="btn small" href="#palestra">Palestra · ${GYM_EX.length}</a>
+      <a class="btn small" href="#reticolo">Reticolo · ${retFmt(RET_N)}</a>
+      <a class="btn small" href="#feynman">Laboratorio Feynman</a>
+      <a class="btn small" href="#tutor">Tutor socratico</a>
+      <a class="btn small" href="#percorso">Per chi parte da zero</a>
     </div>
+    <p class="small muted">Atlante: diagrammi e simulatori. Palestra: esercizi e casi. Reticolo: i collegamenti tra i modelli. Laboratorio Feynman e Tutor socratico: spiegare e farsi interrogare.</p>
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
       <button data-uso="" aria-pressed="${!filter.uso}">Tutti · ${MODELS.length}</button>
@@ -317,7 +311,7 @@ function renderLibrary() {
     <details class="more"${filter.cat || filter.lv || filter.stato ? " open" : ""}><summary>Altri filtri</summary>
     <div class="chips" role="group" aria-label="Filtra per area">
       <button data-cat="" aria-pressed="${!filter.cat}">Ogni area</button>
-      ${Object.keys(CATS).map((c) => `<button class="tc ${TONE[c]}" data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
+      ${Object.keys(CATS).map((c) => `<button data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
     </div>
     <div class="chips" role="group" aria-label="Filtra per frequenza d'uso">
       ${[["", "Ogni frequenza"], ...Object.entries(LV).map(([k, l]) => [k, `${l} · ${lvCount(k)}`])].map(([v, l]) => `<button data-lv="${v}" aria-pressed="${filter.lv === v}">${l}</button>`).join("")}
@@ -380,9 +374,8 @@ const fold = (title, body, open = false) => `<details class="fold"${open ? " ope
 
 function renderModel(m) {
   const isCur = currentModel()?.slug === m.slug; const done = !!S.done[m.slug];
-  setTone(tone(m));
   setTop(backBtn(),
-    `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--ok);color:var(--paper);border-color:var(--ok)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
+    `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--teal);color:var(--paper);border-color:var(--teal)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
   bindBack();
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
   const eyebrow = isCur ? `In corso · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
@@ -395,9 +388,10 @@ function renderModel(m) {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(m.title)}</h1>
-    ${isCur && !done ? `<div class="note row" style="justify-content:space-between">È il modello di oggi: lo impari con la sessione guidata.<a class="btn primary small" href="#piano">Vai alla sessione</a></div>` : ""}
+    ${isCur && !done ? `<div class="note">Questa è la scheda completa, da consultare quando vuoi. Per impararlo davvero segui la sessione guidata di oggi.<div style="margin-top:10px"><a class="btn primary small" href="#piano">Vai alla sessione di oggi</a></div></div>` : ""}
     ${ruleHTML(m)}
-    <p class="small muted meta-line"><span>Difficoltà ${bolts(m.d)}</span>${m.usi.length ? `<span>Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(", ")}</span>` : ""}</p>
+    <div class="row"><span class="eyebrow">Difficoltà</span> ${bolts(m.d)}</div>
+    <p class="small muted">Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(" · ")}</p>
     <div class="toggle" role="group" aria-label="Livello di lettura">
       <button data-mode="rapida" aria-pressed="${view.mode === "rapida"}">Rapida</button>
       <button data-mode="approfondita" aria-pressed="${view.mode === "approfondita"}">Approfondita</button>
@@ -406,12 +400,12 @@ function renderModel(m) {
     ${atlasFigHTML(m)}<div class="prose" id="reading"></div>${atlasSimHTML(m)}
   </div>
   <section class="block" style="margin-top:18px"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
-  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Uno ogni due giorni." : "Uno al giorno."} Spunta quelli che hai fatto.</p>
+  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Fanne uno ogni due giorni." : "Fanne uno al giorno; se non li finisci, continua anche dopo aver completato il modello."} Spunta quelli che hai fatto.</p>
     <div class="ex-list">${m.ex.map((t, i) => `<label for="ex${i}" class="${ex[i] ? "done" : ""}"><input type="checkbox" id="ex${i}" data-ex="${i}" ${ex[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div></section>
   <section class="block folds">
     ${fold(`Come riconoscerlo · ${m.ri.length} segnali`, m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join(""))}
     ${fold("Domande da farti quando decidi", `<div class="prose"><ul>${m.q.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div><h3 style="margin-top:8px">L'errore da evitare</h3><p class="muted">${esc(m.er)}</p>`)}
-    ${fold("Applicalo a una tua situazione", `<p class="muted">Una decisione o un problema vero: rispondi alle domande del modello. Finisce nel tuo diario.</p>
+    ${fold("Applicalo a una tua situazione", `<p class="muted">Scrivi una decisione o un problema reale e rispondi alle domande del modello. La scheda finisce nel tuo diario.</p>
       <div class="sheet">
         <label class="field" for="wsSit">La situazione<textarea id="wsSit" placeholder="Es. Devo decidere se accettare un lavoro che paga di più ma è lontano da casa."></textarea></label>
         ${m.q.map((d, i) => `<label class="field" for="wsQ${i}">${esc(d)}<textarea id="wsQ${i}" style="min-height:70px"></textarea></label>`).join("")}
@@ -419,12 +413,12 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
-    ${fold("Mettilo alla prova", `<p class="small muted">Spiegalo con parole tue, o fatti fare domande.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
+    ${fold("Mettilo alla prova", `<p class="small muted">Due modi per capirlo davvero: spiegarlo con parole tue, o farti interrogare passo passo.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
     ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}
     ${fold("Altri modelli di quest'area", `<div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div>`)}
-    ${fold("Come si collega", `<p class="small muted">${retDeg(m.slug)} modelli collegati.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div>`)}
+    ${fold("Come si collega", `<p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div>`)}
   </section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
@@ -492,7 +486,7 @@ function bindEntryDelete(redraw) {
 
 /* Ripasso: prima quelli in scadenza oggi, uno alla volta; altrimenti allenamento libero. */
 function renderReview() {
-  setTop(backBtn()); bindBack(); setTone("");
+  setTop(backBtn()); bindBack();
   const due = dueList();
   if (due.length) return reviewStep(due, 0, 0);
   const pool = studiedPool();
@@ -501,7 +495,9 @@ function renderReview() {
   const nd = nextDue();
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">Allenamento libero</span><h1>Quale modello?</h1>
-    <p class="muted">Cinque situazioni: riconosci il modello che ti aiuta.${nd ? ` Prossimo ripasso: ${esc(fmtDate(nd))}.` : ""}</p>
+    <p class="muted">Cinque situazioni reali: riconosci quale modello ti aiuta.
+      ${pool.length >= 3 ? `Le situazioni vengono dai ${pool.length} modelli che hai studiato.` : "Finché non hai studiato almeno 3 modelli, le situazioni vengono dai modelli essenziali."}
+      ${nd ? `Il prossimo ripasso programmato è il ${esc(fmtDate(nd))}.` : ""}</p>
   </div>
   <section class="block" style="margin-top:14px">${quizHTML(picks, "r:")}<p class="small muted" id="revScore"></p>
     <div><button class="primary" id="again">Altre cinque situazioni</button></div></section>`;
@@ -511,24 +507,24 @@ function renderReview() {
 function reviewStep(queue, idx, score) {
   window.scrollTo(0, 0);
   if (idx >= queue.length) {
-    const nd = nextDue(); setTone("");
+    const nd = nextDue();
     app.innerHTML = `<div class="stack"><span class="eyebrow">Ripasso di oggi</span><h1>Fatto: ${score} su ${queue.length}</h1>
       <p class="muted">I modelli che hai ricordato torneranno tra più giorni; quelli sbagliati domani.${nd ? ` Prossimo ripasso: ${esc(fmtDate(nd))}.` : ""}</p>
       <div class="row"><a class="btn primary" href="#piano">Torna al piano</a><button id="free">Allenamento libero</button></div></div>`;
     $("#free").addEventListener("click", renderReview);
     return;
   }
-  const m = BY[queue[idx]]; const r = S.rev[m.slug]; const qs = reviewQuestions(m); const qq = qs[(r.n || 0) % qs.length]; setTone(tone(m));
+  const m = BY[queue[idx]]; const r = S.rev[m.slug]; const qs = reviewQuestions(m); const qq = qs[(r.n || 0) % qs.length];
   const item = [{ m, q: qq.q, i: qq.i }]; const which = qq.kind === "which";
   const head = `<span class="eyebrow">Ripasso di oggi · ${idx + 1} di ${queue.length}</span>
     <div class="bar"><i style="width:${Math.round(idx / queue.length * 100)}%"></i></div>`;
   const tail = `<div class="row" id="nextRow" hidden><button class="primary" id="next">${idx + 1 < queue.length ? "Avanti" : "Fine"}</button><a class="btn" href="#m-${m.slug}">Rileggi la scheda</a></div>`;
   app.innerHTML = which
-    ? `<div class="stack">${head}<h1>Quale modello?</h1><p class="muted">Riconosci il modello che ti aiuta.</p></div>
+    ? `<div class="stack">${head}<h1>Quale modello?</h1><p class="muted">Leggi la situazione e riconosci il modello che ti aiuta.</p></div>
        <section class="block" style="margin-top:14px">${quizHTML(item, "")}${tail}</section>`
     : `<div class="stack">${head}<h1>${esc(m.title)}</h1>
       <div class="sheet" id="recall">
-        <p><strong>Prima prova a ricordare.</strong> Cosa dice questo modello? Bastano due righe.</p>
+        <p><strong>Prima prova a ricordare.</strong> Scrivi con parole tue cosa dice questo modello e dove l'hai visto in azione. Anche due righe bastano.</p>
         <textarea id="recallText" aria-label="Cosa ricordo di questo modello" style="min-height:80px"></textarea>
         <div><button id="show">Confronta con la scheda</button></div>
       </div></div>
@@ -581,8 +577,8 @@ function renderDecision() {
   const d = decision.id === "auto" ? { id: "auto", label: "Suggeriti dalle tue parole", models: decision.auto.map((s) => BY[s]).filter(Boolean) }
     : DECISIONS.find((x) => x.id === decision.id);
   app.innerHTML = `<div class="stack">
-    <h1>Ho una decisione da prendere</h1>
-    <p class="muted">Descrivi la situazione o scegli il tipo di problema: ZO ti suggerisce i modelli e le domande da farti.</p>
+    <span class="eyebrow">Ho una decisione da prendere</span><h1>Quali modelli mi aiutano?</h1>
+    <p class="muted">Descrivi la situazione oppure scegli il tipo di problema. ZO ti suggerisce i modelli adatti e le domande da farti.</p>
     <label class="field" for="decText">La tua situazione (facoltativo)<textarea id="decText" placeholder="Es. Non so se accettare un nuovo lavoro che paga di più ma è lontano da casa.">${esc(decision.text)}</textarea></label>
     <div><button class="primary" id="decGuess">Suggerisci i modelli</button></div>
     <div class="field"><span>Oppure scegli il tipo di problema</span>
@@ -593,7 +589,7 @@ function renderDecision() {
   if (d) {
     out.innerHTML = `<section class="block" style="margin-top:18px">
       <span class="eyebrow">${esc(d.label)}</span><h2>Modelli da usare</h2>
-      <div class="stack">${d.models.map((m) => `<article class="entry ${tone(m)}">
+      <div class="stack">${d.models.map((m) => `<article class="entry">
         <span class="eyebrow">${esc(SHORT[m.cat])}</span>
         <h3><a href="#m-${m.slug}" style="color:inherit">${esc(m.title)}</a></h3>
         <p class="muted">${esc(m.tag)}</p>
@@ -601,7 +597,7 @@ function renderDecision() {
       </article>`).join("")}</div>
     </section>
     <section class="block"><h2>Le tue risposte</h2>
-      <p class="muted">Rispondi alle domande più utili. La decisione finisce nel diario.</p>
+      <p class="muted">Rispondi alle domande che ti sembrano più utili. Salvando, la decisione finisce nel diario con i modelli usati.</p>
       <label class="field" for="decNotes">Cosa mi fanno vedere questi modelli<textarea id="decNotes"></textarea></label>
       <label class="field" for="decAct">Cosa farò, in concreto<textarea id="decAct" style="min-height:70px" placeholder="Il primo passo e quando lo faccio"></textarea></label>
       <div><button class="primary" id="decSave">Salva nel diario</button></div></section>`;
@@ -667,21 +663,22 @@ function renderFlash() {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}</span>
     <h1>Flashcard</h1>
-    <p class="muted">Un modello per oggi e ${FC_PER_DAY} carte veloci. Il ripasso programmato è in Oggi.</p>
+    <p class="muted">Un modello da tenere in mente oggi e ${FC_PER_DAY} carte per un ripasso veloce. Il ripasso programmato è in Oggi.</p>
   </div>
   <section class="block" style="margin-top:14px">
-    <div class="hero ${tone(m)}">
+    <div class="hero">
       <span class="eyebrow">Modello del giorno · ${esc(SHORT[m.cat])}</span>
       <h1>${esc(m.title)}</h1>
       <p style="font-size:1.1rem">${esc(m.tag)}</p>
-      <p><strong>Da tenere in mente oggi:</strong> ${esc(m.q[0])}</p>
-      <div class="row"><a class="btn" href="#m-${m.slug}">Leggi la scheda</a></div>
+      <p><strong style="color:#fff">Da tenere in mente oggi:</strong> ${esc(m.q[0])}</p>
+      <p class="small">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>
+      <div class="row"><a class="btn" href="#m-${m.slug}" style="background:#fff;color:#0f4c4a;border-color:#fff">Leggi la scheda completa</a></div>
     </div>
   </section>
   <section class="block">
     <div class="row" style="justify-content:space-between"><h2>Ripasso veloce</h2><span class="muted small" id="fcCount"></span></div>
     <div id="fcCard"></div>
-    <p class="small muted">Le carte «Non lo sapevo» tornano domani.${cycleLeft ? ` In questo giro ne mancano ${cycleLeft}.` : ""}</p>
+    <p class="small muted">Le carte girano tra tutti i ${MODELS.length} modelli in ordine casuale${cycleLeft ? `: in questo giro ne mancano ${cycleLeft}` : ""}. Quelle segnate «Non lo sapevo» tornano domani.</p>
   </section>
   <section class="block">
     <div class="sheet" id="fcEvening">
@@ -714,13 +711,13 @@ function drawCard() {
   }
   const m = BY[f.deck[f.idx]]; const prev = f.res[m.slug];
   box.innerHTML = `<div class="fc-dots" aria-hidden="true">${f.deck.map((s, i) => `<i class="${f.res[s] ? "r-" + f.res[s] : ""}${i === f.idx ? " cur" : ""}"></i>`).join("")}</div>
-    <div class="fc-card ${tone(m)}${f.flip ? " back" : ""}" id="fcFace">
+    <div class="fc-card${f.flip ? " back" : ""}" id="fcFace">
       <span class="eyebrow">Carta ${f.idx + 1} di ${total} · ${esc(SHORT[m.cat])}</span>
       <h2 style="font-size:1.8rem">${esc(m.title)}</h2>
       ${f.flip ? `<p style="font-size:1.1rem">${esc(m.tag)}</p>
         <p><strong>Domanda chiave:</strong> ${esc(m.q[0])}</p>
         <p class="small muted">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>`
-        : `<p class="muted">Cosa dice questo modello? Dillo a mente, con un esempio tuo. Poi gira la carta.</p>`}
+        : `<p class="muted">Cosa dice questo modello? Prova a dirlo a voce o a mente, con un esempio tuo. Poi gira la carta.</p>`}
     </div>
     ${f.flip ? `<div class="fc-rate">
         <button data-r="no" class="${prev === "no" ? "sel" : ""}">Non lo sapevo</button>
@@ -741,8 +738,8 @@ function renderJournal() {
   setTop(backBtn()); bindBack();
   const draw = () => {
     const list = S.journal.slice().reverse();
-    app.innerHTML = `<div class="stack"><h1>Il mio diario</h1>
-      <p class="muted">${list.length ? `${list.length} ${list.length === 1 ? "nota" : "note"}.` : "Qui trovi le note, le applicazioni e le decisioni che salvi."}</p>
+    app.innerHTML = `<div class="stack"><span class="eyebrow">Diario</span><h1>Il mio diario</h1>
+      <p class="muted">${list.length ? `${list.length} note e schede di applicazione.` : "Qui compaiono le note, le schede “Applicalo a una tua situazione” e le decisioni che salvi."}</p>
       <div class="stack">${list.map(entryHTML).join("")}</div></div>`;
     bindEntryDelete(draw);
   };
@@ -762,7 +759,7 @@ function renderSettings() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Opzioni</h1>
-    <p class="muted">Senza account e senza internet: tutto resta su questo dispositivo.</p>
+    <p class="muted">ZO funziona senza internet e senza account. Progressi, esercizi e diario restano salvati in questo browser, su questo dispositivo.</p>
   </div>
   <section class="block" style="margin-top:14px">
     <label class="field" for="pNome">Come ti chiami<input type="text" id="pNome" value="${esc(S.nome)}" autocomplete="given-name"></label>
@@ -777,21 +774,21 @@ function renderSettings() {
          ["casuale", "In ordine casuale", "Un ordine mescolato una volta e poi fisso."]].map(([v, t, d]) =>
         `<label for="ord-${v}"><input type="radio" name="ord" id="ord-${v}" value="${v}" ${S.order === v ? "checked" : ""}><span><strong>${t}</strong>${v === "essenziale" ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
-    <p class="small muted">Cambiare ordine non tocca i modelli già fatti né quello in corso.</p>
+    <p class="small muted">Cambiare ordine non tocca i modelli completati né quello in corso. I ${lvCount("r")} modelli rari non entrano nel percorso: li incontri nelle flashcard e puoi studiarli quando vuoi dalla Biblioteca.</p>
   </section>
   <section class="block">
     <h2>Ritmo</h2>
     <div class="radios">
       ${[[1, "1 modello a settimana", "7 giorni per ogni modello. Il più tranquillo."],
          [2, "2 modelli a settimana", "Circa 4 giorni per ogni modello."],
-         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 10 minuti al giorno."]].map(([v, t, d]) =>
+         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 10 minuti al giorno. Gli essenziali in circa 10 settimane."]].map(([v, t, d]) =>
         `<label for="rit-${v}"><input type="radio" name="rit" id="rit-${v}" value="${v}" ${S.ritmo === v ? "checked" : ""}><span><strong>${t}</strong>${v === 3 ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
   </section>
   <section class="block">
     <details class="fold"><summary><h2>Usa ZO su un altro dispositivo</h2></summary><div class="fold-body">
-    <p class="muted">Premi «Copia i miei dati». Sull'altro dispositivo apri Opzioni, incolla il codice qui sotto e premi «Carica i dati incollati».</p>
-    <p class="small muted">Ogni copia di ZO (ogni link o file diverso) salva i progressi per conto suo.</p>
+    <p class="muted">I progressi restano in questo browser. Per portarli altrove: premi «Copia i miei dati», poi sull'altro dispositivo apri Opzioni, incolla il codice qui sotto e premi «Carica i dati incollati».</p>
+    <p class="small muted">Ogni copia di ZO (per esempio ogni link o file diverso) salva i progressi per conto suo: se ne apri una diversa, i progressi non compaiono finché non carichi il codice.</p>
     <div class="row"><button id="exportBtn">Copia i miei dati</button></div>
     <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:1rem"></textarea>
     <div class="row"><button id="importBtn">Carica i dati incollati</button></div>
@@ -799,7 +796,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli fatti, esercizi, Palestra, quiz, ripasso e giorni di fila. Il diario, le tue regole e i tuoi sistemi restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario, le tue regole e i tuoi sistemi restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });

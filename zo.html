@@ -2,90 +2,47 @@
 <meta name="claude:search" content="App offline in italiano per imparare 465 modelli mentali, con spiegazioni, storie, esercizi e casi. Ogni modello ha un diagramma dell'Atlante visivo e, per molti, un simulatore da muovere con i cursori. Il Reticolo mentale collega i modelli tra loro con 12 percorsi di sei passi tra più aree.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Design semplice: pagina bianca, testo e pulsanti neri, e un colore per ogni area e per ogni sezione.
-   Una colonna e una barra in basso con cinque posti: Oggi, Flashcard, Biblioteca, Progressi, Opzioni.
-   I colori: --k-<nome> è il colore pieno (ci va sopra il testo bianco), -s il fondo tenue,
-   -i il testo sul fondo tenue, -t il testo colorato sulla pagina. Le classi c-<nome> li passano
-   alle parti della pagina come --c, --cs, --ci, --ct (e --c2, --c2s per il secondo colore dei diagrammi). */
+/* Layout: a pocket field guide. One column, a card per model, a bottom bar with four places:
+   the plan (where you are on the 87-model path), this week's model, the full index, and you. */
 :root {
-  --bg: #ffffff;
+  --bg: #eef3f2;
   --paper: #ffffff;
-  --soft: #f4f4f5;
-  --ink: #111111;
-  --muted: #5f5f66;
-  --line: #e4e4e7;
-  --teal: #111111;
-  --teal-soft: #f4f4f5;
-  --orange: #c2410c;
-  --orange-soft: #ffedd5;
-  --ok: #15803d;
-  --bad: #b91c1c;
-  --solid: #111111;
-  --on-solid: #ffffff;
-  --logo-o: #f97316;
-  --on-t: #ffffff;
-  --f-display: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #13201f;
+  --muted: #586a68;
+  --line: #d5dfdd;
+  --teal: #0f4c4a;
+  --teal-soft: #dcece9;
+  --orange: #aa4719;
+  --orange-soft: #fbe5d8;
+  --ok: #2c7a45;
+  --bad: #b23a2e;
+  --f-display: "Newsreader", Georgia, "Times New Roman", serif;
   --f-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r: 14px;
-  --k-blue: #1d4ed8; --k-blue-s: #dbeafe; --k-blue-i: #1e3a8a; --k-blue-t: #1d4ed8;
-  --k-green: #15803d; --k-green-s: #dcfce7; --k-green-i: #14532d; --k-green-t: #15803d;
-  --k-orange: #c2410c; --k-orange-s: #ffedd5; --k-orange-i: #7c2d12; --k-orange-t: #c2410c;
-  --k-violet: #6d28d9; --k-violet-s: #ede9fe; --k-violet-i: #4c1d95; --k-violet-t: #6d28d9;
-  --k-pink: #be185d; --k-pink-s: #fce7f3; --k-pink-i: #831843; --k-pink-t: #be185d;
-  --k-amber: #b45309; --k-amber-s: #fef3c7; --k-amber-i: #78350f; --k-amber-t: #b45309;
-  --k-teal: #0f766e; --k-teal-s: #ccfbf1; --k-teal-i: #134e4a; --k-teal-t: #0f766e;
-  --k-red: #b91c1c; --k-red-s: #fee2e2; --k-red-i: #7f1d1d; --k-red-t: #b91c1c;
-  --k-indigo: #4338ca; --k-indigo-s: #e0e7ff; --k-indigo-i: #312e81; --k-indigo-t: #4338ca;
-  --k-gray: #3f3f46; --k-gray-s: #f4f4f5; --k-gray-i: #18181b; --k-gray-t: #3f3f46;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0b0b0c; --paper: #161618; --soft: #222226; --ink: #f4f4f5; --muted: #a1a1aa; --line: #2e2e33;
-  --teal: #f4f4f5; --teal-soft: #222226; --orange: #fb923c; --orange-soft: #431407; --ok: #4ade80; --bad: #f87171;
-  --solid: #f4f4f5; --on-solid: #111111; --logo-o: #c2410c; --on-t: #0b0b0c; --k-gray: #71717a;
-  --k-blue-s: #172554; --k-blue-i: #bfdbfe; --k-blue-t: #60a5fa; --k-green-s: #052e16; --k-green-i: #bbf7d0; --k-green-t: #4ade80;
-  --k-orange-s: #431407; --k-orange-i: #fed7aa; --k-orange-t: #fb923c; --k-violet-s: #2e1065; --k-violet-i: #ddd6fe; --k-violet-t: #a78bfa;
-  --k-pink-s: #500724; --k-pink-i: #fbcfe8; --k-pink-t: #f472b6; --k-amber-s: #451a03; --k-amber-i: #fde68a; --k-amber-t: #fbbf24;
-  --k-teal-s: #042f2e; --k-teal-i: #99f6e4; --k-teal-t: #2dd4bf; --k-red-s: #450a0a; --k-red-i: #fecaca; --k-red-t: #f87171;
-  --k-indigo-s: #1e1b4b; --k-indigo-i: #c7d2fe; --k-indigo-t: #818cf8; --k-gray-s: #27272a; --k-gray-i: #e4e4e7; --k-gray-t: #a1a1aa;
-  color-scheme: dark } }
+  --bg: #0c1514; --paper: #142120; --ink: #e2ebe9; --muted: #95a8a5; --line: #263936;
+  --teal: #62c2b7; --teal-soft: #17302d; --orange: #f08a54; --orange-soft: #3a2316;
+  --ok: #7fd197; --bad: #f08a80; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0b0b0c; --paper: #161618; --soft: #222226; --ink: #f4f4f5; --muted: #a1a1aa; --line: #2e2e33;
-  --teal: #f4f4f5; --teal-soft: #222226; --orange: #fb923c; --orange-soft: #431407; --ok: #4ade80; --bad: #f87171;
-  --solid: #f4f4f5; --on-solid: #111111; --logo-o: #c2410c; --on-t: #0b0b0c; --k-gray: #71717a;
-  --k-blue-s: #172554; --k-blue-i: #bfdbfe; --k-blue-t: #60a5fa; --k-green-s: #052e16; --k-green-i: #bbf7d0; --k-green-t: #4ade80;
-  --k-orange-s: #431407; --k-orange-i: #fed7aa; --k-orange-t: #fb923c; --k-violet-s: #2e1065; --k-violet-i: #ddd6fe; --k-violet-t: #a78bfa;
-  --k-pink-s: #500724; --k-pink-i: #fbcfe8; --k-pink-t: #f472b6; --k-amber-s: #451a03; --k-amber-i: #fde68a; --k-amber-t: #fbbf24;
-  --k-teal-s: #042f2e; --k-teal-i: #99f6e4; --k-teal-t: #2dd4bf; --k-red-s: #450a0a; --k-red-i: #fecaca; --k-red-t: #f87171;
-  --k-indigo-s: #1e1b4b; --k-indigo-i: #c7d2fe; --k-indigo-t: #818cf8; --k-gray-s: #27272a; --k-gray-i: #e4e4e7; --k-gray-t: #a1a1aa;
-  color-scheme: dark }
-/* Le aree e le sezioni: Ragionamento blu, Fisica rosso, Evoluzione verde, Sistemi verde acqua, Quantità viola,
-   Economia ambra, Comunicazione rosa, Lavoro indaco, Apprendimento arancio (vedi TONE in app.js). */
-.c-blue { --c: var(--k-blue); --cs: var(--k-blue-s); --ci: var(--k-blue-i); --ct: var(--k-blue-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-green { --c: var(--k-green); --cs: var(--k-green-s); --ci: var(--k-green-i); --ct: var(--k-green-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-orange { --c: var(--k-orange); --cs: var(--k-orange-s); --ci: var(--k-orange-i); --ct: var(--k-orange-t); --c2: var(--k-blue-t); --c2s: var(--k-blue-s) }
-.c-violet { --c: var(--k-violet); --cs: var(--k-violet-s); --ci: var(--k-violet-i); --ct: var(--k-violet-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-pink { --c: var(--k-pink); --cs: var(--k-pink-s); --ci: var(--k-pink-i); --ct: var(--k-pink-t); --c2: var(--k-blue-t); --c2s: var(--k-blue-s) }
-.c-amber { --c: var(--k-amber); --cs: var(--k-amber-s); --ci: var(--k-amber-i); --ct: var(--k-amber-t); --c2: var(--k-blue-t); --c2s: var(--k-blue-s) }
-.c-teal { --c: var(--k-teal); --cs: var(--k-teal-s); --ci: var(--k-teal-i); --ct: var(--k-teal-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-red { --c: var(--k-red); --cs: var(--k-red-s); --ci: var(--k-red-i); --ct: var(--k-red-t); --c2: var(--k-blue-t); --c2s: var(--k-blue-s) }
-.c-indigo { --c: var(--k-indigo); --cs: var(--k-indigo-s); --ci: var(--k-indigo-i); --ct: var(--k-indigo-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-gray { --c: var(--k-gray); --cs: var(--k-gray-s); --ci: var(--k-gray-i); --ct: var(--k-gray-t); --c2: var(--k-orange-t); --c2s: var(--k-orange-s) }
-.c-blue, .c-green, .c-orange, .c-violet, .c-pink, .c-amber, .c-teal, .c-red, .c-indigo, .c-gray { --con: #ffffff }
+  --bg: #0c1514; --paper: #142120; --ink: #e2ebe9; --muted: #95a8a5; --line: #263936;
+  --teal: #62c2b7; --teal-soft: #17302d; --orange: #f08a54; --orange-soft: #3a2316;
+  --ok: #7fd197; --bad: #f08a80; color-scheme: dark }
 
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--f-ui); margin: 0 }
 .wrap { max-width: 680px; margin: 0 auto; padding-block: 12px 120px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 700; margin: 0; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance }
-h1 { font-size: clamp(1.85rem, 6.5vw, 2.35rem); letter-spacing: -.025em }
-h2 { font-size: 1.35rem }
-h3 { font-size: 1.1rem }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; line-height: 1.15; text-wrap: balance }
+h1 { font-size: clamp(2rem, 7vw, 2.6rem); letter-spacing: -.01em }
+h2 { font-size: 1.5rem }
+h3 { font-size: 1.15rem }
 p { margin: 0 }
 a { color: var(--teal) }
-.eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ct, var(--muted)) }
+.eyebrow { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange) }
 .muted { color: var(--muted) }
 .small { font-size: .88rem }
 .stack { display: flex; flex-direction: column; gap: 14px }
@@ -94,13 +51,14 @@ section.block { display: flex; flex-direction: column; gap: 12px; padding-block:
 
 button, .btn { font: 600 .95rem var(--f-ui); border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper);
   color: var(--ink); padding: .6rem 1.1rem; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; text-decoration: none }
-button:hover, .btn:hover { border-color: var(--teal) }
+button:hover { border-color: var(--teal) }
 button:disabled { opacity: .55; cursor: default }
 button.primary, .btn.primary { background: var(--teal); border-color: var(--teal); color: var(--paper) }
+.small { font-size: .88rem }
 button.small, .btn.small { padding: .4rem .8rem }
 button.ghost { background: transparent; border-color: transparent; padding-inline: .5rem }
-button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, .item:focus-visible { outline: 2px solid var(--k-blue-t); outline-offset: 2px }
-input[type=text], input[type=search], textarea, select { width: 100%; font: 400 1rem var(--f-ui); color: var(--ink); background: var(--paper);
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, .item:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px }
+input[type=text], input[type=search], textarea { width: 100%; font: 400 1rem var(--f-ui); color: var(--ink); background: var(--paper);
   border: 1.5px solid var(--line); border-radius: 12px; padding: .7rem .85rem }
 textarea { min-height: 96px; resize: vertical }
 label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .92rem }
@@ -108,11 +66,11 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600;
 /* top bar */
 .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 8px 14px }
 .top .left { justify-self: start } .top .right { justify-self: end }
-.logo { display: inline-flex; align-items: center; gap: 10px; font: 800 1.5rem var(--f-ui); letter-spacing: .02em; color: var(--ink); text-decoration: none }
-.mark { width: 38px; height: 38px; border-radius: 10px; background: var(--ink); display: grid; place-items: center; position: relative;
-  color: var(--bg); font: 800 1.05rem var(--f-ui); letter-spacing: -.02em }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.6rem var(--f-ui); letter-spacing: .02em; color: var(--ink); text-decoration: none }
+.mark { width: 40px; height: 40px; border-radius: 10px; background: var(--teal); display: grid; place-items: center; position: relative;
+  color: #fff; font: 800 1.05rem var(--f-ui); letter-spacing: -.02em }
 .mark span { display: inline-block }
-.mark .o { width: 17px; height: 17px; border-radius: 50%; border: 3.5px solid var(--logo-o); margin-left: 1px; vertical-align: -2px }
+.mark .o { width: 17px; height: 17px; border-radius: 50%; border: 3.5px solid #f08a54; margin-left: 1px; vertical-align: -2px }
 .iconbtn { width: 44px; height: 44px; border-radius: 50%; padding: 0; justify-content: center }
 
 /* bottom nav */
@@ -126,32 +84,32 @@ nav.tabs a svg { width: 24px; height: 24px; padding: 3px; border-radius: 999px; 
 nav.tabs a[aria-current="page"] { color: var(--ink) }
 nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--paper) }
 
-/* Oggi: il riquadro grande ha il colore dell'area del modello */
-.hero { background: var(--c, var(--solid)); color: var(--con, var(--on-solid)); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px }
-.hero .eyebrow, .hero h1, .hero p, .hero strong { color: inherit }
-.hero button, .hero .btn { background: var(--con, var(--on-solid)); color: var(--c, var(--solid)); border-color: transparent }
-.hero-steps { font-weight: 600 }
+/* plan */
+.hero { background: #0f4c4a; color: #fff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px }
+.hero .eyebrow { color: #ffb48a }
+.hero h1 { color: #fff }
+.hero p { color: #d7ecea }
+.hero button { background: #fff; color: #0f4c4a; border-color: #fff }
+.hero button.alt { background: transparent; color: #fff; border-color: rgba(255,255,255,.45) }
 .days { display: flex; gap: 6px }
-.days i { flex: 1; height: 6px; border-radius: 3px; background: currentColor; opacity: .3 }
-.days i.on { opacity: 1 }
-.bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden }
-.bar > i { display: block; height: 100%; background: var(--ct, var(--ink)); border-radius: 4px }
+.days i { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.22) }
+.days i.on { background: #ffb48a }
+.bar { height: 8px; background: var(--teal-soft); border-radius: 4px; overflow: hidden }
+.bar > i { display: block; height: 100%; background: var(--teal); border-radius: 4px }
 .cats { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; font-size: .9rem }
-.cats .bar { grid-column: 1 / -1; height: 6px; margin-top: -4px }
+.cats .bar { grid-column: 1 / -1; height: 5px; margin-top: -4px }
 .cats span:nth-child(3n+2) { font-variant-numeric: tabular-nums; color: var(--muted) }
 
 /* list items */
 .list { display: flex; flex-direction: column }
-.item { display: flex; flex-direction: column; gap: 6px; padding: 16px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer }
-.item:hover h3 { color: var(--ct, var(--ink)) }
-.item h3 { font-size: 1.2rem }
+.item { display: flex; flex-direction: column; gap: 6px; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer }
+.item:hover h3 { color: var(--teal) }
+.item h3 { font-size: 1.45rem }
 .item p { color: var(--muted) }
 .item .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--ink) }
-.item .eyebrow::before, .cdot { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ct, var(--muted)); margin-right: 7px; vertical-align: 0 }
-.pill { font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .15rem .6rem; background: var(--soft); color: var(--ink) }
-.pill.tone { background: var(--cs, var(--soft)); color: var(--ci, var(--ink)) }
-.pill.orange { background: var(--orange-soft); color: var(--k-orange-i) }
-.pill.ok { background: var(--ok); color: var(--paper) }
+.pill { font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .15rem .6rem; background: var(--teal-soft); color: var(--teal) }
+.pill.orange { background: var(--orange-soft); color: var(--orange) }
+.pill.ok { background: var(--teal); color: var(--paper) }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none }
 .chips button { white-space: nowrap; padding: .4rem .85rem; font-size: .85rem }
 .chips.wrap { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0 }
@@ -159,17 +117,15 @@ nav.tabs a[aria-current="page"] svg { background: var(--teal); color: var(--pape
 .more[open] summary { margin-bottom: 8px }
 .more .chips { margin-bottom: 8px }
 .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.chips button.tc[aria-pressed="true"] { background: var(--ct); color: var(--on-t); border-color: var(--ct) }
 
 /* model page */
 .bolts { display: inline-flex; gap: 2px; vertical-align: middle }
-.bolts svg { width: 18px; height: 18px; color: var(--line) }
-.bolts svg.on { color: var(--ct, var(--orange)) }
-.meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px }
-.idea { background: var(--cs, var(--soft)); border-radius: var(--r); padding: 18px 20px; font-size: 1.15rem; line-height: 1.5; font-weight: 500 }
-.toggle { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); border-radius: 999px; padding: 4px }
+.bolts svg { width: 20px; height: 20px; color: var(--line) }
+.bolts svg.on { color: var(--orange) }
+.idea { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; font-size: 1.15rem; line-height: 1.5 }
+.toggle { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px }
 .toggle button { border: 0; background: transparent; justify-content: center }
-.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.toggle button[aria-pressed="true"] { background: var(--orange); color: var(--paper) }
 .prose { display: flex; flex-direction: column; gap: 12px; font-size: 1.05rem; max-width: 65ch }
 .prose h3 { margin-top: 6px }
 .prose ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px }
@@ -182,8 +138,8 @@ details[open] summary::after { content: "−" }
 details > p { padding: 0 4px 16px; color: var(--muted) }
 .ex { display: grid; gap: 10px }
 .ex article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 6px }
-.challenge { background: var(--cs, var(--soft)); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px }
-.challenge .eyebrow { color: var(--ci, var(--ink)) }
+.challenge { background: var(--orange-soft); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px }
+.challenge .eyebrow { color: var(--orange) }
 .quiz { display: flex; flex-direction: column; gap: 18px }
 .q { display: flex; flex-direction: column; gap: 10px }
 .q .opts { display: flex; flex-direction: column; gap: 8px; align-items: flex-start }
@@ -192,15 +148,15 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 .q .opts button.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--paper)) }
 .q .why { font-size: .95rem; color: var(--muted) }
 .answer { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px }
-.turn-user { align-self: flex-end; background: var(--soft); border-radius: var(--r); padding: 10px 14px; max-width: 90% }
+.turn-user { align-self: flex-end; background: var(--teal-soft); border-radius: var(--r); padding: 10px 14px; max-width: 90% }
 .entry { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px }
-.entry .fb { border-left: 3px solid var(--line); padding-left: 10px; color: var(--muted); font-size: .95rem }
+.entry .fb { border-left: 3px solid var(--teal); padding-left: 10px; color: var(--muted); font-size: .95rem }
 .skel { display: flex; flex-direction: column; gap: 10px }
 .skel i { display: block; height: 14px; border-radius: 7px; background: var(--line); animation: pulse 1.4s ease-in-out infinite }
 .skel i:nth-child(2n) { width: 82% } .skel i:nth-child(3n) { width: 64% }
 @keyframes pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .skel i { animation: none } }
-.note { background: var(--soft); color: var(--ink); border-radius: var(--r); padding: 14px 16px; font-size: .95rem }
+.note { background: var(--teal-soft); color: var(--ink); border-radius: var(--r); padding: 14px 16px; font-size: .95rem }
 .links { display: flex; gap: 8px; flex-wrap: wrap }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 30;
   background: var(--ink); color: var(--bg); padding: .7rem 1.1rem; border-radius: 12px; font-weight: 600; max-width: calc(100% - 32px) }
@@ -208,13 +164,11 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 .checks label { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: .35rem .8rem; background: var(--paper); cursor: pointer; font-size: .92rem }
 .radios { display: flex; flex-direction: column; gap: 8px }
 .radios label { display: flex; gap: 10px; align-items: flex-start; background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; cursor: pointer }
-.radios label:has(input:checked) { border-color: var(--ink) }
-.radios input { accent-color: var(--ink) }
 .radios label span { display: flex; flex-direction: column }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .ex-list { display: flex; flex-direction: column; gap: 10px }
 .ex-list label { display: flex; gap: 12px; align-items: flex-start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; cursor: pointer }
-.ex-list input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--c, var(--ink)); flex: none }
+.ex-list input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal); flex: none }
 .ex-list label.done span { color: var(--muted); text-decoration: line-through }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: flex; flex-direction: column; gap: 14px }
 .today { display: grid; gap: 12px }
@@ -222,47 +176,46 @@ details > p { padding: 0 4px 16px; color: var(--muted) }
 .links-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .links-row a { justify-content: center }
 .fc-card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 22px; min-height: 220px; display: flex; flex-direction: column; gap: 12px; justify-content: center }
-.fc-card.back { border-color: var(--ct, var(--ink)); animation: fcflip .25s ease-out }
+.fc-card.back { border-color: var(--teal); animation: fcflip .25s ease-out }
 @keyframes fcflip { from { transform: rotateY(70deg); opacity: .3 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .fc-card.back { animation: none } }
 .fc-rate { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px }
 .fc-rate button { justify-content: center; padding-inline: .4rem; font-size: .85rem; text-align: center }
-.fc-rate button.sel { outline: 2px solid var(--ink); outline-offset: 1px }
+.fc-rate button.sel { outline: 2px solid var(--orange); outline-offset: 1px }
 .fc-dots { display: flex; gap: 6px; justify-content: center }
 .fc-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line) }
 .fc-dots i.cur { outline: 2px solid var(--ink); outline-offset: 1px }
 .fc-dots i.r-si { background: var(--ok) } .fc-dots i.r-quasi { background: var(--orange) } .fc-dots i.r-no { background: var(--bad) }
 
-/* sessione guidata: ogni passo prende il colore dell'area del suo modello */
+/* sessione guidata */
 body.focus nav.tabs { display: none }
 .player { display: flex; flex-direction: column; gap: 16px }
-.pbar { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden }
-.pbar > i { display: block; height: 100%; background: var(--ct, var(--ink)); border-radius: 3px; transition: width .35s ease }
+.pbar { height: 6px; background: var(--teal-soft); border-radius: 3px; overflow: hidden }
+.pbar > i { display: block; height: 100%; background: var(--orange); border-radius: 3px; transition: width .35s ease }
 .stage { display: flex; flex-direction: column; gap: 16px; animation: stepin .28s ease-out }
 @keyframes stepin { from { opacity: 0; transform: translateX(18px) } to { opacity: 1; transform: none } }
-.motto { background: var(--cs, var(--orange-soft)); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
-.motto .eyebrow { color: var(--ci, var(--orange)) }
-.motto p { font-size: 1.35rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; color: var(--ink) }
+.motto { background: var(--orange-soft); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
+.motto p { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.3; color: var(--ink) }
 .lead { font-size: 1.08rem; line-height: 1.6 }
-.hint { font-size: .92rem; color: var(--muted); border-left: 3px solid var(--ct, var(--orange)); padding-left: 12px }
+.hint { font-size: .92rem; color: var(--muted); border-left: 3px solid var(--orange); padding-left: 12px }
 .actions { display: flex; flex-direction: column; gap: 8px; position: sticky; bottom: 0; z-index: 5;
   padding: 18px 0 calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to bottom, transparent, var(--bg) 35%) }
 .actions .ghost { align-self: center; color: var(--muted); font-weight: 500 }
 button.big, .btn.big { width: 100%; justify-content: center; padding: .95rem 1.2rem; font-size: 1.05rem }
 .signals { display: flex; flex-direction: column; gap: 10px }
 .signals article { display: flex; gap: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px }
-.signals article > b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c, var(--solid)); color: var(--con, var(--on-solid)); display: grid; place-items: center; font-size: .9rem }
+.signals article > b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--paper); display: grid; place-items: center; font-size: .9rem }
 .signals p { margin-top: 2px; font-size: .95rem }
 .trap { background: color-mix(in srgb, var(--bad) 9%, var(--paper)); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px }
 .trap .eyebrow { color: var(--bad) }
-.rule { background: var(--cs, var(--soft)); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none }
-.rule .eyebrow { color: var(--ci, var(--ink)) }
+.rule { background: var(--teal-soft); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none }
+.rule .eyebrow { color: var(--teal) }
 .rule p { font-size: 1.05rem }
-.mission { background: var(--solid); border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
-.mission .eyebrow, .mission p { color: var(--on-solid) }
-.mission p { font-size: 1.1rem }
+.mission { background: #0f4c4a; border-radius: var(--r); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px }
+.mission .eyebrow { color: #ffb48a }
+.mission p { font-size: 1.1rem; color: #fff }
 .story { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px }
-.story p { font-size: 1.1rem; line-height: 1.55; color: var(--ink) }
+.story p { font-family: var(--f-display); font-size: 1.16rem; line-height: 1.5; color: var(--ink) }
 .evbox { border: 1.5px dashed var(--line); border-radius: var(--r); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; font-size: .95rem }
 .evbox .eyebrow { color: var(--muted) }
 .evbox .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: var(--muted) }
@@ -270,41 +223,27 @@ button.big, .btn.big { width: 100%; justify-content: center; padding: .95rem 1.2
 .ev-d .dot { background: var(--orange) }
 .pick { display: flex; flex-direction: column; gap: 8px }
 .pick button { border-radius: 12px; text-align: left; font-weight: 500; justify-content: flex-start }
-.pick button[aria-pressed="true"] { border-color: var(--ct, var(--ink)); background: var(--cs, var(--soft)); font-weight: 700 }
+.pick button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft); font-weight: 700 }
 .field > span { font-weight: 600; font-size: .92rem }
 div.field { display: flex; flex-direction: column; gap: 8px }
-.recall { text-align: center; padding: 28px 18px; background: var(--cs, var(--soft)); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center }
-.recall .eyebrow { color: var(--ci, var(--muted)) }
-.streak-big { font-weight: 700; font-size: 1.3rem; color: var(--orange) }
-.hero ol.plan { margin: 0; padding-left: 1.2em; color: inherit; display: flex; flex-direction: column; gap: 4px }
+.recall { text-align: center; padding: 28px 18px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center }
+.streak-big { font: 600 1.3rem var(--f-display); color: var(--orange) }
+.hero ol.plan { margin: 0; padding-left: 1.2em; color: #d7ecea; display: flex; flex-direction: column; gap: 4px }
+.hero ol.plan strong { color: #fff }
 .hero button.big { margin-top: 4px }
 .streak { display: inline-flex; gap: 4px; align-items: center; font-weight: 700; color: var(--orange) }
-.intro { border: 2px solid var(--ink) }
+.intro { border-color: var(--orange) }
 .how { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px }
 .ok-line { color: var(--ok); font-weight: 600 }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-.tiles > div { background: var(--cs, var(--soft)); color: var(--ci, var(--ink)); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column }
-.tiles strong { font: 800 2rem/1.1 var(--f-display); letter-spacing: -.02em }
-.tiles span { font-weight: 700 }
-.tiles small { font-size: .82rem }
+.tiles > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column }
+.tiles strong { font: 600 2rem/1.1 var(--f-display) }
+.tiles span { font-weight: 600 }
 .burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40 }
 .burst i { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; animation: fall 1.8s ease-in forwards }
 @keyframes fall { to { transform: translateY(105vh) rotate(600deg); opacity: .15 } }
 @media (prefers-reduced-motion: reduce) { .stage { animation: none } .burst { display: none } .pbar > i { transition: none } }
-/* Riquadri colorati: un colore per sezione (Biblioteca, Oggi, Sistemi) */
-.tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 16px; border-radius: var(--r); background: var(--cs, var(--soft));
-  color: var(--ci, var(--ink)); text-decoration: none; overflow-wrap: anywhere; border: 1.5px solid transparent }
-.tile:hover { border-color: var(--ct, var(--ink)) }
-.tile strong { font-size: 1rem; line-height: 1.25 }
-.tile small { font-size: .84rem; font-weight: 500; line-height: 1.3 }
-.tile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
-.tile-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
-.tile-grid.three .tile { padding: 12px }
-.sheet.tone { background: var(--cs, var(--soft)); border-color: transparent }
-.tone .eyebrow, .tone a { color: var(--ci, var(--ink)) }
-a.sheet.tone:hover { border-color: var(--ct, var(--ink)) }
-/* Atlante visivo: diagrammi, simulatori e la loro disposizione. I diagrammi e i simulatori prendono il colore dell'area. */
-.fig-atl, .sim { --teal: var(--ct, var(--ink)); --teal-soft: var(--cs, var(--soft)); --orange: var(--c2, var(--k-orange-t)); --orange-soft: var(--c2s, var(--k-orange-s)) }
+/* Atlante visivo: diagrammi, simulatori e la loro disposizione */
 .dg{display:block;width:100%;height:auto}
 .dg text{font:600 14px var(--f-ui);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
 .dg .sm{font-size:12px;font-weight:500;fill:var(--muted)}
@@ -330,11 +269,9 @@ a.sheet.tone:hover { border-color: var(--ct, var(--ink)) }
 .atl-fig figcaption{margin-top:6px}
 .atl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;min-width:0}
 .atl-card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px;color:var(--ink);text-decoration:none;min-width:0}
-.atl-card:hover{border-color:var(--ct,var(--ink))}
 .atl-card h3{font-size:15px;line-height:1.25;margin:8px 2px 2px}
 .atl-card p{margin:0 2px}
-.atl-card p::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ct,var(--muted));margin-right:6px}
-.atl-cta{display:block;background:var(--soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-decoration:none;font-weight:600}
+.atl-cta{display:block;background:var(--teal-soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-decoration:none;font-weight:600}
 .atl-cta span{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
 .sim{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
 .sim-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
@@ -360,86 +297,99 @@ a.sheet.tone:hover { border-color: var(--ct, var(--ink)) }
 .rng b{position:absolute;top:-5px;width:6px;height:26px;margin-left:-3px;background:var(--orange);border-radius:3px}
 /* Palestra del ragionamento */
 .pal-ex,.pal-caso{min-width:0}
-.pal-text{margin:0;font-size:1.12rem;line-height:1.55;padding-left:14px;border-left:3px solid var(--ct,var(--ink))}
+.pal-text{margin:0;font-size:1.12rem;line-height:1.55;padding-left:14px;border-left:3px solid var(--teal)}
 .pal-ans{display:grid;gap:6px;font-size:15px}
 .pal-st{margin:0;font-size:1.04rem;line-height:1.6}
 .pal-q{margin:0;padding-left:1.3em;line-height:1.5}
 .pal-q li{margin:6px 0}
-.pal-sol{background:var(--cs,var(--soft));border-radius:var(--r);padding:14px 16px}
-.pal-sol .eyebrow{color:var(--ci,var(--ink))}
+.pal-sol{background:var(--teal-soft);border-radius:var(--r);padding:14px 16px}
 .pal-sol p{margin:0;line-height:1.6}
 .pal-sol h3{margin:0}
 .pal-models{margin:0;padding-left:1.2em}
 .pal-models li{margin:6px 0}
 .pal-case{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-left-width:4px;border-radius:var(--r);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
-.pal-case:hover{border-color:var(--ct,var(--ink))}
-.pal-case.read{border-left-color:var(--ct,var(--ink))}
+.pal-case:hover{border-color:var(--teal)}
+.pal-case.read{border-left-color:var(--teal)}
 .pal-case-t{font-weight:600;font-size:1.04rem;line-height:1.3}
 /* Reticolo mentale */
 .ret-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ret-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:15px;line-height:1.25;text-align:left;cursor:pointer}
-.ret-chip:hover{border-color:var(--ct,var(--ink))}
+.ret-chip:hover{border-color:var(--teal)}
 .ret-steps{margin:0;padding-left:1.4em;display:grid;gap:18px}
 .ret-steps p{margin:4px 0 0;line-height:1.55}
-.ret-steps li::marker{font-weight:700;color:var(--ct,var(--ink))}
+.ret-steps li::marker{font-weight:700;color:var(--teal)}
 .ret-center h2{margin:2px 0 0}
 .ret-center p{margin:0}
 .ret-group h3{margin:0}
 /* Più semplice da usare: strumenti in Biblioteca, sezioni pieghevoli, passo indietro nelle sessioni */
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.tools { display: flex; flex-wrap: wrap; gap: 8px }
 section.block.folds { gap: 0; padding-top: 6px }
-.fold summary h2 { font-size: 1.15rem }
+.fold summary h2 { font-size: 1.25rem }
 .fold-body { display: flex; flex-direction: column; gap: 12px; padding: 2px 4px 20px }
 .step-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px }
-/* Sistemi: check del mattino, sistemi personali con la griglia della settimana, revisione settimanale.
-   Ogni sistema ha il colore della sua area (Salute verde, Mente viola, Lavoro blu…: SYS_TONE in gym-sistemi.js). */
+/* Sistemi: check del mattino, sistemi personali con la griglia della settimana, revisione settimanale */
 .sys-cta { text-decoration: none; color: inherit; gap: 6px }
-.sys-conta { gap: 8px; border-left: 4px solid var(--ct, var(--orange)) }
+.sys-cta:hover { border-color: var(--teal) }
+.sys-conta { gap: 8px; border-left: 4px solid var(--orange) }
 .sys-cose { white-space: pre-line; overflow-wrap: anywhere }
 p.sys-cose { font-size: 1.08rem }
 .sys-today { display: flex; flex-direction: column; gap: 8px }
 .sys-today button { width: 100%; border-radius: 12px; justify-content: flex-start; text-align: left; font-weight: 500; padding: 10px 14px; gap: 12px }
-.sys-today button > i { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--ct, var(--line)); display: grid; place-items: center }
-.sys-today button[aria-pressed="true"] { border-color: var(--ct, var(--ink)); background: var(--cs, var(--soft)) }
-.sys-today button[aria-pressed="true"] > i { background: var(--ct, var(--solid)); border-color: var(--ct, var(--solid)) }
-.sys-today button[aria-pressed="true"] > i::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid var(--on-t); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
+.sys-today button > i { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center }
+.sys-today button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal-soft) }
+.sys-today button[aria-pressed="true"] > i { background: var(--teal); border-color: var(--teal) }
+.sys-today button[aria-pressed="true"] > i::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid var(--paper); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) }
 .sys-today button > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere }
 .sys-today small { color: var(--muted); font-size: .85rem; font-weight: 500 }
 .sys-warn { color: var(--orange); font-size: .9rem; font-weight: 600 }
-.sys-card { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--ct, var(--line)); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.sys-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .sys-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px }
 .sys-head > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere }
-.sys-n { font: 800 1.35rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ct, var(--ink)) }
+.sys-n { font: 600 1.35rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap }
 .sys-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px }
 .sys-week button { flex-direction: column; gap: 0; min-width: 0; min-height: 50px; padding: 5px 0; border-radius: 10px; justify-content: center; font-size: .74rem; font-weight: 600; color: var(--muted) }
 .sys-week button b { font-size: 1rem; color: var(--ink) }
-.sys-week button.oggi { border-color: var(--ink); border-width: 2px }
-.sys-week button[aria-pressed="true"] { background: var(--ct, var(--solid)); border-color: var(--ct, var(--solid)); color: var(--on-t) }
-.sys-week button[aria-pressed="true"] b { color: var(--on-t) }
-.sys-week button[aria-pressed="true"].oggi { border-color: var(--ink) }
+.sys-week button.oggi { border-color: var(--orange); border-width: 2px }
+.sys-week button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--paper) }
+.sys-week button[aria-pressed="true"] b { color: var(--paper) }
+.sys-week button[aria-pressed="true"].oggi { border-color: var(--orange) }
 .sys-week button:disabled { opacity: .35 }
 .sys-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px }
-.sys-ideas button { flex-direction: column; align-items: flex-start; gap: 2px; border-radius: 12px; text-align: left; font-weight: 500; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; border-left: 4px solid var(--ct, var(--line)) }
+.sys-ideas button { flex-direction: column; align-items: flex-start; gap: 2px; border-radius: 12px; text-align: left; font-weight: 500; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere }
 .sys-ideas small { color: var(--muted); font-size: .82rem }
 .sys-q { margin: 0; padding-left: 1.5em; display: flex; flex-direction: column; gap: 12px }
-.sys-q li::marker { font-weight: 700; color: var(--ct, var(--ink)) }
+.sys-q li::marker { font-weight: 700; color: var(--teal) }
 .sys-q p { font-size: 1.04rem }
 .sys-step h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px }
 .sys-min { font: 600 .8rem var(--f-ui); color: var(--muted); white-space: nowrap }
 .sys-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px }
 .sys-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 600; font-size: .95rem }
-.sys-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--c, var(--ink)); flex: none }
+.sys-check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--teal); flex: none }
 .sys-total { font-size: 1.05rem }
 .sys-hist { display: flex; flex-direction: column; gap: 16px }
 .sys-hist > div { display: flex; flex-direction: column; gap: 6px }
-.sys-bar { height: 8px; background: var(--soft); border-radius: 4px; overflow: hidden }
-.sys-bar > i { display: block; height: 100%; background: var(--ct, var(--ink)); border-radius: 4px }
+.sys-bar { height: 8px; background: var(--teal-soft); border-radius: 4px; overflow: hidden }
+.sys-bar > i { display: block; height: 100%; background: var(--teal); border-radius: 4px }
 .sys-err { color: var(--bad); font-weight: 600 }
 .sys-volte { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px }
 .sys-volte button { justify-content: center; padding: .55rem 0; min-width: 0 }
 .sys-volte button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.sys-name { font-size: 1.25rem; overflow-wrap: anywhere }
+.sys-name { font-size: 1.3rem; overflow-wrap: anywhere }
 .sys-pick button, button.sys-tall { min-height: 40px }
+/* Check della sera: obiettivi contro sistemi */
+.sys-obj { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; overflow-wrap: anywhere }
+.sys-obj .eyebrow { color: var(--teal) }
+.sys-ask { display: flex; flex-direction: column; gap: 6px }
+.sys-ask > p { font-weight: 600 }
+.sys-stato { font-size: .92rem; border-left: 4px solid var(--line); padding: 2px 0 2px 10px; overflow-wrap: anywhere }
+.sys-stato strong { color: var(--muted) }
+.sys-stato.ok { border-color: var(--ok) } .sys-stato.ok strong { color: var(--ok) }
+.sys-stato.facile { border-color: var(--orange) } .sys-stato.facile strong { color: var(--orange) }
+.sys-stato.cambia { border-color: var(--bad) } .sys-stato.cambia strong { color: var(--bad) }
+.sys-verso { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: -4px }
+.sys-verso i { height: 6px; border-radius: 3px; background: var(--teal-soft) }
+.sys-verso i.v-si { background: var(--ok) } .sys-verso i.v-cosi { background: var(--orange) } .sys-verso i.v-no { background: var(--bad) }
+.sys-fatto { gap: 8px; border-left: 4px solid var(--teal) }
 </style>
 
 <div class="wrap">
@@ -7762,13 +7712,6 @@ const DECISIONS = [
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
-/* Un colore per area (le classi c-… sono in head.html): scheda, sessione e voci della Biblioteca prendono il colore dell'area del modello. */
-const TONE = { rag: "c-blue", fis: "c-red", evo: "c-green", sis: "c-teal", qua: "c-violet", eco: "c-amber", com: "c-pink", lav: "c-indigo", app: "c-orange" };
-const tone = (m) => (m && TONE[m.cat]) || "";
-/* Il colore di ogni sezione, lo stesso dei suoi riquadri in Oggi e in Biblioteca. route() lo rimette a ogni pagina. */
-const PAGE_TONE = { decisione: "c-blue", atlante: "c-blue", palestra: "c-orange", reticolo: "c-teal", percorso: "c-green", feynman: "c-violet",
-  tutor: "c-pink", regole: "c-amber", sistemi: "c-green", mattino: "c-amber", revisione: "c-violet" };
-const setTone = (c) => { app.className = c || ""; };
 const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const daysSince = (d) => d ? Math.max(0, Math.floor((Date.now() - new Date(d + "T00:00:00").getTime()) / 86400000)) : 0;
@@ -7804,7 +7747,7 @@ function normalize() {
   S.journal = Array.isArray(S.journal) ? S.journal : [];
   if (![1, 2, 3].includes(S.ritmo)) S.ritmo = 3;
   for (const k of ["startedAt", "done", "quiz", "ex", "rev", "fc", "prog", "rules", "day", "streak", "pal", "fey", "sys"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
-  sysRec(); /* sistemi, check del mattino e revisioni: gym-sistemi.js */
+  sysRec(); /* sistemi, check del mattino e della sera, revisioni: gym-sistemi.js */
   for (const slug of Object.keys(S.done)) if (BY[slug] && !S.rev[slug]) S.rev[slug] = { box: 0, due: addDays(today(), 1), n: 0 };
 }
 let storageOk = true;
@@ -7886,8 +7829,6 @@ function bindBack() { $("#back")?.addEventListener("click", () => history.length
 function route() {
   const h = (location.hash || "#piano").slice(1);
   window.scrollTo(0, 0); document.body.classList.toggle("focus", h === "sessione");
-  const sez = h.startsWith("fey-") ? "feynman" : h.startsWith("tut-") ? "tutor" : h.startsWith("r-") ? "reticolo" : h.startsWith("sis-") ? "sistemi" : h;
-  setTone(PAGE_TONE[sez]);
   if (h.startsWith("m-") && BY[h.slice(2)]) { view = { ...view, name: "model", slug: h.slice(2) }; setTab(currentModel()?.slug === view.slug ? "piano" : "biblioteca"); return renderModel(BY[view.slug]); }
   if (h === "ripasso") { view.name = h; setTab("progressi"); return renderReview(); }
   if (h === "diario") { view.name = h; setTab("progressi"); return renderJournal(); }
@@ -7904,6 +7845,7 @@ function route() {
   if (h === "sistemi") { view.name = h; setTab("piano"); return renderSistemi(); }
   if (h.startsWith("sis-")) { view.name = "sistemi"; setTab("piano"); return renderSisForm(h.slice(4)); }
   if (h === "mattino") { view.name = h; setTab("piano"); return renderMattino(); }
+  if (h === "sera") { view.name = h; setTab("piano"); return renderSera(true); }
   if (h === "revisione") { view.name = h; setTab("piano"); return renderRevisione(true); }
   const name = ["piano", "settimana", "flashcard", "biblioteca", "progressi", "impostazioni"].includes(h) ? h : "piano";
   view = { ...view, name, slug: null }; setTab(name);
@@ -7920,16 +7862,17 @@ function renderProgress() {
   setTop();
   const m = currentModel(); const done = doneCount(); const due = dueList(); const nd = nextDue(); const ms = mastery();
   const plan = planOrder(); const next = plan.filter((x) => !S.done[x.slug] && x !== m).slice(0, 5);
-  const bar = ([l, tot, d, c = ""]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar ${c}"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
+  const bar = ([l, tot, d]) => `<span><strong>${l}</strong></span><span>${d}/${tot}</span><div class="bar"><i style="width:${Math.round(d / tot * 100)}%"></i></div>`;
   app.innerHTML = `<div class="stack">
     <h1>Progressi</h1>
-    <p class="muted">Hai completato ${done} modelli su ${MODELS.length}.</p>${done ? "" : `<div class="row"><a class="btn primary" href="#piano">Inizia da Oggi</a><span class="small muted">Bastano 10 minuti.</span></div>`}
+    <p class="muted">Hai completato ${done} ${done === 1 ? "modello" : "modelli"} su ${MODELS.length}.</p>${done ? "" : `<div class="row"><a class="btn primary" href="#piano">Inizia da Oggi</a><span class="small muted">Basta la sessione di oggi: circa 10 minuti.</span></div>`}
   </div>
   <section class="block" style="margin-top:14px">
     <h2>Padronanza</h2>
-    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta", "c-blue"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila", "c-violet"],
-      ["Usati nella vita", ms.used, "missione o caso reale", "c-green"], ["Padroneggiati", ms.mastered, "ricordati e usati", "c-amber"]].map(([l, n, d, c]) =>
-      `<div class="${c}"><strong>${n}</strong><span>${l}</span><small>${d}</small></div>`).join("")}</div>
+    <div class="tiles">${[["Studiati", ms.studied, "lezione fatta"], ["Ricordati", ms.remembered, "2 ripassi giusti di fila"],
+      ["Usati nella vita", ms.used, "missione o caso reale"], ["Padroneggiati", ms.mastered, "ricordati e usati"]].map(([l, n, d]) =>
+      `<div><strong>${n}</strong><span>${l}</span><small class="muted">${d}</small></div>`).join("")}</div>
+    <p class="small muted">Un modello è davvero tuo quando lo ricordi anche a settimane di distanza e l'hai usato almeno una volta nella vita vera.</p>
     <div class="row"><a class="btn" href="#regole">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a></div>
   </section>
   ${sysProgressHTML()}
@@ -7939,7 +7882,7 @@ function renderProgress() {
       ["Frequenti", lvCount("f"), MODELS.filter((x) => x.lv === "f" && S.done[x.slug]).length],
       ["Meno frequenti", lvCount("m"), MODELS.filter((x) => x.lv === "m" && S.done[x.slug]).length],
       ["Visti nelle flashcard", MODELS.length, Object.keys(S.fc.visti || {}).filter((k) => BY[k]).length]].map(bar).join("")}</div>
-    <p class="small muted">Prima gli essenziali, poi i frequenti, poi i meno frequenti. I ${lvCount("r")} rari li trovi nelle flashcard.</p>
+    <p class="small muted">Nel piano studi a fondo gli essenziali, poi i frequenti, poi i meno frequenti. I ${lvCount("r")} rari li incontri nelle flashcard.</p>
   </section>
   <section class="block">
     <h2>Ripasso</h2>
@@ -7951,7 +7894,7 @@ function renderProgress() {
   </section>
   ${next.length ? `<section class="block"><h2>Prossimi modelli</h2><div class="list">${next.map((x, i) => itemHTML(x, `Percorso ${plan.indexOf(x) + 1} di ${plan.length} · ${SHORT[x.cat]}`)).join("")}</div></section>` : ""}
   <section class="block"><h2>Per area</h2>
-    <div class="cats">${Object.keys(CATS).map((c) => bar([`<i class="cdot ${TONE[c]}"></i>${esc(CATS[c])}`, MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length, TONE[c]])).join("")}</div>
+    <div class="cats">${Object.keys(CATS).map((c) => bar([esc(CATS[c]), MODELS.filter((x) => x.cat === c).length, MODELS.filter((x) => x.cat === c && S.done[x.slug]).length])).join("")}</div>
   </section>`;
 }
 
@@ -7964,7 +7907,7 @@ function itemHTML(m, eyebrow) {
     e ? `<span class="pill">Esercizi ${e}/3</span>` : "",
     q ? `<span class="pill">Quiz ${q.score}/${q.total}</span>` : "",
   ].join("");
-  return `<a class="item ${tone(m)}" href="#m-${m.slug}">
+  return `<a class="item" href="#m-${m.slug}">
     <span class="eyebrow">${esc(eyebrow || CATS[m.cat])}</span>
     <h3>${esc(m.title)}</h3>
     <p>${esc(m.tag)}</p>
@@ -7978,16 +7921,17 @@ function renderLibrary() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Biblioteca</h1>
-    <p class="muted">${MODELS.length} modelli, anche senza internet.</p>
+    <p class="muted">${MODELS.length} modelli, ognuno con idea, esempi, esercizi e quiz. Funzionano anche senza internet.</p>
     <input type="search" id="search" placeholder="Cerca un modello o una parola" aria-label="Cerca" value="${esc(filter.q)}">
     <div class="tools" role="group" aria-label="Strumenti">
-      <a class="tile c-blue" href="#atlante"><strong>Atlante visivo</strong><small>${DIAG.length} diagrammi</small></a>
-      <a class="tile c-orange" href="#palestra"><strong>Palestra</strong><small>${GYM_EX.length} esercizi</small></a>
-      <a class="tile c-teal" href="#reticolo"><strong>Reticolo</strong><small>${retFmt(RET_N)} legami</small></a>
-      <a class="tile c-violet" href="#feynman"><strong>Feynman</strong><small>Spiegalo con parole tue</small></a>
-      <a class="tile c-pink" href="#tutor"><strong>Tutor</strong><small>Ti fa domande</small></a>
-      <a class="tile c-green" href="#percorso"><strong>Parti da zero</strong><small>La prima settimana</small></a>
+      <a class="btn small" href="#atlante">Atlante visivo · ${DIAG.length}</a>
+      <a class="btn small" href="#palestra">Palestra · ${GYM_EX.length}</a>
+      <a class="btn small" href="#reticolo">Reticolo · ${retFmt(RET_N)}</a>
+      <a class="btn small" href="#feynman">Laboratorio Feynman</a>
+      <a class="btn small" href="#tutor">Tutor socratico</a>
+      <a class="btn small" href="#percorso">Per chi parte da zero</a>
     </div>
+    <p class="small muted">Atlante: diagrammi e simulatori. Palestra: esercizi e casi. Reticolo: i collegamenti tra i modelli. Laboratorio Feynman e Tutor socratico: spiegare e farsi interrogare.</p>
     <h2 class="small muted" style="margin:4px 0 -4px">A cosa ti serve?</h2>
     <div class="chips wrap" role="group" aria-label="Filtra per uso">
       <button data-uso="" aria-pressed="${!filter.uso}">Tutti · ${MODELS.length}</button>
@@ -7996,7 +7940,7 @@ function renderLibrary() {
     <details class="more"${filter.cat || filter.lv || filter.stato ? " open" : ""}><summary>Altri filtri</summary>
     <div class="chips" role="group" aria-label="Filtra per area">
       <button data-cat="" aria-pressed="${!filter.cat}">Ogni area</button>
-      ${Object.keys(CATS).map((c) => `<button class="tc ${TONE[c]}" data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
+      ${Object.keys(CATS).map((c) => `<button data-cat="${c}" aria-pressed="${filter.cat === c}">${esc(SHORT[c])} · ${MODELS.filter((m) => m.cat === c).length}</button>`).join("")}
     </div>
     <div class="chips" role="group" aria-label="Filtra per frequenza d'uso">
       ${[["", "Ogni frequenza"], ...Object.entries(LV).map(([k, l]) => [k, `${l} · ${lvCount(k)}`])].map(([v, l]) => `<button data-lv="${v}" aria-pressed="${filter.lv === v}">${l}</button>`).join("")}
@@ -8059,9 +8003,8 @@ const fold = (title, body, open = false) => `<details class="fold"${open ? " ope
 
 function renderModel(m) {
   const isCur = currentModel()?.slug === m.slug; const done = !!S.done[m.slug];
-  setTone(tone(m));
   setTop(backBtn(),
-    `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--ok);color:var(--paper);border-color:var(--ok)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
+    `<button class="iconbtn" id="doneTop" aria-label="${done ? "Completato" : "Segna come completato"}" title="${done ? "Completato" : "Segna come completato"}" style="${done ? "background:var(--teal);color:var(--paper);border-color:var(--teal)" : ""}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`);
   bindBack();
   $("#doneTop").onclick = () => done ? undoComplete(m) : complete(m);
   const eyebrow = isCur ? `In corso · ${CATS[m.cat]}` : `${m.n} · ${CATS[m.cat]} · ${LV1[m.lv]}`;
@@ -8074,9 +8017,10 @@ function renderModel(m) {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(eyebrow)}</span>
     <h1>${esc(m.title)}</h1>
-    ${isCur && !done ? `<div class="note row" style="justify-content:space-between">È il modello di oggi: lo impari con la sessione guidata.<a class="btn primary small" href="#piano">Vai alla sessione</a></div>` : ""}
+    ${isCur && !done ? `<div class="note">Questa è la scheda completa, da consultare quando vuoi. Per impararlo davvero segui la sessione guidata di oggi.<div style="margin-top:10px"><a class="btn primary small" href="#piano">Vai alla sessione di oggi</a></div></div>` : ""}
     ${ruleHTML(m)}
-    <p class="small muted meta-line"><span>Difficoltà ${bolts(m.d)}</span>${m.usi.length ? `<span>Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(", ")}</span>` : ""}</p>
+    <div class="row"><span class="eyebrow">Difficoltà</span> ${bolts(m.d)}</div>
+    <p class="small muted">Serve per: ${m.usi.map((k) => `<a href="#biblioteca" data-go-uso="${k}">${esc(USO[k])}</a>`).join(" · ")}</p>
     <div class="toggle" role="group" aria-label="Livello di lettura">
       <button data-mode="rapida" aria-pressed="${view.mode === "rapida"}">Rapida</button>
       <button data-mode="approfondita" aria-pressed="${view.mode === "approfondita"}">Approfondita</button>
@@ -8085,12 +8029,12 @@ function renderModel(m) {
     ${atlasFigHTML(m)}<div class="prose" id="reading"></div>${atlasSimHTML(m)}
   </div>
   <section class="block" style="margin-top:18px"><h2>Nella vita di tutti i giorni</h2><div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div></section>
-  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Uno ogni due giorni." : "Uno al giorno."} Spunta quelli che hai fatto.</p>
+  <section class="block"><div class="challenge"><span class="eyebrow">Esercizi</span><p class="small">${S.ritmo === 1 ? "Fanne uno ogni due giorni." : "Fanne uno al giorno; se non li finisci, continua anche dopo aver completato il modello."} Spunta quelli che hai fatto.</p>
     <div class="ex-list">${m.ex.map((t, i) => `<label for="ex${i}" class="${ex[i] ? "done" : ""}"><input type="checkbox" id="ex${i}" data-ex="${i}" ${ex[i] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div></div></section>
   <section class="block folds">
     ${fold(`Come riconoscerlo · ${m.ri.length} segnali`, m.ri.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join(""))}
     ${fold("Domande da farti quando decidi", `<div class="prose"><ul>${m.q.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div><h3 style="margin-top:8px">L'errore da evitare</h3><p class="muted">${esc(m.er)}</p>`)}
-    ${fold("Applicalo a una tua situazione", `<p class="muted">Una decisione o un problema vero: rispondi alle domande del modello. Finisce nel tuo diario.</p>
+    ${fold("Applicalo a una tua situazione", `<p class="muted">Scrivi una decisione o un problema reale e rispondi alle domande del modello. La scheda finisce nel tuo diario.</p>
       <div class="sheet">
         <label class="field" for="wsSit">La situazione<textarea id="wsSit" placeholder="Es. Devo decidere se accettare un lavoro che paga di più ma è lontano da casa."></textarea></label>
         ${m.q.map((d, i) => `<label class="field" for="wsQ${i}">${esc(d)}<textarea id="wsQ${i}" style="min-height:70px"></textarea></label>`).join("")}
@@ -8098,12 +8042,12 @@ function renderModel(m) {
         <div><button class="primary" id="wsSave">Salva nel diario</button></div>
       </div>`)}
     ${fold(`Verifica veloce · ${m.qz.length} domande`, `${quizHTML(qItems, "")}<p class="small muted" id="quizScore">${S.quiz[m.slug] ? `Ultimo risultato: ${S.quiz[m.slug].score} su ${S.quiz[m.slug].total}.` : ""}</p>`)}
-    ${fold("Mettilo alla prova", `<p class="small muted">Spiegalo con parole tue, o fatti fare domande.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
+    ${fold("Mettilo alla prova", `<p class="small muted">Due modi per capirlo davvero: spiegarlo con parole tue, o farti interrogare passo passo.</p><div class="links"><a class="btn" href="#fey-${m.slug}">Laboratorio Feynman</a><a class="btn" href="#tut-${m.slug}">Tutor socratico</a></div>`)}
     ${fold(`Diario di questo modello<span id="notesCount">${noteLabel(notesN)}</span>`, `<div class="stack" id="entries"></div>
       <label class="field" for="note">Dove l'hai visto in azione oggi?<textarea id="note" placeholder="Oggi ho notato che…"></textarea></label>
       <div><button id="saveNote">Salva la nota</button></div>`)}
     ${fold("Altri modelli di quest'area", `<div class="links">${related.map((x) => `<a class="btn" href="#m-${x.slug}">${esc(x.title)}</a>`).join("")}</div>`)}
-    ${fold("Come si collega", `<p class="small muted">${retDeg(m.slug)} modelli collegati.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div>`)}
+    ${fold("Come si collega", `<p class="small muted">${retDeg(m.slug)} modelli collegati: alcuni si somigliano, altri si combinano o fanno da contrappeso.</p><div class="row"><a class="btn" href="#r-${m.slug}">Vedi il reticolo di questo modello</a></div>`)}
   </section>
   <section class="block"><div class="row">
     ${done ? `<button id="undo">Rimetti tra i modelli da studiare</button>` : `<button class="primary" id="complete">Segna come completato</button>`}
@@ -8171,7 +8115,7 @@ function bindEntryDelete(redraw) {
 
 /* Ripasso: prima quelli in scadenza oggi, uno alla volta; altrimenti allenamento libero. */
 function renderReview() {
-  setTop(backBtn()); bindBack(); setTone("");
+  setTop(backBtn()); bindBack();
   const due = dueList();
   if (due.length) return reviewStep(due, 0, 0);
   const pool = studiedPool();
@@ -8180,7 +8124,9 @@ function renderReview() {
   const nd = nextDue();
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">Allenamento libero</span><h1>Quale modello?</h1>
-    <p class="muted">Cinque situazioni: riconosci il modello che ti aiuta.${nd ? ` Prossimo ripasso: ${esc(fmtDate(nd))}.` : ""}</p>
+    <p class="muted">Cinque situazioni reali: riconosci quale modello ti aiuta.
+      ${pool.length >= 3 ? `Le situazioni vengono dai ${pool.length} modelli che hai studiato.` : "Finché non hai studiato almeno 3 modelli, le situazioni vengono dai modelli essenziali."}
+      ${nd ? `Il prossimo ripasso programmato è il ${esc(fmtDate(nd))}.` : ""}</p>
   </div>
   <section class="block" style="margin-top:14px">${quizHTML(picks, "r:")}<p class="small muted" id="revScore"></p>
     <div><button class="primary" id="again">Altre cinque situazioni</button></div></section>`;
@@ -8190,24 +8136,24 @@ function renderReview() {
 function reviewStep(queue, idx, score) {
   window.scrollTo(0, 0);
   if (idx >= queue.length) {
-    const nd = nextDue(); setTone("");
+    const nd = nextDue();
     app.innerHTML = `<div class="stack"><span class="eyebrow">Ripasso di oggi</span><h1>Fatto: ${score} su ${queue.length}</h1>
       <p class="muted">I modelli che hai ricordato torneranno tra più giorni; quelli sbagliati domani.${nd ? ` Prossimo ripasso: ${esc(fmtDate(nd))}.` : ""}</p>
       <div class="row"><a class="btn primary" href="#piano">Torna al piano</a><button id="free">Allenamento libero</button></div></div>`;
     $("#free").addEventListener("click", renderReview);
     return;
   }
-  const m = BY[queue[idx]]; const r = S.rev[m.slug]; const qs = reviewQuestions(m); const qq = qs[(r.n || 0) % qs.length]; setTone(tone(m));
+  const m = BY[queue[idx]]; const r = S.rev[m.slug]; const qs = reviewQuestions(m); const qq = qs[(r.n || 0) % qs.length];
   const item = [{ m, q: qq.q, i: qq.i }]; const which = qq.kind === "which";
   const head = `<span class="eyebrow">Ripasso di oggi · ${idx + 1} di ${queue.length}</span>
     <div class="bar"><i style="width:${Math.round(idx / queue.length * 100)}%"></i></div>`;
   const tail = `<div class="row" id="nextRow" hidden><button class="primary" id="next">${idx + 1 < queue.length ? "Avanti" : "Fine"}</button><a class="btn" href="#m-${m.slug}">Rileggi la scheda</a></div>`;
   app.innerHTML = which
-    ? `<div class="stack">${head}<h1>Quale modello?</h1><p class="muted">Riconosci il modello che ti aiuta.</p></div>
+    ? `<div class="stack">${head}<h1>Quale modello?</h1><p class="muted">Leggi la situazione e riconosci il modello che ti aiuta.</p></div>
        <section class="block" style="margin-top:14px">${quizHTML(item, "")}${tail}</section>`
     : `<div class="stack">${head}<h1>${esc(m.title)}</h1>
       <div class="sheet" id="recall">
-        <p><strong>Prima prova a ricordare.</strong> Cosa dice questo modello? Bastano due righe.</p>
+        <p><strong>Prima prova a ricordare.</strong> Scrivi con parole tue cosa dice questo modello e dove l'hai visto in azione. Anche due righe bastano.</p>
         <textarea id="recallText" aria-label="Cosa ricordo di questo modello" style="min-height:80px"></textarea>
         <div><button id="show">Confronta con la scheda</button></div>
       </div></div>
@@ -8260,8 +8206,8 @@ function renderDecision() {
   const d = decision.id === "auto" ? { id: "auto", label: "Suggeriti dalle tue parole", models: decision.auto.map((s) => BY[s]).filter(Boolean) }
     : DECISIONS.find((x) => x.id === decision.id);
   app.innerHTML = `<div class="stack">
-    <h1>Ho una decisione da prendere</h1>
-    <p class="muted">Descrivi la situazione o scegli il tipo di problema: ZO ti suggerisce i modelli e le domande da farti.</p>
+    <span class="eyebrow">Ho una decisione da prendere</span><h1>Quali modelli mi aiutano?</h1>
+    <p class="muted">Descrivi la situazione oppure scegli il tipo di problema. ZO ti suggerisce i modelli adatti e le domande da farti.</p>
     <label class="field" for="decText">La tua situazione (facoltativo)<textarea id="decText" placeholder="Es. Non so se accettare un nuovo lavoro che paga di più ma è lontano da casa.">${esc(decision.text)}</textarea></label>
     <div><button class="primary" id="decGuess">Suggerisci i modelli</button></div>
     <div class="field"><span>Oppure scegli il tipo di problema</span>
@@ -8272,7 +8218,7 @@ function renderDecision() {
   if (d) {
     out.innerHTML = `<section class="block" style="margin-top:18px">
       <span class="eyebrow">${esc(d.label)}</span><h2>Modelli da usare</h2>
-      <div class="stack">${d.models.map((m) => `<article class="entry ${tone(m)}">
+      <div class="stack">${d.models.map((m) => `<article class="entry">
         <span class="eyebrow">${esc(SHORT[m.cat])}</span>
         <h3><a href="#m-${m.slug}" style="color:inherit">${esc(m.title)}</a></h3>
         <p class="muted">${esc(m.tag)}</p>
@@ -8280,7 +8226,7 @@ function renderDecision() {
       </article>`).join("")}</div>
     </section>
     <section class="block"><h2>Le tue risposte</h2>
-      <p class="muted">Rispondi alle domande più utili. La decisione finisce nel diario.</p>
+      <p class="muted">Rispondi alle domande che ti sembrano più utili. Salvando, la decisione finisce nel diario con i modelli usati.</p>
       <label class="field" for="decNotes">Cosa mi fanno vedere questi modelli<textarea id="decNotes"></textarea></label>
       <label class="field" for="decAct">Cosa farò, in concreto<textarea id="decAct" style="min-height:70px" placeholder="Il primo passo e quando lo faccio"></textarea></label>
       <div><button class="primary" id="decSave">Salva nel diario</button></div></section>`;
@@ -8346,21 +8292,22 @@ function renderFlash() {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">${esc(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}</span>
     <h1>Flashcard</h1>
-    <p class="muted">Un modello per oggi e ${FC_PER_DAY} carte veloci. Il ripasso programmato è in Oggi.</p>
+    <p class="muted">Un modello da tenere in mente oggi e ${FC_PER_DAY} carte per un ripasso veloce. Il ripasso programmato è in Oggi.</p>
   </div>
   <section class="block" style="margin-top:14px">
-    <div class="hero ${tone(m)}">
+    <div class="hero">
       <span class="eyebrow">Modello del giorno · ${esc(SHORT[m.cat])}</span>
       <h1>${esc(m.title)}</h1>
       <p style="font-size:1.1rem">${esc(m.tag)}</p>
-      <p><strong>Da tenere in mente oggi:</strong> ${esc(m.q[0])}</p>
-      <div class="row"><a class="btn" href="#m-${m.slug}">Leggi la scheda</a></div>
+      <p><strong style="color:#fff">Da tenere in mente oggi:</strong> ${esc(m.q[0])}</p>
+      <p class="small">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>
+      <div class="row"><a class="btn" href="#m-${m.slug}" style="background:#fff;color:#0f4c4a;border-color:#fff">Leggi la scheda completa</a></div>
     </div>
   </section>
   <section class="block">
     <div class="row" style="justify-content:space-between"><h2>Ripasso veloce</h2><span class="muted small" id="fcCount"></span></div>
     <div id="fcCard"></div>
-    <p class="small muted">Le carte «Non lo sapevo» tornano domani.${cycleLeft ? ` In questo giro ne mancano ${cycleLeft}.` : ""}</p>
+    <p class="small muted">Le carte girano tra tutti i ${MODELS.length} modelli in ordine casuale${cycleLeft ? `: in questo giro ne mancano ${cycleLeft}` : ""}. Quelle segnate «Non lo sapevo» tornano domani.</p>
   </section>
   <section class="block">
     <div class="sheet" id="fcEvening">
@@ -8393,13 +8340,13 @@ function drawCard() {
   }
   const m = BY[f.deck[f.idx]]; const prev = f.res[m.slug];
   box.innerHTML = `<div class="fc-dots" aria-hidden="true">${f.deck.map((s, i) => `<i class="${f.res[s] ? "r-" + f.res[s] : ""}${i === f.idx ? " cur" : ""}"></i>`).join("")}</div>
-    <div class="fc-card ${tone(m)}${f.flip ? " back" : ""}" id="fcFace">
+    <div class="fc-card${f.flip ? " back" : ""}" id="fcFace">
       <span class="eyebrow">Carta ${f.idx + 1} di ${total} · ${esc(SHORT[m.cat])}</span>
       <h2 style="font-size:1.8rem">${esc(m.title)}</h2>
       ${f.flip ? `<p style="font-size:1.1rem">${esc(m.tag)}</p>
         <p><strong>Domanda chiave:</strong> ${esc(m.q[0])}</p>
         <p class="small muted">${esc(m.es[0][0])}. ${esc(m.es[0][1])}</p>`
-        : `<p class="muted">Cosa dice questo modello? Dillo a mente, con un esempio tuo. Poi gira la carta.</p>`}
+        : `<p class="muted">Cosa dice questo modello? Prova a dirlo a voce o a mente, con un esempio tuo. Poi gira la carta.</p>`}
     </div>
     ${f.flip ? `<div class="fc-rate">
         <button data-r="no" class="${prev === "no" ? "sel" : ""}">Non lo sapevo</button>
@@ -8420,8 +8367,8 @@ function renderJournal() {
   setTop(backBtn()); bindBack();
   const draw = () => {
     const list = S.journal.slice().reverse();
-    app.innerHTML = `<div class="stack"><h1>Il mio diario</h1>
-      <p class="muted">${list.length ? `${list.length} ${list.length === 1 ? "nota" : "note"}.` : "Qui trovi le note, le applicazioni e le decisioni che salvi."}</p>
+    app.innerHTML = `<div class="stack"><span class="eyebrow">Diario</span><h1>Il mio diario</h1>
+      <p class="muted">${list.length ? `${list.length} note e schede di applicazione.` : "Qui compaiono le note, le schede “Applicalo a una tua situazione” e le decisioni che salvi."}</p>
       <div class="stack">${list.map(entryHTML).join("")}</div></div>`;
     bindEntryDelete(draw);
   };
@@ -8441,7 +8388,7 @@ function renderSettings() {
   setTop();
   app.innerHTML = `<div class="stack">
     <h1>Opzioni</h1>
-    <p class="muted">Senza account e senza internet: tutto resta su questo dispositivo.</p>
+    <p class="muted">ZO funziona senza internet e senza account. Progressi, esercizi e diario restano salvati in questo browser, su questo dispositivo.</p>
   </div>
   <section class="block" style="margin-top:14px">
     <label class="field" for="pNome">Come ti chiami<input type="text" id="pNome" value="${esc(S.nome)}" autocomplete="given-name"></label>
@@ -8456,21 +8403,21 @@ function renderSettings() {
          ["casuale", "In ordine casuale", "Un ordine mescolato una volta e poi fisso."]].map(([v, t, d]) =>
         `<label for="ord-${v}"><input type="radio" name="ord" id="ord-${v}" value="${v}" ${S.order === v ? "checked" : ""}><span><strong>${t}</strong>${v === "essenziale" ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
-    <p class="small muted">Cambiare ordine non tocca i modelli già fatti né quello in corso.</p>
+    <p class="small muted">Cambiare ordine non tocca i modelli completati né quello in corso. I ${lvCount("r")} modelli rari non entrano nel percorso: li incontri nelle flashcard e puoi studiarli quando vuoi dalla Biblioteca.</p>
   </section>
   <section class="block">
     <h2>Ritmo</h2>
     <div class="radios">
       ${[[1, "1 modello a settimana", "7 giorni per ogni modello. Il più tranquillo."],
          [2, "2 modelli a settimana", "Circa 4 giorni per ogni modello."],
-         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 10 minuti al giorno."]].map(([v, t, d]) =>
+         [3, "3 modelli a settimana", "2 giorni per ogni modello, circa 10 minuti al giorno. Gli essenziali in circa 10 settimane."]].map(([v, t, d]) =>
         `<label for="rit-${v}"><input type="radio" name="rit" id="rit-${v}" value="${v}" ${S.ritmo === v ? "checked" : ""}><span><strong>${t}</strong>${v === 3 ? ` <span class="pill">Consigliato</span>` : ""}<span class="muted small">${d}</span></span></label>`).join("")}
     </div>
   </section>
   <section class="block">
     <details class="fold"><summary><h2>Usa ZO su un altro dispositivo</h2></summary><div class="fold-body">
-    <p class="muted">Premi «Copia i miei dati». Sull'altro dispositivo apri Opzioni, incolla il codice qui sotto e premi «Carica i dati incollati».</p>
-    <p class="small muted">Ogni copia di ZO (ogni link o file diverso) salva i progressi per conto suo.</p>
+    <p class="muted">I progressi restano in questo browser. Per portarli altrove: premi «Copia i miei dati», poi sull'altro dispositivo apri Opzioni, incolla il codice qui sotto e premi «Carica i dati incollati».</p>
+    <p class="small muted">Ogni copia di ZO (per esempio ogni link o file diverso) salva i progressi per conto suo: se ne apri una diversa, i progressi non compaiono finché non carichi il codice.</p>
     <div class="row"><button id="exportBtn">Copia i miei dati</button></div>
     <textarea id="backup" aria-label="Codice dei dati" placeholder="Incolla qui il codice copiato" style="font-size:1rem"></textarea>
     <div class="row"><button id="importBtn">Carica i dati incollati</button></div>
@@ -8478,7 +8425,7 @@ function renderSettings() {
   </section>
   <section class="block">
     <h2>Ricomincia</h2>
-    <p class="muted">Azzera modelli fatti, esercizi, Palestra, quiz, ripasso e giorni di fila. Il diario, le tue regole e i tuoi sistemi restano.</p>
+    <p class="muted">Azzera modelli completati, esercizi, progressi della Palestra, risultati dei quiz, ripasso e serie di giorni. Il diario, le tue regole e i tuoi sistemi restano.</p>
     <div class="row" id="resetRow"><button id="reset">Azzera i progressi</button></div>
   </section>`;
   $("#saveName").addEventListener("click", () => { S.nome = $("#pNome").value.trim().slice(0, 60); save(); toast("Salvato"); });
@@ -8777,7 +8724,7 @@ let atlTab = "dia";
 /* Scheda di un simulatore: comandi, testo e uno spazio per il risultato (riempito da mountSim). */
 function simCard(s) {
   const m = BY_T[s.m];
-  return `<article class="sim ${tone(m)}" data-sim="${s.id}">
+  return `<article class="sim" data-sim="${s.id}">
     <div class="sim-head"><h3>${esc(s.t)}</h3>${m ? `<a class="small" href="#m-${m.slug}">${esc(s.m)}</a>` : ""}</div>
     <p class="small muted">${esc(s.intro)}</p>
     <div class="sim-ctl">${s.ctl.map((c) => `<label class="sim-row"><span>${esc(c.l)}: <output data-o="${c.k}">${esc(c.fmt(c.v))}</output></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.v}"></label>`).join("")}</div>
@@ -8808,7 +8755,7 @@ function renderAtlas() {
   bindBack();
   app.innerHTML = `<div class="stack">
     <h1>Atlante visivo</h1>
-    <p class="muted">Diagrammi per vedere i modelli, simulatori per provarli.</p>
+    <p class="muted">${DIAG.length} diagrammi e ${SIMS.length} simulatori. Ogni diagramma mostra la forma di un modello; ogni simulatore ti fa muovere i numeri per vedere cosa cambia.</p>
     <div class="toggle" role="group" aria-label="Cosa vedere">
       <button data-at="dia" aria-pressed="${atlTab === "dia"}">Diagrammi · ${DIAG.length}</button>
       <button data-at="sim" aria-pressed="${atlTab === "sim"}">Simulatori · ${SIMS.length}</button>
@@ -8823,7 +8770,7 @@ function renderAtlas() {
     } else {
       body.innerHTML = `<div class="atl-grid">${DIAG.map((d) => {
         const m = BY_T[d[0]];
-        return m ? `<a class="atl-card ${tone(m)}" href="#m-${m.slug}"><div class="fig-atl">${diagramSVG(d)}</div><h3>${esc(d[0])}</h3><p class="small muted">${esc(CATS[m.cat] || "")}</p></a>` : "";
+        return m ? `<a class="atl-card" href="#m-${m.slug}"><div class="fig-atl">${diagramSVG(d)}</div><h3>${esc(d[0])}</h3><p class="small muted">${esc(CATS[m.cat] || "")}</p></a>` : "";
       }).join("")}</div>`;
     }
   };
@@ -8838,7 +8785,7 @@ function renderAtlas() {
 /* Nella scheda di un modello: il diagramma prima del testo, il simulatore dopo. */
 function atlasFigHTML(m) {
   const d = diagFor(m.title);
-  return d ? `<figure class="atl-fig"><div class="fig-atl">${diagramSVG(d)}</div></figure>` : "";
+  return d ? `<figure class="atl-fig"><div class="fig-atl">${diagramSVG(d)}</div><figcaption class="small muted">Diagramma, dall'Atlante visivo</figcaption></figure>` : "";
 }
 function atlasSimHTML(m) {
   const s = simFor(m.title);
@@ -10293,7 +10240,7 @@ function renderPercorso() {
   app.innerHTML = `<div class="stack">
     <span class="eyebrow">Per chi parte da zero</span>
     <h1>La prima settimana</h1>
-    <p class="muted">Sette modelli, uno alla volta. Non devi ricordare tutto: usa ogni idea almeno una volta.</p>
+    <p class="muted">Sette modelli, uno alla volta, nell'ordine del piano. Ogni modello si chiude in qualche giorno, con poche sessioni da dieci minuti. Non devi ricordare tutto: devi usare ogni idea almeno una volta.</p>
     <p class="small">Completati: ${nDone} su ${days.length}</p>
     <ol class="plan">${days.map((m, i) => `<li><a href="#m-${m.slug}"><strong>${i + 1}. ${esc(m.title)}</strong></a>${S.done[m.slug] ? ` <span class="pill">fatto</span>` : ""}<br><span class="small muted">${esc(m.tag)}</span></li>`).join("")}</ol>
     <div class="sheet">
@@ -10333,8 +10280,9 @@ function renderFeynman(slug) {
   const m = slug && BY[slug];
   if (!m) {
     app.innerHTML = `<div class="stack">
+      <span class="eyebrow">Laboratorio</span>
       <h1>Laboratorio Feynman</h1>
-      <p class="muted">Spiega un'idea con parole tue, come a chi non ne sa niente. Dove ti inceppi, c'è quello che non hai ancora capito.</p>
+      <p class="muted">Il metodo di Feynman: spiega un'idea con parole tue, come a qualcuno che non ne ha mai sentito parlare. Dove la spiegazione si inceppa c'è quello che non hai ancora capito.</p>
       ${labPicker("fey", "")}
       <p class="small muted">Oppure parti da uno di questi modelli essenziali:</p>
       <div class="links">${ESSENTIAL.slice(0, 6).map((x) => `<a class="btn" href="#fey-${x.slug}">${esc(x.title)}</a>`).join("")}</div>
@@ -10418,8 +10366,9 @@ function renderTutor(slug) {
   const m = slug && BY[slug];
   if (!m) {
     app.innerHTML = `<div class="stack">
+      <span class="eyebrow">Laboratorio</span>
       <h1>Tutor socratico</h1>
-      <p class="muted">Non ti dà la risposta: ti fa domande, una alla volta. Funziona senza internet.</p>
+      <p class="muted">Il tutor non ti dà la risposta: ti fa domande, una alla volta, sul modello che scegli. Funziona senza internet. Puoi anche preparare lo stesso percorso in un'altra chat.</p>
       ${labPicker("tut", "")}
       <p class="small muted">Oppure parti da uno di questi modelli essenziali:</p>
       <div class="links">${ESSENTIAL.slice(0, 6).map((x) => `<a class="btn" href="#tut-${x.slug}">${esc(x.title)}</a>`).join("")}</div>
@@ -10493,15 +10442,27 @@ function drawTutor(m0) {
       e poche risposte brevi che restano visibili in Oggi.
    2. I miei sistemi (#sistemi, #sis-nuovo, #sis-<id>): azioni piccole con un momento
       preciso, segnate giorno per giorno sulla griglia della settimana.
-   3. Revisione settimanale (#revisione): cinque passi in 30 minuti; salva i numeri
-      di ogni settimana nello storico.
+   3. Check della sera (#sera): obiettivi contro sistemi. Ogni giorno, per ogni sistema,
+      due domande: l'hai fatto? Ti sta avvicinando all'obiettivo? Poi tre domande
+      sulla giornata. Dalle risposte degli ultimi 7 giorni esce lo stato di ogni sistema
+      (sysDiag): funziona, da cambiare, da rendere più facile, da guardare.
+   4. Revisione settimanale (#revisione): cinque passi in 30 minuti; salva i numeri
+      di ogni settimana nello storico e riprende le risposte delle sere.
    I dati restano in S.sys, nel browser di chi li scrive:
-     list:    [{ id, area, cosa, quando, mini, perche, volte (1-7), on, creato, auto? }]
+     list:    [{ id, area, obiettivo, cosa, quando, mini, perche, volte (1-7), on, creato, auto? }]
+              perche è il vecchio campo «Perché lo fai»: non si mostra più e fa da
+              obiettivo iniziale per i sistemi scritti prima
      log:     { "AAAA-MM-GG": { <id>: 1 } }  i giorni segnati come fatti
      mattino: { "AAAA-MM-GG": { cose, no, blocco, passo, fatto, ora } }
+     sera:    { "AAAA-MM-GG": { r: { <id>: { f, v } }, bene, blocco, domani, fatto, ora } }
+              f = fatto: "si", "mini" (versione da due minuti), "no", "pausa" (non toccava)
+              v = verso l'obiettivo: "si", "cosi", "no"
      rev:     { "<lunedì AAAA-MM-GG>": { conti, tot, max, bene, inceppato, cambio, esito,
                 tre, rischio, agenda, mese, data } }  data = giorno in cui è stata salvata
      nascondi: true se il promemoria del mattino non deve comparire in Oggi
+     nascondiSera: lo stesso per il promemoria della sera
+   «Fatto» ha una sola fonte, log: la risposta della sera lo aggiorna e aggiunge solo
+   se era la versione da due minuti o un giorno senza il sistema in programma.
    Le settimane vanno da lunedì a domenica. Le date sono locali, non UTC.
    ==================================================================== */
 
@@ -10533,29 +10494,30 @@ const sysHour = () => new Date().getHours();
 
 /* ---------- contenuti ---------- */
 const SYS_AREE = ["Salute", "Mente", "Lavoro", "Soldi", "Relazioni", "Ordine", "Altro"];
-/* Il colore di ogni area (le classi c-… sono in head.html). */
-const SYS_TONE = { Salute: "c-green", Mente: "c-violet", Lavoro: "c-blue", Soldi: "c-amber", Relazioni: "c-pink", Ordine: "c-teal", Altro: "c-gray" };
-const sysTone = (a) => SYS_TONE[a] || "c-gray";
 const SYS_AUTO = {
   mattino: "Si segna da solo quando salvi il check del mattino.",
   revisione: "Si segna da solo quando salvi la revisione della settimana.",
   zo: "Si segna da solo quando finisci la sessione di ZO.",
+  sera: "Si segna da solo quando salvi il check della sera.",
 };
 const SYS_MAX = 10;
 const SYS_MATTINO_FINO = 15; /* dopo le 15 il promemoria del mattino non compare più in Oggi */
+const SYS_SERA_DA = 17; /* dalle 17 in Oggi compare il check della sera */
+const SYS_SERA_IERI_FINO = 12; /* fino a mezzogiorno si può recuperare quello di ieri sera */
 const SYS_IDEE = [
-  { area: "Salute", cosa: "30 minuti di movimento", quando: "Subito dopo il lavoro", mini: "Mi cambio e cammino per cinque minuti", perche: "Più energia e meno stress", volte: 5 },
-  { area: "Salute", cosa: "A letto sempre alla stessa ora", quando: "Alle 23, con il telefono fuori dalla camera", mini: "Spengo gli schermi alle 23", perche: "Il sonno regge tutto il resto", volte: 7 },
-  { area: "Mente", cosa: "20 minuti di lettura", quando: "Dopo cena, prima del telefono", mini: "Leggo una pagina", perche: "Imparare qualcosa ogni giorno", volte: 7 },
-  { area: "Mente", cosa: "La sessione di ZO", quando: "Con il caffè del mattino", mini: "Ripasso una flashcard", perche: "Pensare meglio, un modello alla volta", volte: 7, auto: "zo" },
-  { area: "Lavoro", cosa: "Il check del mattino", quando: "Prima di aprire la posta", mini: "Scrivo la cosa più importante di oggi", perche: "Lavorare su ciò che conta, non su ciò che arriva", volte: 5, auto: "mattino" },
-  { area: "Lavoro", cosa: "Un blocco di lavoro profondo", quando: "La prima ora di lavoro, con le notifiche spente", mini: "25 minuti senza notifiche", perche: "Il lavoro che fa la differenza chiede concentrazione", volte: 5 },
-  { area: "Soldi", cosa: "Controllo delle spese", quando: "La domenica, durante la revisione", mini: "Guardo il saldo e le tre spese più grandi", perche: "Sapere dove vanno i soldi", volte: 1 },
-  { area: "Soldi", cosa: "Annoto le spese del giorno", quando: "La sera, prima di cena", mini: "Controllo l'ultimo movimento sul conto", perche: "Le piccole spese, sommate, diventano grandi", volte: 7 },
-  { area: "Relazioni", cosa: "Un messaggio o una chiamata a una persona importante", quando: "Nella pausa pranzo", mini: "Un messaggio di una riga", perche: "I legami si curano con piccoli gesti frequenti", volte: 5 },
-  { area: "Relazioni", cosa: "Un incontro con amici o famiglia", quando: "Nel fine settimana, fissato già il lunedì", mini: "Una chiamata di dieci minuti", perche: "Le persone vicine contano più di quasi tutto il resto", volte: 1 },
-  { area: "Ordine", cosa: "Dieci minuti per sistemare casa e agenda", quando: "La sera, dopo cena", mini: "Sistemo una cosa sola", perche: "La mattina si parte senza confusione", volte: 7 },
-  { area: "Ordine", cosa: "La revisione della settimana", quando: "La domenica, 30 minuti", mini: "Conto i giorni fatti e scelgo una modifica", perche: "Correggere la rotta ogni settimana", volte: 1, auto: "revisione" },
+  { area: "Salute", obiettivo: "Più energia e meno stress", cosa: "30 minuti di movimento", quando: "Subito dopo il lavoro", mini: "Mi cambio e cammino per cinque minuti", volte: 5 },
+  { area: "Salute", obiettivo: "Dormire bene e svegliarmi con energia", cosa: "A letto sempre alla stessa ora", quando: "Alle 23, con il telefono fuori dalla camera", mini: "Spengo gli schermi alle 23", volte: 7 },
+  { area: "Mente", obiettivo: "Leggere 20 libri quest'anno", cosa: "20 minuti di lettura", quando: "Dopo cena, prima del telefono", mini: "Leggo una pagina", volte: 7 },
+  { area: "Mente", obiettivo: "Usare i modelli mentali nelle decisioni vere", cosa: "La sessione di ZO", quando: "Con il caffè del mattino", mini: "Ripasso una flashcard", volte: 7, auto: "zo" },
+  { area: "Lavoro", obiettivo: "Finire ogni giorno la cosa più importante", cosa: "Il check del mattino", quando: "Prima di aprire la posta", mini: "Scrivo la cosa più importante di oggi", volte: 5, auto: "mattino" },
+  { area: "Lavoro", obiettivo: "Portare a termine i progetti importanti", cosa: "Un blocco di lavoro profondo", quando: "La prima ora di lavoro, con le notifiche spente", mini: "25 minuti senza notifiche", volte: 5 },
+  { area: "Soldi", obiettivo: "Spendere meno di quanto guadagno", cosa: "Controllo delle spese", quando: "La domenica, durante la revisione", mini: "Guardo il saldo e le tre spese più grandi", volte: 1 },
+  { area: "Soldi", obiettivo: "Mettere da parte qualcosa ogni mese", cosa: "Annoto le spese del giorno", quando: "La sera, prima di cena", mini: "Controllo l'ultimo movimento sul conto", volte: 7 },
+  { area: "Relazioni", obiettivo: "Rapporti più stretti con le persone importanti", cosa: "Un messaggio o una chiamata a una persona importante", quando: "Nella pausa pranzo", mini: "Un messaggio di una riga", volte: 5 },
+  { area: "Relazioni", obiettivo: "Più tempo con le persone a cui tengo", cosa: "Un incontro con amici o famiglia", quando: "Nel fine settimana, fissato già il lunedì", mini: "Una chiamata di dieci minuti", volte: 1 },
+  { area: "Ordine", obiettivo: "Partire ogni mattina senza confusione", cosa: "Dieci minuti per sistemare casa e agenda", quando: "La sera, dopo cena", mini: "Sistemo una cosa sola", volte: 7 },
+  { area: "Ordine", obiettivo: "Correggere la rotta ogni settimana", cosa: "La revisione della settimana", quando: "La domenica, 30 minuti", mini: "Conto i giorni fatti e scelgo una modifica", volte: 1, auto: "revisione" },
+  { area: "Ordine", obiettivo: "Capire ogni giorno se i sistemi mi portano dove voglio", cosa: "Il check della sera", quando: "Prima di andare a letto", mini: "Rispondo solo a «l'hai fatto?»", volte: 7, auto: "sera" },
 ];
 /* Il check del mattino: dieci domande, ognuna da un modello. */
 const SYS_MATTINO = [
@@ -10574,6 +10536,15 @@ const SYS_MATTINO = [
     ["Il pensiero di secondo ordine", "Prima di una decisione: e poi? Cosa succede dopo?"],
     ["Il rasoio di Hanlon", "Se qualcuno sbaglia con me: è più probabile la fretta o la distrazione, invece della cattiveria?"]] },
 ];
+/* Il check della sera: due domande per ogni sistema, tre sulla giornata. */
+const SYS_FATTO = [["si", "Sì"], ["mini", "Versione da 2 minuti"], ["no", "No"], ["pausa", "Non toccava"]];
+const SYS_VERSO = [["si", "Sì"], ["cosi", "Così così"], ["no", "No"]];
+const SYS_SERA_DOM = [
+  ["bene", "Principio di Pareto", "Cosa ha funzionato oggi?", "Per esempio: allenarmi appena a casa, prima di sedermi"],
+  ["blocco", "I cinque perché", "Cosa ti ha frenato? Chiediti perché, poi perché ancora.", "Per esempio: ho saltato la lettura perché ero al telefono, perché…"],
+  ["domani", "Test A/B e confronti controllati", "Domani cambio una sola cosa:", "Per esempio: corro alle 7"],
+];
+const SYS_STATO = { ok: "Funziona", cambia: "Da cambiare", facile: "Da rendere più facile", attesa: "Da guardare" };
 const sysLink = (t) => (BY_T[t] ? `<a href="#m-${BY_T[t].slug}">${esc(t)}</a>` : esc(t));
 const sysVolte = (v) => (v >= 7 ? "ogni giorno" : v === 1 ? "una volta a settimana" : `${v} volte a settimana`);
 
@@ -10583,6 +10554,7 @@ const sysNewId = () => Date.now().toString(36) + Math.random().toString(36).slic
 function sysFix(x) {
   x.id = String(x.id ?? "").replace(/[^a-z0-9]/gi, "").slice(0, 24) || sysNewId();
   for (const k of ["area", "cosa", "quando", "mini", "perche"]) x[k] = String(x[k] ?? "").slice(0, 200);
+  x.obiettivo = String(x.obiettivo ?? x.perche).slice(0, 200); /* i sistemi scritti prima partono dal loro «perché» */
   if (!SYS_AREE.includes(x.area)) x.area = "Altro";
   x.volte = Math.min(7, Math.max(1, Math.round(Number(x.volte)) || 7));
   x.on = x.on !== false;
@@ -10595,11 +10567,56 @@ function sysRec() {
   const s = S.sys; const seen = new Set();
   if (!Array.isArray(s.list)) s.list = [];
   s.list = s.list.filter((x) => sysObj(x) && String(x.cosa ?? "").trim()).map(sysFix).filter((x) => !seen.has(x.id) && seen.add(x.id));
-  for (const k of ["log", "mattino", "rev"]) if (!sysObj(s[k])) s[k] = {};
+  for (const k of ["log", "mattino", "rev", "sera"]) if (!sysObj(s[k])) s[k] = {};
   s.nascondi = s.nascondi === true;
+  s.nascondiSera = s.nascondiSera === true;
   return s;
 }
 const sysDone = (id, d) => { const L = S.sys.log[d]; return sysObj(L) && !!L[id]; };
+/* ---------- check della sera: risposte e stato di ogni sistema ---------- */
+const sysSeraRec = (d) => (sysObj(S.sys.sera[d]) ? S.sys.sera[d] : null);
+/* Un testo salvato: solo se è davvero un testo (dopo un'importazione potrebbe non esserlo). */
+const sysTxt = (v) => (typeof v === "string" ? v.trim() : "");
+const sysSeraFatta = (d) => { const r = sysSeraRec(d); return !!(r && r.fatto); };
+const sysAns = (id, d) => { const r = sysSeraRec(d); const a = r && sysObj(r.r) ? r.r[id] : null; return sysObj(a) ? a : null; };
+/* «L'hai fatto?»: la griglia (log) decide; la risposta della sera dice solo come. */
+function sysFatto(x, d) {
+  const f = sysAns(x.id, d)?.f;
+  if (sysDone(x.id, d)) return f === "mini" ? "mini" : "si";
+  return f === "no" || f === "pausa" ? f : "";
+}
+const sysVerso = (x, d) => { const v = sysAns(x.id, d)?.v; return v === "si" || v === "cosi" || v === "no" ? v : ""; };
+const sysLast7 = (x, d) => Array.from({ length: 7 }, (_, i) => sysPlus(d, i - 6)).filter((g) => g >= x.creato);
+/* Obiettivi contro sistemi, sugli ultimi 7 giorni fino al giorno d.
+   Non lo fai: il problema è farlo, rendilo più facile. Lo fai ma non ti avvicina: cambia il sistema.
+   Lo fai e ti avvicina: funziona. Altrimenti è presto per dirlo. */
+function sysDiag(x, d) {
+  const days = sysLast7(x, d); const ans = days.filter((g) => sysVerso(x, g));
+  const conta = (k) => ans.filter((g) => sysVerso(x, g) === k).length;
+  const si = conta("si"), cosi = conta("cosi"), no = conta("no"), n = ans.length;
+  /* Contano solo i giorni di cui si sa qualcosa: segnati nella griglia o con una risposta della sera. */
+  const fa = days.map((g) => sysFatto(x, g)).filter(Boolean);
+  const fatti = fa.filter((f) => f === "si" || f === "mini").length, mancati = fa.filter((f) => f === "no").length;
+  const attesi = x.volte * fa.length / 7; /* quante volte andava fatto in quei giorni */
+  const ult = ans.slice(-3); /* le ultime tre risposte, se sono di tre giorni di fila */
+  const tre = ult.length === 3 && ult.every((g) => sysVerso(x, g) === "no") && sysPlus(ult[0], 2) === ult[2];
+  const base = { si, cosi, no, n, fatti, mancati };
+  if (!n) return { ...base, k: "attesa", t: "Nessuna risposta ancora: il check della sera te lo chiede ogni giorno." };
+  if (mancati >= 2 && fatti < attesi / 2) return { ...base, k: "facile", t: "Il problema è farlo, non il sistema. Rendilo più facile: la versione da due minuti, un momento più preciso, un ostacolo in meno." };
+  if (tre) return { ...base, k: "cambia", t: "Non ti avvicina da tre giorni. Cambia qualcosa: l'orario, il modo o il sistema stesso." };
+  if (no >= 2 && no >= si) return { ...base, k: "cambia", t: "Lo fai, ma non ti avvicina all'obiettivo. Cambia il sistema, non l'impegno: prova un'azione diversa, più mirata." };
+  if (si >= 2 && si > no) return { ...base, k: "ok", t: "Lo fai e ti avvicina all'obiettivo. Continua così." };
+  return { ...base, k: "attesa", t: n < 3 ? "Ancora presto per dirlo: servono almeno tre giorni di risposte." : "Così così: guarda come va nei prossimi giorni." };
+}
+const sysStatoHTML = (g) => `<p class="sys-stato ${g.k}"><strong>${SYS_STATO[g.k]}.</strong> ${esc(g.t)}</p>`;
+/* Sotto ogni giorno della griglia, la risposta della sera: verde sì, arancio così così, rosso no. */
+const SYS_VLAB = { si: "ti avvicina", cosi: "così così", no: "non ti avvicina" };
+function sysVersoRow(x, mon) {
+  const days = sysWeekDays(mon); const ans = days.filter((d) => d >= x.creato && sysVerso(x, d));
+  if (!ans.length) return "";
+  const lab = ans.map((d) => `${SYS_GIORNI[sysWd(d)]} ${SYS_VLAB[sysVerso(x, d)]}`).join(", ");
+  return `<div class="sys-verso" role="img" aria-label="Le risposte della sera: ${lab}">${days.map((d) => `<i class="${d >= x.creato && sysVerso(x, d) ? "v-" + sysVerso(x, d) : ""}"></i>`).join("")}</div>`;
+}
 function sysMark(id, d, on) {
   const s = S.sys; let L = s.log[d];
   if (!sysObj(L)) L = s.log[d] = {};
@@ -10668,14 +10685,19 @@ function sysDayBtn(x, d, t0) {
   const on = sysDone(x.id, d); const off = d > t0 || d < x.creato; const g = sysDate(d).getDate();
   return `<button type="button" data-sys="${x.id}" data-day="${d}" aria-pressed="${on}"${d === t0 ? ' class="oggi" aria-current="date"' : ""}${off ? " disabled" : ""} aria-label="${SYS_GIORNI[sysWd(d)]} ${g}"><span>${SYS_GG[sysWd(d)]}</span><b>${g}</b></button>`;
 }
+const sysObjHTML = (x) => (x.obiettivo.trim() ? `<p class="sys-obj"><span class="eyebrow">Obiettivo</span> ${esc(x.obiettivo)}</p>` : "");
 function sysCard(x, mon, t0) {
-  const n = sysCount(x, mon), tg = sysTarget(x, mon);
-  return `<article class="sys-card ${sysTone(x.area)}">
+  const n = sysCount(x, mon), tg = sysTarget(x, mon); const cur = mon === sysMonday(t0);
+  const g = sysDiag(x, cur ? t0 : sysPlus(mon, 6)); /* lo stato a oggi, o alla domenica di quella settimana */
+  return `<article class="sys-card">
     <div class="sys-head"><div><strong>${esc(x.cosa)}</strong><span class="small muted">${esc([x.quando, sysVolte(x.volte)].filter(Boolean).join(" · "))}</span></div>
       <span class="sys-n" data-n="${x.id}" title="Fatto ${n} volte su ${tg}">${n}/${tg}</span></div>
+    ${sysObjHTML(x) || (x.auto === "sera" ? "" : `<p class="small muted">Manca l'obiettivo: <a href="#sis-${x.id}">scrivilo</a>, così ogni sera vedi se questo sistema ti ci porta.</p>`)}
     <div class="sys-week" role="group" aria-label="${esc(x.cosa)}: i giorni della settimana">${sysWeekDays(mon).map((d) => sysDayBtn(x, d, t0)).join("")}</div>
-    ${mon === sysMonday(t0) ? sysWarn(x, t0) : ""}
-    <div class="row" style="justify-content:space-between"><span class="pill tone">${esc(x.area)}${x.on ? "" : " · in pausa"}</span><a class="small" href="#sis-${x.id}">Modifica</a></div>
+    ${sysVersoRow(x, mon)}
+    ${cur ? sysWarn(x, t0) : ""}
+    ${g.n ? sysStatoHTML(g) : ""}
+    <div class="row" style="justify-content:space-between"><span class="pill">${esc(x.area)}${x.on ? "" : " · in pausa"}</span><a class="small" href="#sis-${x.id}">Modifica</a></div>
   </article>`;
 }
 /* Tocca un giorno: segna o togli. Dopo il ridisegno il fuoco torna sullo stesso pulsante. */
@@ -10694,49 +10716,78 @@ function sysMattinoCard() {
   const r = sysObj(s.mattino[t0]) ? s.mattino[t0] : null;
   if (r && r.fatto) {
     const riga = (k, l) => (String(r[k] || "").trim() ? `<p class="small"><strong>${l}</strong> ${esc(r[k])}</p>` : "");
-    return `<div class="sheet sys-conta c-amber">
+    return `<div class="sheet sys-conta">
       <div class="row" style="justify-content:space-between"><span class="eyebrow">Oggi conta</span><a class="small" href="#mattino">Modifica</a></div>
       ${String(r.cose || "").trim() ? `<p class="sys-cose">${esc(r.cose)}</p>` : ""}
       ${riga("passo", "Primo passo:")}${riga("blocco", "Lavoro profondo:")}${riga("no", "Dico di no a:")}
     </div>`;
   }
   if (sysHour() >= SYS_MATTINO_FINO) return "";
-  return `<a class="sheet sys-cta tone c-amber" href="#mattino"><span class="eyebrow">Check del mattino · 5 minuti</span>
-    <p><strong>Scegli cosa conta oggi</strong>, prima di cominciare.</p></a>`;
+  return `<a class="sheet sys-cta" href="#mattino"><span class="eyebrow">Check del mattino · 5 minuti</span>
+    <p><strong>Prima di cominciare, scegli cosa conta oggi.</strong> Dieci domande da dieci modelli, poche risposte brevi.</p></a>`;
 }
 function sysTodayCard() {
   const s = sysRec(); const t0 = today(); const mon = sysMonday(t0);
   const act = s.list.filter((x) => x.on && x.creato <= t0);
   if (!act.length) return "";
+  const dom = sysTxt(sysSeraRec(sysPlus(t0, -1))?.domani);
   return `<div class="sheet">
     <span class="eyebrow">I tuoi sistemi oggi</span>
+    ${dom ? `<p class="small"><strong>Ieri sera hai deciso di cambiare:</strong> ${esc(dom)}</p>` : ""}
     <div class="sys-today">${act.map((x) => {
       const n = sysCount(x, mon), tg = sysTarget(x, mon);
-      const sub = [x.quando, x.volte < 7 ? `${n} su ${tg} questa settimana${n >= tg ? ", obiettivo raggiunto" : ""}` : ""].filter(Boolean).join(" · ");
-      return `<button type="button" class="${sysTone(x.area)}" data-sys="${x.id}" data-day="${t0}" aria-pressed="${sysDone(x.id, t0)}"><i aria-hidden="true"></i><span><strong>${esc(x.cosa)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>${sysWarn(x, t0)}`;
+      const sub = [x.quando, x.volte < 7 ? `${n} su ${tg} questa settimana${n >= tg ? ", settimana completa" : ""}` : ""].filter(Boolean).join(" · ");
+      return `<button type="button" data-sys="${x.id}" data-day="${t0}" aria-pressed="${sysDone(x.id, t0)}"><i aria-hidden="true"></i><span><strong>${esc(x.cosa)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>${sysWarn(x, t0)}`;
     }).join("")}</div>
-    <a class="small" href="#sistemi">La settimana dei tuoi sistemi</a>
+    <div class="row" style="justify-content:space-between"><a class="small" href="#sistemi">La settimana dei tuoi sistemi</a><a class="small" href="#sera">Check della sera</a></div>
   </div>`;
+}
+/* I sistemi del check della sera: quello che si segna da solo con il check non si chiede. */
+const sysSeraList = (d) => sysRec().list.filter((x) => x.creato <= d && x.auto !== "sera" && (x.on || sysAns(x.id, d)));
+function sysSeraCard() {
+  const s = sysRec(); const t0 = today(); const ieri = sysPlus(t0, -1); const h = sysHour();
+  const act = s.list.filter((x) => x.on && x.creato <= t0 && x.auto !== "sera");
+  if (!act.length) return "";
+  if (sysSeraFatta(t0)) {
+    const rows = act.map((x) => ({ x, g: sysDiag(x, t0) }));
+    const male = rows.filter((r) => r.g.k === "cambia" || r.g.k === "facile"); const bene = rows.filter((r) => r.g.k === "ok").length;
+    const dom = sysTxt(sysSeraRec(t0).domani);
+    return `<div class="sheet sys-fatto">
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">Check della sera · fatto</span><a class="small" href="#sera">Modifica</a></div>
+      <p>${male.length ? `${male.length === 1 ? "Un sistema ha" : `${male.length} sistemi hanno`} bisogno di una modifica${bene ? `; ${bene === 1 ? "uno funziona" : `${bene} funzionano`}` : ""}.`
+        : bene === rows.length ? "Tutti i sistemi ti stanno avvicinando agli obiettivi. Continua così."
+        : bene ? `${bene === 1 ? "Un sistema funziona" : `${bene} sistemi funzionano`}; per gli altri è presto per dirlo.` : "Fatto. Con qualche giorno di risposte vedrai quali sistemi funzionano."}</p>
+      ${male.map((r) => `<p class="small"><strong>${esc(r.x.cosa)}:</strong> ${SYS_STATO[r.g.k].toLowerCase()}. ${esc(r.g.t.split(". ")[0])}.</p>`).join("")}
+      ${dom ? `<p class="small"><strong>Domani cambio:</strong> ${esc(dom)}</p>` : ""}
+    </div>`;
+  }
+  if (s.nascondiSera) return "";
+  const card = (eb, txt) => `<a class="sheet sys-cta" href="#sera"><span class="eyebrow">${eb}</span><p>${txt}</p></a>`;
+  if (h >= SYS_SERA_DA) return card("Check della sera · 3 minuti", "<strong>Va tutto bene?</strong> Per ogni sistema, due domande: l'hai fatto? Ti sta avvicinando al tuo obiettivo?");
+  if (h < SYS_SERA_IERI_FINO && !sysSeraFatta(ieri) && sysSeraList(ieri).some((x) => x.on))
+    return card("Check di ieri sera · 3 minuti", "<strong>Ieri sera il check non c'è stato.</strong> Puoi farlo adesso: per ogni sistema, l'hai fatto? Ti sta avvicinando al tuo obiettivo?");
+  return "";
 }
 function sysRevCard() {
   const s = sysRec(); const t0 = today(); const cur = sysMonday(t0); const prev = sysPlus(cur, -7); const wd = sysWd(t0);
   if (!s.list.some((x) => x.on)) return "";
-  const card = (eb, txt) => `<a class="sheet sys-cta tone c-violet" href="#revisione"><span class="eyebrow">${eb}</span><p>${txt}</p></a>`;
-  if (wd === 6 && !sysSaved(cur)) return card("Domenica · 30 minuti", "<strong>Revisione della settimana.</strong> Conta, guarda cosa ha funzionato, cambia una cosa.");
+  const card = (eb, txt) => `<a class="sheet sys-cta" href="#revisione"><span class="eyebrow">${eb}</span><p>${txt}</p></a>`;
+  if (wd === 6 && !sysSaved(cur)) return card("Domenica · 30 minuti", "<strong>Revisione della settimana.</strong> Conta i giorni fatti, guarda cosa ha funzionato e scegli una sola cosa da cambiare.");
   if (wd <= 2 && !sysSaved(prev) && s.list.some((x) => x.creato <= sysPlus(prev, 6)))
-    return card("Revisione · 30 minuti", "<strong>La revisione della settimana scorsa non è ancora fatta.</strong>");
+    return card("Revisione · 30 minuti", "<strong>La revisione della settimana scorsa non è ancora fatta.</strong> Bastano 30 minuti: conta, guarda cosa ha funzionato, cambia una cosa sola.");
   return "";
 }
 const sysActiveCount = () => sysRec().list.filter((x) => x.on).length;
 
 /* ---------- in Progressi ---------- */
 function sysProgressHTML() {
-  const s = sysRec(); const n = s.list.filter((x) => x.on).length; const st = sysStats(sysMonday(today())); const nrev = sysSavedWeeks().length;
+  const s = sysRec(); const n = s.list.filter((x) => x.on).length; const mon = sysMonday(today()); const st = sysStats(mon); const nrev = sysSavedWeeks().length;
+  const sere = sysWeekDays(mon).filter(sysSeraFatta).length;
   return `<section class="block">
     <h2>Sistemi</h2>
-    <p class="muted">${n ? `Questa settimana: ${st.tot} su ${st.max}, il ${st.pct}%.${nrev ? ` Revisioni salvate: ${nrev}.` : ""}`
-      : "Azioni piccole da ripetere ogni settimana."}</p>
-    <div class="row"><a class="btn" href="#sistemi">I miei sistemi${n ? ` · ${n}` : ""}</a><a class="btn" href="#revisione">Revisione settimanale</a></div>
+    <p class="muted">${n ? `Questa settimana: ${st.tot} su ${st.max}, il ${st.pct}%. Check della sera: ${sere}.${nrev ? ` Revisioni salvate: ${nrev}.` : ""}`
+      : "Azioni piccole da ripetere ogni settimana, ognuna con il suo obiettivo: il check della sera ti dice se ti ci stanno portando."}</p>
+    <div class="row"><a class="btn" href="#sistemi">I miei sistemi${n ? ` · ${n}` : ""}</a><a class="btn" href="#sera">Check della sera</a><a class="btn" href="#revisione">Revisione settimanale</a></div>
   </section>`;
 }
 
@@ -10747,19 +10798,21 @@ function renderSistemi() {
   const act = s.list.filter((x) => x.on); const paused = s.list.filter((x) => !x.on);
   const st = sysStats(mon); const last = sysSavedWeeks().pop(); const lr = last && s.rev[last];
   app.innerHTML = `<div class="stack">
+    <span class="eyebrow">Crescere un po' ogni settimana</span>
     <h1>I miei sistemi</h1>
-    <p class="muted">Azioni piccole, in un momento preciso, ogni settimana. Il modello: ${sysLink("Sistemi e obiettivi")}.</p>
-    <div class="tile-grid"><a class="tile c-amber" href="#mattino"><strong>Check del mattino</strong><small>5 minuti</small></a><a class="tile c-violet" href="#revisione"><strong>Revisione</strong><small>30 minuti, la domenica</small></a></div>
+    <p class="muted">L'obiettivo dice dove vuoi arrivare; il sistema è quello che fai ogni giorno per arrivarci: un'azione piccola, in un momento preciso. Ogni sera, il check della sera controlla tutti e due: l'hai fatto? Ti sta avvicinando all'obiettivo?</p>
+    <p class="small">Il modello: ${sysLink("Sistemi e obiettivi")}</p>
+    <div class="links-row"><a class="btn" href="#mattino">Check del mattino</a><a class="btn" href="#sera">Check della sera</a><a class="btn" href="#revisione">Revisione</a></div>
     ${lr ? `<p class="small muted">Ultima revisione: ${sysRange(last)}, ${lr.tot | 0} su ${lr.max | 0}.</p>` : ""}
   </div>
   ${act.length ? `<section class="block" style="margin-top:14px">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h2>Questa settimana</h2><span class="muted" id="sysTot">${st.tot} su ${st.max}</span></div>
-    <p class="small muted">${sysCap(sysRange(mon))}. Tocca un giorno quando l'hai fatto.</p>
+    <p class="small muted">${sysCap(sysRange(mon))}. Tocca un giorno quando l'hai fatto; puoi segnare anche i giorni passati.${act.some((x) => sysVersoRow(x, mon)) ? " La linea sotto i giorni è la risposta della sera: verde ti avvicina all'obiettivo, arancio così così, rosso no." : ""}</p>
     ${act.map((x) => sysCard(x, mon, t0)).join("")}
     ${act.length < SYS_MAX ? `<a class="btn" href="#sis-nuovo" style="justify-content:center">Aggiungi un sistema</a>` : `<p class="small muted">Hai ${SYS_MAX} sistemi attivi, il massimo: mettine uno in pausa prima di aggiungerne un altro.</p>`}
   </section>` : `<section class="block" style="margin-top:14px"><div class="sheet">
     <span class="eyebrow">Comincia da tre</span>
-    <p>Tre aree della tua vita, per esempio salute, lavoro e relazioni: per ognuna, un'azione piccola con un momento preciso.</p>
+    <p>Scegli tre aree della tua vita, per esempio salute, lavoro e relazioni. Per ognuna, un obiettivo e un'azione piccola con un momento preciso. Tre sistemi seguiti ogni settimana valgono più di dieci abbandonati dopo pochi giorni.</p>
     <div><a class="btn primary" href="#sis-nuovo">Aggiungi il primo sistema</a></div>
   </div></section>`}
   <section class="block folds">
@@ -10767,6 +10820,7 @@ function renderSistemi() {
       <span class="row"><a class="small" href="#sis-${x.id}">Modifica</a><button class="small" data-riattiva="${x.id}">Riattiva</button></span></div>`).join("")) : ""}
     ${fold("Le regole dei sistemi", `<ol class="sys-q">
       <li><p><strong>Piccolo e preciso.</strong> «Dopo il caffè leggo venti minuti» funziona meglio di «leggerò di più»: il momento preciso fa partire l'azione quasi da sola.</p><span class="small">${sysLink("Il ciclo dell'abitudine")}</span></li>
+      <li><p><strong>Obiettivo contro sistema, ogni sera.</strong> Se lo fai e ti avvicina, continua. Se lo fai ma non ti avvicina, cambia il sistema. Se non riesci a farlo, rendilo più facile.</p><span class="small">${sysLink("Sistemi e obiettivi")}</span></li>
       <li><p><strong>Mai saltare due volte di fila.</strong> Saltare una volta capita a tutti. Saltare due volte di fila è l'inizio di un'altra abitudine: quella di non farlo. Nei giorni difficili basta la versione da due minuti.</p></li>
       <li><p><strong>Conta, non giudicare.</strong> I numeri della settimana dicono cosa funziona meglio di come ti senti.</p><span class="small">${sysLink("Circuiti di retroazione")}</span></li>
       <li><p><strong>Una modifica alla volta.</strong> Se cambi tutto insieme, non sai cosa ha funzionato.</p><span class="small">${sysLink("Test A/B e confronti controllati")}</span></li>
@@ -10787,24 +10841,26 @@ function renderSisForm(id) {
   const s = sysRec(); const nuovo = id === "nuovo";
   const x0 = nuovo ? null : s.list.find((x) => x.id === id);
   if (!nuovo && !x0) { location.replace("#sistemi"); return; }
-  const f = x0 ? { ...x0 } : { area: "", cosa: "", quando: "", mini: "", perche: "", volte: 7 };
+  const f = x0 ? { ...x0 } : { area: "", obiettivo: "", cosa: "", quando: "", mini: "", volte: 7 };
   const nAct = s.list.filter((x) => x.on).length; const pieno = nuovo && nAct >= SYS_MAX;
   const autoNote = (a) => (a ? esc(SYS_AUTO[a]) : "");
   app.innerHTML = `<div class="stack">
+    <span class="eyebrow">${nuovo ? "Nuovo sistema" : "I miei sistemi"}</span>
     <h1>${nuovo ? "Aggiungi un sistema" : "Modifica il sistema"}</h1>
     ${x0 ? `<h2 class="sys-name">${esc(x0.cosa)}</h2>` : ""}
-    <p class="muted">Piccolo, con un momento preciso, e si controlla con un sì o con un no.</p>
+    <p class="muted">Prima l'obiettivo, cioè il risultato che vuoi. Poi il sistema: un'azione piccola, con un momento preciso, che si controlla con un sì o con un no. Ogni sera il check ti chiede se l'hai fatta e se ti sta avvicinando all'obiettivo.</p>
     ${pieno ? `<p class="note">Hai già ${SYS_MAX} sistemi attivi, il massimo. Mettine uno in pausa prima di aggiungerne un altro.</p>`
       : nuovo && nAct >= 3 ? `<p class="note">Hai già ${nAct} sistemi attivi. Aggiungine un altro solo se quelli che hai vanno quasi da soli: pochi sistemi fatti bene valgono più di molti fatti a metà.</p>` : ""}
   </div>
   ${nuovo && !pieno ? `<section class="block" style="margin-top:14px">
     <h2>Idee per cominciare</h2>
-    <p class="small muted">Tocca un'idea, poi adattala alla tua giornata.</p>
-    <div class="sys-ideas">${SYS_IDEE.map((k, i) => `<button type="button" class="${sysTone(k.area)}" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
+    <p class="small muted">Tocca un'idea per riempire il modulo, poi adattala alla tua giornata.</p>
+    <div class="sys-ideas">${SYS_IDEE.map((k, i) => `<button type="button" data-idea="${i}"><span class="eyebrow">${k.area}</span><strong>${esc(k.cosa)}</strong><small>${esc(k.quando)} · ${sysVolte(k.volte)}</small></button>`).join("")}</div>
   </section>` : ""}
   ${pieno ? "" : `<section class="block" id="sisForm">
-    <div class="field"><span>Area</span><div class="chips wrap sys-pick" id="sisArea">${SYS_AREE.map((a) => `<button type="button" class="tc ${sysTone(a)}" data-area="${a}" aria-pressed="${f.area === a}">${a}</button>`).join("")}</div></div>
-    <label class="field">Cosa fai<input type="text" id="sisCosa" maxlength="120" value="${esc(f.cosa)}" placeholder="Per esempio: 20 minuti di lettura"></label>
+    <div class="field"><span>Area</span><div class="chips wrap sys-pick" id="sisArea">${SYS_AREE.map((a) => `<button type="button" data-area="${a}" aria-pressed="${f.area === a}">${a}</button>`).join("")}</div></div>
+    <label class="field">L'obiettivo: cosa vuoi ottenere<input type="text" id="sisObiettivo" maxlength="160" value="${esc(f.obiettivo)}" placeholder="Per esempio: leggere 20 libri quest'anno"></label>
+    <label class="field">Il sistema: cosa fai<input type="text" id="sisCosa" maxlength="120" value="${esc(f.cosa)}" placeholder="Per esempio: 20 minuti di lettura"></label>
     <label class="field">Quando, o subito dopo cosa<input type="text" id="sisQuando" maxlength="120" value="${esc(f.quando)}" placeholder="Per esempio: dopo cena, prima del telefono"></label>
     <div class="field"><span id="sisVolteL">Quante volte a settimana</span><div class="sys-volte" id="sisVolte" role="group" aria-labelledby="sisVolteL">${[1, 2, 3, 4, 5, 6, 7].map((v) => `<button type="button" data-v="${v}" aria-pressed="${f.volte === v}">${v}</button>`).join("")}</div>
       <span class="small muted" id="sisVolteTxt">${sysCap(sysVolte(f.volte))}</span></div>
@@ -10815,7 +10871,7 @@ function renderSisForm(id) {
   </section>`}
   ${x0 ? `<section class="block">
     <h2>Pausa o elimina</h2>
-    <p class="small muted">In pausa esce da Oggi, ma i giorni segnati restano. Se lo elimini, si cancellano anche i giorni segnati.</p>
+    <p class="small muted">In pausa il sistema esce da Oggi, ma i giorni segnati restano. Se lo elimini, si cancellano anche i giorni segnati; le revisioni salvate tengono i loro numeri.</p>
     <div class="row" id="sisDelRow"><button id="sisPause">${x0.on ? "Metti in pausa" : "Riattiva"}</button><button id="sisDel">Elimina</button></div>
   </section>` : ""}`;
   if (pieno) return;
@@ -10826,7 +10882,7 @@ function renderSisForm(id) {
   app.querySelectorAll("[data-idea]").forEach((b) => b.addEventListener("click", () => {
     const k = SYS_IDEE[Number(b.dataset.idea)];
     f.area = k.area; f.auto = k.auto || ""; volte(k.volte);
-    $("#sisCosa").value = k.cosa; $("#sisQuando").value = k.quando; $("#sisMini").value = k.mini; f.perche = k.perche;
+    $("#sisObiettivo").value = k.obiettivo; $("#sisCosa").value = k.cosa; $("#sisQuando").value = k.quando; $("#sisMini").value = k.mini;
     press($("#sisArea"), "area", f.area);
     $("#sisAuto").hidden = !f.auto; $("#sisAuto").textContent = f.auto ? SYS_AUTO[f.auto] : "";
     $("#sisErr").hidden = true;
@@ -10836,7 +10892,7 @@ function renderSisForm(id) {
   $("#sisSave").addEventListener("click", () => {
     const cosa = $("#sisCosa").value.trim();
     if (!cosa) { const e = $("#sisErr"); e.textContent = "Scrivi cosa fai: un'azione piccola e concreta."; e.hidden = false; $("#sisCosa").focus(); return; }
-    const vals = { area: f.area || "Altro", cosa, quando: $("#sisQuando").value.trim(), mini: $("#sisMini").value.trim(), perche: f.perche || "", volte: f.volte };
+    const vals = { area: f.area || "Altro", obiettivo: $("#sisObiettivo").value.trim(), cosa, quando: $("#sisQuando").value.trim(), mini: $("#sisMini").value.trim(), volte: f.volte };
     if (x0) { Object.assign(x0, vals); sysFix(x0); sysResnap(sysMonday(today())); save(); toast("Sistema salvato"); }
     else {
       const x = sysFix({ id: sysNewId(), ...vals, on: true, creato: today(), ...(f.auto ? { auto: f.auto } : {}) });
@@ -10867,6 +10923,7 @@ function renderMattino() {
   const s = sysRec(); const t0 = today();
   const r = sysObj(s.mattino[t0]) ? s.mattino[t0] : {};
   const ieri = sysObj(s.mattino[sysPlus(t0, -1)]) ? s.mattino[sysPlus(t0, -1)] : null;
+  const dom = sysTxt(sysSeraRec(sysPlus(t0, -1))?.domani);
   const act = s.list.filter((x) => x.on && x.creato <= t0);
   let num = 1;
   const domande = (g) => { const start = num; num += SYS_MATTINO[g].q.length;
@@ -10875,9 +10932,11 @@ function renderMattino() {
     ? `<textarea data-m="${k}" maxlength="600" placeholder="${ph}">${esc(r[k])}</textarea>`
     : `<input type="text" data-m="${k}" maxlength="200" placeholder="${ph}" value="${esc(r[k])}">`}</label>`;
   app.innerHTML = `<div class="stack">
+    <span class="eyebrow">5 minuti, prima di cominciare</span>
     <h1>Check del mattino</h1>
-    <p class="muted">${sysCap(sysLong(t0))} · 5 minuti. Scrivi solo quello che serve.</p>
+    <p class="muted">${sysCap(sysLong(t0))}. Leggi le domande con calma e scrivi solo quello che serve. Ogni domanda viene da un modello: toccalo per ripassarlo.</p>
     ${ieri && String(ieri.cose || "").trim() ? `<div class="note"><strong>Ieri avevi scelto:</strong> <span class="sys-cose">${esc(ieri.cose)}</span><br><span class="small">Se qualcosa è rimasto a metà, decidi se riportarlo a oggi.</span></div>` : ""}
+    ${dom ? `<div class="note"><strong>Ieri sera hai deciso di cambiare:</strong> ${esc(dom)}</div>` : ""}
   </div>
   <section class="block sys-step" style="margin-top:14px">
     <h2>1. ${SYS_MATTINO[0].t}</h2>
@@ -10921,6 +10980,110 @@ function renderMattino() {
   $("#mtHide").addEventListener("click", () => { s.nascondi = !s.nascondi; save(); toast(s.nascondi ? "Il promemoria non compare più in Oggi" : "Il promemoria torna in Oggi"); renderMattino(); });
 }
 
+/* ---------- Check della sera: obiettivi contro sistemi ---------- */
+let sysSeraDay = null;
+/* Fino a mezzogiorno si apre su ieri, se ieri sera il check è mancato. */
+function sysSeraDefault() {
+  const t0 = today(); const ieri = sysPlus(t0, -1);
+  return sysHour() < SYS_SERA_IERI_FINO && !sysSeraFatta(ieri) && !sysSeraFatta(t0) && sysSeraList(ieri).some((x) => x.on) ? ieri : t0;
+}
+function renderSera(reset) {
+  setTop(backBtn()); bindBack();
+  const s = sysRec(); const t0 = today(); const ieri = sysPlus(t0, -1);
+  if (reset || (sysSeraDay !== t0 && sysSeraDay !== ieri)) sysSeraDay = sysSeraDefault();
+  const d = sysSeraDay; const oggi = d === t0;
+  const r0 = sysSeraRec(d) || {};
+  const act = sysSeraList(d);
+  const scelte = (x, key, opts, cur, q) => `<div class="sys-ask"><p id="q-${key}-${x.id}">${q}</p>
+    <div class="chips wrap sys-pick" role="group" aria-labelledby="q-${key}-${x.id}">${opts.map(([v, l]) => `<button type="button" data-${key}="${x.id}" data-val="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div></div>`;
+  const card = (x) => `<article class="sys-card" data-card="${x.id}">
+      <div class="sys-head"><div><strong>${esc(x.cosa)}</strong><span class="small muted">${esc([x.quando, sysVolte(x.volte)].filter(Boolean).join(" · "))}</span></div></div>
+      ${sysObjHTML(x) || `<label class="field">L'obiettivo: cosa vuoi ottenere con questo sistema?<input type="text" data-obj="${x.id}" maxlength="160" placeholder="Per esempio: dormire meglio"></label>`}
+      ${scelte(x, "fatto", x.volte < 7 ? SYS_FATTO : SYS_FATTO.filter(([v]) => v !== "pausa"), sysFatto(x, d), oggi ? "Oggi l'hai fatto?" : "Ieri l'hai fatto?")}
+      ${scelte(x, "verso", SYS_VERSO, sysVerso(x, d), "Ti sta avvicinando all'obiettivo?")}
+      <div data-stato="${x.id}">${sysStatoHTML(sysDiag(x, d))}</div>
+    </article>`;
+  const giorno = (q) => (oggi ? q : q.replace("oggi", "ieri").replace("Domani", "Oggi"));
+  app.innerHTML = `<div class="stack">
+    <span class="eyebrow">3 minuti, a fine giornata</span>
+    <h1>Check della sera</h1>
+    <div class="toggle" role="group" aria-label="Giorno da controllare">
+      <button type="button" data-g="${ieri}" aria-pressed="${!oggi}">Ieri</button>
+      <button type="button" data-g="${t0}" aria-pressed="${oggi}">Oggi</button></div>
+    <p class="muted">${sysCap(sysLong(d))}. L'obiettivo è dove vuoi arrivare; il sistema è quello che fai ogni giorno per arrivarci. Per ogni sistema, due domande: l'hai fatto? Ti sta avvicinando all'obiettivo? Rispondi guardando i fatti, non l'umore.</p>
+    <p class="small">I modelli: ${sysLink("Sistemi e obiettivi")} · ${sysLink("Circuiti di retroazione")}</p>
+    ${r0.fatto ? `<p class="small muted">Check salvato${sysTxt(r0.ora) ? ` alle ${esc(sysTxt(r0.ora))}` : ""}. Puoi cambiare le risposte e salvare di nuovo.</p>` : ""}
+  </div>
+  <section class="block sys-step" style="margin-top:14px">
+    <h2>1. I tuoi sistemi <span class="sys-min">2 minuti</span></h2>
+    ${act.length ? act.map(card).join("") : `<p class="note">${s.list.length ? `${oggi ? "Oggi" : "Ieri"} non c'erano sistemi attivi.` : "Non hai ancora sistemi."} <a href="#sis-nuovo">Aggiungi un sistema</a> con il suo obiettivo: ogni sera vedrai se ti ci sta portando.</p>`}
+  </section>
+  <section class="block sys-step">
+    <h2>2. La giornata <span class="sys-min">1 minuto</span></h2>
+    <ol class="sys-q">${SYS_SERA_DOM.map(([k, t, q, ph]) => `<li><p>${esc(giorno(q))}</p><span class="small">${sysLink(t)}</span>
+      ${k === "domani" ? `<input type="text" data-s="${k}" maxlength="300" aria-label="${esc(giorno(q))}" placeholder="${esc(ph)}" value="${esc(sysTxt(r0[k]))}">`
+        : `<textarea data-s="${k}" maxlength="1000" aria-label="${esc(giorno(q))}" placeholder="${esc(ph)}">${esc(sysTxt(r0[k]))}</textarea>`}</li>`).join("")}</ol>
+  </section>
+  <section class="block">
+    <p class="sys-err" id="seErr" role="alert" hidden></p>
+    <button class="primary big" id="seSave">${r0.fatto ? "Aggiorna il check" : "Salva il check"}</button>
+    <p class="small muted">Le risposte tornano nella revisione della domenica, insieme ai giorni segnati.</p>
+    <div><button class="small ghost sys-tall" id="seHide">${s.nascondiSera ? "Mostra di nuovo il promemoria in Oggi" : "Non mostrare il promemoria in Oggi"}</button></div>
+  </section>
+  <section class="block folds">
+    ${fold("Come leggere le risposte", `<ul class="sys-list">
+      <li><strong>Lo fai e ti avvicina:</strong> il sistema funziona. Continua così.</li>
+      <li><strong>Lo fai, ma non ti avvicina:</strong> il problema è il sistema. Cambialo: più impegno non serve.</li>
+      <li><strong>Non riesci a farlo:</strong> il problema è farlo. Rendilo più facile, con la versione da due minuti o un momento più preciso.</li>
+    </ul><p class="small muted">Lo stato di ogni sistema guarda gli ultimi 7 giorni, non una sera sola: una giornata storta capita a tutti.</p>`)}
+  </section>`;
+  const rec = () => { let r = sysSeraRec(d); if (!r) r = s.sera[d] = {}; if (!sysObj(r.r)) r.r = {}; return r; };
+  /* Una risposta: tocca di nuovo la stessa per toglierla. */
+  const rispondi = (id, k, val) => {
+    const r = rec(); const a = sysObj(r.r[id]) ? r.r[id] : (r.r[id] = {});
+    if (val) a[k] = val; else delete a[k];
+    if (!Object.keys(a).length) delete r.r[id];
+  };
+  const aggiorna = (x) => {
+    app.querySelectorAll(`[data-fatto="${x.id}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === sysFatto(x, d))));
+    app.querySelectorAll(`[data-verso="${x.id}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.val === sysVerso(x, d))));
+    const st = app.querySelector(`[data-stato="${x.id}"]`); if (st) st.innerHTML = sysStatoHTML(sysDiag(x, d));
+    $("#seErr").hidden = true;
+  };
+  app.querySelectorAll("[data-fatto]").forEach((b) => b.addEventListener("click", () => {
+    const x = s.list.find((y) => y.id === b.dataset.fatto); if (!x) return;
+    const val = sysFatto(x, d) === b.dataset.val ? "" : b.dataset.val;
+    rispondi(x.id, "f", val); sysMark(x.id, d, val === "si" || val === "mini"); sysResnap(sysMonday(d)); save(); aggiorna(x);
+  }));
+  app.querySelectorAll("[data-verso]").forEach((b) => b.addEventListener("click", () => {
+    const x = s.list.find((y) => y.id === b.dataset.verso); if (!x) return;
+    rispondi(x.id, "v", sysVerso(x, d) === b.dataset.val ? "" : b.dataset.val); save(); aggiorna(x);
+  }));
+  app.querySelectorAll("[data-s]").forEach((el) => el.addEventListener("input", () => { rec()[el.dataset.s] = el.value.slice(0, 1000); sysSaveSoon(); }));
+  app.querySelectorAll("[data-obj]").forEach((el) => el.addEventListener("input", () => {
+    const x = s.list.find((y) => y.id === el.dataset.obj); if (x) { x.obiettivo = el.value.slice(0, 160); sysSaveSoon(); }
+  }));
+  app.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => { sysSeraDay = b.dataset.g; renderSera(); }));
+  $("#seSave").addEventListener("click", () => {
+    const manca = act.find((x) => !sysFatto(x, d) || !sysVerso(x, d));
+    if (manca) {
+      const e = $("#seErr"); e.textContent = `Rispondi alle due domande per ogni sistema. Manca: ${manca.cosa}.`; e.hidden = false;
+      app.querySelector(`[data-card="${manca.id}"] [aria-pressed]`)?.focus(); return;
+    }
+    const r = rec();
+    app.querySelectorAll("[data-s]").forEach((el) => { r[el.dataset.s] = el.value.trim().slice(0, 1000); });
+    app.querySelectorAll("[data-obj]").forEach((el) => { const x = s.list.find((y) => y.id === el.dataset.obj); if (x) x.obiettivo = el.value.trim().slice(0, 160); });
+    const now = new Date(); Object.assign(r, { fatto: true, ora: `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` });
+    const limite = sysPlus(t0, -120); for (const k of Object.keys(s.sera)) if (k < limite) delete s.sera[k];
+    clearTimeout(sysTimer); sysTimer = 0; save(); sysAuto("sera", d);
+    toast(oggi ? "Check salvato. Buona serata." : "Check di ieri salvato."); sysLeave("piano");
+  });
+  $("#seHide").addEventListener("click", () => {
+    s.nascondiSera = !s.nascondiSera; save();
+    toast(s.nascondiSera ? "Il promemoria della sera non compare più in Oggi" : "Il promemoria della sera torna in Oggi"); renderSera();
+  });
+}
+
 /* ---------- Revisione settimanale ---------- */
 let sysRevMon = null;
 function sysRevDefault() {
@@ -10948,41 +11111,53 @@ function renderRevisione(reset) {
   const pr = prima && String(s.rev[prima].cambio || "").trim() ? s.rev[prima] : null;
   const worst = st.rows.map((r) => ({ ...r, gap: sysGap(r, mon, t0) })).filter((r) => r.gap >= 1).sort((a, b) => b.gap - a.gap)[0];
   const finora = mon === cur && sysWd(t0) < 6 ? " finora" : "";
+  /* Le risposte delle sere di questa settimana */
+  const sereGiorni = sysWeekDays(mon).filter((g) => g <= t0); const sereFatte = sereGiorni.filter(sysSeraFatta).length;
+  const dalleSere = (k) => {
+    const l = sysWeekDays(mon).map((g) => ({ g, t: sysTxt(sysSeraRec(g)?.[k]) })).filter((e) => e.t);
+    return l.length ? `<div class="note"><strong>Dalle tue sere:</strong><ul class="sys-list">${l.map((e) => `<li><span class="muted">${SYS_GIORNI[sysWd(e.g)]}:</span> ${esc(e.t)}</li>`).join("")}</ul></div>` : "";
+  };
+  const daCambiare = st.rows.filter((r) => sysDiag(r.x, mon === cur ? t0 : sun).k === "cambia").map((r) => r.x);
   const meseNuovo = !sysSavedWeeks().some((k) => k !== mon && sysPlus(k, 6).slice(0, 7) === sun.slice(0, 7));
   const hist = sysSavedWeeks().reverse();
   const area = (k, label, ph) => `<textarea data-f="${k}" maxlength="3000" aria-label="${label}" placeholder="${ph}">${esc(r0[k])}</textarea>`;
   app.innerHTML = `<div class="stack">
+    <span class="eyebrow">30 minuti, una volta a settimana</span>
     <h1>Revisione della settimana</h1>
     <div class="toggle" role="group" aria-label="Settimana da rivedere">
       <button type="button" data-w="${prev}" aria-pressed="${mon === prev}">Settimana scorsa</button>
       <button type="button" data-w="${cur}" aria-pressed="${mon === cur}">Questa settimana</button></div>
-    <p class="muted">${sysCap(sysRange(mon))} · 30 minuti.${r0.data ? ` Revisione salvata ${sysOn(r0.data)}.` : ""}</p>
+    <p class="muted">${sysCap(sysRange(mon))}.${r0.data ? ` Revisione salvata ${sysOn(r0.data)}.` : " Fai i cinque passi in ordine: i tempi sono indicativi."}</p>
   </div>
   <section class="block sys-step" style="margin-top:14px">
     <h2>1. Conta <span class="sys-min">5 minuti</span></h2>
     ${st.rows.length ? `<p class="small muted">I numeri vengono dai giorni segnati. Se hai dimenticato di segnare qualcosa, correggi qui.</p>
       ${st.rows.map(({ x }) => sysCard(x, mon, t0)).join("")}
-      <p class="sys-total">In tutto: <strong>${st.tot} su ${st.max}</strong>, il ${st.pct}%.</p>`
+      <p class="sys-total">In tutto: <strong>${st.tot} su ${st.max}</strong>, il ${st.pct}%.</p>
+      <p class="small muted">Check della sera fatti: ${sereFatte} su ${sereGiorni.length}.</p>`
     : `<p class="note">${s.list.length ? "In questa settimana non c'erano ancora sistemi attivi." : "Non hai ancora sistemi da contare."} <a href="#sis-nuovo">Aggiungi un sistema</a>; intanto puoi fare gli altri passi.</p>`}
     ${pr ? `<div class="sheet"><span class="eyebrow">La modifica che avevi deciso</span><p>${esc(pr.cambio)}</p><p style="font-weight:600">Ha funzionato?</p>
       <div class="chips wrap sys-pick">${["Sì", "In parte", "No"].map((e) => `<button type="button" data-esito="${e}" aria-pressed="${pr.esito === e}">${e}</button>`).join("")}</div></div>` : ""}
   </section>
   <section class="block sys-step">
     <h2>2. Cosa ha funzionato <span class="sys-min">5 minuti</span></h2>
-    <p>Quale piccola parte ha portato quasi tutto il risultato? Tienila, e falla più spesso.</p>
+    <p>Quale piccola parte di quello che hai fatto ha portato quasi tutto il risultato? Tienila, e falla più spesso.</p>
     <span class="small">${sysLink("Principio di Pareto")}</span>
+    ${dalleSere("bene")}
     ${area("bene", "Cosa ha funzionato", "Per esempio: allenarmi subito dopo il lavoro, senza passare da casa")}
   </section>
   <section class="block sys-step">
     <h2>3. Cosa si è inceppato <span class="sys-min">10 minuti</span></h2>
     <p>${worst ? `Il sistema saltato più spesso${finora}: <strong>${esc(worst.x.cosa)}</strong>, ${worst.n} su ${worst.tg}. Chiediti perché è saltato, poi perché ancora, fino alla causa vera.`
       : "Nessun sistema è rimasto indietro. Se qualcosa si è inceppato lo stesso, chiediti perché, poi perché ancora, fino alla causa vera."} Di solito è l'orario, il posto o un'azione troppo grande, non la forza di volontà.</p>
+    ${daCambiare.length ? `<p>Lo fai, ma non ti avvicina all'obiettivo: ${daCambiare.map((x) => `<strong>${esc(x.cosa)}</strong>`).join(", ")}. Qui il problema non è la costanza, è il sistema: cerca un'azione diversa, più vicina all'obiettivo.</p>` : ""}
     <span class="small">${sysLink("I cinque perché")}</span>
+    ${dalleSere("blocco")}
     ${area("inceppato", "Cosa si è inceppato e perché", "Per esempio: la sera ero troppo stanco, perché…")}
   </section>
   <section class="block sys-step">
     <h2>4. Cambia una sola cosa <span class="sys-min">5 minuti</span></h2>
-    <p>Una modifica sola, così sai se ha funzionato. Per esempio: sposta l'orario o rimpicciolisci l'azione.</p>
+    <p>Una modifica sola, così la settimana dopo sai se ha funzionato. Per esempio: sposta l'orario, rimpicciolisci l'azione, prepara la sera prima quello che serve.</p>
     <span class="small">${sysLink("Test A/B e confronti controllati")}</span>
     <input type="text" data-f="cambio" maxlength="300" aria-label="La modifica da provare" placeholder="Per esempio: la corsa alle 7 invece che alle 19" value="${esc(r0.cambio)}">
     ${worst ? `<a class="small" href="#sis-${worst.x.id}">Modifica il sistema «${esc(worst.x.cosa)}»</a>` : ""}
@@ -11003,7 +11178,7 @@ function renderRevisione(reset) {
   </section>
   <section class="block">
     <button class="primary big" id="revSave">${r0.data ? "Aggiorna la revisione" : "Salva la revisione"}</button>
-    <p class="small muted">Numeri e risposte restano nello storico qui sotto.</p>
+    <p class="small muted">Salva i numeri della settimana e le tue risposte: li ritrovi nello storico qui sotto.</p>
   </section>
   ${hist.length ? `<section class="block"><h2>Le tue settimane</h2><div class="sys-hist">${hist.slice(0, 26).map(sysHistRow).join("")}</div></section>` : ""}`;
   const rec = () => (sysObj(s.rev[mon]) ? s.rev[mon] : (s.rev[mon] = {}));
@@ -11046,7 +11221,7 @@ function renderGym() {
   palS();
   app.innerHTML = `<div class="stack">
     <h1>Palestra del ragionamento</h1>
-    <p class="muted">Situazioni nuove: rispondi con parole tue, poi scopri il modello.</p>
+    <p class="muted">Qui usi i modelli su situazioni nuove. Prima prova a rispondere con parole tue, poi scopri il modello e come si applica.</p>
     <div class="toggle" role="group" aria-label="Cosa esercitare">
       <button data-gy="ex" aria-pressed="${gymTab === "ex"}">Esercizi · ${GYM_EX.length}</button>
       <button data-gy="casi" aria-pressed="${gymTab === "casi"}">Casi · ${CASI.length}</button>
@@ -11084,7 +11259,7 @@ function drawEx(body) {
     <div id="gymBox"><button class="primary" id="gymShow">Mostra il modello</button></div>
   </article>`;
   $("#gymShow").addEventListener("click", () => {
-    $("#gymBox").innerHTML = `<div class="pal-sol stack ${tone(m)}">
+    $("#gymBox").innerHTML = `<div class="pal-sol stack">
       <span class="eyebrow">Il modello</span>
       <h3><a href="#m-${m.slug}">${esc(m.title)}</a></h3>
       <p class="muted">${esc(m.tag)}</p>
@@ -11196,7 +11371,7 @@ function renderReticolo() {
   if (!retSel || !BY[retSel]) retSel = (currentModel() || RET_HUB).slug;
   app.innerHTML = `<div class="stack">
     <h1>Reticolo mentale</h1>
-    <p class="muted">Come i modelli si collegano tra loro.</p>
+    <p class="muted">I modelli si somigliano, si combinano o si fanno da contrappeso. Qui segui questi legami, oppure i percorsi che attraversano più aree.</p>
     <div class="toggle" role="group" aria-label="Cosa esplorare">
       <button data-rt="percorsi" aria-pressed="${retTab === "percorsi"}">Percorsi · ${PERCORSI.length}</button>
       <button data-rt="legami" aria-pressed="${retTab === "legami"}">Legami · ${retFmt(RET_N)}</button>
@@ -11271,7 +11446,7 @@ function drawLegami(body) {
     <p class="small muted">Ogni legame vale nei due sensi: se A si combina con B, anche B si combina con A.</p>
     <input type="search" id="retSearch" placeholder="Cerca un modello" aria-label="Cerca un modello" value="${esc(retQ)}">
     <div id="retHits"></div>
-    <article class="pal-sol stack ret-center ${tone(m)}">
+    <article class="pal-sol stack ret-center">
       <span class="eyebrow">${esc(CATS[m.cat])} · ${total} collegamenti</span>
       <h2>${esc(m.title)}</h2>
       <p class="muted">${esc(m.tag)}</p>
@@ -11310,6 +11485,11 @@ function drawLegami(body) {
    ==================================================================== */
 const REV_MAX = 5;
 const KIND = { lezione: "Lezione", pratica: "Pratica", allenamento: "Allenamento" };
+const KIND_DESC = {
+  lezione: "una storia da ricordare, l'idea, come riconoscerla e la tua regola",
+  pratica: "la richiami a memoria, vai più a fondo e la usi su un caso tuo",
+  allenamento: "la richiami, la riconosci in situazioni nuove",
+};
 const sessionsDone = (m) => S.prog[m.slug] | 0;
 const kindOf = (m) => ["lezione", "pratica"][sessionsDone(m)] || "allenamento";
 const isLast = (m) => sessionsDone(m) + 1 >= span();
@@ -11345,7 +11525,7 @@ const actions = (label, hidden) => `<div class="actions" id="actions"${hidden ? 
 function go(next, before) { $("#go").onclick = () => { if (before && before() === false) return; next(); }; }
 
 function quizStep(tag, m, q, i, title, intro, onAnswer) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     const items = [{ m, q, i }];
     el.innerHTML = `<h2>${esc(title)}</h2>${intro ? `<p class="muted">${esc(intro)}</p>` : ""}${quizHTML(items, "")}${actions("Avanti", true)}`;
     bindQuiz(items, (ok) => { onAnswer?.(ok === 1); $("#actions").hidden = false; $("#actions").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
@@ -11354,14 +11534,14 @@ function quizStep(tag, m, q, i, title, intro, onAnswer) {
 }
 function whichStep(tag, m, k, onAnswer) {
   const ws = whichQuestions(m); const w = ws[k % ws.length];
-  return quizStep(tag, m, w.q, w.i, "Quale modello?", "Scegli il modello che ti aiuta.", onAnswer);
+  return quizStep(tag, m, w.q, w.i, "Quale modello?", "Una situazione reale: scegli il modello che ti aiuta.", onAnswer);
 }
 /* Richiamo a memoria: prima provi a ricordare, poi controlli. */
 function recallStep(tag, m, onRate) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     const r = S.rules[m.slug] || {};
     el.innerHTML = `<div class="recall"><span class="eyebrow">Ricordi?</span><h1>${esc(m.title)}</h1>
-        <p class="muted">Cosa dice questo modello? Dillo a mente, con un esempio. Poi controlla.</p></div>
+        <p class="muted">Cosa dice questo modello? Dillo a mente, con parole tue e un esempio. Poi controlla.</p></div>
       ${m.st ? `<div class="stack" id="hintBox"><button class="ghost small" id="hint" style="align-self:center">Non ti viene? Un indizio: la sua storia</button></div>` : ""}
       <div id="ans" class="stack" hidden>
         <div class="motto"><span class="eyebrow">L'idea</span><p>${esc(m.tag)}</p></div>
@@ -11378,33 +11558,33 @@ function recallStep(tag, m, onRate) {
 }
 /* Una storia vera (o una leggenda dichiarata come tale) prima della definizione: il concreto si ricorda meglio dell'astratto. */
 function storyStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<span class="eyebrow">Una storia per ricordarlo</span><h1>${esc(m.title)}</h1>
       <div class="story"><p>${esc(m.st)}</p></div>
-      <p class="hint">Quando ripensi a questo modello, parti dalla storia: l'idea viene dietro.</p>${actions("Avanti")}`;
+      <p class="hint">Le storie restano in mente più delle definizioni. Quando ripenserai a questo modello, parti dalla storia: l'idea verrà dietro.</p>${actions("Avanti")}`;
     go(next);
   } };
 }
 function ideaStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<span class="eyebrow">${esc(CATS[m.cat])}</span><h1>${esc(m.title)}</h1>
       <div class="motto"><span class="eyebrow">La frase da ricordare</span><p>${esc(m.tag)}</p></div>
       <p class="lead">${esc(m.sp)}</p>
-      <p class="hint">Ripeti la frase ad alta voce, una volta.</p>${actions("Ho capito")}`;
+      <p class="hint">Ripeti la frase ad alta voce, una volta. Dirla con la tua voce aiuta a fissarla.</p>${actions("Ho capito")}`;
     go(next);
   } };
 }
 function examplesStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<h2>Ti è mai capitato?</h2>
       <div class="ex">${m.es.map(([a, b]) => `<article><span class="eyebrow">${esc(a)}</span><p>${esc(b)}</p></article>`).join("")}</div>
       <label class="field" for="mine">Un esempio tuo, anche piccolo (facoltativo)<textarea id="mine" style="min-height:76px" placeholder="Mi è successo quando…">${esc(S.rules[m.slug]?.es || "")}</textarea></label>
-      <p class="hint">Un ricordo tuo è il modo migliore per non dimenticarla. Lo ritrovi nei ripassi.</p>${actions("Avanti")}`;
+      <p class="hint">Collegare un'idea a un tuo ricordo è il modo più forte per non dimenticarla. Te lo mostrerò nei ripassi.</p>${actions("Avanti")}`;
     go(next, () => { const t = $("#mine").value.trim().slice(0, 1000); if (t) { rule(m).es = t; save(); } });
   } };
 }
 function signalsStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<h2>Come lo riconosci</h2>
       <p class="muted">Tre segnali che ti dicono: «qui mi serve questo modello».</p>
       <div class="signals">${m.ri.map(([a, b], i) => `<article><b>${i + 1}</b><div><strong>${esc(a)}</strong><p class="muted">${esc(b)}</p></div></article>`).join("")}</div>
@@ -11414,11 +11594,11 @@ function signalsStep(tag, m) {
 }
 /* La regola «quando… mi chiedo…»: il ponte tra sapere una cosa e usarla davvero. */
 function ruleStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     const r = rule(m); let when = r.when || m.ri[0][0]; let ask = r.ask || m.q[0];
     const own = !m.ri.some(([a]) => a === when);
     el.innerHTML = `<h2>La tua regola</h2>
-      <p class="muted">Decidi adesso quando lo userai: così lo applichi davvero.</p>
+      <p class="muted">Decidi adesso quando userai questo modello. Chi stabilisce in anticipo «quando succede X, faccio Y» lo applica molto più spesso.</p>
       <div class="field"><span>Quando noto…</span>
         <div class="pick" id="pWhen">${m.ri.map(([a]) => `<button data-v="${esc(a)}" aria-pressed="${a === when}">${esc(a)}</button>`).join("")}</div>
         <input type="text" id="whenOwn" aria-label="Oppure scrivi tu la situazione" placeholder="…oppure scrivi tu la situazione" value="${own ? esc(when) : ""}"></div>
@@ -11435,7 +11615,7 @@ function ruleStep(tag, m) {
   } };
 }
 function deeperStep(tag, m) {
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<h2>Più a fondo</h2>
       <div class="prose"><h3>Come funziona</h3><p>${esc(m.ap[0])}</p><h3>Come usarlo, e i suoi limiti</h3><p>${esc(m.ap[1])}</p></div>
       ${evHTML(m)}${actions("Avanti")}`;
@@ -11443,10 +11623,10 @@ function deeperStep(tag, m) {
   } };
 }
 function applyStep(tag, m) {
-  return { tag, m, once: true, run(el, next) {
+  return { tag, once: true, run(el, next) {
     const ask = S.rules[m.slug]?.ask || m.q[0];
     el.innerHTML = `<h2>Usalo su una cosa vera</h2>
-      <p class="muted">Una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
+      <p class="muted">Pensa a una situazione di questi giorni: lavoro, casa, soldi, una persona. Bastano due righe.</p>
       <label class="field" for="apSit">La situazione<textarea id="apSit" style="min-height:76px" placeholder="Es. Devo decidere se…"></textarea></label>
       <label class="field" for="apAns">${esc(ask)}<textarea id="apAns" style="min-height:76px"></textarea></label>
       <label class="field" for="apAct">Quindi farò…<input type="text" id="apAct" placeholder="Il primo passo, e quando"></label>
@@ -11462,12 +11642,12 @@ function applyStep(tag, m) {
 }
 function missionStep(tag, m) {
   const i = sessionsDone(m) % 3; const last = isLast(m);
-  return { tag, m, run(el, next) {
+  return { tag, run(el, next) {
     el.innerHTML = `<span class="eyebrow">Da portare con te oggi</span><h2>${esc(m.title)}</h2>
       <div class="motto"><p>${esc(m.tag)}</p></div>
       ${ruleHTML(m)}
       <div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(m.ex[i])}</p></div>
-      <p class="hint">Stasera ZO ti chiede com'è andata.${last ? " Il modello è completo: da domani entra nel ripasso." : ""}</p>
+      <p class="hint">Stasera ZO ti chiederà com'è andata.${last ? " Con questo passo il modello è completo: da domani entra nel ripasso, che te lo riproporrà dopo 1, 3, 7, 14, 30 e 60 giorni." : ""}</p>
       ${actions("Accetto la missione")}`;
     go(next, () => {
       const ds = dayState(); ds.missions.push({ slug: m.slug, i }); ds.sera = null;
@@ -11480,7 +11660,7 @@ function missionStep(tag, m) {
 function lessonSteps(m) {
   const T = "Lezione";
   return [
-    quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Rispondi d'istinto: anche se sbagli, poi ricordi meglio."),
+    quizStep(T, m, m.qz[0], 0, "Prima, prova a indovinare", "Non hai ancora letto niente: rispondi d'istinto. Provare prima, anche sbagliando, fa ricordare meglio la risposta giusta."),
     ...(m.st ? [storyStep(T, m)] : []), ideaStep(T, m), examplesStep(T, m), signalsStep(T, m),
     quizStep(T, m, m.qz[1], 1, "Verifica", "Una domanda per vedere se l'idea è chiara."),
     ruleStep(T, m), missionStep(T, m),
@@ -11523,7 +11703,6 @@ function drawStep() {
   /* Indietro: solo verso passi che si possono ripetere senza effetti (niente ripassi già valutati, niente diario già salvato). */
   const prev = SES.steps[SES.idx - 1];
   const back = prev && !prev.once && prev.tag !== "Ripasso" ? `<button class="ghost small" id="prevStep">← Indietro</button>` : "";
-  setTone(tone(s.m));
   app.innerHTML = `<div class="player">
     <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${SES.steps.length}" aria-valuenow="${SES.idx}"><i style="width:${Math.round(SES.idx / SES.steps.length * 100)}%"></i></div>
     <div class="step-top"><span>${back}</span><span class="eyebrow" style="color:var(--muted)">${esc(s.tag)} · ${SES.idx + 1} di ${SES.steps.length}</span></div>
@@ -11536,15 +11715,15 @@ function finishSession() {
   sysAuto("zo"); /* il sistema «La sessione di ZO», se c'è, si segna da solo */
   SES.over = true;
   const n = streakNow(); const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
-  const colors = ["#1d4ed8", "#15803d", "#f97316", "#6d28d9", "#db2777", "#f59e0b", "#0d9488"];
-  app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % colors.length]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
+  const colors = ["#f08a54", "#62c2b7", "#ffb48a", "#0f4c4a", "#aa4719"];
+  app.innerHTML = `<div class="burst" aria-hidden="true">${Array.from({ length: 22 }, (_, k) => `<i style="left:${(k * 37) % 100}%;background:${colors[k % 5]};animation-delay:${(k % 7) * 0.08}s"></i>`).join("")}</div>
   <div class="player">
     <div class="pbar"><i style="width:100%"></i></div>
     <div class="recall"><span class="eyebrow">Sessione completata</span><h1>Fatto per oggi</h1>
       <p class="streak-big">${n} ${n === 1 ? "giorno" : "giorni"} di fila</p>
       <p class="muted">${SES.nrev ? `Hai ripassato ${SES.nrev} ${SES.nrev === 1 ? "modello" : "modelli"}. ` : ""}${SES.m ? `${KIND[SES.kind]} di «${esc(SES.m.title)}» fatta.` : ""}</p></div>
     ${mm ? `<div class="mission"><span class="eyebrow">La tua missione di oggi</span><p>${esc(mm.ex[mis.i])}</p></div>` : ""}
-    <p class="hint">Domani la prossima. Un po' ogni giorno funziona più di tanto in un giorno solo.</p>
+    <p class="hint">Domani ti aspetta la prossima sessione. Ripassare un po' ogni giorno funziona molto più che tanto in un giorno solo.</p>
     <div class="actions"><a class="btn primary big" href="#piano">Torna a Oggi</a></div>
   </div>`;
 }
@@ -11559,27 +11738,29 @@ function renderPlan() {
   const mins = nrev + (kind === "lezione" ? 8 : kind === "pratica" ? 6 : 4);
   const mis = ds.missions[ds.missions.length - 1]; const mm = mis && BY[mis.slug];
   const resume = SES && !SES.over && SES.date === today() && SES.idx > 0;
-  const nRules = Object.values(S.rules).filter((r) => r.when).length; const nSys = sysActiveCount();
   const ess = m && ESSENTIAL_SET.has(m.slug) && S.order === "essenziale" ? ` · Essenziale ${ESSENTIAL.indexOf(m) + 1} di ${ESSENTIAL.length}` : "";
   const intro = !S.introSeen ? `<div class="sheet intro">
       <span class="eyebrow">Come funziona ZO</span>
       <h2>10 minuti al giorno, un modello alla volta</h2>
       <ol class="how">
-        <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti.</li>
-        <li><strong>Impari.</strong> Un modello nuovo, in pochi passi.</li>
-        <li><strong>Lo usi.</strong> Una missione da fare nella giornata.</li>
+        <li><strong>Ripassi.</strong> Richiami a memoria i modelli già visti, prima di guardare la risposta. È così che restano in testa.</li>
+        <li><strong>Impari.</strong> Un modello nuovo in pochi passi: indovini, leggi una storia che lo fa ricordare, capisci l'idea, impari a riconoscerla e scrivi la tua regola.</li>
+        <li><strong>Lo usi.</strong> Ogni sessione finisce con una missione da fare nella giornata. La sera mi dici com'è andata.</li>
       </ol>
-      <p class="small muted">Poi ogni modello torna nel ripasso, a intervalli sempre più lunghi.</p>
+      <p class="small muted">Ogni modello ha una lezione e una pratica, poi torna nel ripasso dopo 1, 3, 7, 14, 30 e 60 giorni.</p>
       <div><button id="introOk">Ho capito, cominciamo</button></div></div>` : "";
 
-  const todo = m || nrev ? `<div class="hero ${m ? tone(m) : "c-violet"}">
-      <span class="eyebrow">Sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
+  const todo = m || nrev ? `<div class="hero">
+      <span class="eyebrow">La tua sessione di oggi · circa ${Math.max(10, Math.round(mins / 5) * 5)} minuti</span>
       ${m ? `<h1>${esc(m.title)}</h1><p>${esc(m.tag)}</p>` : `<h1>Ripasso di oggi</h1><p>Hai completato il percorso: tieni vivi i modelli con il ripasso.</p>`}
-      <p class="hero-steps">${[nrev ? `Ripasso di ${nrev} ${nrev === 1 ? "modello" : "modelli"}` : "", m ? KIND[kind] : "", m ? "Missione" : ""].filter(Boolean).join(" → ")}</p>
+      <ol class="plan">
+        ${nrev ? `<li><strong>Ripasso</strong> · ${nrev} ${nrev === 1 ? "modello" : "modelli"} da richiamare a memoria</li>` : ""}
+        ${m ? `<li><strong>${KIND[kind]}</strong> · ${KIND_DESC[kind]}</li><li><strong>Missione</strong> · da fare nella giornata</li>` : ""}
+      </ol>
       ${m ? `<div class="days" aria-label="Giorno ${step} di ${tot}">${Array.from({ length: tot }, (_, k) => `<i class="${k < step ? "on" : ""}"></i>`).join("")}</div>
       <p class="small">Giorno ${step} di ${tot} su questo modello${ess}</p>` : ""}
       <button class="big" id="start">${resume ? "Riprendi da dove eri" : "Inizia"}</button>
-    </div>` : `<div class="hero c-green"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
+    </div>` : `<div class="hero"><span class="eyebrow">Percorso completato</span><h1>Hai studiato tutti i modelli del piano</h1>
       <p>Oggi niente da ripassare. Continua con le flashcard; i modelli rari li trovi nella Biblioteca.</p></div>`;
 
   const sera = mm ? `<div class="sheet">
@@ -11597,19 +11778,17 @@ function renderPlan() {
     ${S.nome || st ? `<div class="row" style="justify-content:space-between">${S.nome ? `<p class="muted">Ciao ${esc(S.nome)}.</p>` : "<span></span>"}
       ${st ? `<span class="streak" title="Giorni di fila con la sessione fatta">${FLAME} ${st} ${st === 1 ? "giorno" : "giorni"}</span>` : ""}</div>` : ""}
     ${intro}
-    ${!intro && noProgress() ? `<a class="tile c-green" href="#percorso"><strong>Prima volta? Parti da zero</strong><small>Sette modelli, uno alla volta, già in ordine.</small></a>` : ""}
+    ${!intro && noProgress() ? `<a class="sheet" href="#percorso" style="display:block;text-decoration:none;color:inherit"><span class="eyebrow">Prima volta?</span><p><strong>Segui il percorso per chi parte da zero</strong>: sette modelli, uno alla volta, nell'ordine già pronto.</p></a>` : ""}
     ${intro ? "" : sysMattinoCard()}
-    ${ds.done ? `<div class="hero c-green"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
+    ${ds.done ? `<div class="hero"><span class="eyebrow">Oggi</span><h1>Fatto per oggi ✓</h1>
         <p>${st} ${st === 1 ? "giorno" : "giorni"} di fila${S.streak.best > st ? ` · il tuo record è ${S.streak.best}` : ""}. Ci vediamo domani.</p></div>${sera}` : todo}
-    ${intro ? "" : sysTodayCard() + sysRevCard()}
+    ${intro ? "" : sysTodayCard() + sysSeraCard() + sysRevCard()}
   </div>
   <section class="block" style="margin-top:18px">
     ${ds.done && m ? `<button id="more" style="justify-content:center">Hai ancora tempo? ${KIND[kind]}: ${esc(m.title)}</button>` : ""}
-    <div class="tile-grid three">
-      <a class="tile c-blue" href="#decisione"><strong>Decisione</strong><small>Quali modelli usare</small></a>
-      <a class="tile c-amber" href="#regole"><strong>Regole</strong><small>${nRules ? `${nRules} ${nRules === 1 ? "scritta" : "scritte"}` : "Il tuo manuale"}</small></a>
-      <a class="tile c-green" href="#sistemi"><strong>Sistemi</strong><small>${nSys ? `${nSys} ${nSys === 1 ? "attivo" : "attivi"}` : "Ogni settimana"}</small></a>
-    </div>
+    <a class="btn" href="#decisione" style="justify-content:center">Ho una decisione da prendere</a>
+    <a class="btn" href="#regole" style="justify-content:center">Le mie regole · ${Object.values(S.rules).filter((r) => r.when).length}</a>
+    <a class="btn" href="#sistemi" style="justify-content:center">I miei sistemi${sysActiveCount() ? ` · ${sysActiveCount()}` : ""}</a>
   </section>`;
   $("#introOk")?.addEventListener("click", () => { S.introSeen = true; save(); renderPlan(); });
   sysBind(renderPlan);
@@ -11630,10 +11809,10 @@ const FLAME = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColo
 function renderRules() {
   setTop(backBtn()); bindBack();
   const list = Object.entries(S.rules).filter(([s, r]) => BY[s] && r.when).sort((a, b) => (b[1].data || "").localeCompare(a[1].data || ""));
-  app.innerHTML = `<div class="stack"><h1>Le mie regole</h1>
-    <p class="muted">${list.length ? `${list.length === 1 ? "La regola che hai scritto" : `Le ${list.length} regole che hai scritto`}. Rileggile prima di una decisione importante.`
-      : "Qui raccogli le regole «quando… mi chiedo…» che scrivi alla fine di ogni lezione."}</p>
-    <div class="stack">${list.map(([s, r]) => `<a class="rule ${tone(BY[s])}" href="#m-${s}"><span class="eyebrow">${esc(BY[s].title)}</span><p>${esc(ruleText(r))}</p>${r.es ? `<p class="small muted">Il tuo esempio: ${esc(r.es)}</p>` : ""}</a>`).join("")}</div></div>`;
+  app.innerHTML = `<div class="stack"><span class="eyebrow">Il tuo manuale</span><h1>Le mie regole</h1>
+    <p class="muted">${list.length ? `${list.length === 1 ? "La regola che hai scritto" : `Le ${list.length} regole che hai scritto`}. Rileggile prima di una decisione importante: sono il tuo manuale personale per pensare meglio.`
+      : "Qui raccogli le regole «quando… mi chiedo…» che scrivi alla fine di ogni lezione. Diventeranno il tuo manuale personale."}</p>
+    <div class="stack">${list.map(([s, r]) => `<a class="rule" href="#m-${s}"><span class="eyebrow">${esc(BY[s].title)}</span><p>${esc(ruleText(r))}</p>${r.es ? `<p class="small muted">Il tuo esempio: ${esc(r.es)}</p>` : ""}</a>`).join("")}</div></div>`;
 }
 
 /* ---------- Padronanza: quando un modello è davvero tuo ---------- */
