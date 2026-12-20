@@ -10,3 +10,14 @@ App web che trasforma un libro in un percorso di lezioni quotidiane per applicar
 
 Il file `index.html` è pubblicato come Artifact su claude.ai (usa le capacità `sample`, `db` e `user`).
 Il testo del libro resta nel browser (IndexedDB); lezioni e progressi sono salvati nell'account.
+
+# Avatar Studio
+
+App web (`avatar-studio/index.html`) per creare avatar AI e video pubblicitari verticali 9:16 per TikTok, usando il connettore **HeyGen**.
+
+1. **Avatar**: scegli tra i tuoi avatar o la libreria HeyGen, oppure creane uno nuovo da una descrizione (genere, età, stile, ambientazione).
+2. **Copione**: Claude scrive 3 varianti (hook, corpo, call to action e didascalia con hashtag) partendo da prodotto, pubblico e offerta.
+3. **Voce**: voce predefinita dell'avatar, oppure una voce HeyGen o una tua nella lingua del copione.
+4. **Genera**: video 9:16 con sottotitoli; lo stato si aggiorna da solo in "I miei video", con il link per scaricare l'MP4.
+
+Pubblicata come Artifact su claude.ai (capacità `mcp` per HeyGen, `sample`, `db`, `user`). Copioni e video sono salvati privatamente nel tuo account.

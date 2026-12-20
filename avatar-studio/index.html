@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avatar Studio</title>
+<meta name="claude:search" content="Studio per creare avatar AI e video pubblicitari verticali 9:16 per TikTok. Scegli o crei un avatar, Claude scrive il copione con hook, corpo e call to action, scegli la voce e generi il video con HeyGen. Anteprima su un telefono, libreria dei video e dei copioni salvati. Simile a un generatore di UGC ads con presentatore virtuale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f1,#170f1c);--ink:light-dark(#1b1320,#fbeff0);--mute:light-dark(#6d5b6e,#b9a6b8);
+--panel:light-dark(#ffffff,#22172a);--line:light-dark(#efdcd5,#3a2b44);
+--plum:light-dark(#3a1d4a,#2c1538);--acc:#ff4b3e;--acc2:light-dark(#d92f22,#ff6d62);--sky:light-dark(#ffe0d6,#3b2033);--ok:light-dark(#127a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc2)}
+header{background:var(--plum);color:#fbeff0;padding:14px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:24px;font-weight:800;flex:1}
+header h1 b{color:var(--acc)}
+.pill{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fbeff0;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;font-size:15px}
+nav a[aria-current=page]{background:var(--acc);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr)}.phonewrap{order:-1}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.step>h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.step>h2 i{font-style:normal;background:var(--acc);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.card[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.card .mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Archivo;font-weight:800;color:#fff;font-size:18px}
+.card b{font-size:14px;line-height:1.25}
+.card small{color:var(--mute);font-size:13px}
+.card a{font-size:13px}
+.status{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+.status.err{color:var(--acc2)}
+.variants{display:grid;gap:10px;margin:14px 0}
+.variant{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);cursor:pointer;text-align:left}
+.variant[aria-pressed=true]{border-color:var(--acc)}
+.variant b{display:block;font-family:Archivo;font-size:17px;margin-bottom:4px}
+.variant p{margin:0;font-size:14px;color:var(--mute)}
+.meter{display:flex;gap:12px;font-size:14px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.meter b{color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+/* phone */
+.phonewrap{position:sticky;top:16px}
+.phone{width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/19;border-radius:42px;background:#0d0a10;padding:12px;box-shadow:0 30px 60px -20px rgba(58,29,74,.5),inset 0 0 0 2px #3a2b44}
+.screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#ffb59e,#ff6f61 55%,#5a2350)}
+.screen svg.person{position:absolute;inset:auto 0 0 0;width:100%;height:82%}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:12px;background:#0d0a10;z-index:3}
+.cap{position:absolute;left:8%;right:22%;top:14%;text-align:center;font-family:Archivo;font-weight:800;font-size:clamp(15px,4.6vw,19px);line-height:1.2;color:#fff;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);z-index:2}
+.side{position:absolute;right:10px;bottom:24%;display:flex;flex-direction:column;gap:16px;z-index:2}
+.side span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
+.meta{position:absolute;left:12px;right:60px;bottom:16px;color:#fff;font-size:13px;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.meta b{display:block;font-size:14px}
+.meta .cta{margin-top:8px;background:var(--acc);border-radius:8px;padding:8px 10px;font-weight:700;text-align:center;text-shadow:none}
+.phonenote{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+/* library */
+.lib{display:grid;gap:12px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.item h3{font-size:18px}
+.item p{margin:4px 0 0;font-size:14px;color:var(--mute);white-space:pre-wrap}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--sky)}
+.badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.badge.err{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc2)}
+.empty{text-align:center;padding:40px 16px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
+.banner{background:var(--sky);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+dialog{border:0;border-radius:18px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(23,15,28,.6)}
+dialog h3{font-size:22px;margin-bottom:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.cap{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Avatar <b>Studio</b></h1>
+  <nav>
+    <a href="#studio" id="nav-studio">Studio</a>
+    <a href="#libreria" id="nav-libreria">I miei video</a>
+    <a href="#copioni" id="nav-copioni">Copioni</a>
+  </nav>
+  <span class="pill" id="credits">Crediti HeyGen: …</span>
+</header>
+
+<main>
+<div class="banner" id="connBanner" hidden></div>
+
+<section id="v-studio">
+<div class="studio">
+<div>
+  <!-- 1 Avatar -->
+  <div class="step" id="s-avatar">
+    <h2><i>1</i>Avatar</h2>
+    <p class="hint">Scegli chi presenta il tuo prodotto, oppure crea un nuovo avatar descrivendolo.</p>
+    <div class="tabs" role="group" aria-label="Fonte avatar">
+      <button id="t-mine" aria-pressed="true">I miei avatar</button>
+      <button id="t-public" aria-pressed="false">Libreria HeyGen</button>
+      <button id="t-new" aria-pressed="false">+ Crea nuovo</button>
+    </div>
+    <div id="avList">
+      <div class="cards" id="avCards"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost small" id="avMore" hidden>Carica altri</button><button class="btn ghost small" id="avRefresh">Aggiorna</button></div>
+    </div>
+    <form id="avNew" hidden>
+      <div class="grid2">
+        <div><label for="n-name">Nome avatar</label><input id="n-name" value="Giulia UGC"></div>
+        <div><label for="n-gender">Genere</label><select id="n-gender"><option>donna</option><option>uomo</option><option>persona non binaria</option></select></div>
+        <div><label for="n-age">Età</label><select id="n-age"><option>18-24 anni</option><option selected>25-34 anni</option><option>35-44 anni</option><option>45-60 anni</option><option>over 60</option></select></div>
+        <div><label for="n-style">Stile</label><select id="n-style">
+          <option value="creator UGC autentico, look naturale, felpa casual">Creator UGC autentico</option>
+          <option value="esperta beauty e skincare, trucco leggero, top elegante">Beauty &amp; skincare</option>
+          <option value="sportiva fitness, abbigliamento tecnico, energia alta">Fitness</option>
+          <option value="appassionato di tecnologia, t-shirt minimal, occhiali">Tech reviewer</option>
+          <option value="professionista business, blazer, aspetto affidabile">Business</option>
+          <option value="mamma o papà di tutti i giorni, look comodo e caldo">Famiglia</option>
+          <option value="cuoco casalingo, grembiule, cucina luminosa">Food</option>
+        </select></div>
+        <div><label for="n-place">Ambientazione</label><select id="n-place">
+          <option>camera da letto accogliente con luce naturale</option>
+          <option>cucina moderna e luminosa</option>
+          <option>bagno pulito con specchio</option>
+          <option>palestra</option>
+          <option>auto parcheggiata, selfie</option>
+          <option>ufficio minimal</option>
+          <option>strada di città</option>
+        </select></div>
+        <div><label for="n-extra">Dettagli (facoltativo)</label><input id="n-extra" placeholder="capelli ricci castani, sorriso aperto"></div>
+      </div>
+      <label for="n-prompt" style="margin-top:12px">Descrizione inviata a HeyGen (puoi modificarla)</label>
+      <textarea id="n-prompt" rows="4"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="n-go" type="submit">Crea avatar</button><span class="hint" style="margin:0">Formato verticale 9:16. Usa crediti HeyGen.</span></div>
+    </form>
+    <p class="status" id="avStatus"></p>
+  </div>
+
+  <!-- 2 Copione -->
+  <div class="step" id="s-script">
+    <h2><i>2</i>Copione</h2>
+    <p class="hint">Descrivi il prodotto: Claude scrive tre varianti con hook nei primi 2 secondi, beneficio e call to action.</p>
+    <div class="grid2">
+      <div><label for="c-product">Prodotto o servizio</label><input id="c-product" placeholder="Siero vitamina C 30 ml"></div>
+      <div><label for="c-audience">Pubblico</label><input id="c-audience" placeholder="donne 25-40 con pelle spenta"></div>
+      <div><label for="c-benefit">Beneficio o offerta</label><input id="c-benefit" placeholder="pelle luminosa in 14 giorni, -20% oggi"></div>
+      <div><label for="c-tone">Tono</label><select id="c-tone"><option>amichevole e spontaneo</option><option>entusiasta</option><option>ironico</option><option>autorevole</option><option>emozionale</option></select></div>
+      <div><label for="c-format">Formato</label><select id="c-format"><option>recensione personale (UGC)</option><option>problema → soluzione</option><option>3 motivi per cui</option><option>prima / dopo</option><option>unboxing</option><option>storytime</option></select></div>
+      <div><label for="c-len">Durata</label><select id="c-len"><option value="15">15 secondi</option><option value="25" selected>25 secondi</option><option value="40">40 secondi</option></select></div>
+      <div><label for="c-lang">Lingua</label><select id="c-lang"><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
+      <div><label for="c-cta">Call to action</label><input id="c-cta" placeholder="Tocca il link e provalo"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="c-go">Scrivi con Claude</button></div>
+    <p class="status" id="cStatus"></p>
+    <div class="variants" id="variants"></div>
+    <label for="script">Testo che l'avatar dirà</label>
+    <textarea id="script" rows="6" placeholder="Scrivi qui il copione, oppure generalo con Claude."></textarea>
+    <div class="meter"><span><b id="m-words">0</b> parole</span><span>circa <b id="m-sec">0</b> secondi</span><span id="m-tip"></span></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost small" id="c-save">Salva copione</button></div>
+  </div>
+
+  <!-- 3 Voce -->
+  <div class="step" id="s-voice">
+    <h2><i>3</i>Voce</h2>
+    <p class="hint">Di base usa la voce dell'avatar. Puoi sceglierne un'altra nella lingua del copione.</p>
+    <div class="grid2">
+      <div><label for="v-gender">Genere voce</label><select id="v-gender"><option value="">tutti</option><option value="female">femminile</option><option value="male">maschile</option></select></div>
+      <div><label for="v-voice">Voce</label><select id="v-voice"><option value="">Voce predefinita dell'avatar</option></select></div>
+      <div><label for="v-speed">Velocità</label><select id="v-speed"><option value="0.9">più lenta</option><option value="1" selected>normale</option><option value="1.1">più veloce</option><option value="1.2">molto veloce</option></select></div>
+    </div>
+    <p class="status" id="vStatus"></p>
+  </div>
+
+  <!-- 4 Genera -->
+  <div class="step" id="s-gen">
+    <h2><i>4</i>Genera il video</h2>
+    <p class="hint">Video verticale 9:16, pronto per TikTok. La generazione richiede qualche minuto.</p>
+    <div class="grid2">
+      <div><label for="g-title">Titolo del video</label><input id="g-title" placeholder="Siero vit C, variante A"></div>
+      <div><label for="g-res">Risoluzione</label><select id="g-res"><option value="1080p" selected>1080p</option><option value="720p">720p</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="g-caps" checked>Sottotitoli impressi nel video</label>
+    <label class="chk"><input type="checkbox" id="g-calm">Gesti più contenuti</label>
+    <div class="row"><button class="btn" id="g-go">Genera video</button></div>
+    <p class="status" id="gStatus"></p>
+  </div>
+</div>
+
+<aside class="phonewrap">
+  <div class="phone" aria-label="Anteprima dell'annuncio">
+    <div class="screen">
+      <div class="notch"></div>
+      <svg class="person" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <ellipse cx="150" cy="418" rx="150" ry="16" fill="rgba(0,0,0,.25)"/>
+        <path d="M30 420c6-92 52-140 120-140s114 48 120 140z" fill="#3a1d4a"/>
+        <path d="M30 420c6-92 52-140 120-140 20 0 38 4 54 12-50 6-92 50-104 128z" fill="#4c2a5e"/>
+        <rect x="128" y="236" width="44" height="56" rx="18" fill="#e9a184"/>
+        <ellipse cx="150" cy="176" rx="64" ry="76" fill="#f3b596"/>
+        <path d="M150 100c-50 0-74 34-70 78 14-26 40-42 70-44 30 2 56 18 70 44 4-44-20-78-70-78z" id="hair" fill="#2b1a24"/>
+        <ellipse cx="126" cy="182" rx="6" ry="8" fill="#2b1a24"/><ellipse cx="174" cy="182" rx="6" ry="8" fill="#2b1a24"/>
+        <path d="M132 214q18 14 36 0" stroke="#a24a3c" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="112" cy="204" rx="10" ry="6" fill="#ff8f7d" opacity=".5"/><ellipse cx="188" cy="204" rx="10" ry="6" fill="#ff8f7d" opacity=".5"/>
+      </svg>
+      <div class="cap" id="pv-cap">Il tuo hook appare qui</div>
+      <div class="side"><span></span><span></span><span></span></div>
+      <div class="meta"><b id="pv-name">@il_tuo_avatar</b><span id="pv-desc">Sponsorizzato</span><div class="cta" id="pv-cta">Scopri di più</div></div>
+    </div>
+  </div>
+  <p class="phonenote">Anteprima indicativa: il video vero arriva da HeyGen.</p>
+</aside>
+</div>
+</section>
+
+<section id="v-libreria" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:32px">I miei video</h2><button class="btn ghost small" id="lib-refresh">Controlla stato</button></div>
+  <div class="lib" id="lib"></div>
+</section>
+
+<section id="v-copioni" hidden>
+  <h2 style="font-size:32px;margin-bottom:14px">Copioni salvati</h2>
+  <div class="lib" id="scripts"></div>
+</section>
+</main>
+
+<dialog id="confirm">
+  <h3 id="cf-title">Confermi?</h3>
+  <p id="cf-body"></p>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cf-no">Annulla</button><button class="btn" id="cf-yes">Conferma</button></div>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl = u => typeof u === 'string' && u.startsWith('https://') ? u : '';
+const HG = 'HeyGen';
+const COLORS = ['#ff4b3e','#3a1d4a','#c2407a','#e07a2e','#7a4cc2','#1f7a8c','#b8325a'];
+const colorOf = s => COLORS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+
+let mcp = null, sample = null, db = null, uid = null;
+const st = {
+  avTab:'mine', looks:[], token:null, avatar:null,
+  variants:[], variant:-1, voices:[], videos:[], scripts:[]
+};
+try { const s = JSON.parse(localStorage.getItem('avstudio') || '{}'); if (s.avatar) st.avatar = s.avatar; } catch(e){}
+const remember = () => { try { localStorage.setItem('avstudio', JSON.stringify({avatar: st.avatar})); } catch(e){} };
+
+/* ---------- helpers ---------- */
+function setStatus(id, msg, err){ const el=$(id); el.textContent = msg || ''; el.classList.toggle('err', !!err); }
+function errMsg(e){
+  const c = e && e.code;
+  if (c === 'server_not_connected' || c === 'server_not_found') return 'HeyGen non è collegato al tuo account Claude. Collegalo nei connettori e ricarica.';
+  if (c === 'needs_reauth') return 'Devi riautorizzare HeyGen nei connettori di Claude.';
+  if (c === 'not_granted' || c === 'consent_required') return 'Serve il tuo permesso per usare HeyGen da questa pagina.';
+  if (c === 'rate_limited') return 'Troppe richieste: riprova tra un minuto.';
+  return (e && (e.message || e.text)) || 'Qualcosa non ha funzionato.';
+}
+function payloadOf(r){
+  let p = r && r.payload;
+  if (typeof p === 'string') { try { p = JSON.parse(p); } catch(e){} }
+  if (p == null && r && Array.isArray(r.content)) {
+    const t = r.content.find(b => b.type === 'text'); if (t) { try { p = JSON.parse(t.text); } catch(e){ p = t.text; } }
+  }
+  return p;
+}
+async function hg(tool, input, opts){
+  if (!mcp) throw {message:'HeyGen non disponibile in questa vista.'};
+  return payloadOf(await mcp.callTool(HG, tool, input, opts));
+}
+function ask(title, body){
+  return new Promise(res => {
+    const d = $('confirm'); $('cf-title').textContent = title; $('cf-body').textContent = body;
+    const done = v => { d.close(); $('cf-yes').onclick = $('cf-no').onclick = null; res(v); };
+    $('cf-yes').onclick = () => done(true); $('cf-no').onclick = () => done(false);
+    d.showModal();
+  });
+}
+const today = () => { const d=new Date(); return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); };
+
+/* ---------- routing ---------- */
+const VIEWS = ['studio','libreria','copioni'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'studio';
+  VIEWS.forEach(n => { $('v-'+n).hidden = n !== v; $('nav-'+n).toggleAttribute('aria-current', n===v); if(n===v) $('nav-'+n).setAttribute('aria-current','page'); });
+}
+addEventListener('hashchange', route); route();
+
+/* ---------- avatars ---------- */
+function setAvTab(t){
+  st.avTab = t;
+  ['mine','public','new'].forEach(x => $('t-'+x).setAttribute('aria-pressed', x===t));
+  $('avList').hidden = t === 'new'; $('avNew').hidden = t !== 'new';
+  setStatus('avStatus','');
+  if (t !== 'new') loadLooks(true);
+}
+$('t-mine').onclick = () => setAvTab('mine');
+$('t-public').onclick = () => setAvTab('public');
+$('t-new').onclick = () => { setAvTab('new'); buildPrompt(); };
+$('avRefresh').onclick = () => loadLooks(true, true);
+$('avMore').onclick = () => loadLooks(false);
+
+async function loadLooks(reset, fresh){
+  if (reset) { st.looks = []; st.token = null; }
+  if (!mcp) { renderLooks(); return; }
+  setStatus('avStatus','Carico gli avatar…');
+  try {
+    const input = { limit: 24, ownership: st.avTab === 'mine' ? 'private' : 'public' };
+    if (st.token) input.token = st.token;
+    const p = await hg('list_avatar_looks', input, fresh ? {cache:{refresh:true}} : undefined);
+    st.looks = st.looks.concat((p && p.items) || []);
+    st.token = p && p.has_more ? p.next_token : null;
+    setStatus('avStatus', st.looks.length ? '' : (st.avTab==='mine' ? 'Non hai ancora avatar tuoi: creane uno con “+ Crea nuovo” o scegli dalla libreria.' : 'Nessun avatar trovato.'));
+  } catch(e){ setStatus('avStatus', errMsg(e), true); }
+  renderLooks();
+}
+function renderLooks(){
+  $('avMore').hidden = !st.token;
+  $('avCards').innerHTML = st.looks.map((l,i) => {
+    const sel = st.avatar && st.avatar.id === l.id;
+    const busy = l.status && l.status !== 'completed';
+    const pv = okUrl(l.preview_image_url);
+    return `<button type="button" class="card" data-i="${i}" aria-pressed="${!!sel}" ${busy?'disabled':''}>
+      <span class="mono" style="background:${colorOf(l.name||l.id)}">${esc((l.name||'?').trim()[0]||'?').toUpperCase()}</span>
+      <b>${esc(l.name || 'Avatar')}</b>
+      <small>${busy ? 'In creazione…' : esc([l.gender, l.preferred_orientation==='portrait'?'verticale':l.preferred_orientation==='landscape'?'orizzontale':''].filter(Boolean).join(' · '))}</small>
+      ${pv ? `<a href="${esc(pv)}" target="_blank" rel="noopener">Vedi foto ↗</a>` : ''}
+    </button>`;
+  }).join('');
+}
+$('avCards').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const c = e.target.closest('.card'); if (!c) return;
+  const l = st.looks[+c.dataset.i];
+  st.avatar = { id: l.id, name: l.name, gender: l.gender, voice: l.default_voice_id || null };
+  remember(); renderLooks(); preview();
+});
+
+function buildPrompt(){
+  const v = id => $(id).value.trim();
+  $('n-prompt').value = `Ritratto fotorealistico verticale di ${v('n-gender')} di ${v('n-age')}, ${v('n-style')}${v('n-extra') ? ', ' + v('n-extra') : ''}. Inquadratura a mezzo busto, guarda dritto in camera come in un video selfie per TikTok, ambientazione: ${v('n-place')}. Luce morbida, espressione cordiale e naturale, bocca ben visibile.`;
+}
+['n-gender','n-age','n-style','n-place','n-extra'].forEach(id => $(id).addEventListener('input', buildPrompt));
+$('avNew').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('n-name').value.trim() || 'Avatar', prompt = $('n-prompt').value.trim();
+  if (!prompt) return;
+  if (!await ask('Creare questo avatar?', `HeyGen genererà “${name}” dalla descrizione e scalerà crediti dal tuo piano.`)) return;
+  $('n-go').disabled = true; setStatus('avStatus','Creo l’avatar: di solito ci vuole circa un minuto…');
+  try {
+    await hg('create_prompt_avatar', { name, prompt: prompt.slice(0,1000), aspectRatio: '9:16' });
+    setStatus('avStatus','Avatar in creazione. Lo trovi in “I miei avatar”: premi Aggiorna tra poco.');
+    setTimeout(() => { setAvTab('mine'); loadLooks(true, true); }, 1500);
+  } catch(err){ setStatus('avStatus', errMsg(err), true); }
+  $('n-go').disabled = false;
+});
+
+/* ---------- script ---------- */
+const LANG = {it:'italiano',en:'inglese',es:'spagnolo',fr:'francese',de:'tedesco'};
+const WPS = {it:2.5,en:2.6,es:2.6,fr:2.5,de:2.2};
+function meter(){
+  const t = $('script').value.trim(), w = t ? t.split(/\s+/).length : 0;
+  const sec = Math.round(w / (WPS[$('c-lang').value] || 2.5) / (+$('v-speed').value || 1));
+  $('m-words').textContent = w; $('m-sec').textContent = sec;
+  $('m-tip').textContent = sec > 60 ? 'Troppo lungo per un annuncio: resta sotto i 60 s.' : sec > 0 && sec < 8 ? 'Molto corto: aggiungi il beneficio.' : '';
+  preview();
+}
+$('script').addEventListener('input', meter);
+['c-lang','v-speed'].forEach(id => $(id).addEventListener('change', meter));
+
+$('c-go').onclick = async () => {
+  if (!sample) { setStatus('cStatus','Claude non è disponibile in questa vista: scrivi il copione a mano.', true); return; }
+  const f = id => $(id).value.trim();
+  if (!f('c-product')) { setStatus('cStatus','Scrivi almeno il prodotto.', true); $('c-product').focus(); return; }
+  const lang = $('c-lang').value, secs = +$('c-len').value;
+  const words = Math.round(secs * (WPS[lang]||2.5));
+  $('c-go').disabled = true; setStatus('cStatus','Claude sta scrivendo tre varianti…');
+  try {
+    const out = await sample.json(
+`Sei un copywriter esperto di annunci TikTok con avatar AI parlanti in formato verticale.
+Scrivi 3 varianti di copione parlato, in ${LANG[lang]}, per questo annuncio:
+- Prodotto: ${f('c-product')}
+- Pubblico: ${f('c-audience') || 'generico'}
+- Beneficio/offerta: ${f('c-benefit') || 'da dedurre dal prodotto'}
+- Tono: ${f('c-tone')}
+- Formato: ${f('c-format')}
+- Call to action: ${f('c-cta') || 'una CTA breve e chiara'}
+Regole: circa ${words} parole ciascuna (durata ${secs} secondi). Hook fortissimo nella prima frase (massimo 8 parole) che ferma lo scroll. Frasi brevi, linguaggio parlato e naturale, in prima persona come un creator vero. Niente emoji, hashtag, indicazioni di regia o parentesi nel testo parlato. Non inventare dati medici, recensioni o numeri che non ti ho dato. Ogni variante usa un angolo diverso.
+Rispondi solo con JSON: {"varianti":[{"angolo":"nome breve","hook":"prima frase","copione":"testo completo da dire, hook incluso","didascalia":"testo del post sotto i 150 caratteri con 3-5 hashtag"}]}`,
+      { modelTier: 'default' });
+    const v = (out && out.varianti) || [];
+    if (!v.length) throw {message:'Nessuna variante ricevuta, riprova.'};
+    st.variants = v; pickVariant(0); setStatus('cStatus','Scegli la variante che preferisci e ritoccala se vuoi.');
+  } catch(e){
+    setStatus('cStatus', e && e.code === 'not_granted' ? 'Claude non è abilitato per questa pagina.' : e && e.code === 'rate_limited' ? 'Limite raggiunto: riprova tra poco.' : (e.message || 'Errore nella scrittura.'), true);
+  }
+  $('c-go').disabled = false;
+};
+function pickVariant(i){
+  st.variant = i; const v = st.variants[i];
+  $('variants').innerHTML = st.variants.map((x,j) => `<button type="button" class="variant" data-j="${j}" aria-pressed="${j===i}"><b>${esc(x.angolo || 'Variante '+(j+1))}</b><p>“${esc(x.hook)}”</p></button>`).join('');
+  if (v) { $('script').value = v.copione || ''; if (!$('g-title').value) $('g-title').value = ($('c-product').value.trim() + ' – ' + (v.angolo||'')).slice(0,60); }
+  meter();
+}
+$('variants').addEventListener('click', e => { const b = e.target.closest('.variant'); if (b) pickVariant(+b.dataset.j); });
+
+$('c-save').onclick = async () => {
+  const text = $('script').value.trim(); if (!text) return;
+  if (!db || !uid) { setStatus('cStatus','Salvataggio non disponibile in questa vista.', true); return; }
+  const v = st.variants[st.variant] || {};
+  const id = 's' + Date.now();
+  try {
+    await db.doc(`data/users/${uid}/lists/scripts/${id}`).set({
+      product: $('c-product').value.trim(), angle: v.angolo || '', text, caption: v.didascalia || '', lang: $('c-lang').value, at: Date.now()
+    });
+    setStatus('cStatus','Copione salvato in “Copioni”.');
+  } catch(e){ setStatus('cStatus','Non riesco a salvare: ' + (e.message||''), true); }
+};
+
+/* ---------- voices ---------- */
+async function loadVoices(){
+  if (!mcp) return;
+  const lang = $('c-lang').value, g = $('v-gender').value;
+  setStatus('vStatus','Carico le voci…');
+  try {
+    const input = { type: 'public', language: lang, limit: 40 }; if (g) input.gender = g;
+    const [pub, priv] = await Promise.all([
+      hg('list_voices', input),
+      hg('list_voices', { type: 'private', limit: 20 }).catch(() => null)
+    ]);
+    const mine = ((priv && priv.items) || []).filter(v => v.status === 'ACTIVE');
+    st.voices = mine.map(v => ({...v, mine:true})).concat((pub && pub.items) || []);
+    const cur = $('v-voice').value;
+    $('v-voice').innerHTML = '<option value="">Voce predefinita dell’avatar</option>' +
+      (mine.length ? '<optgroup label="Le mie voci">' + mine.map(v => `<option value="${esc(v.voice_id)}">${esc(v.name)}</option>`).join('') + '</optgroup>' : '') +
+      '<optgroup label="Voci HeyGen">' + ((pub && pub.items) || []).map(v => `<option value="${esc(v.voice_id)}">${esc(v.name)}${v.locale ? ' · ' + esc(v.locale) : ''}</option>`).join('') + '</optgroup>';
+    if ([...$('v-voice').options].some(o => o.value === cur)) $('v-voice').value = cur;
+    setStatus('vStatus','');
+  } catch(e){ setStatus('vStatus', errMsg(e), true); }
+}
+$('v-gender').addEventListener('change', loadVoices);
+$('c-lang').addEventListener('change', loadVoices);
+
+/* ---------- preview ---------- */
+function preview(){
+  const t = $('script').value.trim();
+  const v = st.variants[st.variant];
+  let hook = (v && $('script').value.includes(v.hook) && v.hook) || (t.split(/(?<=[.!?])\s+/)[0] || '');
+  $('pv-cap').textContent = hook ? hook.split(/\s+/).slice(0,12).join(' ') : 'Il tuo hook appare qui';
+  $('pv-name').textContent = '@' + ((st.avatar && st.avatar.name) || 'il_tuo_avatar').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,22);
+  $('pv-cta').textContent = $('c-cta').value.trim() || 'Scopri di più';
+  $('pv-desc').textContent = (v && v.didascalia) ? v.didascalia.slice(0,70) + (v.didascalia.length > 70 ? '…' : '') : 'Sponsorizzato';
+  const g = String((st.avatar && st.avatar.gender) || '').toLowerCase();
+  $('hair').setAttribute('d', /^m|man\b|uomo/.test(g) && !/woman/.test(g)
+    ? 'M150 104c-44 0-68 26-66 62 16-18 40-26 66-26s50 8 66 26c2-36-22-62-66-62z'
+    : 'M150 100c-50 0-74 34-70 78-6 40 0 80 10 100 0-60 10-110 60-130 50 20 60 70 60 130 10-20 16-60 10-100 4-44-20-78-70-78z');
+}
+$('c-cta').addEventListener('input', preview);
+
+/* ---------- generate ---------- */
+function engineFor(){
+  return { engine_type: 'heygen_voice', model: 'heygen-voice-1' };
+}
+$('g-go').onclick = async () => {
+  const script = $('script').value.trim();
+  if (!st.avatar) { setStatus('gStatus','Scegli prima un avatar (passo 1).', true); $('s-avatar').scrollIntoView({behavior:'smooth'}); return; }
+  if (!script) { setStatus('gStatus','Manca il copione (passo 2).', true); $('script').focus(); return; }
+  if (!mcp) { setStatus('gStatus','HeyGen non disponibile in questa vista.', true); return; }
+  const secs = $('m-sec').textContent;
+  const credits = $('credits').dataset.n;
+  if (!await ask('Generare il video?', `Avatar: ${st.avatar.name || st.avatar.id}. Durata stimata ${secs} s, 9:16, ${$('g-res').value}. HeyGen scalerà crediti dal tuo piano${credits ? ` (ne hai ${credits})` : ''}.`)) return;
+  $('g-go').disabled = true; setStatus('gStatus','Invio a HeyGen…');
+  const title = ($('g-title').value.trim() || 'Annuncio TikTok').slice(0,60);
+  const base = {
+    avatarId: st.avatar.id, script, aspectRatio: '9:16', title, resolution: $('g-res').value
+  };
+  const voice = $('v-voice').value || st.avatar.voice;
+  if (voice) base.voiceId = voice;
+  if ($('g-caps').checked) base.caption = { file_format: 'srt', style: 'default' };
+  if ($('g-calm').checked) base.motionExpressiveness = 'less';
+  const speed = +$('v-speed').value;
+  const engines = [engineFor(), {engine_type:'starfish'}, {engine_type:'elevenlabs', model:'eleven_v3'}];
+  let res = null, lastErr = null;
+  for (const eng of engines) {
+    try {
+      res = await hg('create_video_from_avatar', {...base, voiceSettings: { speed, engine_settings: eng }});
+      break;
+    } catch(e){ lastErr = e; if (!/engine|voice/i.test(String(e.message||''))) break; }
+  }
+  if (!res) { setStatus('gStatus', errMsg(lastErr), true); $('g-go').disabled = false; return; }
+  const vid = res.video_id || res.videoId || res.id || (res.data && (res.data.video_id || res.data.id));
+  if (!vid) { setStatus('gStatus','HeyGen ha risposto senza un id video: controlla nella tua libreria HeyGen.', true); $('g-go').disabled = false; return; }
+  const rec = { videoId: vid, title, avatar: st.avatar.name || '', script, status: 'processing', at: Date.now(), url: '', page: '', caption: (st.variants[st.variant]||{}).didascalia || '' };
+  st.videos.unshift(rec);
+  if (db && uid) { try { await db.doc(`data/users/${uid}/lists/videos/${vid}`).set(rec); } catch(e){} }
+  renderLib();
+  setStatus('gStatus','Video in lavorazione. Lo trovi in “I miei video”: si aggiorna da solo.');
+  $('g-go').disabled = false;
+  poll();
+};
+
+/* ---------- library ---------- */
+const BADGE = { completed:['Pronto','ok'], failed:['Errore','err'], processing:['In lavorazione',''], pending:['In coda',''], waiting:['In coda',''] };
+function renderLib(){
+  const list = [...st.videos].sort((a,b) => b.at - a.at);
+  $('lib').innerHTML = list.length ? list.map(v => {
+    const [lab, cls] = BADGE[v.status] || [v.status || 'In lavorazione',''];
+    const url = okUrl(v.url), page = okUrl(v.page);
+    return `<article class="item"><div>
+      <h3>${esc(v.title)}</h3>
+      <p>${esc(v.avatar)} · ${new Date(v.at).toLocaleDateString('it-IT',{day:'numeric',month:'short'})} · <span class="badge ${cls}">${esc(lab)}</span></p>
+      ${v.error ? `<p>${esc(v.error)}</p>` : ''}
+      <p>${esc(v.script.length > 160 ? v.script.slice(0,160) + '…' : v.script)}</p>
+    </div><div class="row">
+      ${url ? `<a class="btn small" href="${esc(url)}" target="_blank" rel="noopener">Scarica MP4 ↗</a>` : ''}
+      ${page ? `<a class="btn ghost small" href="${esc(page)}" target="_blank" rel="noopener">Apri in HeyGen ↗</a>` : ''}
+      ${v.caption ? `<button class="btn ghost small" data-copy="${esc(v.videoId)}">Copia didascalia</button>` : ''}
+    </div></article>`;
+  }).join('') : '<div class="empty"><h3>Ancora nessun video</h3><p>Scegli un avatar, scrivi il copione e premi “Genera video” nello Studio.</p></div>';
+}
+$('lib').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const v = st.videos.find(x => x.videoId === b.dataset.copy);
+  try { await navigator.clipboard.writeText(v.caption); b.textContent = 'Copiata'; } catch(err){ b.textContent = 'Copia non riuscita'; }
+});
+
+let pollTimer = null;
+async function poll(){
+  clearTimeout(pollTimer);
+  const open = st.videos.filter(v => !['completed','failed'].includes(v.status) && Date.now() - v.at < 864e5);
+  for (const v of open) {
+    try {
+      const p = await hg('get_video', { videoId: v.videoId }, {cache:false});
+      const d = (p && p.data) || p || {};
+      const s = String(d.status || '').toLowerCase();
+      const next = { status: s || v.status, url: d.video_url || v.url || '', page: d.video_page_url || v.page || '', error: d.failure_message || d.error && (d.error.message || d.error) || '' };
+      if (next.status !== v.status || next.url !== v.url) {
+        Object.assign(v, next);
+        if (db && uid) { try { await db.doc(`data/users/${uid}/lists/videos/${v.videoId}`).update(next); } catch(e){} }
+      }
+    } catch(e){}
+  }
+  renderLib();
+  if (st.videos.some(v => !['completed','failed'].includes(v.status) && Date.now() - v.at < 864e5)) pollTimer = setTimeout(poll, 30000);
+}
+$('lib-refresh').onclick = poll;
+
+function renderScripts(){
+  $('scripts').innerHTML = st.scripts.length ? st.scripts.map(s => `<article class="item"><div>
+    <h3>${esc(s.product || 'Copione')}${s.angle ? ' · ' + esc(s.angle) : ''}</h3>
+    <p>${esc(s.text)}</p>${s.caption ? `<p><b>Didascalia:</b> ${esc(s.caption)}</p>` : ''}
+  </div><div class="row"><button class="btn small" data-use="${esc(s.id)}">Usa</button><button class="btn ghost small" data-del="${esc(s.id)}">Elimina</button></div></article>`).join('')
+  : '<div class="empty"><h3>Nessun copione salvato</h3><p>Nello Studio genera o scrivi un copione e premi “Salva copione”.</p></div>';
+}
+$('scripts').addEventListener('click', async e => {
+  const u = e.target.closest('[data-use]'), d = e.target.closest('[data-del]');
+  if (u) { const s = st.scripts.find(x => x.id === u.dataset.use); $('script').value = s.text; if (s.lang) $('c-lang').value = s.lang; if (s.product) $('c-product').value = s.product; st.variants = []; st.variant = -1; $('variants').innerHTML=''; meter(); location.hash = 'studio'; }
+  if (d && db && uid) { if (await ask('Eliminare il copione?', 'Non potrai recuperarlo.')) { try { await db.doc(`data/users/${uid}/lists/scripts/${d.dataset.del}`).delete(); } catch(err){} } }
+});
+
+/* ---------- boot ---------- */
+renderLooks(); renderLib(); renderScripts(); preview(); buildPrompt();
+
+(async () => {
+  const [m, s, d, u] = await Promise.all(['mcp','sample','db','user'].map(n => window.claude?.use?.(n).catch(() => null) ?? Promise.resolve(null)));
+  mcp = m; sample = s; db = d;
+  if (!mcp) {
+    const b = $('connBanner'); b.hidden = false;
+    b.textContent = 'Questa vista non può usare HeyGen. Apri l’app su claude.ai con il connettore HeyGen collegato per creare avatar e video.';
+  } else {
+    loadLooks(true); loadVoices();
+    hg('get_account_info', {}).then(p => {
+      const n = p && p.credits && p.credits.plan_credits && p.credits.plan_credits.remaining;
+      if (n != null) { $('credits').textContent = `Crediti HeyGen: ${n}`; $('credits').dataset.n = n; }
+      else $('credits').hidden = true;
+    }).catch(() => { $('credits').hidden = true; });
+  }
+  if (!mcp) $('credits').hidden = true;
+  if (!sample) setStatus('cStatus','Claude non è disponibile in questa vista: puoi scrivere il copione a mano.');
+  if (db && u) {
+    try { uid = await u.id(); } catch(e){}
+    if (uid) {
+      db.collection(`data/users/${uid}/lists/videos`).onSnapshot(snap => {
+        const local = new Map(st.videos.map(v => [v.videoId, v]));
+        snap.docs.forEach(doc => local.set(doc.id, {...doc.data(), videoId: doc.id}));
+        st.videos = [...local.values()]; renderLib(); if (mcp) poll();
+      }, () => {});
+      db.collection(`data/users/${uid}/lists/scripts`).onSnapshot(snap => {
+        st.scripts = snap.docs.map(doc => ({...doc.data(), id: doc.id})).sort((a,b) => b.at - a.at); renderScripts();
+      }, () => {});
+    }
+  }
+})();
+
+addEventListener('claude:export', e => {
+  e.detail.setRows('#lib', st.videos.map(v => ({Titolo: v.title, Avatar: v.avatar, Stato: v.status, Video: v.url, Copione: v.script})));
+  e.detail.setRows('#scripts', st.scripts.map(s => ({Prodotto: s.product, Angolo: s.angle, Copione: s.text, Didascalia: s.caption})));
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
