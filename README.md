@@ -21,3 +21,13 @@ App web (`avatar-studio/index.html`) per creare avatar AI e video pubblicitari v
 4. **Genera**: video 9:16 con sottotitoli; lo stato si aggiorna da solo in "I miei video", con il link per scaricare l'MP4.
 
 Pubblicata come Artifact su claude.ai (capacità `mcp` per HeyGen, `sample`, `db`, `user`). Copioni e video sono salvati privatamente nel tuo account.
+
+# Avatar Lab
+
+App web gratuita (`avatar-lab/index.html`) che anima una foto nel browser, senza crediti e senza server.
+
+- Carichi la foto di una persona e segni occhi e bocca.
+- Con un file audio la bocca segue la voce; in più ci sono battito delle palpebre, sopracciglia, cenni e movimenti della testa, respiro ed effetto "selfie a mano".
+- Sottotitoli in stile TikTok sincronizzati sul parlato.
+- Registra un video verticale 1080×1920 (MP4 o WebM) con voce e sottotitoli.
+- La voce del dispositivo serve solo per le anteprime: il browser non permette di registrarla nel file.

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avatar Lab</title>
+<meta name="claude:search" content="Generatore gratuito di avatar parlanti nel browser, senza crediti: carichi la foto di una persona, segni occhi e bocca, aggiungi un audio o un testo e la foto prende vita con labiale, battito delle palpebre, movimenti della testa e sottotitoli. Registra un video verticale 9:16 per annunci TikTok. Simile a un talking photo o a un avatar AI tipo HeyGen, ma tutto in locale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f1,#170f1c);--ink:light-dark(#1b1320,#fbeff0);--mute:light-dark(#6d5b6e,#b9a6b8);
+--panel:light-dark(#ffffff,#22172a);--line:light-dark(#efdcd5,#3a2b44);--plum:#2a1436;--acc:#ff4b3e;--acc2:light-dark(#d92f22,#ff6d62);--soft:light-dark(#ffe0d6,#3b2033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--plum);color:#fbeff0;padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:24px;font-weight:800;flex:1}header h1 b{color:var(--acc)}
+header span{font-size:14px;opacity:.8}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{position:sticky;top:16px}
+@media(max-width:860px){.stagewrap{position:static}}
+.stage{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#0d0a10;box-shadow:0 30px 60px -24px rgba(42,20,54,.6)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#drop{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fbeff0;padding:28px;background:radial-gradient(circle at 50% 35%,#5a2350,#1b0f22 70%);cursor:pointer}
+#drop h2{font-size:28px;margin-bottom:10px}
+#drop p{margin:0 0 16px;font-size:15px;opacity:.85}
+.stagebar{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.step>h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.step>h2 i{font-style:normal;background:var(--acc);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input[type=text],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:11px 18px;min-height:44px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+.btn:disabled{opacity:.45;cursor:default}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+.status.err{color:var(--acc2)}
+.sl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:center}
+.sl label{margin:0;font-weight:500}
+.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.file input{max-width:100%}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
+video{width:100%;max-width:300px;border-radius:16px;background:#000;display:block;margin-top:12px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Avatar <b>Lab</b></h1><span>Gratis, tutto nel tuo browser: nessun credito, niente viene caricato su server.</span></header>
+<main>
+<div class="stagewrap">
+  <div class="stage" id="stage">
+    <canvas id="out" width="1080" height="1920" aria-label="Avatar animato"></canvas>
+    <div id="drop" role="button" tabindex="0">
+      <div><h2>Carica la foto dell'avatar</h2><p>Una persona di fronte, a mezzo busto, bocca chiusa, buona luce. Va bene anche una foto creata con un'AI.</p><span class="btn">Scegli foto</span></div>
+    </div>
+  </div>
+  <div class="stagebar">
+    <button class="btn" id="play" disabled>▶ Anteprima</button>
+    <button class="btn ghost" id="test" disabled>Prova labiale</button>
+    <button class="btn ghost" id="calib" aria-pressed="false" disabled>Regola i punti</button>
+  </div>
+</div>
+
+<div>
+  <div class="step">
+    <h2><i>1</i>Foto</h2>
+    <p class="hint">Meglio una foto verticale, viso dritto e ben illuminato, capelli che non coprono la bocca.</p>
+    <div class="file"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></div>
+    <p class="status" id="pStatus"></p>
+  </div>
+
+  <div class="step">
+    <h2><i>2</i>Punti del viso</h2>
+    <p class="hint">Premi “Regola i punti” e trascina i tre cerchi al centro dei due occhi e al centro della bocca (dove si toccano le labbra). È il passaggio che rende il labiale credibile.</p>
+    <div class="sl">
+      <label for="zoom">Inquadratura</label><input type="range" id="zoom" min="1" max="2" step="0.01" value="1">
+      <label for="mouthW">Larghezza bocca</label><input type="range" id="mouthW" min="0.6" max="1.5" step="0.01" value="1">
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><i>3</i>Voce e testo</h2>
+    <div class="seg" role="group" aria-label="Sorgente voce">
+      <button id="m-audio" aria-pressed="true">File audio</button>
+      <button id="m-tts" aria-pressed="false">Voce del dispositivo</button>
+    </div>
+    <div id="audioBox">
+      <p class="hint">Per il video finale serve un file audio con la voce (mp3, wav, m4a): una tua registrazione o una voce sintetica scaricata. Il labiale segue l'audio.</p>
+      <div class="file"><input type="file" id="audio" accept="audio/*"></div>
+    </div>
+    <div id="ttsBox" hidden>
+      <p class="hint">Il dispositivo legge il testo con le sue voci: ottimo per provare. Il browser però non permette di registrare questa voce nel file video.</p>
+      <div class="grid2">
+        <div><label for="lang">Lingua</label><select id="lang"><option value="de">Deutsch</option><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option></select></div>
+        <div><label for="voice">Voce</label><select id="voice"></select></div>
+        <div><label for="rate">Velocità</label><select id="rate"><option value="0.9">più lenta</option><option value="1" selected>normale</option><option value="1.1">più veloce</option></select></div>
+      </div>
+    </div>
+    <label for="script" style="margin-top:12px">Testo (per i sottotitoli e per la voce del dispositivo)</label>
+    <textarea id="script" rows="4">Hey, warte kurz! Ich muss dir unbedingt etwas zeigen. Ich benutze das jetzt seit zwei Wochen und bin echt begeistert. Klick auf den Link und probier's selbst aus!</textarea>
+    <label class="chk row" style="margin-top:8px;font-weight:500"><input type="checkbox" id="caps" checked style="width:22px;height:22px"> Sottotitoli nel video</label>
+    <p class="status" id="aStatus"></p>
+  </div>
+
+  <div class="step">
+    <h2><i>4</i>Movimento</h2>
+    <div class="sl">
+      <label for="expr">Espressività</label><input type="range" id="expr" min="0" max="1.6" step="0.01" value="1">
+      <label for="head">Movimenti testa</label><input type="range" id="head" min="0" max="1.6" step="0.01" value="1">
+      <label for="smile">Sorriso</label><input type="range" id="smile" min="0" max="1" step="0.01" value="0.35">
+      <label for="cam">Effetto selfie</label><input type="range" id="cam" min="0" max="1.5" step="0.01" value="0.7">
+    </div>
+  </div>
+
+  <div class="step">
+    <h2><i>5</i>Registra il video</h2>
+    <p class="hint">Registra in tempo reale un video verticale 1080×1920 con voce e sottotitoli. Tieni la scheda aperta finché finisce.</p>
+    <div class="row"><button class="btn" id="rec" disabled>● Registra video</button><button class="btn ghost" id="save" hidden>Salva il video</button></div>
+    <div class="prog" id="prog" hidden><i id="progBar"></i></div>
+    <p class="status" id="rStatus"></p>
+    <video id="result" controls playsinline hidden></video>
+  </div>
+</div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const out = $('out'), octx = out.getContext('2d');
+const W = 1080, H = 1920;
+const gl = document.createElement('canvas').getContext('webgl2', {premultipliedAlpha:false, preserveDrawingBuffer:true});
+const glc = gl && gl.canvas; if (glc) { glc.width = W; glc.height = H; }
+
+/* ---------- state ---------- */
+const S = {
+  img:null, iw:0, ih:0, pts:null, mode:'audio', audioBuf:null, audioName:'',
+  env:null, zcr:null, onsets:[], words:[], wordTimes:[],
+  playing:false, playStart:0, playKind:null, calib:false, tts:{speaking:false, wordAt:0, wordLen:4, wordIdx:-1},
+  test:0, recording:false, lastBlob:null
+};
+const rnd = Array.from({length:12}, () => Math.random()*6.28);
+let downloads = null;
+window.claude?.use?.('downloads').then(d => downloads = d).catch(() => {});
+
+function setStatus(id, msg, err){ const e = $(id); e.textContent = msg || ''; e.classList.toggle('err', !!err); }
+
+/* ---------- storage (IndexedDB) ---------- */
+const idb = (() => { let p; return () => p || (p = new Promise((res, rej) => { try { const r = indexedDB.open('avatarlab', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } })); })();
+async function put(k, v){ try { const d = await idb(); d.transaction('kv','readwrite').objectStore('kv').put(v, k); } catch(e){} }
+async function get(k){ try { const d = await idb(); return await new Promise(r => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); } catch(e){ return null; } }
+
+/* ---------- WebGL warp ---------- */
+const VS = `#version 300 es
+in vec2 aP;
+uniform vec2 uSize,uEL,uER,uM,uCropC,uCropH,uShake;
+uniform float uOpen,uWide,uSmile,uBlink,uBrow,uRoll,uYaw,uNod,uBreath,uCamS,uCamR,uMW;
+out vec2 vUV; out float vSeam; out float vMouth;
+float g2(vec2 v){return exp(-dot(v,v));}
+void main(){
+  vec2 p=aP; float d=distance(uEL,uER); vec2 ec=(uEL+uER)*.5;
+  vec2 ax=normalize(uER-uEL); vec2 ay=vec2(-ax.y,ax.x);
+  vec2 r=p-uM; float lx=dot(r,ax)/d/uMW, ly=dot(r,ay)/d;
+  vec2 disp=vec2(0.);
+  float hx=exp(-pow(lx/0.95,2.));
+  float s=smoothstep(-0.035,0.05,ly);
+  float below=s*(1.-smoothstep(0.7,1.35,ly));
+  disp+=ay*d*uOpen*0.16*below*hx;
+  float mw=exp(-pow(lx/0.6,2.)-pow(ly/0.3,2.));
+  disp+=ax*d*uMW*lx*mw*(uWide*0.10-uOpen*0.05);
+  disp-=ay*d*uOpen*0.022*(1.-s)*exp(-pow(lx/0.5,2.)-pow(ly/0.16,2.));
+  float wl=g2((vec2(lx,ly)-vec2(-0.42,0.))/0.28), wr=g2((vec2(lx,ly)-vec2(0.42,0.))/0.28);
+  disp+=(ax*(wr-wl)*0.035-ay*(wl+wr)*0.06)*d*uSmile;
+  vSeam=s; float ax2=abs(lx); vMouth=uOpen*(1.-smoothstep(0.24,0.42,ax2))*clamp(1.-pow(ax2/0.44,2.),0.,1.)*(1.-smoothstep(0.12,0.3,abs(ly-0.008)));
+  for(int i=0;i<2;i++){
+    vec2 e=i==0?uEL:uER; vec2 re=p-e; float ex=dot(re,ax)/d, ey=dot(re,ay)/d;
+    float w=exp(-pow(ex/0.24,2.)-pow(ey/0.17,2.));
+    float up=1.-smoothstep(-0.02,0.03,ey);
+    disp+=ay*d*(-ey+0.012)*uBlink*w*(up*0.97+(1.-up)*0.3);
+    float wb=exp(-pow(ex/0.42,2.)-pow((ey+0.33)/0.2,2.));
+    disp-=ay*d*uBrow*0.055*wb;
+  }
+  vec2 hc=ec+ay*d*0.5; vec2 rh=p-hc; float hx2=dot(rh,ax)/d, hy2=dot(rh,ay)/d;
+  float hw=1.-smoothstep(1.0,1.75,length(vec2(hx2/1.3,hy2/1.6)));
+  vec2 piv=uM+ay*d*1.4; vec2 rp=p+disp-piv; float a=uRoll*hw;
+  vec2 rot=vec2(cos(a)*rp.x-sin(a)*rp.y, sin(a)*rp.x+cos(a)*rp.y)+piv;
+  disp=rot-p;
+  float face=exp(-pow(hx2/1.15,2.)-pow(hy2/1.45,2.));
+  disp+=ax*d*uYaw*(0.11*face+0.03*hw);
+  disp+=ay*d*uNod*(0.06*face+0.02*hw);
+  float sh=smoothstep(1.7,2.8,ly); disp-=ay*d*uBreath*0.025*sh;
+  vec2 q=p+disp-(uCropC+uShake);
+  q=vec2(cos(uCamR)*q.x-sin(uCamR)*q.y, sin(uCamR)*q.x+cos(uCamR)*q.y)*uCamS;
+  gl_Position=vec4(q.x/uCropH.x,-q.y/uCropH.y,0.,1.);
+  vUV=aP/uSize;
+}`;
+const FS = `#version 300 es
+precision mediump float;
+uniform sampler2D uTex; in vec2 vUV; in float vSeam; in float vMouth; out vec4 o;
+void main(){
+  vec3 c=texture(uTex,vUV).rgb;
+  float band=clamp(vSeam*(1.-vSeam)*4.,0.,1.);
+  float m=clamp(vMouth*band*1.7,0.,0.94);
+  float teeth=smoothstep(0.06,0.22,vSeam)*(1.-smoothstep(0.3,0.44,vSeam));
+  vec3 inside=mix(vec3(0.17,0.05,0.06),vec3(0.88,0.84,0.8),teeth*0.65);
+  o=vec4(mix(c,inside,m),1.);
+}`;
+let prog = null, U = {}, vao = null, nIdx = 0, tex = null;
+function initGL(){
+  if (!gl) return false;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  'uSize uEL uER uM uCropC uCropH uShake uOpen uWide uSmile uBlink uBrow uRoll uYaw uNod uBreath uCamS uCamR uMW uTex'.split(' ').forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  return true;
+}
+function lines(n, a, b, dense){ // uniform lines plus dense ones in [a,b]
+  const s = new Set(); for (let i = 0; i <= n; i++) s.add(+(i / n).toFixed(5));
+  if (dense) for (let i = 0; i <= dense[2]; i++) s.add(+(dense[0] + (dense[1] - dense[0]) * i / dense[2]).toFixed(5));
+  return [...s].filter(v => v >= 0 && v <= 1).sort((x, y) => x - y);
+}
+function buildMesh(){
+  const {iw, ih, pts} = S, d = Math.hypot(pts.er[0]-pts.el[0], pts.er[1]-pts.el[1]);
+  const xs = lines(200, 0, 1, [(pts.m[0]-0.7*d)/iw, (pts.m[0]+0.7*d)/iw, 70]);
+  const ys = lines(360, 0, 1, [(pts.m[1]-0.25*d)/ih, (pts.m[1]+0.4*d)/ih, 90]);
+  const nx = xs.length, ny = ys.length, P = new Float32Array(nx*ny*2);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = (j*nx+i)*2; P[k] = xs[i]*iw; P[k+1] = ys[j]*ih; }
+  const I = new Uint32Array((nx-1)*(ny-1)*6); let t = 0;
+  for (let j = 0; j < ny-1; j++) for (let i = 0; i < nx-1; i++) { const a = j*nx+i, b = a+1, c = a+nx, e = c+1; I.set([a,b,c,b,e,c], t); t += 6; }
+  if (vao) gl.deleteVertexArray(vao);
+  vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, P, gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
+  nIdx = I.length;
+}
+function uploadTex(){
+  if (tex) gl.deleteTexture(tex);
+  tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, S.img);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+/* ---------- crop (9:16 around the face) ---------- */
+function crop(){
+  const {iw, ih, pts} = S, z = +$('zoom').value;
+  let ch = Math.min(ih, iw * 16 / 9) / z, cw = ch * 9 / 16;
+  const fx = (pts.el[0] + pts.er[0]) / 2, fy = (pts.el[1] + pts.er[1]) / 2;
+  let cx = Math.min(Math.max(fx, cw/2), iw - cw/2);
+  let cy = Math.min(Math.max(fy + ch * 0.12, ch/2), ih - ch/2);
+  return {cx, cy, hw: cw/2, hh: ch/2};
+}
+
+/* ---------- photo ---------- */
+async function loadPhoto(blob, pts){
+  let bmp;
+  try { bmp = await createImageBitmap(blob); } catch(e){ setStatus('pStatus','Non riesco a leggere questa immagine. Prova un JPG o PNG.', true); return; }
+  const k = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  S.img = c; S.iw = c.width; S.ih = c.height;
+  S.pts = pts || { el:[S.iw*0.40, S.ih*0.38], er:[S.iw*0.60, S.ih*0.38], m:[S.iw*0.50, S.ih*0.53] };
+  if (!prog) { try { initGL(); } catch(e){ setStatus('pStatus','La grafica 3D (WebGL2) non è disponibile su questo dispositivo.', true); return; } }
+  uploadTex(); buildMesh();
+  $('drop').hidden = true;
+  ['play','test','calib','rec'].forEach(id => $(id).disabled = false);
+  setStatus('pStatus', pts ? 'Foto caricata.' : 'Foto caricata. Ora premi “Regola i punti” e sistema occhi e bocca.');
+  if (!pts) setCalib(true);
+}
+$('photo').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  await put('photo', f); await put('pts', null);
+  loadPhoto(f, null);
+});
+$('drop').onclick = () => $('photo').click();
+$('drop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('photo').click(); } };
+$('stage').addEventListener('dragover', e => e.preventDefault());
+$('stage').addEventListener('drop', async e => { e.preventDefault(); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) { await put('photo', f); await put('pts', null); loadPhoto(f, null); } });
+
+/* ---------- calibration ---------- */
+const PT_LABEL = {el:'Occhio', er:'Occhio', m:'Bocca'};
+function setCalib(on){ S.calib = on; $('calib').setAttribute('aria-pressed', on); $('calib').textContent = on ? 'Fatto' : 'Regola i punti'; }
+$('calib').onclick = () => { setCalib(!S.calib); if (!S.calib) { buildMesh(); put('pts', S.pts); } };
+function toPhoto(ev){
+  const r = out.getBoundingClientRect(), c = crop();
+  const x = (ev.clientX - r.left) / r.width * 2 - 1, y = (ev.clientY - r.top) / r.height * 2 - 1;
+  return [c.cx + x * c.hw, c.cy + y * c.hh];
+}
+function toCanvas(p){ const c = crop(); return [((p[0]-c.cx)/c.hw + 1)/2*W, ((p[1]-c.cy)/c.hh + 1)/2*H]; }
+let drag = null;
+out.addEventListener('pointerdown', e => {
+  if (!S.calib || !S.img) return;
+  const r = out.getBoundingClientRect(), sx = W / r.width;
+  const pos = [(e.clientX - r.left)*sx, (e.clientY - r.top)*sx];
+  let best = null, bd = 90;
+  for (const k of ['el','er','m']) { const q = toCanvas(S.pts[k]); const dd = Math.hypot(q[0]-pos[0], q[1]-pos[1]); if (dd < bd) { bd = dd; best = k; } }
+  if (best) { drag = best; out.setPointerCapture(e.pointerId); }
+});
+out.addEventListener('pointermove', e => { if (drag) S.pts[drag] = toPhoto(e); });
+out.addEventListener('pointerup', () => { if (drag) { drag = null; buildMesh(); put('pts', S.pts); } });
+$('zoom').addEventListener('input', () => put('set', settings()));
+$('mouthW').addEventListener('input', () => put('set', settings()));
+
+/* ---------- audio analysis ---------- */
+let actx = null;
+const AC = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
+const FPS = 100;
+function analyse(buf){
+  const ch = buf.getChannelData(0), sr = buf.sampleRate, hop = Math.round(sr / FPS), n = Math.floor(ch.length / hop);
+  const rms = new Float32Array(n), zc = new Float32Array(n);
+  for (let f = 0; f < n; f++) {
+    let s = 0, z = 0, prev = 0; const o = f * hop;
+    for (let i = 0; i < hop; i++) { const v = ch[o+i]; s += v*v; if ((v >= 0) !== (prev >= 0)) z++; prev = v; }
+    rms[f] = Math.sqrt(s / hop); zc[f] = z / hop;
+  }
+  const sorted = [...rms].sort((a,b) => a-b), hi = sorted[Math.floor(n*0.95)] || 1, lo = sorted[Math.floor(n*0.2)] || 0;
+  const env = new Float32Array(n); let e = 0;
+  for (let f = 0; f < n; f++) {
+    const v = Math.max(0, Math.min(1, (rms[f] - lo*1.3) / (hi - lo*1.3 || 1)));
+    e += (v - e) * (v > e ? 0.55 : 0.22); env[f] = e;
+  }
+  const on = []; let last = -1e9;
+  for (let f = 8; f < n; f++) if (env[f] - env[f-8] > 0.32 && f - last > 45) { on.push(f / FPS); last = f; }
+  return {env, zcr: zc, onsets: on};
+}
+function timeWords(){
+  const words = $('script').value.trim().split(/\s+/).filter(Boolean);
+  S.words = words; S.wordTimes = [];
+  if (!S.env || !words.length) return;
+  const voiced = []; for (let f = 0; f < S.env.length; f++) if (S.env[f] > 0.12) voiced.push(f);
+  if (!voiced.length) return;
+  const weights = words.map(w => w.length + 2), tot = weights.reduce((a,b) => a+b, 0);
+  let acc = 0;
+  S.wordTimes = words.map((w, i) => { const t = voiced[Math.min(voiced.length-1, Math.floor(acc / tot * voiced.length))] / FPS; acc += weights[i]; return t; });
+}
+async function loadAudio(file){
+  setStatus('aStatus', 'Analizzo l’audio…');
+  try {
+    const buf = await AC().decodeAudioData(await file.arrayBuffer());
+    S.audioBuf = buf; S.audioName = file.name;
+    Object.assign(S, analyse(buf)); timeWords();
+    setStatus('aStatus', `Audio pronto: ${buf.duration.toFixed(1)} s.` + (S.words.length ? ' Sottotitoli sincronizzati in modo approssimativo sul parlato.' : ''));
+  } catch(e){ setStatus('aStatus','Formato audio non leggibile da questo browser. Prova un mp3 o wav.', true); }
+}
+$('audio').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; put('audio', f); loadAudio(f); });
+$('script').addEventListener('input', () => { timeWords(); put('set', settings()); });
+
+/* ---------- device voice ---------- */
+function listVoices(){
+  const lang = $('lang').value, vs = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => v.lang.toLowerCase().startsWith(lang));
+  $('voice').innerHTML = vs.length ? vs.map((v,i) => `<option value="${i}">${v.name.replace(/[<&]/g,'')}</option>`).join('') : '<option value="">Nessuna voce per questa lingua sul dispositivo</option>';
+  return vs;
+}
+if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = listVoices; }
+listVoices(); $('lang').addEventListener('change', listVoices);
+function setMode(m){
+  S.mode = m; $('m-audio').setAttribute('aria-pressed', m === 'audio'); $('m-tts').setAttribute('aria-pressed', m === 'tts');
+  $('audioBox').hidden = m !== 'audio'; $('ttsBox').hidden = m !== 'tts';
+  $('rec').title = m === 'tts' ? 'La voce del dispositivo non entra nel file: registra con un file audio.' : '';
+}
+$('m-audio').onclick = () => setMode('audio'); $('m-tts').onclick = () => setMode('tts');
+
+/* ---------- playback ---------- */
+let src = null, recDest = null;
+function stopAll(){
+  S.playing = false; S.playKind = null;
+  try { src && src.stop(); } catch(e){} src = null;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  S.tts.speaking = false; $('play').textContent = '▶ Anteprima';
+}
+function playAudio(toRecorder){
+  const c = AC(); c.resume();
+  src = c.createBufferSource(); src.buffer = S.audioBuf; src.connect(c.destination);
+  if (toRecorder) src.connect(toRecorder);
+  S.playStart = c.currentTime + 0.35; src.start(S.playStart);
+  S.playing = true; S.playKind = 'audio';
+  src.onended = () => { if (S.playKind === 'audio') stopAll(); };
+}
+function playTTS(){
+  if (!window.speechSynthesis) { setStatus('aStatus','Questo browser non ha la sintesi vocale.', true); return; }
+  const text = $('script').value.trim(); if (!text) return;
+  const u = new SpeechSynthesisUtterance(text), vs = listVoices(), v = vs[+$('voice').value];
+  if (v) u.voice = v; u.lang = v ? v.lang : $('lang').value; u.rate = +$('rate').value;
+  S.words = text.split(/\s+/);
+  const starts = []; let pos = 0; for (const w of S.words) { pos = text.indexOf(w, pos); starts.push(pos); pos += w.length; }
+  u.onstart = () => { S.tts.speaking = true; S.tts.wordAt = performance.now()/1000; S.tts.wordIdx = 0; S.tts.wordLen = S.words[0].length; };
+  u.onboundary = e => { if (e.name && e.name !== 'word') return; let i = starts.findIndex((s, k) => e.charIndex >= s && (k === starts.length-1 || e.charIndex < starts[k+1])); if (i < 0) return; S.tts.wordIdx = i; S.tts.wordAt = performance.now()/1000; S.tts.wordLen = S.words[i].replace(/\W/g,'').length || 3; };
+  u.onend = u.onerror = () => stopAll();
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  S.playing = true; S.playKind = 'tts';
+}
+$('play').onclick = () => {
+  if (S.playing) { stopAll(); return; }
+  if (S.mode === 'audio') { if (!S.audioBuf) { setStatus('aStatus','Carica prima un file audio, oppure usa “Voce del dispositivo”.', true); return; } playAudio(); }
+  else playTTS();
+  setCalib(false); $('play').textContent = '■ Stop';
+};
+$('test').onclick = () => { S.test = performance.now()/1000 + 3; setCalib(false); };
+
+/* ---------- animation ---------- */
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+let nodV = 0, nod = 0, browImp = 0, nextBlink = 2, blinkT = -1, lastOnset = -1;
+function speech(t, now){
+  // returns {open, wide, talking, wordIdx}
+  if (S.playKind === 'audio' && S.env) {
+    const at = AC().currentTime - S.playStart + 0.04, f = Math.floor(at * FPS);
+    if (at < 0 || f >= S.env.length) return {open:0, wide:0, talking:0, wi:-1, at};
+    const e = S.env[f], z = S.zcr[f];
+    const o = S.onsets.find(x => x <= at && x > at - 0.05); if (o !== undefined && o !== lastOnset) { lastOnset = o; nodV += 1.6; browImp = 1; }
+    let wi = -1; for (let i = 0; i < S.wordTimes.length; i++) if (S.wordTimes[i] <= at) wi = i;
+    return {open: Math.pow(clamp((e - 0.06) / 0.75), 0.85), wide: clamp((z - 0.05) * 6) * e, talking: e, wi, at};
+  }
+  if (S.playKind === 'tts' && S.tts.speaking) {
+    const since = now - S.tts.wordAt, dur = 0.08 * S.tts.wordLen / (+$('rate').value || 1) + 0.08;
+    const gate = since < dur ? 1 : Math.max(0, 1 - (since - dur) * 8);
+    const syl = 0.5 + 0.5 * Math.sin(since * 2 * Math.PI * 4.6 - 1.2);
+    if (since < 0.03 && S.tts.wordIdx % 4 === 0) { nodV += 0.8; browImp = 0.6; }
+    return {open: gate * (0.25 + 0.6 * syl), wide: gate * 0.3 * (1 - syl), talking: gate, wi: S.tts.wordIdx};
+  }
+  if (now < S.test) {
+    const k = S.test - now, syl = 0.5 + 0.5 * Math.sin(k * 2 * Math.PI * 4.2);
+    return {open: (0.2 + 0.7 * syl) * (k % 1 < 0.8 ? 1 : 0.1), wide: 0.2, talking: 1, wi: -1};
+  }
+  return {open:0, wide:0, talking:0, wi:-1};
+}
+let mOpen = 0, mWide = 0, talk = 0;
+function frame(){
+  requestAnimationFrame(frame);
+  if (!S.img || !prog) return;
+  const now = performance.now() / 1000, t = now;
+  const sp = speech(t, now);
+  mOpen += (sp.open - mOpen) * 0.6; mWide += (sp.wide - mWide) * 0.4; talk += (sp.talking - talk) * 0.08;
+  const ex = +$('expr').value, hd = +$('head').value, cam = +$('cam').value;
+  // blink
+  if (t > nextBlink && blinkT < 0) blinkT = t;
+  let blink = 0; if (blinkT >= 0) { const k = (t - blinkT) / 0.16; blink = k < 0.5 ? k*2 : Math.max(0, 2 - k*2); if (k > 1) { blinkT = -1; nextBlink = t + 1.8 + Math.random()*3.5; } }
+  // nod spring
+  nodV += (-nod * 30 - nodV * 7) * 0.016; nod += nodV * 0.016 * ex; browImp *= 0.93;
+  const amp = hd * (0.45 + 0.75 * talk);
+  const roll = amp * (0.022 * Math.sin(0.63*t + rnd[0]) + 0.012 * Math.sin(1.7*t + rnd[1]));
+  const yaw = amp * (0.32 * Math.sin(0.47*t + rnd[2]) + 0.16 * Math.sin(1.31*t + rnd[3]));
+  const nodv = amp * 0.22 * Math.sin(0.83*t + rnd[4]) + nod * 0.5 * hd;
+  const brow = ex * (browImp * 0.9 + 0.15 * Math.sin(0.5*t + rnd[5]) * talk);
+  const smile = +$('smile').value * (1 - 0.5 * mOpen) + ex * 0.12 * (1 - talk) * (0.5 + 0.5 * Math.sin(0.3*t));
+  const c = crop(), shake = S.calib ? [0,0] : [cam * c.hw * (0.006 * Math.sin(1.13*t + rnd[6]) + 0.003 * Math.sin(2.9*t + rnd[7])), cam * c.hh * (0.004 * Math.sin(0.97*t + rnd[8]) + 0.002 * Math.sin(2.3*t + rnd[9]))];
+  const camS = S.calib ? 1 : 1 + 0.045 * Math.min(cam, 1) + 0.012 * cam * Math.sin(0.21*t + rnd[10]);
+  const camR = S.calib ? 0 : cam * 0.005 * Math.sin(0.61*t + rnd[11]);
+  gl.viewport(0, 0, W, H); gl.clearColor(0.05,0.04,0.06,1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(prog); gl.bindVertexArray(vao);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U.uTex, 0);
+  gl.uniform2f(U.uSize, S.iw, S.ih); gl.uniform2f(U.uEL, ...S.pts.el); gl.uniform2f(U.uER, ...S.pts.er); gl.uniform2f(U.uM, ...S.pts.m);
+  gl.uniform2f(U.uCropC, c.cx, c.cy); gl.uniform2f(U.uCropH, c.hw, c.hh); gl.uniform2f(U.uShake, ...shake);
+  const st = S.calib ? 0 : 1;
+  gl.uniform1f(U.uOpen, mOpen * (0.75 + 0.35 * Math.min(ex,1))); gl.uniform1f(U.uWide, mWide); gl.uniform1f(U.uSmile, smile);
+  gl.uniform1f(U.uBlink, blink * st); gl.uniform1f(U.uBrow, brow * st); gl.uniform1f(U.uRoll, roll * st); gl.uniform1f(U.uYaw, yaw * st);
+  gl.uniform1f(U.uNod, nodv * st); gl.uniform1f(U.uBreath, (0.5 + 0.5 * Math.sin(t * 1.5)) * st);
+  gl.uniform1f(U.uCamS, camS); gl.uniform1f(U.uCamR, camR); gl.uniform1f(U.uMW, +$('mouthW').value);
+  gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0);
+  octx.drawImage(glc, 0, 0);
+  if ($('caps').checked && sp.wi >= 0 && S.words.length) drawCaption(sp.wi);
+  if (S.calib) drawMarkers();
+  if (S.recording && S.playKind === 'audio' && S.audioBuf) $('progBar').style.width = clamp((AC().currentTime - S.playStart) / S.audioBuf.duration) * 100 + '%';
+}
+function drawCaption(wi){
+  const page = Math.floor(wi / 3), ws = S.words.slice(page*3, page*3 + 3);
+  octx.save(); octx.font = '800 74px Archivo, Inter, sans-serif'; octx.textAlign = 'left'; octx.textBaseline = 'middle';
+  octx.lineJoin = 'round'; octx.lineWidth = 14; octx.strokeStyle = 'rgba(0,0,0,.85)';
+  const sp = octx.measureText(' ').width, widths = ws.map(w => octx.measureText(w).width);
+  let total = widths.reduce((a,b) => a+b, 0) + sp * (ws.length - 1), scale = Math.min(1, (W*0.86) / total);
+  octx.translate(W/2, H*0.7); octx.scale(scale, scale);
+  let x = -total/2;
+  ws.forEach((w, i) => { octx.strokeText(w, x, 0); octx.fillStyle = page*3 + i === wi ? '#ffd23f' : '#ffffff'; octx.fillText(w, x, 0); x += widths[i] + sp; });
+  octx.restore();
+}
+function drawMarkers(){
+  octx.save(); octx.font = '600 34px Inter, sans-serif'; octx.textAlign = 'center';
+  for (const k of ['el','er','m']) {
+    const [x, y] = toCanvas(S.pts[k]);
+    octx.lineWidth = 6; octx.strokeStyle = '#fff'; octx.fillStyle = 'rgba(255,75,62,.35)';
+    octx.beginPath(); octx.arc(x, y, 34, 0, 7); octx.fill(); octx.stroke();
+    octx.beginPath(); octx.arc(x, y, 5, 0, 7); octx.fillStyle = '#ff4b3e'; octx.fill();
+    octx.lineWidth = 8; octx.strokeStyle = 'rgba(0,0,0,.7)'; octx.strokeText(PT_LABEL[k], x, y - 50); octx.fillStyle = '#fff'; octx.fillText(PT_LABEL[k], x, y - 50);
+  }
+  octx.restore();
+}
+requestAnimationFrame(frame);
+
+/* ---------- recording ---------- */
+$('rec').onclick = async () => {
+  if (S.recording) return;
+  if (!S.audioBuf) { setStatus('rStatus','Per registrare serve un file audio (passo 3): la voce del dispositivo non può essere registrata dal browser.', true); setMode('audio'); return; }
+  if (!window.MediaRecorder || !out.captureStream) { setStatus('rStatus','Questo browser non sa registrare video. Usa Chrome o Edge su computer.', true); return; }
+  stopAll(); setCalib(false);
+  const c = AC(); await c.resume();
+  const dest = c.createMediaStreamDestination();
+  const stream = new MediaStream([...out.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const types = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 8e6});
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    S.recording = false; $('prog').hidden = true; $('rec').disabled = false; $('play').disabled = false;
+    const blob = new Blob(chunks, {type: mime || 'video/webm'}); S.lastBlob = blob;
+    const v = $('result'); v.src = URL.createObjectURL(blob); v.hidden = false;
+    $('save').hidden = !downloads;
+    setStatus('rStatus', `Video pronto (${(blob.size/1048576).toFixed(1)} MB, ${mime.includes('mp4') ? 'MP4' : 'WebM'}).` + (downloads ? ' Premi “Salva il video”.' : ' Per salvarlo apri l’app su claude.ai.') + (mime.includes('mp4') ? '' : ' TikTok accetta anche WebM; se serve MP4 usa Chrome aggiornato.'));
+  };
+  S.recording = true; $('rec').disabled = true; $('play').disabled = true; $('prog').hidden = false; $('progBar').style.width = '0';
+  setStatus('rStatus','Registrazione in corso… non cambiare scheda.');
+  rec.start(500);
+  playAudio(dest);
+  src.onended = () => { S.playKind = null; S.playing = false; setTimeout(() => rec.stop(), 600); };
+};
+$('save').onclick = async () => {
+  if (!S.lastBlob || !downloads) return;
+  const ext = S.lastBlob.type.includes('mp4') ? 'mp4' : 'webm';
+  try { await downloads.save({filename: `avatar-${new Date().toLocaleDateString('it-IT').replace(/\//g,'-')}.${ext}`, data: S.lastBlob}); setStatus('rStatus','Video salvato.'); }
+  catch(e){ setStatus('rStatus', e && e.code === 'declined' ? 'Salvataggio annullato.' : 'Non riesco a salvarlo qui: ' + (e && e.message || ''), true); }
+};
+
+/* ---------- settings memory ---------- */
+function settings(){ return ['zoom','mouthW','expr','head','smile','cam','script','lang','rate'].reduce((o,k) => (o[k] = $(k).value, o), {caps: $('caps').checked, mode: S.mode}); }
+['expr','head','smile','cam','lang','rate','caps'].forEach(k => $(k).addEventListener('change', () => put('set', settings())));
+(async () => {
+  const s = await get('set');
+  if (s) { Object.keys(s).forEach(k => { if ($(k) && k !== 'caps') $(k).value = s[k]; }); $('caps').checked = s.caps !== false; if (s.mode) setMode(s.mode); listVoices(); }
+  const ph = await get('photo'), pts = await get('pts');
+  if (ph) await loadPhoto(ph, pts || null);
+  const au = await get('audio'); if (au) loadAudio(au);
+})();
+}
+</script>
+</body>
+</html>
