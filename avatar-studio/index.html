@@ -68,7 +68,7 @@ textarea{resize:vertical;line-height:1.5}
 .phonewrap{position:sticky;top:16px}
 .phone{width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/19;border-radius:42px;background:#0d0a10;padding:12px;box-shadow:0 30px 60px -20px rgba(58,29,74,.5),inset 0 0 0 2px #3a2b44}
 .screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#ffb59e,#ff6f61 55%,#5a2350)}
-.screen svg.person{position:absolute;inset:auto 0 0 0;width:100%;height:82%}
+.who{position:absolute;left:10%;right:10%;top:44%;text-align:center;color:#fff;display:grid;gap:6px;font-size:13px}.who b{font-family:Archivo;font-size:20px}.who a{color:#fff;font-weight:700}
 .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34%;height:22px;border-radius:12px;background:#0d0a10;z-index:3}
 .cap{position:absolute;left:8%;right:22%;top:14%;text-align:center;font-family:Archivo;font-weight:800;font-size:clamp(15px,4.6vw,19px);line-height:1.2;color:#fff;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6);z-index:2}
 .side{position:absolute;right:10px;bottom:24%;display:flex;flex-direction:column;gap:16px;z-index:2}
@@ -210,23 +210,13 @@ dialog h3{font-size:22px;margin-bottom:8px}
   <div class="phone" aria-label="Anteprima dell'annuncio">
     <div class="screen">
       <div class="notch"></div>
-      <svg class="person" viewBox="0 0 300 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <ellipse cx="150" cy="418" rx="150" ry="16" fill="rgba(0,0,0,.25)"/>
-        <path d="M30 420c6-92 52-140 120-140s114 48 120 140z" fill="#3a1d4a"/>
-        <path d="M30 420c6-92 52-140 120-140 20 0 38 4 54 12-50 6-92 50-104 128z" fill="#4c2a5e"/>
-        <rect x="128" y="236" width="44" height="56" rx="18" fill="#e9a184"/>
-        <ellipse cx="150" cy="176" rx="64" ry="76" fill="#f3b596"/>
-        <path d="M150 100c-50 0-74 34-70 78 14-26 40-42 70-44 30 2 56 18 70 44 4-44-20-78-70-78z" id="hair" fill="#2b1a24"/>
-        <ellipse cx="126" cy="182" rx="6" ry="8" fill="#2b1a24"/><ellipse cx="174" cy="182" rx="6" ry="8" fill="#2b1a24"/>
-        <path d="M132 214q18 14 36 0" stroke="#a24a3c" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="112" cy="204" rx="10" ry="6" fill="#ff8f7d" opacity=".5"/><ellipse cx="188" cy="204" rx="10" ry="6" fill="#ff8f7d" opacity=".5"/>
-      </svg>
+      <div class="who" id="pv-who"><b id="pv-av">Nessun avatar scelto</b><span>Avatar fotorealistico HeyGen: parla e si muove nel video.</span><a id="pv-photo" target="_blank" rel="noopener" hidden>Vedi la foto ↗</a></div>
       <div class="cap" id="pv-cap">Il tuo hook appare qui</div>
       <div class="side"><span></span><span></span><span></span></div>
       <div class="meta"><b id="pv-name">@il_tuo_avatar</b><span id="pv-desc">Sponsorizzato</span><div class="cta" id="pv-cta">Scopri di più</div></div>
     </div>
   </div>
-  <p class="phonenote">Anteprima indicativa: il video vero arriva da HeyGen.</p>
+  <p class="phonenote">Schema dell'annuncio: il video vero, con l'avatar che parla, arriva da HeyGen.</p>
 </aside>
 </div>
 </section>
@@ -351,7 +341,7 @@ $('avCards').addEventListener('click', e => {
   if (e.target.closest('a')) return;
   const c = e.target.closest('.card'); if (!c) return;
   const l = st.looks[+c.dataset.i];
-  st.avatar = { id: l.id, name: l.name, gender: l.gender, voice: l.default_voice_id || null };
+  st.avatar = { id: l.id, name: l.name, gender: l.gender, voice: l.default_voice_id || null, photo: okUrl(l.preview_image_url) };
   remember(); renderLooks(); preview();
 });
 
@@ -469,10 +459,8 @@ function preview(){
   $('pv-name').textContent = '@' + ((st.avatar && st.avatar.name) || 'il_tuo_avatar').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,22);
   $('pv-cta').textContent = $('c-cta').value.trim() || 'Scopri di più';
   $('pv-desc').textContent = (v && v.didascalia) ? v.didascalia.slice(0,70) + (v.didascalia.length > 70 ? '…' : '') : 'Sponsorizzato';
-  const g = String((st.avatar && st.avatar.gender) || '').toLowerCase();
-  $('hair').setAttribute('d', /^m|man\b|uomo/.test(g) && !/woman/.test(g)
-    ? 'M150 104c-44 0-68 26-66 62 16-18 40-26 66-26s50 8 66 26c2-36-22-62-66-62z'
-    : 'M150 100c-50 0-74 34-70 78-6 40 0 80 10 100 0-60 10-110 60-130 50 20 60 70 60 130 10-20 16-60 10-100 4-44-20-78-70-78z');
+  $('pv-av').textContent = st.avatar ? (st.avatar.name || 'Avatar') : 'Nessun avatar scelto';
+  const ph = st.avatar && okUrl(st.avatar.photo); $('pv-photo').hidden = !ph; if (ph) $('pv-photo').href = ph;
 }
 $('c-cta').addEventListener('input', preview);
 
@@ -497,6 +485,7 @@ $('g-go').onclick = async () => {
   if (voice) base.voiceId = voice;
   if ($('g-caps').checked) base.caption = { file_format: 'srt', style: 'default' };
   if ($('g-calm').checked) base.motionExpressiveness = 'less';
+  else base.motionPrompt = 'natural TikTok creator energy: lively facial expressions, small head tilts, expressive open-hand gestures near the chest, occasional nods and smiles, as if talking excitedly to a friend through a phone camera';
   const speed = +$('v-speed').value;
   const engines = [engineFor(), {engine_type:'starfish'}, {engine_type:'elevenlabs', model:'eleven_v3'}];
   let res = null, lastErr = null;
@@ -552,7 +541,7 @@ async function poll(){
       const p = await hg('get_video', { videoId: v.videoId }, {cache:false});
       const d = (p && p.data) || p || {};
       const s = String(d.status || '').toLowerCase();
-      const next = { status: s || v.status, url: d.video_url || v.url || '', page: d.video_page_url || v.page || '', error: d.failure_message || d.error && (d.error.message || d.error) || '' };
+      const next = { status: s || v.status, url: d.captioned_video_url || d.video_url || v.url || '', page: d.video_page_url || v.page || '', error: d.failure_message || d.error && (d.error.message || d.error) || '' };
       if (next.status !== v.status || next.url !== v.url) {
         Object.assign(v, next);
         if (db && uid) { try { await db.doc(`data/users/${uid}/lists/videos/${v.videoId}`).update(next); } catch(e){} }
