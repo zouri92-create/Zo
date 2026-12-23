@@ -48,3 +48,12 @@ Dopo una modifica, rigenera il file unico con `python3 zo-src/build.py`.
 ## Modificare l'app con un'altra intelligenza artificiale
 
 `zo-app.zip` contiene i sorgenti, l'app pronta e `ISTRUZIONI-PER-AI.md`, che spiega struttura, formato delle schede, dati salvati e regole da rispettare, con un prompt pronto da incollare (per esempio in ChatGPT).
+
+## Diario dei Modelli Mentali (`diario.html`)
+
+Un'app a parte, più semplice di ZO: sei sezioni attorno a un ciclo (capisci, applica, confronta, rifletti) e obiettivi giornalieri con un giudizio chiaro. ZO resta com'è.
+
+- Sorgenti in `diario-src/`; si costruisce con `python3 diario-src/build.py` (servono Python e Node). `libreria.js` prende le 465 schede da `zo-src/`.
+- `dati.js`: archivio (localStorage e, su claude.ai, database privato), livelli di padronanza, giudizio sugli obiettivi. `app.js`: pagine, esportazione, importazione anche da ZO. `mappa.js`: mappa delle connessioni. `tutor.js`: Chiedi a Claude. `avvio.js`: navigazione e pulsanti.
+- Giudizio di un obiettivo: ultimi 7 giorni, almeno 3 risposte. Fatto meno di metà delle volte: rendilo più piccolo. Utile almeno 6 volte su 10 fra quelle fatte: tienilo. Altrimenti: cambialo.
+- Livelli: compreso (spiegato con parole proprie), applicato (una pratica con il risultato), interiorizzato (5 pratiche in 3 settimane diverse, ripasso riuscito 3 volte di fila e spiegazione scritta).
