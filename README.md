@@ -49,6 +49,10 @@ Dopo una modifica, rigenera il file unico con `python3 zo-src/build.py`.
 
 `zo-app.zip` contiene i sorgenti, l'app pronta e `ISTRUZIONI-PER-AI.md`, che spiega struttura, formato delle schede, dati salvati e regole da rispettare, con un prompt pronto da incollare (per esempio in ChatGPT).
 
+## Condividere ZO con un'altra AI
+
+`zo-codice-per-ai.html` è ZO in versione leggera e funzionante (60 schede, tutto il codice delle funzioni, istruzioni in cima). Si rigenera con `node zo-src/versione-ai.js`.
+
 ## Diario dei Modelli Mentali (`diario.html`)
 
 Un'app a parte, più semplice di ZO: sei sezioni attorno a un ciclo (capisci, applica, confronta, rifletti) e obiettivi giornalieri con un giudizio chiaro. ZO resta com'è.

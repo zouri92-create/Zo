@@ -1,0 +1,38 @@
+<!--
+ISTRUZIONI PER L'AI CHE RICEVE QUESTO FILE
+
+Questo è il codice completo e funzionante di «ZO», un'app in italiano per imparare e usare i modelli mentali:
+un solo file HTML, senza librerie, che va anche senza internet. Crea un'app simile partendo da qui:
+tieni le funzioni, la struttura e lo stile, e adattali al tuo ambiente. Se puoi, prima apri il file per vederla in uso.
+
+COSA FA
+1. Oggi: una sessione guidata di circa 10 minuti, una schermata alla volta: ripasso, lavoro sul modello in corso
+   (lezione, pratica o allenamento), missione della giornata.
+2. Flashcard: ripasso a intervalli di 1, 3, 7, 14, 30 e 60 giorni.
+3. Biblioteca: ricerca e filtri. Ogni scheda ha storia, spiegazione, approfondimento, segnali per riconoscere il
+   modello, esempi, esercizi, domande, errore comune, quiz, diagramma, collegamenti, note e regola personale.
+4. Atlante visivo: diagrammi disegnati in SVG e simulatori in cui si muovono i numeri.
+5. Palestra: esercizi di trasferimento e casi con soluzione svolta. Laboratorio Feynman e tutor socratico.
+6. Reticolo mentale: collegamenti fra i modelli e percorsi di sei passi.
+7. Obiettivi e sistemi: traguardi (salute, soldi, conoscenza, sbagliare meno), azioni ripetute, check del mattino
+   e della sera, revisione della settimana.
+8. «Ho una decisione da prendere»: dal problema scritto propone i modelli adatti.
+9. Diario, regole personali, progressi, opzioni con copia e ripristino dei dati, tutor AI.
+
+COM'È FATTO IL FILE
+- <style>: colori come variabili in :root, tema chiaro e scuro.
+- <script>: prima i DATI, poi il codice. Ogni parte comincia con una riga «===== nome =====».
+- Qui ci sono {N} schede e {D} diagrammi, più alcuni simulatori, casi e percorsi, per restare leggeri. L'app completa
+  ha 465 schede, 465 diagrammi, 66 simulatori, 44 casi e 12 percorsi, nello stesso formato: si aggiungono in fondo agli elenchi.
+- LIB, una scheda: t titolo, c area, tg idea in una riga, d difficoltà, sp spiegazione, ap approfondimento, ri quando
+  riconoscerlo, es esempi, ex esercizi, q domande, er errore comune, qz quiz [domanda, opzioni, indice giusto, perché].
+- PLUS, per titolo: st storia, ev solidità delle prove, tr esercizio in un altro ambito, l collegamenti [titolo, relazione]:
+  s = si somiglia, c = si combina, o = fa da contrappeso.
+- RAW: area, titolo e idea dei primi modelli. DIAG: [titolo, forma, etichette]. SIMS: i simulatori.
+- I titoli collegano tutto: se ne cambi uno, cambialo ovunque. L'avvio dell'app sta in fondo allo script.
+- I dati di chi usa l'app stanno in localStorage («zo-offline-v1»). Il tutor AI usa window.claude e risponde solo su
+  claude.ai; altrove prepara il testo da copiare. Se nel tuo ambiente c'è un'AI, collegala lì.
+
+REGOLE: italiano semplice, dando del tu; design pulito, ottimo sul telefono; ogni testo scritto da chi usa l'app va
+sempre protetto (funzione esc) prima di entrare nella pagina.
+-->
