@@ -1,0 +1,40 @@
+<!--
+ISTRUZIONI PER L'AI CHE RICEVE QUESTO FILE
+
+Questo è il codice completo e funzionante di «Diario dei Modelli Mentali»: un'app in italiano,
+in un solo file HTML, senza librerie. Crea un'app simile partendo da qui: tieni le funzioni,
+la struttura e lo stile, e adattali al tuo ambiente. Se puoi, prima apri il file per vederla in uso.
+
+SCOPO: non memorizzare, ma usare i modelli mentali nella vita vera, con un ciclo:
+capisci → applica → confronta il risultato → rifletti.
+
+SEZIONI
+1. Oggi: fino a 3 obiettivi giornalieri. Ogni giorno una risposta: «Fatto e utile», «Fatto, poco utile»,
+   «Non fatto», con una riga facoltativa sul risultato. Giudizio sugli ultimi 7 giorni, da 3 risposte in su:
+   fatto meno di metà delle volte = «rendilo più piccolo»; utile almeno 6 volte su 10 fra quelle fatte = «tienilo»;
+   altrimenti = «cambialo». Sotto: modello del giorno, pratiche che aspettano il risultato, ripasso.
+2. Diario: pratiche con un «prima» (data, modello, situazione, come lo applico, decisione, risultato atteso)
+   e un «dopo» (risultato ottenuto, cosa ha funzionato e cosa no, cosa ho imparato, cosa farei diversamente).
+   Riflessione settimanale con 5 domande e i dati della settimana già davanti.
+3. Modelli: scheda di studio (disciplina, principio, parole mie, esempi, quando usarlo, limiti),
+   connessioni scritte da chi usa l'app e mappa interattiva.
+4. Ripasso: flashcard personali, domande, scenari; intervalli di 1, 3, 7, 14, 30 e 60 giorni.
+5. Progressi: modelli studiati e applicati, frequenza d'uso, calendario, livelli:
+   da scoprire, compreso (spiegato con parole proprie), applicato (una pratica con il risultato),
+   interiorizzato (5 pratiche in 3 settimane diverse, 3 ripassi riusciti di fila e spiegazione scritta).
+6. Ricerca in tutti gli appunti, esportazione (testo e copia), importazione, tema chiaro e scuro.
+
+COM'È FATTO IL FILE
+- <style>: colori come variabili in :root, con il tema scuro.
+- <script id="libreria">: le schede dei modelli in JSON. Qui ce ne sono 30; l'app completa ne ha 465, nello
+  stesso formato. s = codice, t = titolo, c = area, g = idea in una riga, sp = spiegazione, ap = approfondimento,
+  ri = quando usarlo, es = esempi, er = errore comune, q = domande da farsi, ex = idee per usarlo,
+  qz = quiz [domanda, opzioni, indice giusto, perché], st = storia, l = collegamenti [codice, s/c/o],
+  e = posizione fra gli essenziali, f = uso frequente.
+- Ultimo <script>: archivio dei dati, pagine, mappa, tutor, navigazione.
+- I dati stanno in localStorage. Le parti con window.claude (database, tutor, download) funzionano solo su
+  claude.ai: altrove l'app va lo stesso. Sostituiscile con il database e l'AI del tuo ambiente, se li hai.
+
+REGOLE: italiano semplice, dando del tu; stile minimalista e calmo; ottimo sul telefono; ogni testo scritto
+da chi usa l'app va sempre protetto (funzione esc) prima di entrare nella pagina.
+-->
